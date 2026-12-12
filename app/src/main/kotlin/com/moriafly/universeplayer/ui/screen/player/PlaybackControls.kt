@@ -96,7 +96,13 @@ internal fun PlaybackToggle(service: PlaybackService, small: Boolean) {
                 pause -> "pause.fill"
                 else -> "play.fill"
             }
-            SfIcon(symbol, null, size = if (small) 18.dp else 44.dp, weight = FontWeight.SemiBold)
+            SfIcon(
+                symbol,
+                null,
+                tint = GlasmioTheme.colors.content,
+                size = if (small) 18.dp else 44.dp,
+                weight = FontWeight.SemiBold,
+            )
         }
     }
 }

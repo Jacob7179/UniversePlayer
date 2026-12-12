@@ -83,6 +83,7 @@ import io.github.neoruaa.glasmio.glass.LocalBlurBackdrop
 import io.github.neoruaa.glasmio.glass.glassBackdropSource
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
+import io.github.neoruaa.glasmio.icons.LocalGlasmioIconTint
 
 internal enum class PlayerPanel { COVER, LYRICS, QUEUE }
 private enum class PlayerTool { RATE, SLEEP, OUTPUT, SPECTRUM, ADD, QUEUES }
@@ -127,6 +128,7 @@ internal fun PlayerScreen(
     }
     CompositionLocalProvider(
         LocalGlassColors provides palette,
+        LocalGlasmioIconTint provides { palette.content },
         LocalPlayerMenuAppearance provides shell,
         LocalGlassAppearance provides shell.copy(reduceTransparency = true, liquidGlassEnabled = false),
         LocalBlurBackdrop provides glass,

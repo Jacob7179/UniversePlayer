@@ -5,13 +5,13 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -21,11 +21,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,10 +40,11 @@ import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.component.Cover
-import com.moriafly.universeplayer.ui.component.PlayerIcon
 import com.moriafly.universeplayer.ui.component.PlayerText
 import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.glass.GlassSurface
+import io.github.neoruaa.glasmio.icons.SfIcon
+import kotlin.math.roundToInt
 
 internal val MiniPlayerHeight = 44.dp
 
@@ -52,7 +58,6 @@ internal fun MiniPlayer(
 ) {
     val queue by service.queue.collectAsStateWithLifecycle()
     val next = queue.nextIndex(automatic = false) != null
-    val room = 1f - compactProgress.value.coerceIn(0f, 1f)
     val limit = with(LocalDensity.current) { 48.dp.toPx() }
     var travel by remember { mutableFloatStateOf(0f) }
     val swipe = rememberDraggableState { travel += it }
@@ -105,13 +110,49 @@ internal fun MiniPlayer(
                 }
             }
             PlaybackToggle(service, small = true)
-            if (room > 0f) {
-                PlayerIcon(
-                    R.drawable.ic_next, R.string.next, service::next,
-                    modifier = Modifier.width(40.dp * room).graphicsLayer { alpha = room },
-                    size = 40.dp, iconSize = 19.dp, enabled = next,
-                )
-            }
+            MiniNextButton(compactProgress = compactProgress, enabled = next, onClick = service::next)
         }
+    }
+}
+
+@Composable
+private fun MiniNextButton(
+    compactProgress: State<Float>,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    val label = stringResource(R.string.next)
+    val contentColor = GlasmioTheme.colors.content
+    val tint = if (enabled) contentColor else contentColor.copy(alpha = 0.38f)
+    Box(
+        modifier = Modifier
+            .layout { measurable, constraints ->
+                val room = 1f - compactProgress.value.coerceIn(0f, 1f)
+                val fullSize = 40.dp.roundToPx()
+                val width = (fullSize * room).roundToInt()
+                if (width <= 0) {
+                    layout(0, 0) {}
+                } else {
+                    val placeable = measurable.measure(
+                        constraints.copy(minWidth = fullSize, maxWidth = fullSize, minHeight = fullSize, maxHeight = fullSize),
+                    )
+                    val eased = room * room * (3f - 2f * room)
+                    layout(width, placeable.height) {
+                        placeable.placeRelativeWithLayer(0, 0) {
+                            alpha = eased
+                            val scale = 0.78f + 0.22f * room
+                            scaleX = scale
+                            scaleY = scale
+                        }
+                    }
+                }
+            }
+            .size(40.dp)
+            .clip(CircleShape)
+            .semantics { contentDescription = label }
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        SfIcon("forward.fill", null, tint = tint, size = 19.dp)
     }
 }
