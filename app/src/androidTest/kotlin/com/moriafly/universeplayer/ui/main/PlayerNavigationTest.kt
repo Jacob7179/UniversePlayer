@@ -1,5 +1,16 @@
 package com.moriafly.universeplayer.ui.main
 
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.AbstractApplier
+import androidx.compose.runtime.BroadcastFrameClock
+import androidx.compose.runtime.Composition
+import androidx.compose.runtime.Recomposer
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import com.moriafly.universeplayer.ui.screen.settings.EqualizerPage
 import com.moriafly.universeplayer.ui.screen.settings.QueuePage
 import com.moriafly.universeplayer.ui.screen.settings.Setting
@@ -8,7 +19,13 @@ import java.io.ByteArrayOutputStream
 import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
 import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 
 class PlayerNavigationTest {
@@ -111,4 +128,98 @@ class PlayerNavigationTest {
         restored.back()
         assertEquals(Setting.PLAYBACK, restored.current.settingsPage)
     }
+
+    @Test
+    fun returningToRetainedTabOrParentRouteRestoresActiveListState() {
+        val navigation = PlayerNavigation()
+        val libraryRoute = PlayerRoute(Destination.LIBRARY)
+        val settingsRoute = PlayerRoute(Destination.SETTINGS)
+        val songsRoute = PlayerRoute(Destination.LIBRARY, collection = "songs")
+        val libraryList = LazyListState()
+        val settingsList = LazyListState()
+        val songsList = LazyListState()
+
+        navigation.bindListState(libraryRoute, libraryList)
+        assertSame(libraryList, navigation.activeListState)
+
+        navigation.selectTab(Destination.SETTINGS)
+        navigation.bindListState(settingsRoute, settingsList)
+        assertSame(settingsList, navigation.activeListState)
+
+        // Glasmio retains tab entries without re-running their composition effects on re-entry.
+        navigation.selectTab(Destination.LIBRARY)
+        assertSame(libraryList, navigation.activeListState)
+
+        navigation.openCollection("songs")
+        navigation.bindListState(songsRoute, songsList)
+        assertSame(songsList, navigation.activeListState)
+
+        navigation.back()
+        navigation.unbindListState(songsRoute, songsList)
+        assertSame(libraryList, navigation.activeListState)
+
+        // Disposing an outdated list state must not remove a newer binding for the same route.
+        navigation.unbindListState(libraryRoute, LazyListState())
+        assertSame(libraryList, navigation.activeListState)
+
+        navigation.unbindListState(libraryRoute, libraryList)
+        assertNull(navigation.activeListState)
+    }
+
+    @Test
+    fun bottomNavigationCompactProgressKeepsStateIdentityWhenCanCompactChanges() {
+        val clock = BroadcastFrameClock()
+        val scope = CoroutineScope(Dispatchers.Unconfined + clock)
+        val recomposer = Recomposer(scope.coroutineContext)
+        val recomposerJob = scope.launch { recomposer.runRecomposeAndApplyChanges() }
+        val composition = Composition(NoOpApplier(), recomposer)
+        val firstRaw = mutableFloatStateOf(0f)
+        val secondRaw = mutableFloatStateOf(0.5f)
+        var rawProgress by mutableStateOf<State<Float>>(firstRaw)
+        var canCompact by mutableStateOf(false)
+        val observed = mutableListOf<State<Float>>()
+
+        try {
+            composition.setContent {
+                observed += rememberBottomNavigationCompactProgress(rawProgress, canCompact)
+            }
+            assertEquals(1, observed.size)
+            val progressState = observed.single()
+            assertEquals(0f, progressState.value, 0f)
+
+            firstRaw.floatValue = 1f
+            assertEquals(0f, progressState.value, 0f)
+
+            canCompact = true
+            Snapshot.sendApplyNotifications()
+            clock.sendFrame(16_000_000L)
+            assertSame(progressState, observed.last())
+            assertEquals(1f, progressState.value, 0f)
+
+            rawProgress = secondRaw
+            Snapshot.sendApplyNotifications()
+            clock.sendFrame(32_000_000L)
+            assertSame(progressState, observed.last())
+            assertEquals(0.5f, progressState.value, 0f)
+
+            canCompact = false
+            Snapshot.sendApplyNotifications()
+            clock.sendFrame(48_000_000L)
+            assertSame(progressState, observed.last())
+            assertEquals(0f, progressState.value, 0f)
+        } finally {
+            composition.dispose()
+            recomposer.cancel()
+            recomposerJob.cancel()
+            scope.cancel()
+        }
+    }
+}
+
+private class NoOpApplier : AbstractApplier<Unit>(Unit) {
+    override fun insertTopDown(index: Int, instance: Unit) = Unit
+    override fun insertBottomUp(index: Int, instance: Unit) = Unit
+    override fun remove(index: Int, count: Int) = Unit
+    override fun move(from: Int, to: Int, count: Int) = Unit
+    override fun onClear() = Unit
 }

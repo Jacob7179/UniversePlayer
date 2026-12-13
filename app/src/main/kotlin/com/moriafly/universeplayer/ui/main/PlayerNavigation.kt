@@ -3,9 +3,10 @@ package com.moriafly.universeplayer.ui.main
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -33,8 +34,8 @@ internal class PlayerNavigation(
         private set
     val current: PlayerRoute get() = routes.last()
 
-    private var listBinding by mutableStateOf<Pair<PlayerRoute, LazyListState>?>(null)
-    val activeListState: LazyListState? get() = listBinding?.takeIf { it.first == current }?.second
+    private val listStates = mutableStateMapOf<PlayerRoute, LazyListState>()
+    val activeListState: LazyListState? get() = listStates[current]
 
     fun selectTab(destination: Destination) {
         routes = listOf(PlayerRoute(destination))
@@ -64,8 +65,12 @@ internal class PlayerNavigation(
     }
 
     fun bindListState(route: PlayerRoute, listState: LazyListState) {
-        if (route == current) {
-            listBinding = route to listState
+        listStates[route] = listState
+    }
+
+    fun unbindListState(route: PlayerRoute, listState: LazyListState) {
+        if (listStates[route] === listState) {
+            listStates.remove(route)
         }
     }
 }
@@ -101,7 +106,10 @@ internal fun PlayerNavigationHost(
     ) { route ->
         NavEntry(route, contentKey = route) {
             val listState = rememberLazyListState()
-            SideEffect { navigation.bindListState(route, listState) }
+            DisposableEffect(navigation, route, listState) {
+                navigation.bindListState(route, listState)
+                onDispose { navigation.unbindListState(route, listState) }
+            }
             currentContent(route, listState)
         }
     }

@@ -27,11 +27,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -306,9 +307,9 @@ private fun LibraryApp(
             scrollState = playerNavigation.activeListState,
             enabled = scrollNavigation,
         )
-        val expandedProgress = remember { mutableFloatStateOf(0f) }
-        LaunchedEffect(current != null) {
-            if (current == null) navigation.expand()
+        val compactProgress = rememberBottomNavigationCompactProgress(navigation.compactProgress, canCompact)
+        LaunchedEffect(canCompact, navigation) {
+            if (!canCompact) navigation.expand()
         }
         val selectTab: (Destination) -> Unit = { tab ->
             if (tab != destination) {
@@ -321,7 +322,7 @@ private fun LibraryApp(
                 MiniPlayer(
                     current,
                     service,
-                    compactProgress = if (canCompact) navigation.compactProgress else expandedProgress,
+                    compactProgress = compactProgress,
                     transition = transition,
                     modifier = modifier,
                 )
@@ -359,7 +360,7 @@ private fun LibraryApp(
                             destination = destination,
                             onSelect = selectTab,
                             onExpand = navigation::expand,
-                            compactProgress = if (canCompact) navigation.compactProgress else expandedProgress,
+                            compactProgress = compactProgress,
                             transition = transition,
                             miniPlayer = accessory.takeIf { current != null && service != null },
                             modifier = Modifier.glasmioNavigationScrollHint(navigation.scrollHintProgress),
@@ -626,6 +627,19 @@ private fun AppNotice(message: String?, modifier: Modifier = Modifier, importing
             if (importing) GlasmioProgressIndicator(size = 16.dp)
             PlayerText(message ?: stringResource(R.string.importing))
         }
+    }
+}
+
+@Composable
+internal fun rememberBottomNavigationCompactProgress(
+    progress: State<Float>,
+    canCompact: Boolean,
+): State<Float> {
+    val progressState by rememberUpdatedState(progress)
+    val canCompactState by rememberUpdatedState(canCompact)
+    return remember {
+        // GlasmioNavigationBar captures the first compactProgress instance for tab fade alpha.
+        derivedStateOf { if (canCompactState) progressState.value else 0f }
     }
 }
 
