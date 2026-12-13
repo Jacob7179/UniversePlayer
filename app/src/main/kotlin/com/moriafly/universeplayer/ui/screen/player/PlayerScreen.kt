@@ -134,7 +134,7 @@ internal fun PlayerScreen(
         LocalBlurBackdrop provides glass,
     ) {
         Box(modifier.glassBackdropSource(glass).trackBackdropPosition(glass)) {
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = (transition.sheet.progress * 2f).coerceAtMost(1f) }) {
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = transition.backdropAlpha }) {
                 PlayerBackdrop(song, service, preferences.playerBackground, preferences.playerBackgroundSpeed, transition.expanded)
             }
             BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -238,7 +238,7 @@ internal fun PlayerScreen(
                                         detail(page) {
                                             Cover(
                                                 song,
-                                                cover.size(48.dp).coverTravel(transition)
+                                                cover.size(48.dp).coverTravel(transition, radius = 9.dp)
                                                     .clickable(onClickLabel = stringResource(R.string.player_artwork)) {
                                                         onPanelChange(PlayerPanel.COVER)
                                                     },
@@ -255,7 +255,7 @@ internal fun PlayerScreen(
                 Box(
                     Modifier.align(Alignment.TopCenter).width(112.dp).height(32.dp)
                         .graphicsLayer { alpha = transition.reveal }
-                        .clickable(onClickLabel = stringResource(R.string.close)) { transition.sheet.collapseSoft() },
+                        .clickable(onClickLabel = stringResource(R.string.close)) { transition.collapse() },
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(Modifier.size(56.dp, 4.dp).background(palette.content.copy(alpha = 0.45f), CircleShape))
@@ -338,14 +338,9 @@ private fun AlbumTile(
     val label = stringResource(if (target == PlayerPanel.LYRICS) R.string.lyrics else R.string.player_artwork)
     Box(modifier, contentAlignment = Alignment.Center) {
         Box(
-            Modifier.widthIn(max = 500.dp).aspectRatio(1f).coverTravel(expansion)
-                .graphicsLayer {
-                    scaleX = 1f + (zoom - 1f) * expansion.sheet.progress
-                    scaleY = scaleX
-                    shape = RoundedCornerShape(18.dp)
-                    clip = true
-                    shadowElevation = 14.dp.toPx()
-                }.clickable(onClickLabel = label) { show(target) },
+            Modifier.widthIn(max = 500.dp).aspectRatio(1f)
+                .coverTravel(expansion, radius = 12.dp, elevation = 14.dp) { zoom }
+                .clickable(onClickLabel = label) { show(target) },
         ) {
             Cover(song, Modifier.matchParentSize(), radius = 0.dp, pixels = 900, previewPixels = 144)
             if (expansion.expanded && panel == PlayerPanel.COVER && preferences.spectrumStyle != SpectrumStyle.OFF) {
