@@ -46,7 +46,7 @@ internal fun PlayerBackdrop(
     service: PlaybackService,
     mode: PlayerBackgroundMode,
     speed: Int,
-    expanded: Boolean,
+    transition: PlayerExpansion,
 ) {
     val context = LocalContext.current
     val usesArtwork = mode != PlayerBackgroundMode.THEME
@@ -75,14 +75,14 @@ internal fun PlayerBackdrop(
         playback.collectAsStateWithLifecycle(service.state.value.phase == PlaybackPhase.PLAYING).value
     } else false
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val animate = expanded && current != null && lifecycle.isAtLeast(Lifecycle.State.RESUMED) &&
+    val canAnimate = current != null && lifecycle.isAtLeast(Lifecycle.State.RESUMED) &&
         (mode == PlayerBackgroundMode.ALWAYS || mode == PlayerBackgroundMode.WHILE_PLAYING && playing)
     val orbit = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(animate, speed) {
-        if (!animate) return@LaunchedEffect
+    LaunchedEffect(transition, canAnimate, speed) {
+        if (!canAnimate) return@LaunchedEffect
         val durationScale = coroutineContext[MotionDurationScale]
-        snapshotFlow { durationScale?.scaleFactor ?: 1f }.collectLatest { scale ->
-            if (scale <= 0f) return@collectLatest
+        snapshotFlow { transition.expanded to (durationScale?.scaleFactor ?: 1f) }.collectLatest { (expanded, scale) ->
+            if (!expanded || scale <= 0f) return@collectLatest
             var previous = withFrameNanos { it }
             while (true) {
                 val frame = withFrameNanos { it }

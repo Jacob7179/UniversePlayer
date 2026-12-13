@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.mediarouter.app.SystemOutputSwitcherDialogController
 import com.moriafly.universeplayer.R
+import com.moriafly.universeplayer.data.artwork.cachedArtwork
 import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.data.settings.LibraryPreferences
 import com.moriafly.universeplayer.data.settings.PlayerBackgroundMode
@@ -81,6 +83,7 @@ import io.github.neoruaa.glasmio.core.LocalGlassColors
 import io.github.neoruaa.glasmio.core.defaultGlassColors
 import io.github.neoruaa.glasmio.glass.LocalBlurBackdrop
 import io.github.neoruaa.glasmio.glass.glassBackdropSource
+import io.github.neoruaa.glasmio.glass.render.backdrops.LayerBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.icons.LocalGlasmioIconTint
@@ -133,9 +136,10 @@ internal fun PlayerScreen(
         LocalGlassAppearance provides shell.copy(reduceTransparency = true, liquidGlassEnabled = false),
         LocalBlurBackdrop provides glass,
     ) {
-        Box(modifier.glassBackdropSource(glass).trackBackdropPosition(glass)) {
+        // Defer full-screen backdrop layer capture until settled to avoid double-rendering mid-transition.
+        PlayerBackdropCapture(transition, glass, modifier) {
             Box(Modifier.fillMaxSize().graphicsLayer { alpha = transition.backdropAlpha }) {
-                PlayerBackdrop(song, service, preferences.playerBackground, preferences.playerBackgroundSpeed, transition.expanded)
+                PlayerBackdrop(song, service, preferences.playerBackground, preferences.playerBackgroundSpeed, transition)
             }
             BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                 val wide = maxWidth > maxHeight && maxWidth >= 560.dp
@@ -342,12 +346,43 @@ private fun AlbumTile(
                 .coverTravel(expansion, radius = 12.dp, elevation = 14.dp) { zoom }
                 .clickable(onClickLabel = label) { show(target) },
         ) {
-            Cover(song, Modifier.matchParentSize(), radius = 0.dp, pixels = 900, previewPixels = 144)
-            if (expansion.expanded && panel == PlayerPanel.COVER && preferences.spectrumStyle != SpectrumStyle.OFF) {
-                PlayerSpectrumOverlay(song, service, preferences.spectrumStyle, preferences.spectrumColor, Modifier.matchParentSize())
-            }
+            AlbumTileArtwork(song, service, preferences, expansion, panel, Modifier.matchParentSize())
         }
     }
+}
+
+@Composable
+private fun AlbumTileArtwork(
+    song: Song,
+    service: PlaybackService,
+    preferences: LibraryPreferences,
+    expansion: PlayerExpansion,
+    panel: PlayerPanel,
+    modifier: Modifier = Modifier,
+) {
+    val expanded = expansion.expanded
+    val coverPixels = if (expanded || cachedArtwork(song, 900) != null) 900 else 144
+    Box(modifier) {
+        Cover(song, Modifier.matchParentSize(), radius = 0.dp, pixels = coverPixels, previewPixels = 144)
+        if (expanded && panel == PlayerPanel.COVER && preferences.spectrumStyle != SpectrumStyle.OFF) {
+            PlayerSpectrumOverlay(song, service, preferences.spectrumStyle, preferences.spectrumColor, Modifier.matchParentSize())
+        }
+    }
+}
+
+@Composable
+private fun PlayerBackdropCapture(
+    transition: PlayerExpansion,
+    glass: LayerBackdrop,
+    modifier: Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val capture = if (transition.expanded) {
+        Modifier.glassBackdropSource(glass).trackBackdropPosition(glass)
+    } else {
+        Modifier
+    }
+    Box(modifier.then(capture), content = content)
 }
 
 @Composable
