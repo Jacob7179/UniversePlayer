@@ -106,6 +106,7 @@ internal fun LyricsPane(
     favorite: () -> Unit,
     playbackActions: @Composable (() -> Unit) -> Unit,
     header: @Composable (@Composable () -> Unit) -> Unit,
+    contentAlpha: () -> Float,
     viewModel: LyricsViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -182,7 +183,7 @@ internal fun LyricsPane(
         }
         if (calibrating) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().graphicsLayer { alpha = contentAlpha() },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -198,7 +199,10 @@ internal fun LyricsPane(
             }
         }
 
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.weight(1f).fillMaxWidth().graphicsLayer { alpha = contentAlpha() },
+            contentAlignment = Alignment.Center,
+        ) {
             when {
                 current == null -> GlasmioProgressIndicator()
                 current.isEmpty() -> Column(

@@ -164,7 +164,7 @@ internal fun PlayerScreen(
                                 song = song, preferences = preferences, service = service,
                                 focused = focus, onFocus = { focus = !focus },
                                 favorite = { viewModel.toggleFavorite(song.id) },
-                                playbackActions = actions, header = header,
+                                playbackActions = actions, header = header, contentAlpha = { transition.reveal },
                             )
                         }
                         PlayerPanel.QUEUE -> Column(Modifier.fillMaxSize()) {
