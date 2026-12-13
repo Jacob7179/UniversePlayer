@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -31,7 +33,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.CompositingStrategy as LayerCompositingStrategy
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
@@ -43,16 +50,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.component.Cover
-import com.moriafly.universeplayer.ui.component.PlayerText
 import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.glass.GlassSurface
 import io.github.neoruaa.glasmio.icons.SfIcon
@@ -61,6 +67,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 internal val MiniPlayerHeight = 44.dp
+internal const val MiniTitleFontSizeSp = 13f
+internal const val MiniArtistFontSizeSp = 11f
 
 @Composable
 internal fun MiniPlayer(
@@ -77,6 +85,17 @@ internal fun MiniPlayer(
     val prevIndex = (queue.index - 1).takeIf { it >= 0 }
     val previousSong = prevIndex?.let { queue.entries.getOrNull(it)?.song }
     val next = nextIndex != null
+    val hasArtist = song.artist.isNotBlank()
+    SideEffect {
+        if (!hasArtist) {
+            transition.artistDock = Rect.Zero
+            transition.artistMetrics = HeadingMetrics()
+        }
+    }
+    val colors = GlasmioTheme.colors
+    val headingType = GlasmioTheme.typography.titleMedium
+    val titleStyle = playerHeadingStyle(headingType, MiniTitleFontSizeSp, bold = true)
+    val artistStyle = playerHeadingStyle(headingType, MiniArtistFontSizeSp, bold = false)
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val limit = with(density) { 48.dp.toPx() }
@@ -111,17 +130,52 @@ internal fun MiniPlayer(
         scope.launch { swipeOffset.snapTo(target) }
     }
     val row = rememberGraphicsLayer()
-    DisposableEffect(transition, row) {
-        transition.miniContent = row
-        onDispose { transition.miniContent = null }
+    val shell = rememberGraphicsLayer()
+    val expanding = transition.visible
+    SideEffect {
+        // Only rasterize shell offscreen during the 9-patch transition; keep Auto while scrolling Home.
+        shell.compositingStrategy = if (expanding) LayerCompositingStrategy.Offscreen else LayerCompositingStrategy.Auto
     }
-    GlassSurface(
-        shape = CircleShape,
+    val shellPadPx = with(density) { 20.dp.roundToPx() }
+    DisposableEffect(transition, row, shell) {
+        transition.miniContent = row
+        transition.miniShell = shell
+        onDispose {
+            transition.miniContent = null
+            transition.miniShell = null
+            transition.miniShellSize = Size.Zero
+            transition.miniShellPadding = 0f
+        }
+    }
+    Box(
         modifier = modifier.height(MiniPlayerHeight)
             .onGloballyPositioned { transition.dock = it.boundsInRoot() }
-            .graphicsLayer { alpha = if (transition.visible) 0f else 1f }
+            .graphicsLayer { alpha = if (expanding) 0f else 1f }
             .dragPlayer(transition),
     ) {
+        // Capture the resting GlassSurface (blur, tint, rim bevel, and exterior shadow) without the Row
+        // so ExpansionLayer can morph the exact same real glass bubble as a single layer with zero shader cost.
+        Box(
+            Modifier.matchParentSize().drawWithContent {
+                if (!expanding) {
+                    val w = size.width.roundToInt().coerceAtLeast(1)
+                    val h = size.height.roundToInt().coerceAtLeast(1)
+                    transition.miniShellSize = size
+                    transition.miniShellPadding = shellPadPx.toFloat()
+                    transition.miniShellIsDark = colors.isDark
+                    shell.record(size = IntSize(w + shellPadPx * 2, h + shellPadPx * 2)) {
+                        translate(shellPadPx.toFloat(), shellPadPx.toFloat()) {
+                            this@drawWithContent.drawContent()
+                        }
+                    }
+                }
+                translate(-shellPadPx.toFloat(), -shellPadPx.toFloat()) {
+                    drawLayer(shell)
+                }
+            },
+        ) {
+            GlassSurface(shape = CircleShape, modifier = Modifier.matchParentSize()) {}
+        }
         Row(
             Modifier.fillMaxSize().drawWithContent {
                 row.record { this@drawWithContent.drawContent() }
@@ -131,6 +185,7 @@ internal fun MiniPlayer(
         ) {
             Box(
                 modifier = Modifier.weight(1f).height(MiniPlayerHeight)
+                    .onGloballyPositioned { transition.trackSlotBounds = it.boundsInRoot() }
                     .onSizeChanged { slotWidth = it.width.toFloat() }
                     .clipToBounds()
                     .draggable(
@@ -184,12 +239,12 @@ internal fun MiniPlayer(
                     ) { transition.expand() },
                 contentAlignment = Alignment.CenterStart,
             ) {
-                MiniTrackRow(song, { swipeOffset.value }, transition)
+                MiniTrackRow(song, titleStyle, artistStyle, colors.content, colors.secondaryContent, { swipeOffset.value }, transition)
                 if (showPrevious && previousSong != null) {
-                    MiniTrackRow(previousSong, { swipeOffset.value - slotWidth })
+                    MiniTrackRow(previousSong, titleStyle, artistStyle, colors.content, colors.secondaryContent, { swipeOffset.value - slotWidth })
                 }
                 if (showNext && nextSong != null) {
-                    MiniTrackRow(nextSong, { swipeOffset.value + slotWidth })
+                    MiniTrackRow(nextSong, titleStyle, artistStyle, colors.content, colors.secondaryContent, { swipeOffset.value + slotWidth })
                 }
             }
             PlaybackToggle(service, small = true)
@@ -201,6 +256,10 @@ internal fun MiniPlayer(
 @Composable
 private fun MiniTrackRow(
     song: Song,
+    titleStyle: TextStyle,
+    artistStyle: TextStyle,
+    titleColor: Color,
+    artistColor: Color,
     translationX: () -> Float,
     transition: PlayerExpansion? = null,
 ) {
@@ -222,15 +281,32 @@ private fun MiniTrackRow(
             pixels = 144,
         )
         Column {
-            PlayerText(
-                song.title, style = GlasmioTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.sp),
-                fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            BasicText(
+                song.title,
+                modifier = if (transition != null) {
+                    Modifier.onGloballyPositioned { transition.titleDock = it.boundsInRoot().translate(-translationX(), 0f) }
+                } else {
+                    Modifier
+                },
+                style = titleStyle,
+                color = { titleColor },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = { if (transition != null) transition.titleMetrics = it.toHeadingMetrics() },
             )
             if (song.artist.isNotBlank()) {
-                PlayerText(
-                    song.artist, color = GlasmioTheme.colors.secondaryContent,
-                    style = GlasmioTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                BasicText(
+                    song.artist,
+                    modifier = if (transition != null) {
+                        Modifier.onGloballyPositioned { transition.artistDock = it.boundsInRoot().translate(-translationX(), 0f) }
+                    } else {
+                        Modifier
+                    },
+                    style = artistStyle,
+                    color = { artistColor },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { if (transition != null) transition.artistMetrics = it.toHeadingMetrics() },
                 )
             }
         }
