@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import com.moriafly.universeplayer.data.entity.AudioFile
 import java.io.File
 import kotlinx.coroutines.CancellationException
 
@@ -38,3 +39,6 @@ internal fun ContentResolver.audioFileStamp(uri: Uri): AudioFileStamp {
 
 internal val Song.fileStamp: AudioFileStamp
     get() = AudioFileStamp(fileSizeBytes, fileModifiedAtMillis)
+
+internal val AudioFile.fileStamp: AudioFileStamp
+    get() = AudioFileStamp(sizeBytes, modifiedAtEpochMillis)

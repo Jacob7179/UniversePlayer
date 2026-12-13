@@ -10,6 +10,7 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.core.net.toUri
 import com.moriafly.universeplayer.data.entity.AlbumRipLog
+import com.moriafly.universeplayer.data.entity.AudioFile
 import com.moriafly.universeplayer.data.metadata.AlbumTags
 import com.moriafly.universeplayer.data.metadata.ArtistCreditRole
 import com.moriafly.universeplayer.data.metadata.ArtistDetails
@@ -40,6 +41,8 @@ internal class LocalMusicImport(
 ) {
     private val resolver = context.contentResolver
     private val fileIdentity = LocalAudioIdentity(context)
+    // A new install moves the APK timestamp, which re-reads files indexed by older builds.
+    private val installedAtMillis by lazy { File(context.applicationInfo.sourceDir).lastModified() }
 
     suspend fun reconcileFileAliases() = withContext(Dispatchers.IO) {
         for (file in library.getFilesWithoutAliases()) {
@@ -139,7 +142,8 @@ internal class LocalMusicImport(
     suspend fun refreshEditedTrack(id: UUID) = withContext(Dispatchers.IO) {
         val track = checkNotNull(library.getTrack(id))
         val file = checkNotNull(library.getAudioFile(track.audioFileId))
-        val metadata = probe(AudioSource(file.uri.toUri(), file.displayName, file.relativePath)).metadata
+        val source = AudioSource(file.uri.toUri(), file.displayName, file.relativePath)
+        val metadata = probe(source, resolver.audioFileStamp(source.uri)).metadata
         if (library.isCueTrack(id)) {
             library.indexTrack(metadata)
             return@withContext
@@ -214,7 +218,19 @@ internal class LocalMusicImport(
     }
 
     private suspend fun index(source: AudioSource, reconnect: Boolean = false, sidecar: CueFile? = null): List<UUID> {
-        val (metadata, embeddedCue) = probe(source)
+        val aliases = fileIdentity.aliasesFor(source.uri)
+        val known = library.getFilesForAliases(aliases)
+        val fileStamp = resolver.audioFileStamp(source.uri)
+        // An unchanged file keeps its indexed tracks; cue sheets and lyric files are still read every scan.
+        if (sidecar == null && source.lyrics == null) {
+            val file = known.singleOrNull()
+            if (file != null && file.isUnchanged(source, fileStamp)) {
+                // One track can only be the file's own; several may belong to a cue sheet this scan no longer sees.
+                val trackIds = library.getTrackIdsForFile(file.id)
+                if (trackIds.size == 1) return trackIds
+            }
+        }
+        val (metadata, embeddedCue) = probe(source, fileStamp)
         val segments = sidecar?.let { cueTracks(metadata, it) }.orEmpty().ifEmpty {
             val embedded = embeddedCue?.let(CueSheet::parse)
             if (embedded == null) {
@@ -238,8 +254,6 @@ internal class LocalMusicImport(
                 else cueTracks(metadata, CueFile(sheet, sheet.files.single(), source.name.substringBeforeLast('.')))
             }
         }
-        val aliases = fileIdentity.aliasesFor(source.uri)
-        val known = library.getFilesForAliases(aliases)
         if (reconnect && known.isEmpty()) {
             val signature = fileIdentity.reconnectSignature(source.uri)
             if (signature != null) {
@@ -266,6 +280,10 @@ internal class LocalMusicImport(
             keepSyncedLyrics = source.lyrics == null,
         ))
     }
+
+    private fun AudioFile.isUnchanged(source: AudioSource, stamp: AudioFileStamp): Boolean =
+        uri == source.uri.toString() && fileStamp.isKnown && fileStamp == stamp &&
+            scannedAtEpochMillis >= installedAtMillis
 
     private suspend fun resolveCueFiles(
         descriptors: List<AudioSource>,
@@ -369,11 +387,10 @@ internal class LocalMusicImport(
         }
     }
 
-    private suspend fun probe(source: AudioSource): ProbedAudio {
+    private suspend fun probe(source: AudioSource, fileStamp: AudioFileStamp): ProbedAudio {
         fun MediaMetadataRetriever.tag(key: Int) = extractMetadata(key)?.trim().orEmpty()
 
         val info = inspectAudioFile(resolver, source.uri, nativeTagNames)
-        val fileStamp = resolver.audioFileStamp(source.uri)
         val tags = runCatching {
             MediaMetadataRetriever().use { retriever ->
                 retriever.setDataSource(context, source.uri)

@@ -253,6 +253,8 @@ internal class MusicLibraryRepository(
 
     suspend fun getAudioFile(audioFileId: UUID) = dao.getAudioFile(audioFileId)
 
+    suspend fun getTrackIdsForFile(audioFileId: UUID) = dao.getTrackIdsForFile(audioFileId)
+
     suspend fun getAlbumPlacement(trackId: UUID) = dao.getAlbumPlacement(trackId)
 
     fun observeAlbums() = dao.observeAlbums()
