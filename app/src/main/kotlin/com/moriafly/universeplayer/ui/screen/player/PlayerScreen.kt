@@ -226,7 +226,7 @@ internal fun PlayerScreen(
                                 val shared = rememberSharedContentState(song.id)
                                 val cover = Modifier.sharedElement(shared, this@AnimatedContent)
                                 Column(
-                                    Modifier.fillMaxSize().padding(horizontal = inset).padding(top = if (tight) 26.dp else 36.dp),
+                                    Modifier.fillMaxSize().padding(horizontal = inset).padding(top = if (tight) 20.dp else 22.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                 ) {
                                     if (page == PlayerPanel.COVER) {
@@ -258,7 +258,7 @@ internal fun PlayerScreen(
                         .clickable(onClickLabel = stringResource(R.string.close)) { transition.sheet.collapseSoft() },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Box(Modifier.size(38.dp, 5.dp).background(palette.content.copy(alpha = 0.32f), CircleShape))
+                    Box(Modifier.size(56.dp, 4.dp).background(palette.content.copy(alpha = 0.45f), CircleShape))
                 }
             }
         }
@@ -330,7 +330,7 @@ private fun AlbumTile(
     val player = service.state.collectAsStateWithLifecycle()
     val playing by remember(player) { derivedStateOf { player.value.phase == PlaybackPhase.PLAYING } }
     val zoom by animateFloatAsState(
-        if (playing || panel != PlayerPanel.COVER) 1f else 0.82f,
+        if (playing || panel != PlayerPanel.COVER) 1f else 0.75f,
         animationSpec = if (playing) spring(dampingRatio = 0.72f) else tween(360),
         label = "Playback artwork scale",
     )
