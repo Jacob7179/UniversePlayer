@@ -1,6 +1,11 @@
 package com.moriafly.universeplayer.ui.screen.player
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioManager
+import android.os.Build
 import android.os.SystemClock
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -19,6 +24,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -47,9 +53,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.playback.PlaybackFormat
@@ -256,12 +262,30 @@ private fun VolumeControl(supported: Boolean) {
     val steps = (maximum - minimum).coerceAtLeast(1)
     var level by remember(manager) { mutableIntStateOf(manager.getStreamVolume(stream)) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(lifecycle, manager, enabled) {
-        if (enabled) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (true) {
-                level = manager.getStreamVolume(stream)
-                delay(350)
+    DisposableEffect(context, lifecycle, manager, enabled) {
+        if (!enabled) return@DisposableEffect onDispose {}
+        level = manager.getStreamVolume(stream)
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context, intent: Intent) {
+                if (intent.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", stream) == stream) {
+                    level = manager.getStreamVolume(stream)
+                }
             }
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) level = manager.getStreamVolume(stream)
+        }
+        val filter = IntentFilter("android.media.VOLUME_CHANGED_ACTION")
+        if (Build.VERSION.SDK_INT >= 33) {
+            context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            context.registerReceiver(receiver, filter)
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            context.unregisterReceiver(receiver)
         }
     }
     val setLevel: (Float) -> Unit = { value ->
