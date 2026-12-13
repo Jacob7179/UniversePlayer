@@ -7,6 +7,7 @@ import com.moriafly.universeplayer.playback.PlaybackPhase
 import com.moriafly.universeplayer.playback.PlaybackState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -21,6 +22,58 @@ class LyricClockTest {
         LyricLine(1_000, "A", words = listOf(LyricWord(1_000, 0, 1)), endMillis = 1_240),
         LyricLine(1_300, "B", words = listOf(LyricWord(1_300, 0, 1))),
     )
+
+    @Test
+    fun tapSyncAlignsTheFirstSyllableAtTheCurrentSpeedWithinACueTrack() {
+        val sample = initial.copy(positionMillis = 62_300, playbackSpeed = 2f)
+        val line = LyricLine(1_700, "A", words = listOf(LyricWord(2_000, 0, 1)))
+        assertTrue(sample.canCalibrateLyrics(trackStartMillis = 60_000))
+        val delay = sample.lyricDelayForTap(line, trackStartMillis = 60_000, tapNanos = 1_050_000_000)
+        assertEquals(400L, delay)
+        val clock = LyricClock(listOf(line), 60_000 + checkNotNull(delay), sample)
+        clock.seek(62_400)
+        assertEquals(2_000, clock.wordTime)
+    }
+
+    @Test
+    fun tapSyncUsesThePositionAfterSeekingWhilePausedButSkipsAnUnplayedCueTrack() {
+        val ready = initial.copy(phase = PlaybackPhase.READY, positionMillis = 60_000, positionSampleNanos = 0)
+        assertFalse(ready.canCalibrateLyrics(trackStartMillis = 60_000))
+
+        val afterSeek = ready.copy(positionMillis = 61_400)
+        assertTrue(afterSeek.canCalibrateLyrics(trackStartMillis = 60_000))
+        assertEquals(400L, afterSeek.lyricDelayForTap(lines.first(), 60_000, 2_000_000_000))
+        assertFalse(afterSeek.copy(phase = PlaybackPhase.PREPARING).canCalibrateLyrics(trackStartMillis = 60_000))
+    }
+
+    @Test
+    fun pausedTapUsesLineStartAndRoundsToTheManualStep() {
+        val paused = initial.copy(phase = PlaybackPhase.PAUSED, positionMillis = 1_040)
+        assertTrue(paused.canCalibrateLyrics(trackStartMillis = 0))
+        val line = LyricLine(1_300, "Hello world", words = listOf(LyricWord(1_800, 6, 11)))
+        assertEquals(-300L, paused.lyricDelayForTap(line, 0, 2_000_000_000))
+        assertEquals(0L, paused.lyricDelayForTap(LyricLine(1_000, "A"), 0, 2_000_000_000))
+    }
+
+    @Test
+    fun tapSyncRejectsBlankUntimedAndDistantLinesWithoutClamping() {
+        val sample = initial.copy(positionMillis = 12_000)
+        fun delayFor(line: LyricLine) = sample.lyricDelayForTap(line, 0, sample.positionSampleNanos)
+        assertNull(initial.lyricDelayForTap(LyricLine(-1, "Plain"), 0, initial.positionSampleNanos))
+        assertNull(delayFor(LyricLine(12_000, " ")))
+        assertNull(delayFor(LyricLine(1_999, "Too early")))
+        assertEquals(10_000L, delayFor(LyricLine(2_000, "Earlier")))
+        assertEquals(-10_000L, delayFor(LyricLine(22_000, "Later")))
+        assertNull(delayFor(LyricLine(22_001, "Too late")))
+    }
+
+    @Test
+    fun tapSyncLimitsPredictionToTheOutputSampleWindowAndTrackEnd() {
+        val line = LyricLine(1_000, "A")
+        assertEquals(200L, initial.lyricDelayForTap(line, 0, 2_000_000_000))
+        assertEquals(100L, initial.copy(durationMillis = 1_100).lyricDelayForTap(line, 0, 2_000_000_000))
+        assertEquals(0L, initial.copy(positionSampleNanos = 0).lyricDelayForTap(line, 0, 2_000_000_000))
+    }
 
     @Test
     fun everyRefreshAdvancesAt120HzWithSparsePlayerSamples() {

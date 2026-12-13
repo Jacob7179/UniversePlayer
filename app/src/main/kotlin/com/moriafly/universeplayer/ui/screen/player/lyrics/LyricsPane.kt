@@ -1,6 +1,8 @@
 package com.moriafly.universeplayer.ui.screen.player.lyrics
 
 import android.text.TextDirectionHeuristics
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
@@ -43,7 +45,9 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.preferredFrameRate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -90,6 +94,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
+private enum class LyricTiming { ADJUST, TAP }
+
 @Composable
 internal fun LyricsPane(
     song: Song,
@@ -102,11 +108,13 @@ internal fun LyricsPane(
     header: @Composable (@Composable () -> Unit) -> Unit,
     viewModel: LyricsViewModel = viewModel(),
 ) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
     val documents = LocalPlayerDocuments.current
     val revisions by viewModel.lyricsRevision.collectAsStateWithLifecycle()
     var lines by remember { mutableStateOf<List<LyricLine>?>(null) }
     var delayMillis by remember { mutableStateOf<Long?>(null) }
-    var timing by remember { mutableStateOf(false) }
+    var timing by remember(revisions[song.id]) { mutableStateOf<LyricTiming?>(null) }
     var follow by rememberSaveable { mutableStateOf(true) }
     LaunchedEffect(song.id, revisions[song.id], song.artworkRevision) {
         val raw = viewModel.loadLyrics(song.id)
@@ -118,6 +126,36 @@ internal fun LyricsPane(
     val edit = { viewModel.openLyricsEditor(song) }
     val attach = { documents.chooseLyrics(song.id) }
     val available = !current.isNullOrEmpty()
+    val calibrating = timing == LyricTiming.TAP
+    val updateDelay: (Long) -> Unit = { changed ->
+        delayMillis = changed
+        viewModel.setLyricDelay(song.id, changed)
+    }
+    val calibrate: (LyricLine) -> Unit = { line ->
+        if (service.queue.value.current?.song?.id == song.id) {
+            val sample = service.state.value
+            val delay = sample.lyricDelayForTap(
+                line = line,
+                trackStartMillis = song.startPositionMillis,
+                tapNanos = System.nanoTime(),
+            )
+            val message = when {
+                !sample.canCalibrateLyrics(song.startPositionMillis) -> resources.getString(R.string.lyric_tap_sync_play)
+                delay == null -> {
+                    val seconds = (MAX_LYRIC_DELAY_MILLIS / 1000).toInt()
+                    resources.getQuantityString(R.plurals.lyric_tap_sync_range, seconds, seconds)
+                }
+                else -> {
+                    updateDelay(delay)
+                    timing = null
+                    resources.getString(R.string.lyric_tap_synced)
+                }
+            }
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    BackHandler(enabled = calibrating) { timing = null }
     Column(Modifier.fillMaxSize()) {
         header {
             val count = 7 + (if (available) 2 else if (focused) 1 else 0) + (if (timed) 2 else 0)
@@ -134,7 +172,7 @@ internal fun LyricsPane(
                         if (follow) R.string.pause_following_lyrics else R.string.follow_lyrics,
                         dismiss, if (follow) "pause.circle" else "play.circle",
                     ) { follow = !follow }
-                    MenuAction(R.string.lyric_timing, dismiss, "timer") { timing = true }
+                    MenuAction(R.string.lyric_timing, dismiss, "timer") { timing = LyricTiming.ADJUST }
                 }
                 MenuAction(R.string.edit_lyrics, dismiss, "pencil") { edit() }
                 if (available) MenuAction(R.string.attach_lyrics, dismiss, "paperclip") { attach() }
@@ -142,6 +180,24 @@ internal fun LyricsPane(
                 playbackActions(dismiss)
             }
         }
+        if (calibrating) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PlayerText(
+                    text = stringResource(R.string.lyric_tap_sync_hint),
+                    modifier = Modifier.weight(1f),
+                    style = GlasmioTheme.typography.bodySmall,
+                )
+
+                GlasmioButton(onClick = { timing = null }) {
+                    PlayerText(stringResource(R.string.cancel))
+                }
+            }
+        }
+
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when {
                 current == null -> GlasmioProgressIndicator()
@@ -153,15 +209,26 @@ internal fun LyricsPane(
                     GlasmioButton({ attach() }) { PlayerText(stringResource(R.string.attach_lyrics)) }
                     GlasmioButton({ edit() }) { PlayerText(stringResource(R.string.edit_lyrics)) }
                 }
-                else -> LyricsList(current, song, service, preferences, delayMillis ?: 0L, timed, follow)
+                else -> LyricsList(
+                    lines = current,
+                    song = song,
+                    service = service,
+                    preferences = preferences,
+                    offset = delayMillis ?: 0L,
+                    timed = timed,
+                    follow = follow && !calibrating,
+                    onCalibrate = if (calibrating) calibrate else null,
+                )
             }
         }
     }
-    if (timing) {
-        OffsetPicker(delayMillis ?: 0, { timing = false }) { changed ->
-            delayMillis = changed
-            viewModel.setLyricDelay(song.id, changed)
-        }
+    if (timing == LyricTiming.ADJUST) {
+        OffsetPicker(
+            value = delayMillis ?: 0,
+            close = { timing = null },
+            onTapSync = { timing = LyricTiming.TAP },
+            update = updateDelay,
+        )
     }
 }
 
@@ -174,6 +241,7 @@ private fun LyricsList(
     offset: Long,
     timed: Boolean,
     follow: Boolean,
+    onCalibrate: ((LyricLine) -> Unit)?,
 ) {
     val list = rememberLazyListState()
     val clock = rememberLyricClock(lines, song.startPositionMillis + offset, service, list, preferences.lyricsDisplay.highlightWords)
@@ -224,9 +292,13 @@ private fun LyricsList(
             Column(
                 Modifier.fillMaxWidth().lyricFocus(active, distance, rtl)
                     .semantics { if (timed) selected = active }
-                    .clickable(enabled = line.timeMillis >= 0) {
-                        reading = false
-                        service.seekTo((line.timeMillis + offset).coerceAtLeast(0L))
+                    .clickable(enabled = line.timeMillis >= 0 && (onCalibrate == null || line.text.isNotBlank())) {
+                        if (onCalibrate == null) {
+                            reading = false
+                            service.seekTo((line.timeMillis + offset).coerceAtLeast(0L))
+                        } else {
+                            onCalibrate(line)
+                        }
                     },
             ) {
                 Verse(line, next, clock, active, rtl, preferences.lyricsDisplay.highlightWords, main, secondary)
@@ -305,7 +377,12 @@ private fun Verse(
 }
 
 @Composable
-private fun OffsetPicker(value: Long, close: () -> Unit, update: (Long) -> Unit) {
+private fun OffsetPicker(
+    value: Long,
+    close: () -> Unit,
+    onTapSync: () -> Unit,
+    update: (Long) -> Unit,
+) {
     var draft by remember(value) { mutableLongStateOf(value) }
     val limit = MAX_LYRIC_DELAY_MILLIS
     val step = LYRIC_DELAY_STEP_MILLIS
@@ -327,6 +404,7 @@ private fun OffsetPicker(value: Long, close: () -> Unit, update: (Long) -> Unit)
                 }
             }
         }
+        DialogOption(R.string.lyric_tap_sync, onTapSync)
         DialogOption(R.string.lyric_reset_timing) {
             draft = 0
             update(0)

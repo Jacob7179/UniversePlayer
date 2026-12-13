@@ -214,6 +214,14 @@
     <string name="lyric_delay_value">%1$+.1f s</string>
     <string name="lyric_earlier">Earlier</string>
     <string name="lyric_later">Later</string>
+    <string name="lyric_tap_sync">Tap lyrics to sync</string>
+    <string name="lyric_tap_sync_hint">Tap a line as it starts to sync the whole song</string>
+    <string name="lyric_tap_sync_play">Play this song first</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="one">That line is more than %1$d second away. Try a closer line</item>
+        <item quantity="other">That line is more than %1$d seconds away. Try a closer line</item>
+    </plurals>
+    <string name="lyric_tap_synced">Lyrics synced for this song</string>
     <string name="lyric_reset_timing">Reset timing</string>
     <string name="equalizer">Equalizer</string>
     <string name="eq_enabled">Enable equalizer</string>

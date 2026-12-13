@@ -12,6 +12,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.moriafly.universeplayer.data.lyrics.LYRIC_DELAY_STEP_MILLIS
+import com.moriafly.universeplayer.data.lyrics.MAX_LYRIC_DELAY_MILLIS
 import com.moriafly.universeplayer.lyrics.LyricLine
 import com.moriafly.universeplayer.lyrics.LyricTimeline
 import com.moriafly.universeplayer.playback.PlaybackPhase
@@ -25,6 +27,35 @@ import kotlinx.coroutines.launch
 
 private const val MAX_PREDICTION_NANOS = 200_000_000L
 private const val FRAME_LEAD_MILLIS = 100
+
+private fun PlaybackState.predictedPosition(ageNanos: Long): Double =
+    positionMillis + ageNanos.coerceIn(0L, MAX_PREDICTION_NANOS) * playbackSpeed.toDouble() / 1_000_000
+
+internal fun PlaybackState.canCalibrateLyrics(trackStartMillis: Long): Boolean = when (phase) {
+    PlaybackPhase.PLAYING, PlaybackPhase.PAUSED -> true
+    // Seeking while paused reloads the source in READY, with the selected position intact.
+    PlaybackPhase.READY -> positionMillis > trackStartMillis
+    else -> false
+}
+
+internal fun PlaybackState.lyricDelayForTap(
+    line: LyricLine,
+    trackStartMillis: Long,
+    tapNanos: Long,
+): Long? {
+    if (line.timeMillis < 0 || line.text.isBlank()) {
+        return null
+    }
+    val age = if (phase == PlaybackPhase.PLAYING && positionSampleNanos != 0L) tapNanos - positionSampleNanos else 0L
+    val position = predictedPosition(age).roundToLong().coerceAtMost(durationMillis.takeIf { it > 0 } ?: Long.MAX_VALUE)
+    // A timed line may appear before its first syllable. Use the original timing, independent of any saved delay.
+    val onset = line.words.firstOrNull()?.takeIf { it.start == 0 }?.timeMillis ?: line.timeMillis
+    val delay = position - trackStartMillis - onset.coerceAtLeast(line.timeMillis)
+    if (delay !in -MAX_LYRIC_DELAY_MILLIS..MAX_LYRIC_DELAY_MILLIS) {
+        return null
+    }
+    return (delay.toDouble() / LYRIC_DELAY_STEP_MILLIS).roundToLong() * LYRIC_DELAY_STEP_MILLIS
+}
 
 internal class LyricClock(
     private val lines: List<LyricLine>,
@@ -64,7 +95,7 @@ internal class LyricClock(
         }
         val age = (frameNanos - sample.positionSampleNanos).coerceAtLeast(0L)
         val speed = sample.playbackSpeed.toDouble()
-        val target = sample.positionMillis + age.coerceAtMost(MAX_PREDICTION_NANOS) * speed / 1_000_000
+        val target = sample.predictedPosition(age)
         val step = (frameNanos - lastFrameNanos).coerceAtLeast(0L) * speed / 1_000_000
         val predicted = positionMillis + step
         val error = target - predicted

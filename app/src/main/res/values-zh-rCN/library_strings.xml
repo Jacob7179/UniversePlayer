@@ -207,6 +207,13 @@
     <string name="lyric_delay_value">%1$+.1f 秒</string>
     <string name="lyric_earlier">提前</string>
     <string name="lyric_later">延后</string>
+    <string name="lyric_tap_sync">点按歌词校准</string>
+    <string name="lyric_tap_sync_hint">听到一句歌词的开头时，点按这一行即可校准整首歌</string>
+    <string name="lyric_tap_sync_play">请先播放这首歌</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="other">时间差超过 %1$d 秒，请选择更接近的歌词</item>
+    </plurals>
+    <string name="lyric_tap_synced">已校准整首歌的歌词</string>
     <string name="lyric_reset_timing">重置同步</string>
     <string name="equalizer">均衡器</string>
     <string name="eq_enabled">启用均衡器</string>
