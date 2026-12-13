@@ -51,9 +51,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.util.lerp
 import io.github.neoruaa.glasmio.glass.GlassSurface
+import kotlin.math.abs
+import kotlin.math.sign
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+
+internal fun rubberBand(delta: Float, maxOffset: Float): Float {
+    if (delta == 0f || maxOffset <= 0f) return 0f
+    val distance = abs(delta)
+    return sign(delta) * maxOffset * (1f - 1f / (1f + distance / maxOffset))
+}
 
 @Composable
 internal fun rememberPlayerExpansion(): PlayerExpansion {

@@ -102,4 +102,15 @@ class PlaybackControlsTest {
         clock.sendFrame(3_000_000_000L)
         assertEquals(height + 50f, motion.top, 0.1f)
     }
+
+    @Test
+    fun rubberBandIsSymmetricBoundedAndMonotonic() {
+        val maxOffset = 42f
+        assertEquals(0f, rubberBand(0f, maxOffset), 1e-6f)
+        assertEquals(-rubberBand(60f, maxOffset), rubberBand(-60f, maxOffset), 1e-5f)
+        val small = rubberBand(20f, maxOffset)
+        val medium = rubberBand(120f, maxOffset)
+        val huge = rubberBand(2000f, maxOffset)
+        assertTrue(small > 0f && small < medium && medium < huge && huge < maxOffset)
+    }
 }
