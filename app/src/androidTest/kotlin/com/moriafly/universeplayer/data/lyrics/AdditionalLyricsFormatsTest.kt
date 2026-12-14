@@ -12,6 +12,7 @@ import com.moriafly.universeplayer.lyrics.lyricsFormat
 import com.moriafly.universeplayer.lyrics.parseLyrics
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -147,7 +148,7 @@ class AdditionalLyricsFormatsTest {
         assertEquals(3000L, line.endMillis)
         val prefixed = """<?editor v="1"?><t:tt xmlns:t="http://www.w3.org/ns/ttml"/>"""
         assertEquals(LyricsFormat.TTML, lyricsFormat(prefixed))
-        assertFalse(lyricsFormat("<!-- <tt> --><other/>") == LyricsFormat.TTML)
+        assertNotEquals(LyricsFormat.TTML, lyricsFormat("<!-- <tt> --><other/>"))
     }
 
     @Test
@@ -158,12 +159,20 @@ class AdditionalLyricsFormatsTest {
             "song.lrc" to "[00:01.00]A[00:02.00]B",
         )) {
             val saved = requireNotNull(decodeLyricFile(original.encodeToByteArray(), name))
-            assertFalse(saved == original)
-            val updated = replaceEditableLyricSource(saved, xml)
+            assertNotEquals(original, saved)
+            val edited = replaceEditableLyricSource(saved, original.replace("]A", "]Edited"))
+            assertEquals(lyricsFormat(saved), lyricsFormat(edited))
+            val updated = replaceEditableLyricSource(edited, xml)
             assertEquals(xml, updated)
             assertEquals(LyricsFormat.TTML, lyricsFormat(updated))
-            assertEquals("Hi", parseLyrics(updated).single().text)
-            assertEquals(1000L, parseLyrics(updated).single().timeMillis)
+            assertTrue(canSaveLyrics(updated))
+            val format = lyricsFormat(updated)
+            assertEquals("ttml", format.extension)
+            val bytes = exportedLyricSource(updated).encodeToByteArray()
+            val reloaded = requireNotNull(decodeLyricFile(bytes, "song.${format.extension}"))
+            val line = parseLyrics(reloaded).single()
+            assertEquals("Hi", line.text)
+            assertEquals(1000L, line.timeMillis)
             val yrc = "[2200,1000](2250,100,0)Sing (2600,350,0)again"
             assertEquals(yrc, replaceEditableLyricSource(saved, yrc))
         }
