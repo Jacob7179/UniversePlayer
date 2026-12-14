@@ -11,7 +11,7 @@ private val subtitleMarkup = Regex(
 )
 private val breakTag = Regex("""<br\s*/?>""", RegexOption.IGNORE_CASE)
 private val entity = Regex("""&(?:amp|lt|gt|quot|apos|nbsp|lrm|rlm|#\d{1,7}|#x[\da-fA-F]{1,6});""")
-private val assOverride = Regex("""\{[^{}]*}""")
+private val assOverride = Regex("""\{[^{}]*\}""")
 private val drawingMode = Regex("""\\p(\d+)""")
 
 internal fun detectSubtitleFormat(source: String): LyricsFormat? {

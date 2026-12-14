@@ -90,7 +90,7 @@ fun decodeVideoLyricSource(records: ByteArray): String? {
     return karaokeImportSource(decodeVideoLyricRecords(records))
 }
 
-private val assOverride = Regex("""\{[^{}]*}""")
+private val assOverride = Regex("""\{[^{}]*\}""")
 private val drawingMode = Regex("""\\p(\d+)""")
 
 private fun cleanAssText(payload: String): String = buildString {

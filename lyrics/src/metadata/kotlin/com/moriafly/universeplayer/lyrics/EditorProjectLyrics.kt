@@ -176,7 +176,7 @@ private fun readGodotText(source: String): String? {
 }
 
 private val unityDocument = Regex("""^--- !u!(\d+) &-?\d+(?: stripped)?$""")
-private val unityGuid = Regex("""^  m_Script: \{fileID: 11500000, guid: ([0-9a-fA-F]{32}), type: 3}$""")
+private val unityGuid = Regex("""^  m_Script: \{fileID: 11500000, guid: ([0-9a-fA-F]{32}), type: 3\}$""")
 private val unityUiScripts = setOf(
     "5f7201a12d95ffc409449d95f23cf332", // UnityEngine.UI.Text
     "f4688fdb7df04437aeb418b961361dc5", // TextMeshProUGUI

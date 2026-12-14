@@ -6,7 +6,7 @@ private val alrcHeader = Regex("""^# Advanced Lyrics File Format \(version:\s*\d
 private val alrcLine = Regex("""^\[((?:\d{1,4}:)?\d{1,4}:\d{1,2}(?:\.\d{1,3})?)]""")
 private val alrcTag = Regex("""<([^<>\n]+)>""")
 private val alrcRelative = Regex("""\d{1,6}(?:\.\d{1,3})?""")
-private val alrcRuby = Regex("""\{([^{}|]+)\|([^{}]+)}""")
+private val alrcRuby = Regex("""\{([^{}|]+)\|([^{}]+)\}""")
 private val alrcOffset = Regex("""(?im)^offset:\s*([+-]?\d{1,8})(?:\s*//[^\r\n]*)?[ \t]*$""")
 
 private val lrcV2Header = Regex("""^\[lrc(?:[ \t]+version)?\s*:\s*2(?:\.\d+)*]$""", RegexOption.IGNORE_CASE)

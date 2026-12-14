@@ -140,7 +140,7 @@ private fun visibleInline(source: String, kind: String): String {
         .replace(htmlEntity) { htmlEntities.getValue(it.value) }.trimEnd()
 }
 
-private val texBoundary = Regex("""\\(begin|end)\s*\{document}""")
+private val texBoundary = Regex("""\\(begin|end)\s*\{document\}""")
 private val texTitle = Regex("""\\title(?![a-zA-Z])\s*""")
 private val texCommand = Regex("""[a-zA-Z]+\*?""")
 private val texVisible = setOf("text", "textbf", "textit", "emph", "underline", "textnormal", "texttt",

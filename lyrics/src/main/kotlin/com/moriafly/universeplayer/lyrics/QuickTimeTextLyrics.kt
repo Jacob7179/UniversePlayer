@@ -1,10 +1,10 @@
 package com.moriafly.universeplayer.lyrics
 
-private val quickTextHeader = Regex("""^\s*\{QTtext}""", RegexOption.IGNORE_CASE)
+private val quickTextHeader = Regex("""^\s*\{QTtext\}""", RegexOption.IGNORE_CASE)
 private val quickTextClock = Regex("""^\[(\d{1,8}):([0-5]\d):([0-5]\d)(?:\.(\d{1,9}))?]""")
-private val quickTextScale = Regex("""\{timeScale\s*:\s*(\d{1,8})\s*}""", RegexOption.IGNORE_CASE)
-private val quickTextRelative = Regex("""\{timeStamps\s*:\s*relative\s*}""", RegexOption.IGNORE_CASE)
-private val quickTextStyle = Regex("""\{[a-z][a-z-]*(?:\s*:[^{}\n]*)?}""", RegexOption.IGNORE_CASE)
+private val quickTextScale = Regex("""\{timeScale\s*:\s*(\d{1,8})\s*\}""", RegexOption.IGNORE_CASE)
+private val quickTextRelative = Regex("""\{timeStamps\s*:\s*relative\s*\}""", RegexOption.IGNORE_CASE)
+private val quickTextStyle = Regex("""\{[a-z][a-z-]*(?:\s*:[^{}\n]*)?\}""", RegexOption.IGNORE_CASE)
 
 internal fun isQuickTimeText(source: String): Boolean = quickTextHeader.containsMatchIn(source)
 
