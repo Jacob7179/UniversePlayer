@@ -63,8 +63,11 @@ import com.moriafly.universeplayer.data.settings.SongSort
 import com.moriafly.universeplayer.data.settings.ThemeMode
 import com.moriafly.universeplayer.data.settings.playerBackgroundSpeeds
 import com.moriafly.universeplayer.playback.CrossfeedSettings
+import com.moriafly.universeplayer.playback.ExternalOpenCandidate
+import com.moriafly.universeplayer.playback.ExternalOpenKind
 import com.moriafly.universeplayer.playback.PlaybackRate
 import com.moriafly.universeplayer.playback.ReplayGainAdjustment
+import com.moriafly.universeplayer.playback.classifyExternalOpen
 import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.screen.settings.BackupUiState
 import com.moriafly.universeplayer.ui.screen.settings.PlaylistSyncUiState
@@ -82,6 +85,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -276,6 +280,71 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
         val accessible = uris.filter(::keepAccess)
         val result = importer.files(accessible)
         result.copy(failed = result.failed + uris.size - accessible.size)
+    }
+
+    /**
+     * Plays audio another app opened or shared with the player. The Rust
+     * core decides what each candidate is; this only collects them and
+     * queues what it accepts, in arrival order. Unlike the document
+     * picker, a view/share grant is usually temporary, so keeping
+     * persistable access is best-effort and must not block playback.
+     */
+    fun openExternalAudio(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch {
+            try {
+                uris.forEach { uri -> runCatching { importer.keepReadAccess(uri) } }
+                val decisions = withContext(Dispatchers.IO) {
+                    val resolver = application.contentResolver
+                    classifyExternalOpen(uris.map { uri ->
+                        ExternalOpenCandidate(
+                            uri = uri.toString(),
+                            mimeType = runCatching { resolver.getType(uri) }.getOrNull(),
+                            name = runCatching {
+                                resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                                    ?.use { if (it.moveToFirst()) it.getString(0) else null }
+                            }.getOrNull() ?: uri.lastPathSegment.orEmpty(),
+                        )
+                    })
+                }
+                val ids = mutableListOf<UUID>()
+                var failed = 0
+                for (decision in decisions) {
+                    val uri = decision.uri.toUri()
+                    when (decision.kind) {
+                        ExternalOpenKind.Audio -> {
+                            val (indexed, unreadable) = importer.filesForPlayback(listOf(uri))
+                            ids += indexed
+                            failed += unreadable
+                        }
+                        ExternalOpenKind.Playlist -> {
+                            val resolved = runCatching { playlistFiles.resolvePlaylist(uri) }
+                                .getOrElse { error ->
+                                    if (error is CancellationException) throw error
+                                    failed++
+                                    null
+                                }
+                            if (resolved != null) {
+                                ids += resolved.trackIds
+                                failed += resolved.missing
+                            }
+                        }
+                        ExternalOpenKind.Rejected -> failed++
+                    }
+                }
+                val songs = ids.mapNotNull { library.getSong(it) }.distinctBy { it.id }
+                if (songs.isEmpty()) {
+                    events.send(LibraryEvent.Failed)
+                } else {
+                    service.filterNotNull().first().playSongs(songs, selected = 0)
+                    if (failed > 0) events.send(LibraryEvent.Imported(songs.size, failed))
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                events.send(LibraryEvent.Failed)
+            }
+        }
     }
 
     fun importFolder(uri: Uri) = import {

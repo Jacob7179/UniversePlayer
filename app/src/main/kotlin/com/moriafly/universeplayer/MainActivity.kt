@@ -17,6 +17,7 @@ import com.moriafly.universeplayer.ui.main.LocalPlayerDocuments
 import com.moriafly.universeplayer.ui.main.PlayerDocuments
 import com.moriafly.universeplayer.ui.main.PlayerViewModel
 import com.moriafly.universeplayer.ui.main.UniversePlayerApp
+import com.moriafly.universeplayer.ui.main.externalAudioUris
 import com.moriafly.universeplayer.ui.screen.equalizer.EqualizerViewModel
 import com.moriafly.universeplayer.ui.screen.lyricseditor.LyricsViewModel
 import kotlinx.coroutines.flow.filterNotNull
@@ -76,6 +77,20 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+        // A recreated activity still carries the original intent; only a
+        // fresh start should play the file another app handed over.
+        if (savedInstanceState == null) openExternalAudio(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        openExternalAudio(intent)
+    }
+
+    private fun openExternalAudio(intent: Intent?) {
+        val uris = externalAudioUris(intent)
+        if (uris.isNotEmpty()) playerViewModel.openExternalAudio(uris)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
