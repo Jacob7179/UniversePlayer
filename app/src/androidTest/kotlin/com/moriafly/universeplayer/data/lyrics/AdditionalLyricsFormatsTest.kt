@@ -134,6 +134,42 @@ class AdditionalLyricsFormatsTest {
     }
 
     @Test
+    fun ttmlDetectionSkipsCommentsAndChecksTheActualRoot() {
+        val source = """
+            <?xml version="1.0"?>
+            <!-- created by editor -->
+            <tt xmlns="http://www.w3.org/ns/ttml"><body><div><p begin="1s" end="3s">Hi</p></div></body></tt>
+        """.trimIndent()
+        assertEquals(LyricsFormat.TTML, lyricsFormat(source))
+        val line = parseLyrics(source).single()
+        assertEquals("Hi", line.text)
+        assertEquals(1000L, line.timeMillis)
+        assertEquals(3000L, line.endMillis)
+        val prefixed = """<?editor v="1"?><t:tt xmlns:t="http://www.w3.org/ns/ttml"/>"""
+        assertEquals(LyricsFormat.TTML, lyricsFormat(prefixed))
+        assertFalse(lyricsFormat("<!-- <tt> --><other/>") == LyricsFormat.TTML)
+    }
+
+    @Test
+    fun pastingAnotherFormatReplacesTheImportedTimestampHint() {
+        val xml = """<tt><body><div><p begin="1s" end="3s">Hi</p></div></body></tt>"""
+        for ((name, original) in listOf(
+            "song.spl" to "[00:01.00]A\n[00:03.00]\n[00:05.00]B",
+            "song.lrc" to "[00:01.00]A[00:02.00]B",
+        )) {
+            val saved = requireNotNull(decodeLyricFile(original.encodeToByteArray(), name))
+            assertFalse(saved == original)
+            val updated = replaceEditableLyricSource(saved, xml)
+            assertEquals(xml, updated)
+            assertEquals(LyricsFormat.TTML, lyricsFormat(updated))
+            assertEquals("Hi", parseLyrics(updated).single().text)
+            assertEquals(1000L, parseLyrics(updated).single().timeMillis)
+            val yrc = "[2200,1000](2250,100,0)Sing (2600,350,0)again"
+            assertEquals(yrc, replaceEditableLyricSource(saved, yrc))
+        }
+    }
+
+    @Test
     fun keepsPlainTextLrcEnhancedLrcAndTtmlWorking() {
         assertEquals("Hello [00:04] world", parseLyrics("Hello [00:04] world").single().text)
         val enhanced = "[00:04.001]<00:04.001>Hel<00:04.250>lo"
