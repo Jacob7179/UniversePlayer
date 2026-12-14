@@ -112,14 +112,8 @@ val ffmpegTasks = androidTargets.keys.map { abi ->
 val lyricsInspection = providers.gradleProperty("lyricsInspection").map(String::toBooleanStrict).getOrElse(false)
 val lyricsWim = providers.gradleProperty("lyricsWim").map(String::toBooleanStrict).getOrElse(false)
 require(!lyricsWim || lyricsInspection) { "-PlyricsWim=true also requires -PlyricsInspection=true" }
-if (lyricsInspection) {
-    android.sourceSets.getByName("main").kotlin.srcDir(
-        if (lyricsWim) "src/lyricsInspection/kotlin" else "src/noLyricsWim/kotlin"
-    )
-}
 val wimlibLibraries = layout.buildDirectory.dir("wimlib/libs")
 val wimlibTasks = if (lyricsWim) {
-    android.sourceSets.getByName("main").resources.srcDir("src/lyricsWim/resources")
     val wimlibVersion = "1.14.5"
     val wimlibSha256 = "84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194"
     val wimlibArchive = layout.buildDirectory.file("downloads/wimlib-$wimlibVersion.tar.gz")
@@ -186,6 +180,13 @@ val buildRustAndroid = tasks.register<BuildRustAndroid>("buildRustAndroid") {
 }
 
 androidComponents.onVariants { variant ->
+    if (lyricsInspection) {
+        val source = if (lyricsWim) "src/lyricsInspection/kotlin" else "src/noLyricsWim/kotlin"
+        variant.sources.kotlin!!.addStaticSourceDirectory(source)
+    }
+    if (lyricsWim) {
+        variant.sources.resources!!.addStaticSourceDirectory("src/lyricsWim/resources")
+    }
     variant.sources.jniLibs?.addGeneratedSourceDirectory(buildRustAndroid, BuildRustAndroid::jniLibs)
 }
 

@@ -24,9 +24,11 @@ kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
 
 val lyricsInspection = providers.gradleProperty("lyricsInspection").map(String::toBooleanStrict).getOrElse(false)
 if (lyricsInspection) {
-    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsInspection/kotlin")
-    android.sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricsInspectionTest/kotlin")
     android.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    androidComponents.onVariants { variant ->
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsInspection/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsInspectionTest/kotlin")
+    }
     dependencies {
         androidTestImplementation(libs.androidx.test.runner)
         androidTestImplementation(libs.androidx.test.junit)
