@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
+// The optional native codec is only needed for compressed DiffScope projects.
+val packedDspx = providers.gradleProperty("packedDspx").map { it.toBoolean() }.orElse(false).get()
+val lyricsArchives = providers.gradleProperty("lyricsArchives").map(String::toBooleanStrict).getOrElse(false)
+
 android {
     namespace = "com.moriafly.universeplayer.lyrics"
     compileSdk {
@@ -12,6 +16,7 @@ android {
 
     defaultConfig {
         minSdk = 31
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -20,20 +25,25 @@ android {
     }
 }
 
-kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
-
-val lyricsArchives = providers.gradleProperty("lyricsArchives").map(String::toBooleanStrict).getOrElse(false)
-if (lyricsArchives) {
-    android.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    androidComponents.onVariants { variant ->
+androidComponents.onVariants { variant ->
+    val codecSource = if (packedDspx) "src/zstd/kotlin" else "src/plain/kotlin"
+    variant.sources.kotlin!!.addStaticSourceDirectory(codecSource)
+    if (lyricsArchives) {
         variant.sources.kotlin?.addStaticSourceDirectory("src/lyricsArchives/kotlin")
         variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsArchivesTest/kotlin")
     }
-    dependencies {
+}
+
+dependencies {
+    implementation("org.yaml:snakeyaml:2.5")
+    implementation("net.lingala.zip4j:zip4j:2.12.0")
+    if (packedDspx || lyricsArchives) implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
+    if (lyricsArchives) {
         implementation("org.apache.commons:commons-compress:1.28.0")
         implementation("org.tukaani:xz:1.10")
-        implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
-        androidTestImplementation(libs.androidx.test.runner)
-        androidTestImplementation(libs.androidx.test.junit)
     }
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.junit)
 }
+
+kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
