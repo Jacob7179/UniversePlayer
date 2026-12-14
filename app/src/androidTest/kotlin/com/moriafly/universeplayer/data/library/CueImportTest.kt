@@ -102,6 +102,28 @@ class CueImportTest {
     }
 
     @Test
+    fun unchangedAudioStillPicksUpRenamesAndMovesAtTheSameUri() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val audio = File.createTempFile("rescan-", ".wav", context.cacheDir)
+        val database = Room.inMemoryDatabaseBuilder(context, PlayerDatabase::class.java).build()
+        try {
+            val library = MusicLibraryRepository(database)
+            val importer = LocalMusicImport(context, library)
+            audio.writeWav(1)
+            val uri = Uri.fromFile(audio)
+            val id = checkNotNull(importer.playlistEntry(uri, "First.wav", "Music"))
+            val fileId = checkNotNull(library.getTrack(id)).audioFileId
+            assertEquals(id, importer.playlistEntry(uri, "Renamed.wav", "Music"))
+            assertEquals("Renamed.wav", library.getAudioFile(fileId)?.displayName)
+            assertEquals(id, importer.playlistEntry(uri, "Renamed.wav", "Moved"))
+            assertEquals("Moved", library.getAudioFile(fileId)?.relativePath)
+        } finally {
+            database.close()
+            audio.delete()
+        }
+    }
+
+    @Test
     fun rejectsBrokenIndicesAndRetainsAPositiveFrameOffset() {
         val template = """
             FILE record side.wav	WAVE

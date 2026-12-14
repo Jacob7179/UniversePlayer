@@ -253,7 +253,7 @@ internal class LocalMusicImport(
         if (sidecar == null && source.lyrics == null) {
             val file = known.singleOrNull()
             if (file != null && file.isUnchanged(source, fileStamp)) {
-                // One track can only be the file's own; several may belong to a cue sheet this scan no longer sees.
+                // Multiple tracks may belong to a cue sheet this scan no longer sees.
                 val trackIds = library.getTrackIdsForFile(file.id)
                 if (trackIds.size == 1) return trackIds
             }
@@ -310,8 +310,9 @@ internal class LocalMusicImport(
     }
 
     private fun AudioFile.isUnchanged(source: AudioSource, stamp: AudioFileStamp): Boolean =
-        uri == source.uri.toString() && fileStamp.isKnown && fileStamp == stamp &&
-            scannedAtEpochMillis >= installedAtMillis
+        uri == source.uri.toString() && displayName == source.name &&
+            (source.folder.isEmpty() || relativePath == source.folder) &&
+            fileStamp.isKnown && fileStamp == stamp && scannedAtEpochMillis >= installedAtMillis
 
     private suspend fun resolveCueFiles(
         descriptors: List<AudioSource>,
