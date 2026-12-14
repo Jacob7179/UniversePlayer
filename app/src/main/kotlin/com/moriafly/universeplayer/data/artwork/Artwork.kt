@@ -58,7 +58,25 @@ internal suspend fun loadArtwork(context: Context, song: Song, pixels: Int): Bit
         while (maxOf(options.outWidth, options.outHeight) / sample > pixels * 2) sample *= 2
         options.inSampleSize = sample
         options.inJustDecodeBounds = false
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)?.also {
+        val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+            ?: return@withContext null
+        // Sampling alone lands anywhere up to twice the requested size, quadrupling
+        // upload and cache cost. Scale to the requested bound here on the IO thread.
+        val longest = maxOf(decoded.width, decoded.height)
+        val artwork = if (longest > pixels) {
+            val scale = pixels.toFloat() / longest
+            val scaled = Bitmap.createScaledBitmap(
+                decoded,
+                (decoded.width * scale).toInt().coerceAtLeast(1),
+                (decoded.height * scale).toInt().coerceAtLeast(1),
+                true,
+            )
+            if (scaled !== decoded) decoded.recycle()
+            scaled
+        } else {
+            decoded
+        }
+        artwork.also {
             cache.put(ArtworkKey(song.uri, song.artworkRevision, pixels), it)
         }
     }
