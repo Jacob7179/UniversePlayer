@@ -21,3 +21,17 @@ android {
 }
 
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
+
+val lyricsArchives = providers.gradleProperty("lyricsArchives").map(String::toBooleanStrict).getOrElse(false)
+if (lyricsArchives) {
+    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsArchives/kotlin")
+    android.sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricsArchivesTest/kotlin")
+    android.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    dependencies {
+        implementation("org.apache.commons:commons-compress:1.28.0")
+        implementation("org.tukaani:xz:1.10")
+        implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
+        androidTestImplementation(libs.androidx.test.runner)
+        androidTestImplementation(libs.androidx.test.junit)
+    }
+}

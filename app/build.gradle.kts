@@ -74,3 +74,12 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
 }
+
+val lyricsArchives = providers.gradleProperty("lyricsArchives").map(String::toBooleanStrict).getOrElse(false)
+android.sourceSets.getByName("main").kotlin.srcDir(
+    if (lyricsArchives) "src/lyricsArchives/kotlin" else "src/noLyricsArchives/kotlin"
+)
+
+if (lyricsArchives) {
+    android.packaging.resources.merges.addAll(listOf("META-INF/LICENSE.txt", "META-INF/NOTICE.txt"))
+}
