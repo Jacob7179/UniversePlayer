@@ -1,6 +1,7 @@
 package com.moriafly.universeplayer.data.lyrics
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.moriafly.universeplayer.lyrics.LyricLine
 import com.moriafly.universeplayer.lyrics.LyricTimeline
 import com.moriafly.universeplayer.lyrics.LyricsFormat
 import com.moriafly.universeplayer.lyrics.canSaveLyrics
@@ -37,6 +38,52 @@ class TextSubtitleLyricsTest {
         assertEquals(0, LyricTimeline(lines).activeIndex(2499))
         assertEquals(-1, LyricTimeline(lines).activeIndex(2500))
         assertFalse(canSaveLyrics("1\n00:00:05,000 --> 00:00:01,000\nBroken"))
+    }
+
+    @Test
+    fun subRipResumesLongerCueWhenOverlappingCueEnds() {
+        val source = """
+            1
+            00:00:01,000 --> 00:00:05,000
+            A
+
+            2
+            00:00:02,000 --> 00:00:03,000
+            B
+        """.trimIndent()
+        val timeline = LyricTimeline(parseLyrics(source))
+        assertEquals(0, timeline.activeIndex(1_999))
+        assertEquals(1, timeline.activeIndex(2_000))
+        assertEquals(1, timeline.activeIndex(2_999))
+        assertEquals(0, timeline.activeIndex(3_000))
+        assertEquals(0, timeline.activeIndex(3_500))
+        assertEquals(1, timeline.anchorIndex(3_500))
+        assertEquals(0, timeline.activeIndex(4_999))
+        assertEquals(-1, timeline.activeIndex(5_000))
+        assertEquals(1, timeline.activeIndex(3_500, delayMillis = 501))
+        assertEquals(0, timeline.activeIndex(3_500, delayMillis = 500))
+    }
+
+    @Test
+    fun nestedCuesSkipExpiredAndUntimedLinesWithoutRevivingImplicitEnds() {
+        val timeline = LyricTimeline(
+            listOf(
+                LyricLine(0, "Intro"),
+                LyricLine(1_000, "Long", endMillis = 7_000),
+                LyricLine(-1, "Note"),
+                LyricLine(2_000, "Short", endMillis = 3_000),
+                LyricLine(2_000, "Later in file", endMillis = 5_000),
+                LyricLine(2_500, "Inner", endMillis = 4_000),
+                LyricLine(8_000, "Next"),
+            ),
+        )
+        assertEquals(4, timeline.activeIndex(2_000))
+        assertEquals(5, timeline.activeIndex(3_000))
+        assertEquals(4, timeline.activeIndex(4_000))
+        assertEquals(1, timeline.activeIndex(5_000))
+        assertEquals(8_000L, timeline.nextTime(timeline.anchorIndex(5_000)))
+        assertEquals(-1, timeline.activeIndex(7_000))
+        assertEquals(6, timeline.activeIndex(8_000))
     }
 
     @Test
