@@ -8,6 +8,8 @@ mod source_spectrogram;
 mod usb;
 #[cfg(feature = "wim-lyrics")]
 mod wim_lyrics;
+#[cfg(feature = "video-lyrics")]
+mod video_lyrics;
 mod waveform_peaks;
 
 use decoder::Decoder;

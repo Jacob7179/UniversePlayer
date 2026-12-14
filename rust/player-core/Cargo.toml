@@ -20,3 +20,4 @@ usbdac-core = "=0.2.6"
 
 [features]
 wim-lyrics = []
+video-lyrics = []

@@ -6,3 +6,4 @@
     native <methods>;
 }
 -keep class com.moriafly.universeplayer.playback.WimLyricNative { native <methods>; }
+-keep class com.moriafly.universeplayer.playback.VideoLyricNative { native <methods>; }

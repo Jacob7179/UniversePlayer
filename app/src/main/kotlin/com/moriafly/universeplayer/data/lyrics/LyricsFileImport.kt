@@ -18,6 +18,10 @@ internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
             ?.use { if (it.moveToFirst()) it.getString(0) else null }
     }.getOrNull() ?: uri.lastPathSegment
     val extension = name?.substringAfterLast('.', "")?.lowercase().orEmpty()
+    when (extension) {
+        "mp4", "mkv", "avi", "mov", "webm", "flv", "wmv", "ts", "m2ts", "mpg" ->
+            return readVideoLyrics(context, uri)
+    }
     val audioWithoutExtension = extension.isEmpty() && context.contentResolver.getType(uri)?.startsWith("audio/") == true
     if (extension in embeddedAudioExtensions || audioWithoutExtension) {
         return readEmbeddedAudioLyrics(context.contentResolver, uri)

@@ -82,11 +82,19 @@ val downloadFfmpeg = tasks.register("downloadFfmpeg") {
 val sdkNdkPath = androidComponents.sdkComponents.ndkDirectory.map { it.asFile.absolutePath }
 val ffmpegScript = rootProject.layout.projectDirectory.file("scripts/build-ffmpeg-android.sh")
 val ffmpegLibraries = layout.buildDirectory.dir("ffmpeg/libs")
+val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
+val lyricsVideo = providers.gradleProperty("lyricsVideo").map(String::toBooleanStrict).getOrElse(false)
+// Keep static archives from a previous opt-in build out of a subsequent ordinary build.
+val ffmpegFeatures = "video-$lyricsVideo-asr-$lyricsAsr"
 val ffmpegTasks = androidTargets.keys.map { abi ->
     tasks.register<Exec>("buildFfmpeg${abi.replace('-', '_')}") {
-        val workDirectory = layout.buildDirectory.dir("ffmpeg/work/$ffmpegVersion/$abi")
+        val workDirectory = layout.buildDirectory.dir("ffmpeg/work/$ffmpegVersion/$ffmpegFeatures/$abi")
         val outputDirectory = ffmpegLibraries.map { it.dir(abi) }
         dependsOn(downloadFfmpeg)
+        inputs.property("lyricsAsr", lyricsAsr)
+        environment("LYRICS_ASR", lyricsAsr.toString())
+        inputs.property("lyricsVideo", lyricsVideo)
+        environment("LYRICS_VIDEO", lyricsVideo.toString())
         inputs.files(ffmpegScript, ffmpegArchive)
         inputs.property("ndkPath", sdkNdkPath)
         inputs.property("minimumSdk", minimumSdk)
@@ -172,6 +180,7 @@ val buildRustAndroid = tasks.register<BuildRustAndroid>("buildRustAndroid") {
     rustSources.set(rootProject.layout.projectDirectory.dir("rust/player-core"))
     ffmpegLibs.set(ffmpegLibraries)
     if (lyricsWim) wimlibLibs.set(wimlibLibraries)
+    videoEnabled.set(lyricsVideo)
     ndkPath.set(sdkNdkPath)
     apiLevel.set(minimumSdk)
     targets.set(androidTargets)
@@ -187,6 +196,14 @@ androidComponents.onVariants { variant ->
     if (lyricsWim) {
         variant.sources.resources!!.addStaticSourceDirectory("src/lyricsWim/resources")
     }
+    if (lyricsVideo) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsVideo/kotlin")
+    }
+    if (lyricsAsr) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsAsr/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsAsrTest/kotlin")
+        variant.androidTest?.sources?.assets?.addStaticSourceDirectory("src/lyricsAsrTest/assets")
+    }
     variant.sources.jniLibs?.addGeneratedSourceDirectory(buildRustAndroid, BuildRustAndroid::jniLibs)
 }
 
@@ -198,6 +215,7 @@ abstract class BuildRustAndroid : DefaultTask() {
     abstract val ffmpegLibs: DirectoryProperty
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:org.gradle.api.tasks.Optional abstract val wimlibLibs: DirectoryProperty
+    @get:Input abstract val videoEnabled: Property<Boolean>
     @get:Input abstract val ndkPath: Property<String>
     @get:Input abstract val apiLevel: Property<Int>
     @get:Input abstract val targets: MapProperty<String, String>
@@ -235,6 +253,7 @@ abstract class BuildRustAndroid : DefaultTask() {
                 commandLine("cargo", "build", "--locked", "--release", "--target", target,
                     "--target-dir", targetDirectory.absolutePath)
                 if (wimDirectory != null) args("--features", "wim-lyrics")
+                if (videoEnabled.get()) args("--features", "video-lyrics")
             }
             wimDirectory?.resolve("libwim.so")
                 ?.copyTo(jniLibs.file("$abi/libwim.so").get().asFile, overwrite = true)

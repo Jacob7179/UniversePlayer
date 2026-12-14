@@ -1,6 +1,9 @@
 package com.moriafly.universeplayer.ui.screen.lyricseditor
 
 import android.app.Application
+import android.net.Uri
+import com.moriafly.universeplayer.data.lyrics.LyricsRecognizer
+import org.junit.Assert.assertNull
 import androidx.lifecycle.viewModelScope
 import androidx.test.platform.app.InstrumentationRegistry
 import com.moriafly.universeplayer.data.library.Song
@@ -59,6 +62,38 @@ class LyricsDraftImportTest {
 
     @Test fun newerImportSupersedesEarlierEvenWhenSourceIsUnchanged() = checkImport("existing", "existing") {
         importIntoOpenEditor(song.id) { "existing" }
+    }
+
+    @Test fun recognitionOnlyAcceptsLocalFilesAndAnUnchangedCleanEditor() = runBlocking<Unit> {
+        withTimeout(10_000) {
+            withContext(Dispatchers.Main) {
+                val model = LyricsViewModel(app, MutableStateFlow(null))
+                val picked = listOf(Uri.parse("content://local/source"))
+                var reads = 0
+                val reader = LyricsRecognizer(android.R.string.ok) { _, _ -> reads++; "read" }
+                try {
+                    model.open(song)
+                    val obsolete = requireNotNull(model.pickRecognitionDraft(reader))
+                    model.closeLyricsEditor()
+                    model.open(song)
+                    obsolete(picked)
+                    requireNotNull(model.pickRecognitionDraft(reader))(listOf(Uri.parse("https://example.invalid/")))
+                    model.viewModelScope.coroutineContext.job.children.toList().joinAll()
+                    assertEquals(0, reads)
+                    requireNotNull(model.pickRecognitionDraft(reader))(picked)
+                    model.viewModelScope.coroutineContext.job.children.toList().joinAll()
+                    assertEquals(1, reads)
+                    val draft = model.lyricsEditor.value as LyricsEditorState.Ready
+                    assertEquals("read", draft.source)
+                    assertEquals("", draft.savedSource)
+                    assertNull(model.pickRecognitionDraft(reader))
+                    model.closeLyricsEditor()
+                    assertEquals("read", model.open(song).source)
+                } finally {
+                    LyricsEditorFiles(app).writeDraft(song.id, null)
+                }
+            }
+        }
     }
 
     private suspend fun LyricsViewModel.open(target: Song): LyricsEditorState.Ready {

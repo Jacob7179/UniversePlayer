@@ -14,6 +14,13 @@ fn main() {
         .file("src/tempo.c")
         .include(directory.join("include"))
         .compile("player_decoder");
+    if env::var_os("CARGO_FEATURE_VIDEO_LYRICS").is_some() {
+        println!("cargo:rerun-if-changed=src/video_lyrics.c");
+        cc::Build::new()
+            .file("src/video_lyrics.c")
+            .include(directory.join("include"))
+            .compile("video_lyrics_bridge");
+    }
     println!("cargo:rustc-link-search=native={}", directory.display());
     for library in ["avfilter", "avformat", "avcodec", "swresample", "avutil"] {
         println!(

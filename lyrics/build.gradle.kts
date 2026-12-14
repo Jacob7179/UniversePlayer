@@ -12,6 +12,7 @@ val lyricsArchives = providers.gradleProperty("lyricsArchives").map(String::toBo
 val metadataLyrics = providers.gradleProperty("enableMetadataLyrics").map(String::toBooleanStrict).getOrElse(false)
 val dwgLyrics = providers.gradleProperty("enableDwgLyrics").map(String::toBooleanStrict).getOrElse(false)
 val includeMetadata = metadataLyrics || dwgLyrics
+val lyricsVideo = providers.gradleProperty("lyricsVideo").map(String::toBooleanStrict).getOrElse(false)
 
 android {
     namespace = "com.moriafly.universeplayer.lyrics"
@@ -49,6 +50,10 @@ androidComponents.onVariants { variant ->
         variant.sources.kotlin?.addStaticSourceDirectory("src/metadata/kotlin")
         variant.sources.resources?.addStaticSourceDirectory("src/metadata/resources")
         variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/metadataTest/kotlin")
+    }
+    if (lyricsVideo) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsVideo/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsVideoTest/kotlin")
     }
 }
 

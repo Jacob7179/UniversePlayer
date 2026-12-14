@@ -11,12 +11,15 @@ import com.moriafly.universeplayer.data.PlayerDatabase
 import com.moriafly.universeplayer.data.PlayerStorage
 import com.moriafly.universeplayer.data.library.MusicLibraryRepository
 import com.moriafly.universeplayer.data.library.Song
+import com.moriafly.universeplayer.data.lyrics.readImportedLyrics
 import com.moriafly.universeplayer.data.lyrics.LyricsEditorFiles
 import com.moriafly.universeplayer.data.lyrics.LyricsExportRequest
 import com.moriafly.universeplayer.data.lyrics.lyricSourceFits
 import com.moriafly.universeplayer.data.lyrics.playbackLyricDelay
 import com.moriafly.universeplayer.data.lyrics.playbackLyrics
 import com.moriafly.universeplayer.data.lyrics.readSelectedLyrics
+import com.moriafly.universeplayer.data.lyrics.LyricsRecognizer
+import com.moriafly.universeplayer.data.lyrics.RecognitionError
 import com.moriafly.universeplayer.lyrics.LyricCompanionKind
 import com.moriafly.universeplayer.lyrics.LyricsFormat
 import com.moriafly.universeplayer.lyrics.canSaveLyrics
@@ -150,6 +153,26 @@ internal class LyricsViewModel(
         }
     }
 
+    /** Bind the request before launching SAF, not when the picker eventually returns. */
+    @MainThread
+    fun pickRecognitionDraft(recognizer: LyricsRecognizer): ((List<Uri>) -> Unit)? {
+        val editor = mutableLyricsEditor.value as? LyricsEditorState.Ready ?: return null
+        if (editor.working || editor.dirty) return null
+        val ticket = ++draftImportRevision
+        return { files ->
+            if (files.isNotEmpty() && ticket == draftImportRevision && mutableLyricsEditor.value === editor) {
+                edit {
+                    importIntoOpenEditor(editor.song.id) {
+                        withContext(Dispatchers.IO) {
+                            require(files.size <= 4 && files.all { it.scheme == "content" || it.scheme == "file" })
+                            recognizer.read(application, files)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     fun importLyricsDraft(id: UUID, uris: List<Uri>) = edit {
         importIntoOpenEditor(id) {
             withContext(Dispatchers.IO) { readSelectedLyrics(application, uris, draft = true) }
@@ -161,12 +184,23 @@ internal class LyricsViewModel(
         val editor = mutableLyricsEditor.value as? LyricsEditorState.Ready ?: return
         if (editor.working || editor.song.id != id) return
         val request = ++draftImportRevision
-        val source = read()
+        val result = try {
+            read()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (request == draftImportRevision && mutableLyricsEditor.value === editor) {
+                mutableLyricsEditor.value = editor.copy(error = (error as? RecognitionError)?.messageId ?: R.string.operation_failed)
+            }
+            return
+        }
         val canonicalId = library.resolveTrackId(id)
         // Edits and reopens replace Ready. A newer import can supersede an older one
         // even when it produces identical text, so also check its request number.
         if (request != draftImportRevision || mutableLyricsEditor.value !== editor || canonicalId != id) return
-        updateLyricsEditor(requireNotNull(source))
+        val source = requireNotNull(result)
+        require(source.isNotBlank() && '\u0000' !in source && lyricSourceFits(source))
+        updateLyricsEditor(source)
         checkpointLyricsEditor()
     }
 

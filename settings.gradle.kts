@@ -11,6 +11,12 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        if (providers.gradleProperty("lyricsOcr").map(String::toBooleanStrict).getOrElse(false)) {
+            maven {
+                url = uri("https://jitpack.io")
+                content { includeGroup("cz.adaptech.tesseract4android") }
+            }
+        }
     }
 }
 
