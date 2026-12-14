@@ -93,4 +93,18 @@ class AdditionalPlatformLyricsTest {
         assertEquals(listOf(LyricWord(1050, 0, 3, 1450), LyricWord(1500, 3, 5, 1700)), lines.first().words)
         assertEquals(3, lines.last().words.single().end)
     }
+
+    @Test
+    fun mrcAllowsPostfixTuplesWithAnOptionalThirdField() {
+        val source = """
+            @migu music@
+            [3000,1500]A(3000,200)B(3400,500,0)
+            [4600,1000]C(4610,300)D(5000,300)
+        """.trimIndent()
+        assertEquals(LyricsFormat.MRC, lyricsFormat(source))
+        val lines = parseLyrics(source)
+        assertEquals(listOf("AB", "CD"), lines.map { it.text })
+        assertEquals(listOf(3000L, 3400L), lines.first().words.map { it.timeMillis })
+        assertEquals(LyricsFormat.QRC, lyricsFormat("[1000,500]A(1000,100)"))
+    }
 }
