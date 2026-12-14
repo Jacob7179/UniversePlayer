@@ -12,6 +12,15 @@ internal enum class RepeatMode(@StringRes val label: Int) {
 
 internal data class QueueEntry(val key: Long, val song: Song, val fromAutoplay: Boolean = false)
 
+internal const val RestartOnPreviousThresholdMillis = 3_000L
+
+internal sealed interface PreviousAction {
+    val entry: QueueEntry
+
+    data class Restart(override val entry: QueueEntry) : PreviousAction
+    data class Select(val index: Int, override val entry: QueueEntry) : PreviousAction
+}
+
 internal data class PlaybackQueue(
     val entries: List<QueueEntry> = emptyList(),
     val index: Int = -1,
@@ -28,5 +37,15 @@ internal data class PlaybackQueue(
         index + 1 < entries.size -> index + 1
         repeat == RepeatMode.ALL -> 0
         else -> null
+    }
+
+    fun previousAction(positionMillis: Long, restartOnPrevious: Boolean): PreviousAction? {
+        val active = current ?: return null
+        val previousIndex = index - 1
+        return if (previousIndex < 0 || (restartOnPrevious && positionMillis > RestartOnPreviousThresholdMillis)) {
+            PreviousAction.Restart(active)
+        } else {
+            PreviousAction.Select(previousIndex, entries[previousIndex])
+        }
     }
 }

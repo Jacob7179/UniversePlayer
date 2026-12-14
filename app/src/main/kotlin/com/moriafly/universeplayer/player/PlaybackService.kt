@@ -41,6 +41,7 @@ import com.moriafly.universeplayer.data.playback.queue.NamedPlaybackQueue
 import com.moriafly.universeplayer.data.playback.queue.PlaybackQueue
 import com.moriafly.universeplayer.data.playback.queue.PlaybackQueueCatalog
 import com.moriafly.universeplayer.data.playback.queue.PlaybackQueueStore
+import com.moriafly.universeplayer.data.playback.queue.PreviousAction
 import com.moriafly.universeplayer.data.playback.queue.QueueEntry
 import com.moriafly.universeplayer.data.playback.queue.RepeatMode
 import com.moriafly.universeplayer.data.playback.queue.ResolvedPlaybackQueue
@@ -503,14 +504,22 @@ internal class PlaybackService : Service() {
         saveQueue()
     }
 
+    val restartOnPrevious: Boolean get() = playbackPreferences.restartOnPrevious
+
+    fun currentRelativePosition(): Long = relativePosition()
+
+    fun previousAction(queue: PlaybackQueue = this.queue.value): PreviousAction? =
+        queue.previousAction(relativePosition(), playbackPreferences.restartOnPrevious)
+
     fun next() = advance(automatic = false)
 
-    fun previous() {
-        val current = queue.value
-        if (current.index <= 0 || (playbackPreferences.restartOnPrevious && relativePosition() > 3_000)) {
-            seekTo(0)
-        } else {
-            select(current.index - 1)
+    fun previous() = performPrevious(previousAction())
+
+    fun performPrevious(action: PreviousAction?) {
+        when (action) {
+            is PreviousAction.Restart -> seekTo(0)
+            is PreviousAction.Select -> select(action.index)
+            null -> Unit
         }
     }
 

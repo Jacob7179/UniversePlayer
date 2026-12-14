@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,6 +34,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -48,17 +50,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp as lerpFloat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.mediarouter.app.SystemOutputSwitcherDialogController
 import com.moriafly.universeplayer.R
+import com.moriafly.universeplayer.data.artwork.cachedArtwork
 import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.data.settings.LibraryPreferences
 import com.moriafly.universeplayer.data.settings.PlayerBackgroundMode
@@ -68,19 +72,20 @@ import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.component.Cover
 import com.moriafly.universeplayer.ui.component.MenuAction
 import com.moriafly.universeplayer.ui.component.PlayerIcon
-import com.moriafly.universeplayer.ui.component.PlayerText
 import com.moriafly.universeplayer.ui.main.PlayerViewModel
 import com.moriafly.universeplayer.ui.screen.player.lyrics.LyricsPane
 import com.moriafly.universeplayer.ui.screen.player.queue.QueuePane
 import com.moriafly.universeplayer.ui.screen.queuemanager.QueueManagerScreen
 import com.moriafly.universeplayer.ui.screen.queuepicker.QueuePickerScreen
 import com.moriafly.universeplayer.ui.screen.settings.SleepTimer
+import io.github.neoruaa.glasmio.core.GlassColors
 import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
 import io.github.neoruaa.glasmio.core.LocalGlassColors
 import io.github.neoruaa.glasmio.core.defaultGlassColors
 import io.github.neoruaa.glasmio.glass.LocalBlurBackdrop
 import io.github.neoruaa.glasmio.glass.glassBackdropSource
+import io.github.neoruaa.glasmio.glass.render.backdrops.LayerBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.icons.LocalGlasmioIconTint
@@ -102,8 +107,9 @@ internal fun PlayerScreen(
     modifier: Modifier = Modifier,
 ) {
     val shell = GlasmioTheme.appearance
+    val outerColors = GlasmioTheme.colors
     val glass = rememberLayerBackdrop()
-    val palette = if (preferences.playerBackground == PlayerBackgroundMode.THEME) GlasmioTheme.colors
+    val palette = if (preferences.playerBackground == PlayerBackgroundMode.THEME) outerColors
     else defaultGlassColors(true, Color.White).copy(
         groupedBackground = Color(0xFF211B2F), secondaryContent = Color.White.copy(alpha = 0.55f),
     )
@@ -133,9 +139,10 @@ internal fun PlayerScreen(
         LocalGlassAppearance provides shell.copy(reduceTransparency = true, liquidGlassEnabled = false),
         LocalBlurBackdrop provides glass,
     ) {
-        Box(modifier.glassBackdropSource(glass).trackBackdropPosition(glass)) {
+        // Defer full-screen backdrop layer capture until settled to avoid double-rendering mid-transition.
+        PlayerBackdropCapture(transition, glass, modifier) {
             Box(Modifier.fillMaxSize().graphicsLayer { alpha = transition.backdropAlpha }) {
-                PlayerBackdrop(song, service, preferences.playerBackground, preferences.playerBackgroundSpeed, transition.expanded)
+                PlayerBackdrop(song, service, preferences.playerBackground, preferences.playerBackgroundSpeed, transition)
             }
             BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                 val wide = maxWidth > maxHeight && maxWidth >= 560.dp
@@ -155,7 +162,14 @@ internal fun PlayerScreen(
                 }
                 val detail: @Composable (PlayerPanel, @Composable () -> Unit) -> Unit = { page, thumbnail ->
                     val header: @Composable (@Composable () -> Unit) -> Unit = { menu ->
-                        TrackHeading(song, transition, thumbnail, menu)
+                        TrackHeading(
+                            song = song,
+                            expansion = transition,
+                            outerColors = outerColors,
+                            besideCover = true,
+                            leading = thumbnail,
+                            menu = menu,
+                        )
                     }
                     when (page) {
                         PlayerPanel.COVER -> Unit
@@ -199,13 +213,20 @@ internal fun PlayerScreen(
                         ) {
                             AlbumTile(
                                 song, service, preferences, transition, panel,
-                                onPanelChange, Modifier.weight(1f).fillMaxWidth(),
+                                onPanelChange, arc = false, modifier = Modifier.weight(1f).fillMaxWidth(),
                             )
                             if (panel != PlayerPanel.COVER) controls()
                         }
                         Column(Modifier.weight(1f).widthIn(max = 560.dp).padding(top = 24.dp)) {
                             if (panel == PlayerPanel.COVER) {
-                                TrackHeading(song, transition, favorite = { viewModel.toggleFavorite(song.id) }, menu = options)
+                                TrackHeading(
+                                    song = song,
+                                    expansion = transition,
+                                    outerColors = outerColors,
+                                    besideCover = true,
+                                    favorite = { viewModel.toggleFavorite(song.id) },
+                                    menu = options,
+                                )
                                 controls()
                             } else {
                                 detail(panel) {}
@@ -231,9 +252,16 @@ internal fun PlayerScreen(
                                 ) {
                                     if (page == PlayerPanel.COVER) {
                                         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                                            AlbumTile(song, service, preferences, transition, page, onPanelChange, cover)
+                                            AlbumTile(song, service, preferences, transition, page, onPanelChange, arc = true, modifier = cover)
                                         }
-                                        TrackHeading(song, transition, favorite = { viewModel.toggleFavorite(song.id) }, menu = options)
+                                        TrackHeading(
+                                            song = song,
+                                            expansion = transition,
+                                            outerColors = outerColors,
+                                            besideCover = false,
+                                            favorite = { viewModel.toggleFavorite(song.id) },
+                                            menu = options,
+                                        )
                                     } else {
                                         detail(page) {
                                             Cover(
@@ -284,10 +312,13 @@ internal fun PlayerScreen(
 private fun TrackHeading(
     song: Song,
     expansion: PlayerExpansion,
+    outerColors: GlassColors,
+    besideCover: Boolean,
     leading: @Composable () -> Unit = {},
     menu: @Composable () -> Unit,
     favorite: (() -> Unit)? = null,
 ) {
+    val colors = GlasmioTheme.colors
     Row(
         Modifier.fillMaxWidth().padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -295,24 +326,67 @@ private fun TrackHeading(
     ) {
         leading()
         Row(
-            Modifier.weight(1f).graphicsLayer { alpha = expansion.reveal },
+            Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val type = GlasmioTheme.typography.titleMedium
+            val fullSizeSp = type.fontSize.value.takeIf { it > 0f } ?: 16f
+            val titleStyle = playerHeadingStyle(type, fullSizeSp, bold = true)
+            val artistStyle = playerHeadingStyle(type, fullSizeSp, bold = false)
+            val titleScale = MiniTitleFontSizeSp / fullSizeSp
+            val artistScale = MiniArtistFontSizeSp / fullSizeSp
+            var titleMetrics by remember(song.title) { mutableStateOf(HeadingMetrics()) }
+            var artistMetrics by remember(song.artist) { mutableStateOf(HeadingMetrics()) }
             Column(Modifier.weight(1f)) {
-                PlayerText(song.title, style = type, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                PlayerText(
-                    song.artist.ifBlank { stringResource(R.string.unknown_artist) },
-                    color = GlasmioTheme.colors.secondaryContent, style = type, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                BasicText(
+                    text = song.title,
+                    modifier = Modifier.headingTravel(
+                        expansion = expansion,
+                        isArtist = false,
+                        besideCover = besideCover,
+                        fontScale = titleScale,
+                        destinationMetrics = { titleMetrics },
+                    ),
+                    style = titleStyle,
+                    color = { lerp(outerColors.content, colors.content, expansion.headingColorProgress) },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { titleMetrics = it.toHeadingMetrics() },
+                )
+                BasicText(
+                    text = song.artist.ifBlank { stringResource(R.string.unknown_artist) },
+                    modifier = Modifier.headingTravel(
+                        expansion = expansion,
+                        isArtist = true,
+                        besideCover = besideCover,
+                        fontScale = artistScale,
+                        destinationMetrics = { artistMetrics },
+                    ),
+                    style = artistStyle,
+                    color = { lerp(outerColors.secondaryContent, colors.secondaryContent, expansion.headingColorProgress) },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { artistMetrics = it.toHeadingMetrics() },
                 )
             }
-            if (favorite != null) {
-                PlayerIcon(
-                    R.drawable.ic_heart, if (song.isFavorite) R.string.unfavorite else R.string.favorite, favorite,
-                    systemName = if (song.isFavorite) "star.fill" else "star",
-                )
+            Row(
+                modifier = Modifier.graphicsLayer {
+                    val r = expansion.reveal
+                    alpha = r
+                    val s = lerpFloat(0.88f, 1f, r)
+                    scaleX = s
+                    scaleY = s
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (favorite != null) {
+                    PlayerIcon(
+                        R.drawable.ic_heart, if (song.isFavorite) R.string.unfavorite else R.string.favorite, favorite,
+                        systemName = if (song.isFavorite) "star.fill" else "star",
+                    )
+                }
+                menu()
             }
-            menu()
         }
     }
 }
@@ -325,6 +399,7 @@ private fun AlbumTile(
     expansion: PlayerExpansion,
     panel: PlayerPanel,
     show: (PlayerPanel) -> Unit,
+    arc: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val player = service.state.collectAsStateWithLifecycle()
@@ -337,17 +412,56 @@ private fun AlbumTile(
     val target = if (panel == PlayerPanel.COVER) PlayerPanel.LYRICS else PlayerPanel.COVER
     val label = stringResource(if (target == PlayerPanel.LYRICS) R.string.lyrics else R.string.player_artwork)
     Box(modifier, contentAlignment = Alignment.Center) {
+        CoverShadowLayer(
+            expansion = expansion,
+            radius = 12.dp,
+            elevation = 14.dp,
+            modifier = Modifier.widthIn(max = 500.dp).aspectRatio(1f),
+            arc = arc,
+            zoom = { zoom },
+        )
         Box(
             Modifier.widthIn(max = 500.dp).aspectRatio(1f)
-                .coverTravel(expansion, radius = 12.dp, elevation = 14.dp) { zoom }
+                .coverTravel(expansion, radius = 12.dp, arc = arc) { zoom }
                 .clickable(onClickLabel = label) { show(target) },
         ) {
-            Cover(song, Modifier.matchParentSize(), radius = 0.dp, pixels = 900, previewPixels = 144)
-            if (expansion.expanded && panel == PlayerPanel.COVER && preferences.spectrumStyle != SpectrumStyle.OFF) {
-                PlayerSpectrumOverlay(song, service, preferences.spectrumStyle, preferences.spectrumColor, Modifier.matchParentSize())
-            }
+            AlbumTileArtwork(song, service, preferences, expansion, panel, Modifier.matchParentSize())
         }
     }
+}
+
+@Composable
+private fun AlbumTileArtwork(
+    song: Song,
+    service: PlaybackService,
+    preferences: LibraryPreferences,
+    expansion: PlayerExpansion,
+    panel: PlayerPanel,
+    modifier: Modifier = Modifier,
+) {
+    val expanded = expansion.expanded
+    val coverPixels = if (expanded || cachedArtwork(song, 900) != null) 900 else 144
+    Box(modifier) {
+        Cover(song, Modifier.matchParentSize(), radius = 0.dp, pixels = coverPixels, previewPixels = 144)
+        if (expanded && panel == PlayerPanel.COVER && preferences.spectrumStyle != SpectrumStyle.OFF) {
+            PlayerSpectrumOverlay(song, service, preferences.spectrumStyle, preferences.spectrumColor, Modifier.matchParentSize())
+        }
+    }
+}
+
+@Composable
+private fun PlayerBackdropCapture(
+    transition: PlayerExpansion,
+    glass: LayerBackdrop,
+    modifier: Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val capture = if (transition.expanded) {
+        Modifier.glassBackdropSource(glass).trackBackdropPosition(glass)
+    } else {
+        Modifier
+    }
+    Box(modifier.then(capture), content = content)
 }
 
 @Composable
