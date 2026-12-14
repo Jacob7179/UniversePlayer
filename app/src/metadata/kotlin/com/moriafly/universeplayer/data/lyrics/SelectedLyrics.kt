@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.moriafly.universeplayer.BuildConfig
-import com.moriafly.universeplayer.data.library.readLocalText
 import com.moriafly.universeplayer.lyrics.MAX_UNREAL_LYRIC_BYTES
 import com.moriafly.universeplayer.lyrics.decodeMetadataLyrics
 import com.moriafly.universeplayer.lyrics.decodeUnrealStringTableLyrics
@@ -41,7 +40,7 @@ internal suspend fun readSelectedLyrics(context: Context, uris: List<Uri>, draft
     val uri = uris.single()
     val name = names.getValue(uri)
     if (name.endsWith(".uexp", true)) return null
-    val limit = metadataInputLimit(name) ?: return readLocalText(context, uri)
+    val limit = metadataInputLimit(name) ?: return readImportedLyrics(context, uri)
     if (!draft || name.endsWith(".dwg", true) && !BuildConfig.DWG_LYRICS) return null
 
     // Never use a provider's filename for a local path, or trust its declared file length.

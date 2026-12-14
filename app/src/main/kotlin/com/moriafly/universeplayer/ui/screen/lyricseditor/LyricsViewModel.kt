@@ -2,6 +2,7 @@ package com.moriafly.universeplayer.ui.screen.lyricseditor
 
 import android.app.Application
 import android.net.Uri
+import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -150,15 +151,22 @@ internal class LyricsViewModel(
     }
 
     fun importLyricsDraft(id: UUID, uris: List<Uri>) = edit {
-        val editor = mutableLyricsEditor.value as? LyricsEditorState.Ready ?: return@edit
-        if (editor.working || editor.song.id != id) return@edit
+        importIntoOpenEditor(id) {
+            withContext(Dispatchers.IO) { readSelectedLyrics(application, uris, draft = true) }
+        }
+    }
+
+    @MainThread
+    internal suspend fun importIntoOpenEditor(id: UUID, read: suspend () -> String?) {
+        val editor = mutableLyricsEditor.value as? LyricsEditorState.Ready ?: return
+        if (editor.working || editor.song.id != id) return
         val request = ++draftImportRevision
-        val source = withContext(Dispatchers.IO) { readSelectedLyrics(application, uris, draft = true) }.orEmpty()
+        val source = read()
         val canonicalId = library.resolveTrackId(id)
-        // Ignore a slow import after another selection, typing, closing or reopening the editor.
-        if (request != draftImportRevision || mutableLyricsEditor.value !== editor || canonicalId != id) return@edit
-        require(source.isNotBlank() && '\u0000' !in source && lyricSourceFits(source))
-        updateLyricsEditor(source)
+        // Edits and reopens replace Ready. A newer import can supersede an older one
+        // even when it produces identical text, so also check its request number.
+        if (request != draftImportRevision || mutableLyricsEditor.value !== editor || canonicalId != id) return
+        updateLyricsEditor(requireNotNull(source))
         checkpointLyricsEditor()
     }
 
