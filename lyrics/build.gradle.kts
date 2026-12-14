@@ -17,11 +17,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    if (lyricDocuments) {
-        sourceSets.getByName("main").kotlin.srcDir("src/lyricDocuments/kotlin")
-        sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricDocumentsTest/kotlin")
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
@@ -31,6 +26,10 @@ android {
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
 
 if (lyricDocuments) {
+    androidComponents.onVariants { variant ->
+        variant.sources.kotlin?.addStaticSourceDirectory("src/lyricDocuments/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricDocumentsTest/kotlin")
+    }
     dependencies {
         implementation(libs.jsoup)
         implementation(libs.snakeyaml)
