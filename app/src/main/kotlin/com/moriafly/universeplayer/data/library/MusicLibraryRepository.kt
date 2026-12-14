@@ -287,6 +287,8 @@ internal class MusicLibraryRepository(
 
     suspend fun getFilesForAliases(uris: List<String>) = dao.getFilesForAliases(uris)
 
+    suspend fun findAudioFile(uri: String) = dao.findAudioFile(uri)
+
     fun observeFilesToReconnect() = dao.observeFilesToReconnect()
 
     suspend fun hasFilesToReconnect() = dao.hasFilesToReconnect()

@@ -246,18 +246,19 @@ internal class LocalMusicImport(
     }
 
     private suspend fun index(source: AudioSource, reconnect: Boolean = false, sidecar: CueFile? = null): List<UUID> {
-        val aliases = fileIdentity.aliasesFor(source.uri)
-        val known = library.getFilesForAliases(aliases)
         val fileStamp = resolver.audioFileStamp(source.uri)
+        // A file already indexed under this URI is the common case; checking it first skips alias resolution.
         // An unchanged file keeps its indexed tracks; cue sheets and lyric files are still read every scan.
         if (sidecar == null && source.lyrics == null) {
-            val file = known.singleOrNull()
+            val file = library.findAudioFile(source.uri.toString())
             if (file != null && file.isUnchanged(source, fileStamp)) {
                 // Multiple tracks may belong to a cue sheet this scan no longer sees.
                 val trackIds = library.getTrackIdsForFile(file.id)
                 if (trackIds.size == 1) return trackIds
             }
         }
+        val aliases = fileIdentity.aliasesFor(source.uri)
+        val known = library.getFilesForAliases(aliases)
         val (metadata, embeddedCue) = probe(source, fileStamp)
         val segments = sidecar?.let { cueTracks(metadata, it) }.orEmpty().ifEmpty {
             val embedded = embeddedCue?.let(CueSheet::parse)
