@@ -398,6 +398,9 @@ internal interface MusicLibraryDao {
     @Query("SELECT * FROM tracks WHERE audioFileId = :audioFileId ORDER BY addedAtEpochMillis, id")
     suspend fun getTracksForFile(audioFileId: UUID): List<Track>
 
+    @Query("SELECT id FROM tracks WHERE audioFileId = :audioFileId ORDER BY sourceStreamIndex, startPositionMillis")
+    suspend fun getTrackIdsForFile(audioFileId: UUID): List<UUID>
+
     @Query(
         """
         SELECT tracks.id AS trackId, CAST(track_tags.value AS INTEGER) AS number
