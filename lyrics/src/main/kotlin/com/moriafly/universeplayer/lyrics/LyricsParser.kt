@@ -8,8 +8,6 @@ internal val lrcWordTiming = Regex("""<(\d+:\d{1,2}(?:[.:]\d{1,3})?)>""")
 private val offsetTag = Regex("""(?im)^\[offset:\s*([+-]?\d+)\]""")
 internal val lrcHeader = Regex("""^\[[a-zA-Z]+:.*]$""")
 
-private val ttmlRoot = Regex("""(?is)^\s*(?:<\?xml.*?\?>\s*)?<(?:[\w.-]+:)?tt(?:\s|>)""")
-
 enum class LyricsFormat(val extension: String, val mimeType: String) {
     TEXT("txt", "text/plain"),
     LRC("lrc", "application/octet-stream"),
@@ -27,7 +25,7 @@ fun lyricsFormat(source: String): LyricsFormat {
     val text = source.removePrefix("\uFEFF")
     if (text.startsWith(SPL_HINT)) return LyricsFormat.SPL
     if (text.startsWith(LRC_HINT)) return LyricsFormat.LRC
-    if (ttmlRoot.containsMatchIn(text)) return LyricsFormat.TTML
+    if (hasTtmlRoot(text)) return LyricsFormat.TTML
     detectPlatformLyrics(text)?.let { return it }
     if (looksLikeSpl(text)) return LyricsFormat.SPL
     return if (text.lineSequence().any { line -> lrcLineTimings(line).any { lrcTime(it.groupValues[1]) != null } }) {
@@ -143,11 +141,21 @@ private fun timeMillis(text: String): Long? {
     return hours * 3_600_000L + minutes * 60_000L + (seconds * 1000).toLong()
 }
 
+private fun ttmlParser(source: String): XmlPullParser = Xml.newPullParser().apply {
+    setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
+    setInput(source.reader())
+}
+
+private fun hasTtmlRoot(source: String): Boolean {
+    if (source.firstOrNull { !it.isWhitespace() } != '<') return false
+    return runCatching {
+        val parser = ttmlParser(source)
+        parser.nextTag() == XmlPullParser.START_TAG && parser.name == "tt"
+    }.getOrDefault(false)
+}
+
 private fun readTtml(source: String): List<LyricLine> {
-    val parser = Xml.newPullParser().apply {
-        setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
-        setInput(source.reader())
-    }
+    val parser = ttmlParser(source)
     val lines = mutableListOf<Pair<String?, LyricLine>>()
     val supplements = mutableMapOf<String, MutableList<LyricCompanion>>()
     var container: LyricCompanionKind? = null
