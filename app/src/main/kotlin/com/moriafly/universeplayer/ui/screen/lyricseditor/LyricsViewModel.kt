@@ -11,7 +11,7 @@ import com.moriafly.universeplayer.data.PlayerDatabase
 import com.moriafly.universeplayer.data.PlayerStorage
 import com.moriafly.universeplayer.data.library.MusicLibraryRepository
 import com.moriafly.universeplayer.data.library.Song
-import com.moriafly.universeplayer.data.library.readLocalText
+import com.moriafly.universeplayer.data.lyrics.readImportedLyrics
 import com.moriafly.universeplayer.data.lyrics.LyricsEditorFiles
 import com.moriafly.universeplayer.data.lyrics.LyricsExportRequest
 import com.moriafly.universeplayer.data.lyrics.lyricSourceFits
@@ -71,7 +71,7 @@ internal class LyricsViewModel(
     }
 
     fun attachLyrics(id: UUID, uri: Uri) = edit {
-        val lyrics = withContext(Dispatchers.IO) { readLocalText(application, uri) }.orEmpty()
+        val lyrics = withContext(Dispatchers.IO) { readImportedLyrics(application, uri) }.orEmpty()
         require(lyrics.isNotBlank())
         val trackId = library.resolveTrackId(id)
         settings.edit().putString("lyrics.$trackId", lyrics).apply()
@@ -174,7 +174,7 @@ internal class LyricsViewModel(
 
     fun importLyricsDraft(id: UUID, uri: Uri) = edit {
         importIntoOpenEditor(id) {
-            withContext(Dispatchers.IO) { readLocalText(application, uri) }
+            withContext(Dispatchers.IO) { readImportedLyrics(application, uri) }
         }
     }
 

@@ -90,13 +90,18 @@ if (lyricsAsr) {
         assets.srcDir("src/lyricsAsrTest/assets")
     }
 }
+val lyricsVideo = providers.gradleProperty("lyricsVideo").map(String::toBooleanStrict).getOrElse(false)
+// Keep static archives from a previous opt-in build out of a subsequent ordinary build.
+val ffmpegFeatures = "video-$lyricsVideo-asr-$lyricsAsr"
 val ffmpegTasks = androidTargets.keys.map { abi ->
     tasks.register<Exec>("buildFfmpeg${abi.replace('-', '_')}") {
-        val workDirectory = layout.buildDirectory.dir("ffmpeg/work/$ffmpegVersion/$abi")
+        val workDirectory = layout.buildDirectory.dir("ffmpeg/work/$ffmpegVersion/$ffmpegFeatures/$abi")
         val outputDirectory = ffmpegLibraries.map { it.dir(abi) }
         dependsOn(downloadFfmpeg)
         inputs.property("lyricsAsr", lyricsAsr)
         environment("LYRICS_ASR", lyricsAsr.toString())
+        inputs.property("lyricsVideo", lyricsVideo)
+        environment("LYRICS_VIDEO", lyricsVideo.toString())
         inputs.files(ffmpegScript, ffmpegArchive)
         inputs.property("ndkPath", sdkNdkPath)
         inputs.property("minimumSdk", minimumSdk)
@@ -123,6 +128,7 @@ val buildRustAndroid = tasks.register<BuildRustAndroid>("buildRustAndroid") {
     dependsOn(ffmpegTasks)
     rustSources.set(rootProject.layout.projectDirectory.dir("rust/player-core"))
     ffmpegLibs.set(ffmpegLibraries)
+    videoEnabled.set(lyricsVideo)
     ndkPath.set(sdkNdkPath)
     apiLevel.set(minimumSdk)
     targets.set(androidTargets)
@@ -140,6 +146,7 @@ abstract class BuildRustAndroid : DefaultTask() {
     abstract val rustSources: DirectoryProperty
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val ffmpegLibs: DirectoryProperty
+    @get:Input abstract val videoEnabled: Property<Boolean>
     @get:Input abstract val ndkPath: Property<String>
     @get:Input abstract val apiLevel: Property<Int>
     @get:Input abstract val targets: MapProperty<String, String>
@@ -174,10 +181,15 @@ abstract class BuildRustAndroid : DefaultTask() {
                 environment("CARGO_ENCODED_RUSTFLAGS", "-Clink-arg=-Wl,-z,max-page-size=16384")
                 commandLine("cargo", "build", "--locked", "--release", "--target", target,
                     "--target-dir", targetDirectory.absolutePath)
+                if (videoEnabled.get()) args("--features", "video-lyrics")
             }
             val library = "libuniverse_player_core.so"
             targetDirectory.resolve("$target/release/$library")
                 .copyTo(jniLibs.file("$abi/$library").get().asFile, overwrite = true)
         }
     }
+}
+
+if (lyricsVideo) {
+    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsVideo/kotlin")
 }

@@ -43,6 +43,10 @@ extra_asr=()
 if [[ "${LYRICS_ASR:-false}" == true ]]; then
   extra_asr=(--enable-demuxer=asf --enable-decoder=wmav1,wmav2,wmapro,wmalossless,wmavoice)
 fi
+extra_video=()
+if [[ "${LYRICS_VIDEO:-false}" == true ]]; then
+  extra_video=(--enable-demuxer=asf,avi,flv,mpegps)
+fi
 
 "$work_dir/source/configure" \
   --target-os=android --arch="$arch" --enable-cross-compile \
@@ -55,6 +59,7 @@ fi
   --enable-static --disable-shared --enable-pic --enable-small \
   --enable-version3 --enable-avformat --enable-avcodec --enable-avutil --enable-swresample --enable-avfilter \
   "${extra_asr[@]}" \
+  "${extra_video[@]}" \
   --enable-filter=abuffer,abuffersink,atempo \
   --enable-protocol=fd \
   --enable-demuxer=aac,ac3,eac3,aiff,ape,caf,dsf,flac,iff,matroska,mov,mp3,mpegts,ogg,tta,wav,wv \
