@@ -42,6 +42,15 @@ class ExternalAudioIntentsTest {
     }
 
     @Test
+    fun ignoresNonUriStreamsAndFallsBackToClipData() {
+        val uri = Uri.parse("content://com.example.provider/track.mp3")
+        val intent = Intent(Intent.ACTION_SEND_MULTIPLE)
+            .putParcelableArrayListExtra(Intent.EXTRA_STREAM, arrayListOf(Intent()))
+        intent.clipData = ClipData.newRawUri("track", uri)
+        assertEquals(listOf(uri), externalAudioUris(intent))
+    }
+
+    @Test
     fun ignoresLauncherAndRemoteIntents() {
         assertEquals(emptyList<Uri>(), externalAudioUris(null))
         assertEquals(emptyList<Uri>(), externalAudioUris(Intent(Intent.ACTION_MAIN)))

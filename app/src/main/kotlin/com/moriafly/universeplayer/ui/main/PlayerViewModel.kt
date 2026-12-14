@@ -104,6 +104,7 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
     private val mutableReplayGainScan = MutableStateFlow<ReplayGainScanState>(ReplayGainScanState.Idle)
     val replayGainScan = mutableReplayGainScan.asStateFlow()
     private var replayGainJob: Job? = null
+    private var externalOpenJob: Job? = null
     private val backup = LocalLibraryBackup(application)
     private val mutableBackup = MutableStateFlow(BackupUiState(canReturn = PlayerStorage.previous(application) != null))
     val backupState = mutableBackup.asStateFlow()
@@ -291,9 +292,9 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
      */
     fun openExternalAudio(uris: List<Uri>) {
         if (uris.isEmpty()) return
-        viewModelScope.launch {
+        externalOpenJob?.cancel()
+        externalOpenJob = viewModelScope.launch {
             try {
-                uris.forEach { uri -> runCatching { importer.keepReadAccess(uri) } }
                 val decisions = withContext(Dispatchers.IO) {
                     val resolver = application.contentResolver
                     classifyExternalOpen(uris.map { uri ->
@@ -305,7 +306,13 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
                                     ?.use { if (it.moveToFirst()) it.getString(0) else null }
                             }.getOrNull() ?: uri.lastPathSegment.orEmpty(),
                         )
-                    })
+                    }).also { results ->
+                        for (decision in results) {
+                            if (decision.kind != ExternalOpenKind.Rejected) {
+                                runCatching { importer.keepReadAccess(decision.uri.toUri()) }
+                            }
+                        }
+                    }
                 }
                 val ids = mutableListOf<UUID>()
                 var failed = 0

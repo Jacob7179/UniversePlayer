@@ -2,7 +2,8 @@ package com.moriafly.universeplayer.ui.main
 
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
+import android.os.BadParcelableException
+import androidx.core.content.IntentCompat
 
 /**
  * Audio files handed to the player by another app: a file manager opening a
@@ -11,32 +12,26 @@ import android.os.Build
  */
 internal fun externalAudioUris(intent: Intent?): List<Uri> {
     if (intent == null) return emptyList()
-    val uris = when (intent.action) {
-        Intent.ACTION_VIEW -> listOfNotNull(intent.data)
-        Intent.ACTION_SEND -> listOfNotNull(intent.streamExtra())
-        Intent.ACTION_SEND_MULTIPLE -> intent.streamListExtra()
-        else -> emptyList()
-    }.ifEmpty { intent.clipDataUris() }
-    return uris
+    val uris = try {
+        when (intent.action) {
+            Intent.ACTION_VIEW -> listOfNotNull(intent.data)
+            Intent.ACTION_SEND -> listOfNotNull(
+                IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java),
+            )
+            Intent.ACTION_SEND_MULTIPLE -> {
+                // Older Android versions do not validate the element types of a parcelable list.
+                IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                    .orEmpty().filterIsInstance<Uri>()
+            }
+            else -> emptyList()
+        }
+    } catch (_: BadParcelableException) {
+        emptyList()
+    }
+    return uris.ifEmpty { intent.clipDataUris() }
         .filter { it.scheme == "content" || it.scheme == "file" }
         .distinct()
 }
-
-private fun Intent.streamExtra(): Uri? =
-    if (Build.VERSION.SDK_INT >= 33) {
-        getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-    } else {
-        @Suppress("DEPRECATION")
-        getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
-    }
-
-private fun Intent.streamListExtra(): List<Uri> =
-    if (Build.VERSION.SDK_INT >= 33) {
-        getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
-    } else {
-        @Suppress("DEPRECATION")
-        getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM).orEmpty()
-    }
 
 private fun Intent.clipDataUris(): List<Uri> {
     if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return emptyList()
