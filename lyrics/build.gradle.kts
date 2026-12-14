@@ -18,12 +18,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    sourceSets.getByName("main").kotlin.srcDir(if (packedDspx) "src/zstd/kotlin" else "src/plain/kotlin")
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
+}
+
+androidComponents.onVariants { variant ->
+    val codecSource = if (packedDspx) "src/zstd/kotlin" else "src/plain/kotlin"
+    variant.sources.kotlin!!.addStaticSourceDirectory(codecSource)
 }
 
 dependencies {
