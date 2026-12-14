@@ -58,13 +58,41 @@ internal class LocalMusicImport(
     }
 
     suspend fun files(uris: List<Uri>): ImportResult = withContext(Dispatchers.IO) {
-        val sources = uris.distinct().map { uri ->
-            val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-                ?.use { if (it.moveToFirst()) it.getString(0) else null }
-            AudioSource(uri, name ?: uri.lastPathSegment.orEmpty())
-        }
-        import(sources)
+        import(uris.distinct().map { uri -> AudioSource(uri, displayName(uri)) })
     }
+
+    /**
+     * Indexes files another app handed over for immediate playback, keeping
+     * the order they arrived in. Returns the indexed track ids (a CUE sheet
+     * expands to its tracks) and how many files could not be read.
+     */
+    suspend fun filesForPlayback(uris: List<Uri>): Pair<List<UUID>, Int> = withContext(Dispatchers.IO) {
+        val ids = mutableListOf<UUID>()
+        var failed = 0
+        for (uri in uris.distinct()) {
+            ensureActive()
+            try {
+                val name = displayName(uri)
+                if (name.endsWith(".cue", ignoreCase = true) || name.endsWith(".log", ignoreCase = true)) {
+                    failed++
+                } else {
+                    ids += index(AudioSource(uri, name))
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // An unreadable or non-audio file should not block the rest.
+                failed++
+            }
+        }
+        ids to failed
+    }
+
+    private fun displayName(uri: Uri): String =
+        runCatching {
+            resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        }.getOrNull() ?: uri.lastPathSegment.orEmpty()
 
     suspend fun device(): ImportResult = withContext(Dispatchers.IO) {
         val collection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI

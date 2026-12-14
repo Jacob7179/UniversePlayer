@@ -3,6 +3,7 @@
 mod audio_analysis;
 mod convolver;
 mod decoder;
+mod external_open;
 mod source_spectrogram;
 mod usb;
 mod waveform_peaks;
@@ -52,6 +53,19 @@ fn integers(env: &mut JNIEnv, array: &JIntArray) -> Result<Vec<jint>> {
     let mut values = vec![0; env.get_array_length(array)? as usize];
     env.get_int_array_region(array, 0, &mut values)?;
     Ok(values)
+}
+
+#[unsafe(no_mangle)]
+extern "system" fn Java_com_moriafly_universeplayer_playback_NativePlayer_classifyExternalOpen(
+    env: JNIEnv,
+    _receiver: JObject,
+    candidates: JString,
+) -> jstring {
+    call(env, |env| {
+        let candidates: String = env.get_string(&candidates)?.into();
+        let verdicts = external_open::classify_external_open(&candidates);
+        Ok(env.new_string(verdicts)?.into_raw())
+    })
 }
 
 #[unsafe(no_mangle)]

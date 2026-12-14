@@ -9,6 +9,8 @@ internal object NativePlayer {
         System.loadLibrary("universe_player_core")
     }
 
+    external fun classifyExternalOpen(candidates: String): String
+
     external fun openDecoder(
         fd: Int,
         cancelFd: Int,
