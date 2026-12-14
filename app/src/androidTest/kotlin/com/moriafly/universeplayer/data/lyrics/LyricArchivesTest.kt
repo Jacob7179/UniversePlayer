@@ -1,11 +1,16 @@
 package com.moriafly.universeplayer.data.lyrics
 
+import android.net.Uri
+import androidx.test.platform.app.InstrumentationRegistry
 import com.moriafly.universeplayer.data.library.MAX_LOCAL_TEXT_BYTES
 import com.moriafly.universeplayer.lyrics.parseLyrics
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.zip.GZIPOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -13,6 +18,26 @@ import org.junit.Test
 class LyricArchivesTest {
     private val lrc = "[00:01:23]A\n[00:05.00]B"
     private val ttml = "<tt><body><div><p begin='2s' end='3s'>Hi</p></div></body></tt>"
+
+    @Test fun pickerKeepsZipAndGzipSeparateFromOptionalApkImport() = runBlocking<Unit>(Dispatchers.IO) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        suspend fun pick(suffix: String, data: ByteArray): String? {
+            val file = File.createTempFile("picked-", suffix, context.cacheDir)
+            return try {
+                file.writeBytes(data)
+                readImportedLyrics(context, Uri.fromFile(file))
+            } finally {
+                file.delete()
+            }
+        }
+
+        val bytes = lrc.encodeToByteArray()
+        val archive = zip("assets/lyrics.lrc" to bytes)
+        assertEquals(lrc, pick(".ZIP", archive))
+        assertEquals(lrc, pick(".lrc.GZ", gzip(bytes)))
+        // Even with extended archives enabled, a ZIP without a manifest isn't an APK.
+        assertNull(pick(".apk", archive))
+    }
 
     @Test fun zipPrefersTheSelectedTitleAndPreservesTiming() {
         val bytes = zip(
