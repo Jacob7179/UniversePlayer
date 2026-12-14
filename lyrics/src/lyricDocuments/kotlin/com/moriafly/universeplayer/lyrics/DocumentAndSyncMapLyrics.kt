@@ -60,7 +60,7 @@ internal fun decodeWordfastTxmlLyrics(source: String): String? {
         return null
     } ?: return null
     if (root.localName != "txml") return null
-    val segments = root.getElementsByTagNameNS(root.namespaceURI ?: "", "segment")
+    val segments = root.getElementsByTagNameNS(root.namespaceURI, "segment")
     if (segments.length !in 1..MaxDocumentRows) return null
     val rows = ArrayList<String>()
     for (i in 0 until segments.length) {

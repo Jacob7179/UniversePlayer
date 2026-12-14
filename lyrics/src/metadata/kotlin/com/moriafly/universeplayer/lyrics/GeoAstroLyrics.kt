@@ -4,8 +4,8 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.StringReader
 import java.nio.ByteBuffer
-import java.util.zip.ZipInputStream
 import javax.xml.parsers.SAXParserFactory
+import net.lingala.zip4j.io.inputstream.ZipInputStream
 import org.json.JSONArray
 import org.json.JSONObject
 import org.json.JSONTokener
@@ -199,12 +199,12 @@ private fun readKmlFromKmz(bytes: ByteArray): String? {
     ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
         repeat(2048) {
             val entry = zip.nextEntry ?: return@use
-            val path = entry.name
+            val path = entry.fileName
             val safe = path.length in 1..1024 && !path.contains('\\') &&
                 path.none { it.isISOControl() || it == ':' } &&
                 path.split('/').none { it.isEmpty() || it == "." || it == ".." }
-            var destination = if (safe && !entry.isDirectory && path.endsWith(".kml", true) &&
-                results.size < 16 && entry.size <= GEOASTRO_MAX_TEXT) ByteArrayOutputStream() else null
+            var destination = if (safe && !entry.isDirectory && !entry.isEncrypted && path.endsWith(".kml", true) &&
+                results.size < 16 && entry.uncompressedSize <= GEOASTRO_MAX_TEXT) ByteArrayOutputStream() else null
             while (true) {
                 val n = zip.read(buffer, 0, minOf(buffer.size, remaining + 1))
                 if (n < 0) break

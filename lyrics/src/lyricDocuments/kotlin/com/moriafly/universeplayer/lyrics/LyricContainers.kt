@@ -10,7 +10,8 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.util.zip.GZIPInputStream
-import java.util.zip.ZipFile
+import net.lingala.zip4j.ZipFile
+import net.lingala.zip4j.model.FileHeader
 
 private const val MAX_LYRIC_CONTAINER_BYTES = 16L * 1024 * 1024
 internal const val MAX_GENERIC_LYRIC_INPUT_BYTES = 8 * 1024 * 1024
@@ -184,20 +185,22 @@ private fun pickMember(entries: List<LyricMember>, name: String, read: (LyricMem
 }
 
 private fun scanGenericLyricZip(file: File, name: String, checkActive: () -> Unit): String? =
+    // Read members in memory so one invalid path does not hide other safe entries on Android.
     ZipFile(file).use { zip ->
-        if (zip.size() > MAX_CONTAINER_ENTRIES) return null
-        val entries = ArrayList<LyricMember>()
+        val headers = zip.fileHeaders
+        if (zip.isSplitArchive || headers.size > MAX_CONTAINER_ENTRIES) return null
         val duplicates = HashSet<String>()
-        val unique = HashSet<String>()
-        for (e in zip.entries().asSequence()) {
+        val unique = HashMap<String, FileHeader>()
+        val entries = ArrayList<LyricMember>()
+        for (e in headers) {
             checkActive()
-            if (e.isDirectory || e.size < 0) continue
-            if (!unique.add(e.name)) duplicates.add(e.name)
-            entries += LyricMember(e.name, e.size)
+            if (unique.put(e.fileName, e) != null) duplicates.add(e.fileName)
+            if (e.isDirectory || e.isEncrypted || e.uncompressedSize < 0) continue
+            entries += LyricMember(e.fileName, e.uncompressedSize)
         }
         pickMember(entries.filterNot { it.name in duplicates }, name) { member ->
             checkActive()
-            val e = zip.getEntry(member.name)
+            val e = unique.getValue(member.name)
             val value = zip.getInputStream(e).use { input ->
                 readBoundedLyric(input, member.size.toInt(), checkActive)
             } ?: return@pickMember null
