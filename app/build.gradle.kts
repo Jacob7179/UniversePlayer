@@ -7,6 +7,8 @@ plugins {
     alias(libs.plugins.room)
 }
 
+val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
+
 android {
     namespace = "com.moriafly.universeplayer"
     compileSdk {
@@ -31,7 +33,20 @@ android {
 
     buildFeatures.compose = true
     sourceSets.getByName("androidTest").assets.srcDir("schemas")
-    sourceSets.getByName("main").kotlin.srcDir("src/noLyricsAsr/kotlin")
+    if (lyricsAsr) {
+        sourceSets.getByName("main").apply {
+            kotlin.srcDir("src/lyricsAsr/kotlin")
+            kotlin.srcDir("src/recognition/kotlin")
+            res.srcDir("src/lyricsAsr/res")
+        }
+        sourceSets.getByName("androidTest").apply {
+            kotlin.srcDir("src/lyricsAsrTest/kotlin")
+            kotlin.srcDir("src/recognitionTest/kotlin")
+            assets.srcDir("src/lyricsAsrTest/assets")
+        }
+    } else {
+        sourceSets.getByName("main").kotlin.srcDir("src/noLyricsAsr/kotlin")
+    }
     sourceSets.getByName("main").kotlin.srcDir("src/noLyricsOcr/kotlin")
 }
 
@@ -70,6 +85,7 @@ dependencies {
     implementation(libs.glasmio.preference)
     implementation(libs.room.runtime)
     implementation(libs.taglib)
+    if (lyricsAsr) implementation("com.alphacephei:vosk-android:0.3.75")
     ksp(libs.room.compiler)
     implementation(project(":player"))
     implementation(project(":lyrics"))

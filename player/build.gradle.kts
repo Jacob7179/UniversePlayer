@@ -83,6 +83,13 @@ val sdkNdkPath = androidComponents.sdkComponents.ndkDirectory.map { it.asFile.ab
 val ffmpegScript = rootProject.layout.projectDirectory.file("scripts/build-ffmpeg-android.sh")
 val ffmpegLibraries = layout.buildDirectory.dir("ffmpeg/libs")
 val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
+if (lyricsAsr) {
+    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsAsr/kotlin")
+    android.sourceSets.getByName("androidTest").apply {
+        kotlin.srcDir("src/lyricsAsrTest/kotlin")
+        assets.srcDir("src/lyricsAsrTest/assets")
+    }
+}
 val ffmpegTasks = androidTargets.keys.map { abi ->
     tasks.register<Exec>("buildFfmpeg${abi.replace('-', '_')}") {
         val workDirectory = layout.buildDirectory.dir("ffmpeg/work/$ffmpegVersion/$abi")
