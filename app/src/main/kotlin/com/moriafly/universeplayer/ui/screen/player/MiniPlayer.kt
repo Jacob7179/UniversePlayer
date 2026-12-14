@@ -57,6 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.library.Song
+import com.moriafly.universeplayer.data.playback.queue.PlaybackQueue
+import com.moriafly.universeplayer.data.playback.queue.PreviousAction
 import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.component.Cover
 import io.github.neoruaa.glasmio.core.GlasmioTheme
@@ -70,6 +72,44 @@ internal val MiniPlayerHeight = 44.dp
 internal const val MiniTitleFontSizeSp = 13f
 internal const val MiniArtistFontSizeSp = 11f
 
+internal enum class MiniSwipeDirection {
+    NEXT,
+    PREVIOUS,
+}
+
+internal data class MiniSwipePlan(
+    val direction: MiniSwipeDirection,
+    val startKey: Long,
+    val targetKey: Long,
+)
+
+internal sealed interface MiniSwipeAction {
+    data object Cancel : MiniSwipeAction
+    data class Next(val index: Int) : MiniSwipeAction
+    data class Previous(val action: PreviousAction) : MiniSwipeAction
+}
+
+internal fun resolveMiniSwipeCommit(
+    plan: MiniSwipePlan,
+    queue: PlaybackQueue,
+    positionMillis: Long,
+    restartOnPrevious: Boolean,
+): MiniSwipeAction {
+    val active = queue.current ?: return MiniSwipeAction.Cancel
+    if (active.key != plan.startKey) return MiniSwipeAction.Cancel
+    return when (plan.direction) {
+        MiniSwipeDirection.NEXT -> {
+            val nextIndex = queue.nextIndex(automatic = false) ?: return MiniSwipeAction.Cancel
+            val nextEntry = queue.entries.getOrNull(nextIndex) ?: return MiniSwipeAction.Cancel
+            if (nextEntry.key == plan.targetKey) MiniSwipeAction.Next(nextIndex) else MiniSwipeAction.Cancel
+        }
+        MiniSwipeDirection.PREVIOUS -> {
+            val previous = queue.previousAction(positionMillis, restartOnPrevious) ?: return MiniSwipeAction.Cancel
+            if (previous.entry.key == plan.targetKey) MiniSwipeAction.Previous(previous) else MiniSwipeAction.Cancel
+        }
+    }
+}
+
 @Composable
 internal fun MiniPlayer(
     song: Song,
@@ -81,9 +121,10 @@ internal fun MiniPlayer(
     val queue by service.queue.collectAsStateWithLifecycle()
     val currentKey = queue.current?.key ?: song.id
     val nextIndex = queue.nextIndex(automatic = false)
-    val nextSong = nextIndex?.let { queue.entries.getOrNull(it)?.song }
-    val prevIndex = (queue.index - 1).takeIf { it >= 0 }
-    val previousSong = prevIndex?.let { queue.entries.getOrNull(it)?.song }
+    val nextEntry = nextIndex?.let { queue.entries.getOrNull(it) }
+    val nextSong = nextEntry?.song
+    var previousPreview by remember(currentKey) { mutableStateOf<PreviousAction?>(null) }
+    val previousSong = previousPreview?.entry?.song
     val next = nextIndex != null
     val hasArtist = song.artist.isNotBlank()
     SideEffect {
@@ -113,12 +154,17 @@ internal fun MiniPlayer(
     val swipe = rememberDraggableState { delta ->
         val width = slotWidth.coerceAtLeast(1f)
         val candidate = swipeOffset.value + delta
+        val activePrevious = if (candidate > 0f && (swipeOffset.value <= 0f || previousPreview == null)) {
+            service.previousAction().also { previousPreview = it }
+        } else {
+            previousPreview
+        }
         val target = when {
             candidate < 0f && nextSong == null -> {
                 rawEdgeDrag = (rawEdgeDrag + delta).coerceAtMost(0f)
                 rubberBand(rawEdgeDrag, maxEdge)
             }
-            candidate > 0f && previousSong == null -> {
+            candidate > 0f && activePrevious == null -> {
                 rawEdgeDrag = (rawEdgeDrag + delta).coerceAtLeast(0f)
                 rubberBand(rawEdgeDrag, maxEdge)
             }
@@ -194,6 +240,7 @@ internal fun MiniPlayer(
                         onDragStarted = {
                             rawEdgeDrag = 0f
                             swipeSettleJob?.cancel()
+                            previousPreview = service.previousAction()
                             scope.launch { swipeOffset.stop() }
                         },
                         onDragStopped = { velocity ->
@@ -201,20 +248,35 @@ internal fun MiniPlayer(
                             val width = slotWidth
                             val current = swipeOffset.value
                             val threshold = (width * 0.28f).coerceIn(limit, width.coerceAtLeast(limit))
-                            val commitNext = nextSong != null && width > 0f &&
-                                (current <= -threshold || (current < -6f && velocity <= -flingVelocity))
-                            val commitPrev = prevIndex != null && previousSong != null && width > 0f &&
-                                (current >= threshold || (current > 6f && velocity >= flingVelocity))
                             val startKey = queue.current?.key
-                            val target = when {
-                                commitNext -> -width
-                                commitPrev -> width
-                                else -> 0f
+                            val nextTargetKey = nextEntry?.key
+                            val prevTargetKey = previousPreview?.entry?.key
+                            val commitNext = startKey != null && nextTargetKey != null && width > 0f &&
+                                (current <= -threshold || (current < -6f && velocity <= -flingVelocity))
+                            val commitPrev = startKey != null && prevTargetKey != null && width > 0f &&
+                                (current >= threshold || (current > 6f && velocity >= flingVelocity))
+                            val candidatePlan = when {
+                                commitNext -> MiniSwipePlan(MiniSwipeDirection.NEXT, startKey, nextTargetKey)
+                                commitPrev -> MiniSwipePlan(MiniSwipeDirection.PREVIOUS, startKey, prevTargetKey)
+                                else -> null
                             }
-                            val initialVelocity = when {
-                                commitNext -> velocity.coerceAtMost(0f)
-                                commitPrev -> velocity.coerceAtLeast(0f)
-                                else -> velocity
+                            val commitPlan = candidatePlan?.takeIf {
+                                resolveMiniSwipeCommit(
+                                    plan = it,
+                                    queue = service.queue.value,
+                                    positionMillis = service.currentRelativePosition(),
+                                    restartOnPrevious = service.restartOnPrevious,
+                                ) != MiniSwipeAction.Cancel
+                            }
+                            val target = when (commitPlan?.direction) {
+                                MiniSwipeDirection.NEXT -> -width
+                                MiniSwipeDirection.PREVIOUS -> width
+                                null -> 0f
+                            }
+                            val initialVelocity = when (commitPlan?.direction) {
+                                MiniSwipeDirection.NEXT -> velocity.coerceAtMost(0f)
+                                MiniSwipeDirection.PREVIOUS -> velocity.coerceAtLeast(0f)
+                                null -> velocity
                             }
                             swipeSettleJob?.cancel()
                             swipeSettleJob = scope.launch {
@@ -223,11 +285,21 @@ internal fun MiniPlayer(
                                     animationSpec = spring(dampingRatio = 1f, stiffness = 460f, visibilityThreshold = 0.5f),
                                     initialVelocity = initialVelocity,
                                 )
-                                if (commitNext || commitPrev) {
-                                    // Abort skip if playback already advanced while the slide animation was in flight.
-                                    if (service.queue.value.current?.key != startKey) return@launch
-                                    if (commitNext) service.next() else if (prevIndex != null) service.select(prevIndex)
-                                    if (service.queue.value.current?.key == startKey) swipeOffset.snapTo(0f)
+                                if (commitPlan != null) {
+                                    // Re-verify both current and previewed target entries against the latest queue.
+                                    when (
+                                        val confirmed = resolveMiniSwipeCommit(
+                                            plan = commitPlan,
+                                            queue = service.queue.value,
+                                            positionMillis = service.currentRelativePosition(),
+                                            restartOnPrevious = service.restartOnPrevious,
+                                        )
+                                    ) {
+                                        is MiniSwipeAction.Next -> service.next()
+                                        is MiniSwipeAction.Previous -> service.performPrevious(confirmed.action)
+                                        MiniSwipeAction.Cancel -> Unit
+                                    }
+                                    if (service.queue.value.current?.key == commitPlan.startKey) swipeOffset.snapTo(0f)
                                 }
                             }
                         },
