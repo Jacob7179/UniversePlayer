@@ -4,8 +4,8 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.moriafly.universeplayer.data.library.readLocalBytes
-import com.moriafly.universeplayer.data.library.readLocalText
 import com.moriafly.universeplayer.lyrics.decodeKaraokeFile
+import com.moriafly.universeplayer.lyrics.decodeLyricFile
 import com.moriafly.universeplayer.lyrics.decodeScoreFile
 import com.moriafly.universeplayer.lyrics.karaokeFileLimit
 import com.moriafly.universeplayer.lyrics.scoreFileLimit
@@ -31,7 +31,8 @@ internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
         else -> scoreLimit ?: name?.let(::karaokeFileLimit)
     }
     if (name == null || limit == null) {
-        return readLocalText(context, uri)?.takeIf { it.isNotBlank() && '\u0000' !in it && lyricSourceFits(it) }
+        val bytes = readLocalBytes(context, uri) ?: return null
+        return decodeLyricFile(bytes, name)?.takeIf(::lyricSourceFits)
     }
     val task = currentCoroutineContext()
     return context.contentResolver.openInputStream(uri)?.use { input ->

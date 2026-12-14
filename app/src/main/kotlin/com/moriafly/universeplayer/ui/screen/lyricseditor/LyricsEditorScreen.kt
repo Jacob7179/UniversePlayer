@@ -38,8 +38,10 @@ import com.moriafly.universeplayer.data.lyrics.LYRIC_DELAY_STEP_MILLIS
 import com.moriafly.universeplayer.lyrics.LyricSyncDocument
 import com.moriafly.universeplayer.lyrics.LyricSyncRow
 import com.moriafly.universeplayer.lyrics.LyricsFormat
+import com.moriafly.universeplayer.lyrics.exportedLyricSource
 import com.moriafly.universeplayer.lyrics.formatLrcTime
 import com.moriafly.universeplayer.lyrics.lyricsFormat
+import com.moriafly.universeplayer.lyrics.replaceEditableLyricSource
 import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.component.MenuAction
 import com.moriafly.universeplayer.ui.component.OptionsMenu
@@ -135,16 +137,19 @@ internal fun LyricsEditorScreen(
                         )
                     }
                     editor.error?.let { PlayerText(stringResource(it), color = GlasmioTheme.colors.destructive) }
-                    GlasmioSegmentedControl(
-                        items = listOf(
-                            LyricsEditorPage.SOURCE to stringResource(R.string.lyrics_source),
-                            LyricsEditorPage.SYNC to stringResource(R.string.synchronize_lyrics),
-                        ),
-                        selected = page,
-                        onSelected = { page = it },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    when (page) {
+                    val hasSyncPage = format.supportsLrcSynchronization || format == LyricsFormat.TTML
+                    if (hasSyncPage) {
+                        GlasmioSegmentedControl(
+                            items = listOf(
+                                LyricsEditorPage.SOURCE to stringResource(R.string.lyrics_source),
+                                LyricsEditorPage.SYNC to stringResource(R.string.synchronize_lyrics),
+                            ),
+                            selected = page,
+                            onSelected = { page = it },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    when (if (hasSyncPage) page else LyricsEditorPage.SOURCE) {
                         LyricsEditorPage.SOURCE -> LyricsSourceField(editor, format, viewModel::updateLyricsEditor)
                         LyricsEditorPage.SYNC -> if (format == LyricsFormat.TTML) {
                             GlasmioButton({ confirmation = LyricsEditorConfirmation.CONVERT }, Modifier.fillMaxWidth()) {
@@ -189,15 +194,17 @@ internal fun LyricsEditorScreen(
 
 @Composable
 private fun LyricsSourceField(editor: LyricsEditorState.Ready, format: LyricsFormat, onChange: (String) -> Unit) {
-    val label = stringResource(when (format) {
-        LyricsFormat.TEXT -> R.string.lyrics_text
-        LyricsFormat.LRC -> R.string.lyrics_lrc_source
-        LyricsFormat.TTML -> R.string.lyrics_ttml_source
-    })
-    var input by remember(editor.song.id) { mutableStateOf(TextFieldValue(editor.source)) }
-    val field = if (input.text == editor.source) input else TextFieldValue(
-        editor.source,
-        TextRange(input.selection.end.coerceAtMost(editor.source.length)),
+    val label = when (format) {
+        LyricsFormat.TEXT -> stringResource(R.string.lyrics_text)
+        LyricsFormat.LRC -> stringResource(R.string.lyrics_lrc_source)
+        LyricsFormat.TTML -> stringResource(R.string.lyrics_ttml_source)
+        else -> format.extension.uppercase()
+    }
+    val visibleSource = exportedLyricSource(editor.source)
+    var input by remember(editor.song.id) { mutableStateOf(TextFieldValue(visibleSource)) }
+    val field = if (input.text == visibleSource) input else TextFieldValue(
+        visibleSource,
+        TextRange(input.selection.end.coerceAtMost(visibleSource.length)),
     )
     GlasmioGroupedList {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -206,7 +213,7 @@ private fun LyricsSourceField(editor: LyricsEditorState.Ready, format: LyricsFor
                 value = field,
                 onValueChange = {
                     input = it
-                    onChange(it.text)
+                    onChange(replaceEditableLyricSource(editor.source, it.text))
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 132.dp, max = 340.dp).semantics { contentDescription = label },
                 enabled = !editor.working,

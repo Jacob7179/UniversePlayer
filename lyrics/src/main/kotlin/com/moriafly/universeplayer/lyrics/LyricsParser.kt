@@ -8,18 +8,31 @@ internal val lrcWordTiming = Regex("""<(\d+:\d{1,2}(?:[.:]\d{1,3})?)>""")
 private val offsetTag = Regex("""(?im)^\[offset:\s*([+-]?\d+)\]""")
 internal val lrcHeader = Regex("""^\[[a-zA-Z]+:.*]$""")
 
-private val ttmlRoot = Regex("""(?is)^\s*(?:<\?xml.*?\?>\s*)?<(?:[\w.-]+:)?tt(?:\s|>)""")
-
 enum class LyricsFormat(val extension: String, val mimeType: String) {
     TEXT("txt", "text/plain"),
     LRC("lrc", "application/octet-stream"),
     TTML("ttml", "application/ttml+xml"),
+    SPL("spl", "application/octet-stream"),
+    KRC("krc", "application/octet-stream"),
+    YRC("yrc", "application/octet-stream"),
+    QRC("qrc", "application/octet-stream"),
+    ;
+
+    val supportsLrcSynchronization: Boolean get() = this == TEXT || this == LRC
 }
 
-fun lyricsFormat(source: String): LyricsFormat = when {
-    ttmlRoot.containsMatchIn(source) -> LyricsFormat.TTML
-    source.lineSequence().any { line -> lrcLineTimings(line).any { lrcTime(it.groupValues[1]) != null } } -> LyricsFormat.LRC
-    else -> LyricsFormat.TEXT
+fun lyricsFormat(source: String): LyricsFormat {
+    val text = source.removePrefix("\uFEFF")
+    if (text.startsWith(SPL_HINT)) return LyricsFormat.SPL
+    if (text.startsWith(LRC_HINT)) return LyricsFormat.LRC
+    if (hasTtmlRoot(text)) return LyricsFormat.TTML
+    detectPlatformLyrics(text)?.let { return it }
+    if (looksLikeSpl(text)) return LyricsFormat.SPL
+    return if (text.lineSequence().any { line -> lrcLineTimings(line).any { lrcTime(it.groupValues[1]) != null } }) {
+        LyricsFormat.LRC
+    } else {
+        LyricsFormat.TEXT
+    }
 }
 
 internal fun lrcLineTimings(line: String): List<MatchResult> = buildList {
@@ -35,22 +48,21 @@ internal fun lrcLineTimings(line: String): List<MatchResult> = buildList {
 internal fun lrcOffset(source: String): Long =
     offsetTag.find(source)?.groupValues?.get(1)?.toLongOrNull()?.coerceIn(-86_400_000, 86_400_000) ?: 0
 
-fun canSaveLyrics(source: String): Boolean {
-    if (source.isBlank() || '\u0000' in source) return false
-    return if (lyricsFormat(source) == LyricsFormat.TTML) {
-        runCatching { readTtml(source).isNotEmpty() }.getOrDefault(false)
-    } else {
-        parseLyrics(source).any { it.text.isNotBlank() }
+fun canSaveLyrics(source: String): Boolean =
+    source.isNotBlank() && '\u0000' !in source && parseLyrics(source).any { it.text.isNotBlank() }
+
+fun parseLyrics(source: String): List<LyricLine> {
+    val text = source.removePrefix("\uFEFF")
+    if (text.isBlank()) return emptyList()
+    return when (val format = lyricsFormat(text)) {
+        LyricsFormat.TEXT, LyricsFormat.LRC -> readLrc(text)
+        LyricsFormat.TTML -> runCatching { readTtml(text) }.getOrDefault(emptyList()).sortedBy(LyricLine::timeMillis)
+        LyricsFormat.SPL -> readSpl(text)
+        LyricsFormat.KRC, LyricsFormat.YRC, LyricsFormat.QRC -> readPlatformLyrics(text, format)
     }
 }
 
-fun parseLyrics(source: String): List<LyricLine> {
-    if (source.isBlank()) return emptyList()
-    if (source.trimStart().startsWith("<")) {
-        val ttml = runCatching { readTtml(source) }.getOrDefault(emptyList())
-        if (ttml.isNotEmpty()) return ttml.sortedBy(LyricLine::timeMillis)
-    }
-
+private fun readLrc(source: String): List<LyricLine> {
     val offset = lrcOffset(source)
     val timed = mutableListOf<LyricLine>()
     val untimed = mutableListOf<LyricLine>()
@@ -129,11 +141,21 @@ private fun timeMillis(text: String): Long? {
     return hours * 3_600_000L + minutes * 60_000L + (seconds * 1000).toLong()
 }
 
+private fun ttmlParser(source: String): XmlPullParser = Xml.newPullParser().apply {
+    setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
+    setInput(source.reader())
+}
+
+private fun hasTtmlRoot(source: String): Boolean {
+    if (source.firstOrNull { !it.isWhitespace() } != '<') return false
+    return runCatching {
+        val parser = ttmlParser(source)
+        parser.nextTag() == XmlPullParser.START_TAG && parser.name == "tt"
+    }.getOrDefault(false)
+}
+
 private fun readTtml(source: String): List<LyricLine> {
-    val parser = Xml.newPullParser().apply {
-        setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
-        setInput(source.reader())
-    }
+    val parser = ttmlParser(source)
     val lines = mutableListOf<Pair<String?, LyricLine>>()
     val supplements = mutableMapOf<String, MutableList<LyricCompanion>>()
     var container: LyricCompanionKind? = null
