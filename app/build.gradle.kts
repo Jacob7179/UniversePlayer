@@ -31,6 +31,8 @@ android {
 
     buildFeatures.compose = true
     sourceSets.getByName("androidTest").assets.srcDir("schemas")
+    sourceSets.getByName("main").kotlin.srcDir("src/noLyricsAsr/kotlin")
+    sourceSets.getByName("main").kotlin.srcDir("src/noLyricsOcr/kotlin")
 }
 
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21

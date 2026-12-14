@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.lyrics.LYRIC_DELAY_STEP_MILLIS
+import com.moriafly.universeplayer.data.lyrics.lyricsRecognizers
 import com.moriafly.universeplayer.lyrics.LyricSyncDocument
 import com.moriafly.universeplayer.lyrics.LyricSyncRow
 import com.moriafly.universeplayer.lyrics.LyricsFormat
@@ -102,8 +103,12 @@ internal fun LyricsEditorScreen(
                     val exportable = editor.source.isNotBlank()
                     val extra = (if (editor.dirty) 1 else 0) + (if (editor.hasOverride) 1 else 0) +
                         (if (exportable) 1 else 0)
-                    OptionsMenu(itemCount = 1 + extra) { close ->
+                    val recognizers = if (editor.dirty) emptyList() else lyricsRecognizers
+                    OptionsMenu(itemCount = 1 + extra + recognizers.size) { close ->
                         MenuAction(R.string.attach_lyrics, close) { documents.chooseLyrics(editor.song.id, intoDraft = true) }
+                        for (recognizer in recognizers) {
+                            MenuAction(recognizer.label, close) { documents.chooseRecognitionSource(recognizer) }
+                        }
                         if (exportable) MenuAction(R.string.export_lyrics, close, viewModel::requestLyricsExport)
                         if (editor.dirty) {
                             MenuAction(R.string.discard_lyrics_draft, close) { confirmation = LyricsEditorConfirmation.DISCARD }

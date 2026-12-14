@@ -21,6 +21,8 @@ import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.entity.Playlist
 import com.moriafly.universeplayer.data.library.CoverEdit
 import com.moriafly.universeplayer.data.library.playlistFilename
+import com.moriafly.universeplayer.data.lyrics.LyricsRecognizer
+import com.moriafly.universeplayer.data.lyrics.lyricsRecognizers
 import com.moriafly.universeplayer.ui.screen.equalizer.EqualizerViewModel
 import com.moriafly.universeplayer.ui.screen.lyricseditor.LyricsViewModel
 import com.moriafly.universeplayer.ui.screen.settings.ReplayGainTagAccess
@@ -249,6 +251,30 @@ internal class PlayerDocuments(
         lyricsTarget = id
         lyricsIntoDraft = intoDraft
         openLyricsLauncher.launch(arrayOf("*/*"))
+    }
+
+    private var recognize: ((List<Uri>) -> Unit)? = null
+
+    private val recognitionPicker = if (lyricsRecognizers.isEmpty()) null else activity.registerForActivityResult(
+        object : ActivityResultContracts.OpenMultipleDocuments() {
+            override fun createIntent(context: Context, input: Array<String>): Intent =
+                super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+        },
+    ) { uris ->
+        val deliver = recognize
+        recognize = null
+        deliver?.invoke(uris)
+    }
+
+    fun chooseRecognitionSource(recognizer: LyricsRecognizer) {
+        val picker = recognitionPicker ?: return
+        if (recognize != null) return
+        recognize = lyricsViewModel.pickRecognitionDraft(recognizer) ?: return
+        try {
+            picker.launch(arrayOf("*/*"))
+        } catch (_: ActivityNotFoundException) {
+            recognize = null
+        }
     }
 
     fun chooseTagCover() {
