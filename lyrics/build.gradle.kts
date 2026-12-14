@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
+val metadataLyrics = providers.gradleProperty("enableMetadataLyrics").map(String::toBooleanStrict).getOrElse(false)
+val dwgLyrics = providers.gradleProperty("enableDwgLyrics").map(String::toBooleanStrict).getOrElse(false)
+val includeMetadata = metadataLyrics || dwgLyrics
+
 android {
     namespace = "com.moriafly.universeplayer.lyrics"
     compileSdk {
@@ -12,6 +16,15 @@ android {
 
     defaultConfig {
         minSdk = 31
+        if (includeMetadata) testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    if (includeMetadata) {
+        sourceSets.getByName("main").apply {
+            kotlin.srcDir("src/metadata/kotlin")
+            resources.srcDir("src/metadata/resources")
+        }
+        sourceSets.getByName("androidTest").kotlin.srcDir("src/metadataTest/kotlin")
     }
 
     compileOptions {
@@ -21,3 +34,12 @@ android {
 }
 
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
+
+if (includeMetadata) {
+    dependencies {
+        implementation("org.brotli:dec:0.1.2")
+        implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
+        androidTestImplementation(libs.androidx.test.runner)
+        androidTestImplementation(libs.androidx.test.junit)
+    }
+}

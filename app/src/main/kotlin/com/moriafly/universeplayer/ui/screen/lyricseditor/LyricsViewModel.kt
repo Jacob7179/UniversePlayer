@@ -10,12 +10,12 @@ import com.moriafly.universeplayer.data.PlayerDatabase
 import com.moriafly.universeplayer.data.PlayerStorage
 import com.moriafly.universeplayer.data.library.MusicLibraryRepository
 import com.moriafly.universeplayer.data.library.Song
-import com.moriafly.universeplayer.data.library.readLocalText
 import com.moriafly.universeplayer.data.lyrics.LyricsEditorFiles
 import com.moriafly.universeplayer.data.lyrics.LyricsExportRequest
 import com.moriafly.universeplayer.data.lyrics.lyricSourceFits
 import com.moriafly.universeplayer.data.lyrics.playbackLyricDelay
 import com.moriafly.universeplayer.data.lyrics.playbackLyrics
+import com.moriafly.universeplayer.data.lyrics.readSelectedLyrics
 import com.moriafly.universeplayer.lyrics.LyricCompanionKind
 import com.moriafly.universeplayer.lyrics.LyricsFormat
 import com.moriafly.universeplayer.lyrics.canSaveLyrics
@@ -52,6 +52,7 @@ internal class LyricsViewModel(
     val lyricsEditor = mutableLyricsEditor.asStateFlow()
     private val exportLyrics = Channel<LyricsExportRequest>(Channel.BUFFERED)
     val lyricsExportRequests = exportLyrics.receiveAsFlow()
+    private var draftImportRevision = 0L
     private var draftWrite: Job? = null
     private var flushedDraft: Job? = null
 
@@ -67,7 +68,7 @@ internal class LyricsViewModel(
     }
 
     fun attachLyrics(id: UUID, uri: Uri) = edit {
-        val lyrics = withContext(Dispatchers.IO) { readLocalText(application, uri) }.orEmpty()
+        val lyrics = withContext(Dispatchers.IO) { readSelectedLyrics(application, listOf(uri), draft = false) }.orEmpty()
         require(lyrics.isNotBlank())
         val trackId = library.resolveTrackId(id)
         settings.edit().putString("lyrics.$trackId", lyrics).apply()
@@ -148,17 +149,17 @@ internal class LyricsViewModel(
         }
     }
 
-    fun importLyricsDraft(id: UUID, uri: Uri) = edit {
-        val source = withContext(Dispatchers.IO) { readLocalText(application, uri) }.orEmpty()
-        require(source.isNotBlank() && '\u0000' !in source && lyricSourceFits(source))
+    fun importLyricsDraft(id: UUID, uris: List<Uri>) = edit {
+        val editor = mutableLyricsEditor.value as? LyricsEditorState.Ready ?: return@edit
+        if (editor.working || editor.song.id != id) return@edit
+        val request = ++draftImportRevision
+        val source = withContext(Dispatchers.IO) { readSelectedLyrics(application, uris, draft = true) }.orEmpty()
         val canonicalId = library.resolveTrackId(id)
-        val editor = mutableLyricsEditor.value as? LyricsEditorState.Ready
-        if (editor?.song?.id == canonicalId) {
-            updateLyricsEditor(source)
-            checkpointLyricsEditor()
-        } else {
-            editorFiles.writeDraft(canonicalId, source)
-        }
+        // Ignore a slow import after another selection, typing, closing or reopening the editor.
+        if (request != draftImportRevision || mutableLyricsEditor.value !== editor || canonicalId != id) return@edit
+        require(source.isNotBlank() && '\u0000' !in source && lyricSourceFits(source))
+        updateLyricsEditor(source)
+        checkpointLyricsEditor()
     }
 
     fun saveLyricsDraft() = updateSavedLyrics { editor, id, previous ->

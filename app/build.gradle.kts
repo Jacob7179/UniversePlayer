@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.room)
 }
 
+val metadataLyrics = providers.gradleProperty("enableMetadataLyrics").map(String::toBooleanStrict).getOrElse(false)
+val dwgLyrics = providers.gradleProperty("enableDwgLyrics").map(String::toBooleanStrict).getOrElse(false)
+val includeMetadata = metadataLyrics || dwgLyrics
+
 android {
     namespace = "com.moriafly.universeplayer"
     compileSdk {
@@ -30,6 +34,12 @@ android {
     }
 
     buildFeatures.compose = true
+    buildFeatures.buildConfig = true
+    defaultConfig.buildConfigField("boolean", "METADATA_LYRICS", includeMetadata.toString())
+    defaultConfig.buildConfigField("boolean", "DWG_LYRICS", dwgLyrics.toString())
+    sourceSets.getByName("main").kotlin.srcDir(
+        if (includeMetadata) "src/metadata/kotlin" else "src/standard/kotlin",
+    )
     sourceSets.getByName("androidTest").assets.srcDir("schemas")
 }
 
