@@ -5,6 +5,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.moriafly.universeplayer.data.library.MAX_LOCAL_TEXT_BYTES
 import java.io.File
 import java.util.Base64
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -51,7 +52,7 @@ class EmbeddedAudioLyricsTest {
         assertNull(embeddedLyrics(mapOf("LYRICS" to arrayOf("词".repeat(MAX_LOCAL_TEXT_BYTES / 3 + 1)))))
     }
 
-    private fun withFile(extension: String, bytes: ByteArray, check: (File) -> Unit) {
+    private fun withFile(extension: String, bytes: ByteArray, check: suspend (File) -> Unit) = runBlocking {
         val file = File.createTempFile("embedded-", ".$extension", context.cacheDir)
         try {
             file.writeBytes(bytes)
