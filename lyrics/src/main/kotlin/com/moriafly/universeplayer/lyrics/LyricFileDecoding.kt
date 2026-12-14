@@ -76,7 +76,7 @@ fun exportedLyricSource(source: String): String = when {
     else -> source
 }
 
-/** Update visible source text without exposing or losing the import format hint. */
+/** Keep the import hint for ambiguous timestamps, not for a different pasted format. */
 fun replaceEditableLyricSource(previous: String, edited: String): String {
     if (edited.isBlank()) return edited
     val prefix = when {
@@ -85,7 +85,11 @@ fun replaceEditableLyricSource(previous: String, edited: String): String {
         previous.startsWith(DKS_HINT) -> DKS_HINT
         else -> return edited
     }
-    return prefix + exportedLyricSource(edited)
+    val visible = exportedLyricSource(edited)
+    return when (lyricsFormat(visible)) {
+        LyricsFormat.TEXT, LyricsFormat.LRC, LyricsFormat.SPL, LyricsFormat.DKS -> prefix + visible
+        else -> visible
+    }
 }
 
 private fun validLyricSource(text: String): Boolean =
