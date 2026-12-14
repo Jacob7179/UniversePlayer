@@ -9,6 +9,8 @@ plugins {
 
 val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
 
+val lyricsOcr = providers.gradleProperty("lyricsOcr").map(String::toBooleanStrict).getOrElse(false)
+
 android {
     namespace = "com.moriafly.universeplayer"
     compileSdk {
@@ -33,21 +35,25 @@ android {
 
     buildFeatures.compose = true
     sourceSets.getByName("androidTest").assets.srcDir("schemas")
-    if (lyricsAsr) {
-        sourceSets.getByName("main").apply {
-            kotlin.srcDir("src/lyricsAsr/kotlin")
-            kotlin.srcDir("src/recognition/kotlin")
-            res.srcDir("src/lyricsAsr/res")
-        }
-        sourceSets.getByName("androidTest").apply {
-            kotlin.srcDir("src/lyricsAsrTest/kotlin")
-            kotlin.srcDir("src/recognitionTest/kotlin")
-            assets.srcDir("src/lyricsAsrTest/assets")
-        }
-    } else {
-        sourceSets.getByName("main").kotlin.srcDir("src/noLyricsAsr/kotlin")
+    if (lyricsAsr || lyricsOcr) {
+        sourceSets.getByName("main").kotlin.srcDir("src/recognition/kotlin")
+        sourceSets.getByName("androidTest").kotlin.srcDir("src/recognitionTest/kotlin")
     }
-    sourceSets.getByName("main").kotlin.srcDir("src/noLyricsOcr/kotlin")
+    if (lyricsOcr) packaging.resources.merges += setOf("META-INF/LICENSE.txt", "META-INF/NOTICE.txt")
+    for ((engine, enabled) in listOf("Asr" to lyricsAsr, "Ocr" to lyricsOcr)) {
+        if (enabled) {
+            sourceSets.getByName("main").apply {
+                kotlin.srcDir("src/lyrics$engine/kotlin")
+                res.srcDir("src/lyrics$engine/res")
+            }
+            sourceSets.getByName("androidTest").apply {
+                kotlin.srcDir("src/lyrics${engine}Test/kotlin")
+                assets.srcDir("src/lyrics${engine}Test/assets")
+            }
+        } else {
+            sourceSets.getByName("main").kotlin.srcDir("src/noLyrics$engine/kotlin")
+        }
+    }
 }
 
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
@@ -71,6 +77,10 @@ tasks.named("preBuild") { dependsOn(checkUiLayout) }
 tasks.named("check") { dependsOn(checkUiLayout) }
 
 dependencies {
+    if (lyricsOcr) {
+        implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
+        implementation("org.apache.commons:commons-compress:1.28.0")
+    }
     implementation(libs.accompanist.lyrics.ui)
     implementation(libs.accompanist.lyrics.core)
     implementation(libs.activity.compose)
