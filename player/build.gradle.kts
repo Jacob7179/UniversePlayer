@@ -83,13 +83,6 @@ val sdkNdkPath = androidComponents.sdkComponents.ndkDirectory.map { it.asFile.ab
 val ffmpegScript = rootProject.layout.projectDirectory.file("scripts/build-ffmpeg-android.sh")
 val ffmpegLibraries = layout.buildDirectory.dir("ffmpeg/libs")
 val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
-if (lyricsAsr) {
-    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsAsr/kotlin")
-    android.sourceSets.getByName("androidTest").apply {
-        kotlin.srcDir("src/lyricsAsrTest/kotlin")
-        assets.srcDir("src/lyricsAsrTest/assets")
-    }
-}
 val lyricsVideo = providers.gradleProperty("lyricsVideo").map(String::toBooleanStrict).getOrElse(false)
 // Keep static archives from a previous opt-in build out of a subsequent ordinary build.
 val ffmpegFeatures = "video-$lyricsVideo-asr-$lyricsAsr"
@@ -137,6 +130,14 @@ val buildRustAndroid = tasks.register<BuildRustAndroid>("buildRustAndroid") {
 }
 
 androidComponents.onVariants { variant ->
+    if (lyricsVideo) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsVideo/kotlin")
+    }
+    if (lyricsAsr) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsAsr/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsAsrTest/kotlin")
+        variant.androidTest?.sources?.assets?.addStaticSourceDirectory("src/lyricsAsrTest/assets")
+    }
     variant.sources.jniLibs?.addGeneratedSourceDirectory(buildRustAndroid, BuildRustAndroid::jniLibs)
 }
 
@@ -188,8 +189,4 @@ abstract class BuildRustAndroid : DefaultTask() {
                 .copyTo(jniLibs.file("$abi/$library").get().asFile, overwrite = true)
         }
     }
-}
-
-if (lyricsVideo) {
-    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsVideo/kotlin")
 }

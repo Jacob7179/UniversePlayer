@@ -24,9 +24,11 @@ kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
 
 val lyricsVideo = providers.gradleProperty("lyricsVideo").map(String::toBooleanStrict).getOrElse(false)
 if (lyricsVideo) {
-    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsVideo/kotlin")
-    android.sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricsVideoTest/kotlin")
     android.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    androidComponents.onVariants { variant ->
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsVideo/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsVideoTest/kotlin")
+    }
     dependencies {
         androidTestImplementation(libs.androidx.test.runner)
         androidTestImplementation(libs.androidx.test.junit)
