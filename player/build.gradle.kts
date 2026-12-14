@@ -174,7 +174,6 @@ abstract class BuildRustAndroid : DefaultTask() {
 
 // JVM-only DXF and normal playback do not use the LibreDWG binary.
 if (providers.gradleProperty("enableDwgLyrics").map(String::toBooleanStrict).getOrElse(false)) {
-    android.sourceSets.getByName("main").resources.srcDir("src/dwg/resources")
     val version = "0.13.4"
     val hash = "7e153ea4dac4cbf3dc9c50b9ef7a5604e09cdd4c5520bcf8017877bbe1422cd5"
     val archive = layout.buildDirectory.file("downloads/libredwg-$version.tar.xz")
@@ -212,6 +211,7 @@ if (providers.gradleProperty("enableDwgLyrics").map(String::toBooleanStrict).get
         sharedLibs.set(layout.buildDirectory.dir("generated/dwgJniLibs"))
     }
     androidComponents.onVariants { variant ->
+        variant.sources.resources?.addStaticSourceDirectory("src/dwg/resources")
         variant.sources.jniLibs?.addGeneratedSourceDirectory(buildDwg, BuildDwgLyricsAndroid::sharedLibs)
     }
 }

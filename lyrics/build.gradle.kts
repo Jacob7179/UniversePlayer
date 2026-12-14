@@ -19,14 +19,6 @@ android {
         if (includeMetadata) testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    if (includeMetadata) {
-        sourceSets.getByName("main").apply {
-            kotlin.srcDir("src/metadata/kotlin")
-            resources.srcDir("src/metadata/resources")
-        }
-        sourceSets.getByName("androidTest").kotlin.srcDir("src/metadataTest/kotlin")
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
@@ -36,6 +28,11 @@ android {
 kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
 
 if (includeMetadata) {
+    androidComponents.onVariants { variant ->
+        variant.sources.kotlin?.addStaticSourceDirectory("src/metadata/kotlin")
+        variant.sources.resources?.addStaticSourceDirectory("src/metadata/resources")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/metadataTest/kotlin")
+    }
     dependencies {
         implementation("org.brotli:dec:0.1.2")
         implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
