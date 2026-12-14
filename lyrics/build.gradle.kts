@@ -32,6 +32,9 @@ android {
 }
 
 androidComponents.onVariants { variant ->
+    if (lyricsArchives || lyricsInspection) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricMembers/kotlin")
+    }
     if (lyricsInspection) {
         variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsInspection/kotlin")
         variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsInspectionTest/kotlin")
