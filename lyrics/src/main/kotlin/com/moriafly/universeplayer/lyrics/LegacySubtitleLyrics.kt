@@ -44,8 +44,10 @@ internal fun detectLegacySubtitleLyrics(source: String): LyricsFormat? {
     if (mpl2Marker.matches(first)) return LyricsFormat.MPL2
     if (pjsMarker.matches(first)) return LyricsFormat.PJS
     if (microDvdMarker.matches(first) || first.startsWith("{DEFAULT}{}")) return LyricsFormat.MICRODVD
-    if (subViewer2Marker.matches(first) || first.equals("[INFORMATION]", true) ||
-        rows.take(32).any { it.equals(SUBVIEWER1_START, true) }
+    if (rows.take(32).any { it.equals(SUBVIEWER1_START, true) }) return LyricsFormat.SUBVIEWER
+    // [INFORMATION] also occurs in LRC files. Require an actual SubViewer time range.
+    if ((first.equals("[INFORMATION]", true) || subViewer2Marker.matches(first)) &&
+        rows.any { subViewer2Marker.matchEntire(it)?.let(::subViewerInterval) != null }
     ) return LyricsFormat.SUBVIEWER
     if (vktMarker.matches(first) || first.equals("# <HEAD>", true) && rows.any(vktMarker::matches)) return LyricsFormat.VKT
     // [hh:mm:ss] with a blank closing row is also valid [mm:ss:cc] LRC.
@@ -161,6 +163,12 @@ private fun readMicroDvd(source: String): List<LyricLine> = buildList {
     }
 }
 
+private fun subViewerInterval(marker: MatchResult): Pair<Long, Long>? {
+    val start = legacyClock(marker.groupValues[1]) ?: return null
+    val end = legacyClock(marker.groupValues[2]) ?: return null
+    return if (end > start) start to end else null
+}
+
 private fun readSubViewer(source: String): List<LyricLine> = buildList {
     val rows = source.lines()
     val v1 = rows.indexOfFirst { it.trim().equals(SUBVIEWER1_START, true) }
@@ -193,8 +201,9 @@ private fun readSubViewer(source: String): List<LyricLine> = buildList {
             }
             lyricCue(start, end, text.joinToString("\n"))?.let(::add)
             text.clear()
-            start = legacyClock(mark.groupValues[1])
-            end = legacyClock(mark.groupValues[2])
+            val interval = subViewerInterval(mark)
+            start = interval?.first
+            end = interval?.second
         }
     }
     lyricCue(start, end, text.joinToString("\n"))?.let(::add)

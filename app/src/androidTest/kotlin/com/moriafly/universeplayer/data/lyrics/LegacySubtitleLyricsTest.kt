@@ -75,6 +75,18 @@ class LegacySubtitleLyricsTest {
     }
 
     @Test
+    fun informationHeaderWithoutValidSubViewerTimingPreservesLrc() {
+        val source = "[INFORMATION]\n[00:01.00]A\n[00:03.00]B"
+        val imported = requireNotNull(decodeLyricFile(source.encodeToByteArray(), "test.lrc"))
+        assertEquals(LyricsFormat.LRC, lyricsFormat(imported))
+        val timed = parseLyrics(imported).filter { it.timeMillis >= 0 }
+        assertEquals(listOf(1000L to "A", 3000L to "B"), timed.map { it.timeMillis to it.text })
+        assertNull(decodeLyricFile(source.encodeToByteArray(), "test.sub"))
+        assertEquals(LyricsFormat.LRC, lyricsFormat("$source\n00:00:04.00,00:00:65.00"))
+        assertEquals(LyricsFormat.LRC, lyricsFormat("$source\n00:00:04.00,00:00:03.00"))
+    }
+
+    @Test
     fun subViewerReadsV1DelayAndV2Clock() {
         val v1 = read(LyricsFormat.SUBVIEWER, "[DELAY]\n2\n******** START SCRIPT ********\n[00:00:01]\nOne|Two\n[00:00:03]\n[end]").single()
         assertCue(v1, 3000, 5000, "One\nTwo")
