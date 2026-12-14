@@ -260,7 +260,7 @@ private fun LyricsList(
             reading = false
         }
     }
-    val target = clock.anchorIndex
+    val target = clock.activeIndex.takeIf { it >= 0 } ?: clock.anchorIndex
     LaunchedEffect(target, follow, reading, lines) {
         if (target >= 0 && follow && !reading) {
             if (placed) list.animateScrollToItem(target) else list.scrollToItem(target)

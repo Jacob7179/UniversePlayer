@@ -65,6 +65,10 @@ enum class LyricsFormat(val extension: String, val mimeType: String) {
     MCC("mcc", "text/plain"),
     STL("stl", "text/plain"),
     BCC("bcc", "application/json"),
+    SRT("srt", "application/x-subrip"),
+    WEBVTT("vtt", "text/vtt"),
+    ASS("ass", "text/plain"),
+    SSA("ssa", "text/plain"),
     ;
 
     val supportsLrcSynchronization: Boolean get() = this == TEXT || this == LRC
@@ -76,6 +80,7 @@ fun lyricsFormat(source: String): LyricsFormat {
     if (text.startsWith(LRC_HINT)) return LyricsFormat.LRC
     if (hasTtmlRoot(text)) return LyricsFormat.TTML
     if (text.startsWith(DKS_HINT)) return LyricsFormat.DKS
+    detectSubtitleFormat(text)?.let { return it }
     if (detectZrce(text)) return LyricsFormat.ZRCE
     detectStructuredLyrics(text)?.let { return it }
     detectExtendedLrc(text)?.let { return it }
@@ -116,6 +121,7 @@ fun parseLyrics(source: String): List<LyricLine> {
     if (text.isBlank()) return emptyList()
     return when (val format = lyricsFormat(text)) {
         LyricsFormat.TEXT, LyricsFormat.LRC -> readLrc(text)
+        LyricsFormat.SRT, LyricsFormat.WEBVTT, LyricsFormat.ASS, LyricsFormat.SSA -> readSubtitles(text, format)
         LyricsFormat.TTML -> runCatching { readTtml(text) }.getOrDefault(emptyList()).sortedBy(LyricLine::timeMillis)
         LyricsFormat.JSON3, LyricsFormat.SRV1, LyricsFormat.SRV2, LyricsFormat.SRV3, LyricsFormat.SBV -> readYouTubeSubtitleLyrics(text, format)
         LyricsFormat.AQT, LyricsFormat.DKS, LyricsFormat.JSS, LyricsFormat.MPL2, LyricsFormat.MPSUB,
