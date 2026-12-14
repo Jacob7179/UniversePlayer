@@ -12,6 +12,8 @@ private val platformLine = Regex("""^\[([0-9]{1,12}),([0-9]{1,12})]""")
 private val krcUnit = Regex("""<([0-9]{1,12}),([0-9]{1,12}),[0-9]+>""")
 private val yrcUnit = Regex("""\(([0-9]{1,12}),([0-9]{1,12}),[0-9]+\)""")
 private val qrcUnit = Regex("""\(([0-9]{1,12}),([0-9]{1,12})\)""")
+private val mrcUnit = Regex("""\(([0-9]{1,12}),([0-9]{1,12})(?:,[0-9]+)?\)""")
+private val miguHeader = Regex("""^(?:@migu music@|(?:歌曲名|歌手名)\s*[:：].*)$""", RegexOption.IGNORE_CASE)
 private val qrcRoot = Regex("""(?is)^(?:<\?xml[^>]*>\s*)?<(?:QrcInfos|LyricInfo|Lyric_[0-9]+)(?=[\s>/])""")
 private val xmlTagStart = Regex("""<Lyric_[0-9]+(?=[\s>/])""")
 private val xmlAttr = Regex("""\s+([A-Za-z_][A-Za-z0-9_:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
@@ -19,15 +21,21 @@ private val xmlEntity = Regex("""&(?:amp|lt|gt|quot|apos|#[0-9]{1,7}|#x[0-9a-fA-
 
 internal fun detectPlatformLyrics(source: String): LyricsFormat? {
     if (qrcRoot.containsMatchIn(source.trimStart())) return LyricsFormat.QRC
+    var foundPostfix: LyricsFormat? = null
+    var migu = false
     for (raw in source.lineSequence()) {
         val line = raw.trim()
+        if (miguHeader.matches(line)) migu = true
         val marker = platformLine.find(line) ?: continue
         val body = line.substring(marker.range.last + 1).trimStart()
         if (krcUnit.matchAt(body, 0) != null) return LyricsFormat.KRC
         if (yrcUnit.matchAt(body, 0) != null) return LyricsFormat.YRC
-        if (qrcUnit.containsMatchIn(body)) return LyricsFormat.QRC
+        if (mrcUnit.containsMatchIn(body)) {
+            if (yrcUnit.containsMatchIn(body)) return LyricsFormat.MRC
+            foundPostfix = LyricsFormat.QRC
+        }
     }
-    return null
+    return if (migu && foundPostfix != null) LyricsFormat.MRC else foundPostfix
 }
 
 internal fun readPlatformLyrics(source: String, format: LyricsFormat): List<LyricLine> {
@@ -42,6 +50,7 @@ internal fun readPlatformLyrics(source: String, format: LyricsFormat): List<Lyri
         LyricsFormat.KRC -> krcUnit
         LyricsFormat.YRC -> yrcUnit
         LyricsFormat.QRC -> qrcUnit
+        LyricsFormat.MRC -> mrcUnit
         else -> return emptyList()
     }
     val prefix = format == LyricsFormat.KRC || format == LyricsFormat.YRC

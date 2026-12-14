@@ -18,6 +18,20 @@ enum class LyricsFormat(val extension: String, val mimeType: String) {
     KRC("krc", "application/octet-stream"),
     YRC("yrc", "application/octet-stream"),
     QRC("qrc", "application/octet-stream"),
+    ALRC("alrc", "application/octet-stream"),
+    LRCV2("lrcv2", "application/octet-stream"),
+    LRCX("lrcx", "application/octet-stream"),
+    MRC("mrc", "application/octet-stream"),
+    HRC("hrc", "application/octet-stream"),
+    KSC("ksc", "application/octet-stream"),
+    TRC("trc", "application/octet-stream"),
+    WSY("wsy", "application/xml"),
+    LYRICSFILE("lyricsfile.yaml", "application/yaml"),
+    LDDC("lddc", "application/json"),
+    LYL("lyl", "application/octet-stream"),
+    LYS("lys", "application/octet-stream"),
+    LQE("lqe", "application/octet-stream"),
+    ZRCE("zrce", "application/octet-stream"),
     ;
 
     val supportsLrcSynchronization: Boolean get() = this == TEXT || this == LRC
@@ -28,7 +42,11 @@ fun lyricsFormat(source: String): LyricsFormat {
     if (text.startsWith(SPL_HINT)) return LyricsFormat.SPL
     if (text.startsWith(LRC_HINT)) return LyricsFormat.LRC
     if (ttmlRoot.containsMatchIn(text)) return LyricsFormat.TTML
+    if (detectZrce(text)) return LyricsFormat.ZRCE
+    detectStructuredLyrics(text)?.let { return it }
+    detectExtendedLrc(text)?.let { return it }
     detectPlatformLyrics(text)?.let { return it }
+    detectKaraokeLyrics(text)?.let { return it }
     if (looksLikeSpl(text)) return LyricsFormat.SPL
     return if (text.lineSequence().any { line -> lrcLineTimings(line).any { lrcTime(it.groupValues[1]) != null } }) {
         LyricsFormat.LRC
@@ -60,7 +78,12 @@ fun parseLyrics(source: String): List<LyricLine> {
         LyricsFormat.TEXT, LyricsFormat.LRC -> readLrc(text)
         LyricsFormat.TTML -> runCatching { readTtml(text) }.getOrDefault(emptyList()).sortedBy(LyricLine::timeMillis)
         LyricsFormat.SPL -> readSpl(text)
-        LyricsFormat.KRC, LyricsFormat.YRC, LyricsFormat.QRC -> readPlatformLyrics(text, format)
+        LyricsFormat.KRC, LyricsFormat.YRC, LyricsFormat.QRC, LyricsFormat.MRC -> readPlatformLyrics(text, format)
+        LyricsFormat.ZRCE -> readZrce(text)
+        LyricsFormat.ALRC, LyricsFormat.LRCV2, LyricsFormat.LRCX -> readExtendedLrc(text, format)
+        LyricsFormat.HRC, LyricsFormat.KSC, LyricsFormat.TRC, LyricsFormat.WSY -> readKaraokeLyrics(text, format)
+        LyricsFormat.LYRICSFILE, LyricsFormat.LDDC, LyricsFormat.LYL, LyricsFormat.LYS, LyricsFormat.LQE ->
+            readStructuredLyrics(text, format)
     }
 }
 
