@@ -13,7 +13,7 @@ fun decodePresentationRtf(bytes: ByteArray): String? = try {
     null
 }
 
-private class VisibleMarkupText {
+internal class VisibleMarkupText {
     private val output = StringBuilder()
 
     fun add(text: CharSequence) {

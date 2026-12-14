@@ -22,6 +22,10 @@ internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
     if (extension in embeddedAudioExtensions || audioWithoutExtension) {
         return readEmbeddedAudioLyrics(context.contentResolver, uri)
     }
+    // The document decoder recognizes .json.gz; other gzip files still use the archive reader.
+    if (name != null && supportsDocumentLyrics(name)) {
+        return readDocumentLyrics(context, uri, name)?.takeIf(::lyricSourceFits)
+    }
     if (name != null && (extension == "zip" || extension == "gz")) {
         return readLocalBytes(context, uri)?.let { readLyricArchive(it, name) }
     }

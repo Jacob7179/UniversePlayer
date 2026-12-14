@@ -6,6 +6,7 @@ plugins {
 
 // The optional native codec is only needed for compressed DiffScope projects.
 val packedDspx = providers.gradleProperty("packedDspx").map { it.toBoolean() }.orElse(false).get()
+val lyricDocuments = providers.gradleProperty("lyricDocuments").orNull == "true"
 
 android {
     namespace = "com.moriafly.universeplayer.lyrics"
@@ -27,12 +28,19 @@ android {
 androidComponents.onVariants { variant ->
     val codecSource = if (packedDspx) "src/zstd/kotlin" else "src/plain/kotlin"
     variant.sources.kotlin!!.addStaticSourceDirectory(codecSource)
+    if (lyricDocuments) {
+        variant.sources.kotlin?.addStaticSourceDirectory("src/lyricDocuments/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricDocumentsTest/kotlin")
+    }
 }
 
 dependencies {
-    implementation("org.yaml:snakeyaml:2.5")
+    implementation(libs.snakeyaml)
     implementation("net.lingala.zip4j:zip4j:2.12.0")
     if (packedDspx) implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
+    if (lyricDocuments) {
+        implementation(libs.jsoup)
+    }
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
 }
