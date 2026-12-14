@@ -36,12 +36,12 @@ cd "$work"
 grep -q '0x2f000000' src/decode.c
 grep -q '0x2f000000' src/decode_r2007.c
 grep -q 'dec.size > 0xff000000' src/decode.c
-sed -i -e 's/0x2f000000/0x04000000/g' -e 's/dec.size > 0xff000000/dec.size > 0x04000000/'     src/decode.c src/decode_r2007.c
+sed -i.bak -e 's/0x2f000000/0x04000000/g' -e 's/dec.size > 0xff000000/dec.size > 0x04000000/'     src/decode.c src/decode_r2007.c
 export CC="clang$exe --target=$target$api"
 export AR="llvm-ar$exe" RANLIB="llvm-ranlib$exe" NM="llvm-nm$exe" STRIP="llvm-strip$exe"
 export CFLAGS="-O1 -g0 -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DNDEBUG"
 export LDFLAGS="-Wl,-z,max-page-size=16384"
-./configure --build="$(./build-aux/config.guess)" --host="$target" --disable-shared --enable-static   --disable-write --disable-dxf --disable-json --disable-bindings --disable-python --disable-docs   --disable-werror --disable-dependency-tracking
+./configure --build="$(sh ./build-aux/config.guess)" --host="$target" --disable-shared --enable-static   --disable-write --disable-dxf --disable-json --disable-bindings --disable-python --disable-docs   --disable-werror --disable-dependency-tracking
 make -C src -j"${LIBREDWG_JOBS:-2}" libredwg.la
 "clang$exe" --target="$target$api" -O2 -fPIC -fvisibility=hidden -shared -Wl,--exclude-libs,ALL -Wl,--gc-sections   -Wl,-z,max-page-size=16384 -Wl,-soname,libuniverse_dwg.so -Wl,--no-undefined -Iinclude   "$bridges/dwg_lyrics.c" "$bridges/dwg_lyrics_jni.c" src/.libs/libredwg.a -lm -pthread   -o "$output/libuniverse_dwg.so"
 "llvm-strip$exe" --strip-unneeded "$output/libuniverse_dwg.so"
