@@ -22,5 +22,17 @@ fn main() {
         );
         println!("cargo:rustc-link-lib=static={library}");
     }
+    if env::var_os("CARGO_FEATURE_WIM_LYRICS").is_some() {
+        println!("cargo:rerun-if-env-changed=WIMLIB_LIB_DIR");
+        println!("cargo:rerun-if-changed=src/wim_lyrics.c");
+        let wimlib = PathBuf::from(env::var_os("WIMLIB_LIB_DIR").expect("Set WIMLIB_LIB_DIR"));
+        cc::Build::new()
+            .file("src/wim_lyrics.c")
+            .include(wimlib.join("include"))
+            .compile("wim_lyrics_bridge");
+        println!("cargo:rerun-if-changed={}", wimlib.join("libwim.so").display());
+        println!("cargo:rustc-link-search=native={}", wimlib.display());
+        println!("cargo:rustc-link-lib=dylib=wim");
+    }
     println!("cargo:rustc-link-lib=m");
 }

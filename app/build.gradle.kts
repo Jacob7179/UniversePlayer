@@ -74,3 +74,13 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.junit)
 }
+
+val lyricsInspection = providers.gradleProperty("lyricsInspection").map(String::toBooleanStrict).getOrElse(false)
+android.sourceSets.getByName("main").kotlin.srcDir(
+    if (lyricsInspection) "src/lyricsInspection/kotlin" else "src/noLyricsInspection/kotlin"
+)
+
+if (lyricsInspection && providers.gradleProperty("lyricsWim").map(String::toBooleanStrict).getOrElse(false)) {
+    android.sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricsWimTest/kotlin")
+    android.sourceSets.getByName("androidTest").assets.srcDir("src/lyricsWimTest/assets")
+}

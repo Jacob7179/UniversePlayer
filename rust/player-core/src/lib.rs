@@ -5,6 +5,8 @@ mod convolver;
 mod decoder;
 mod source_spectrogram;
 mod usb;
+#[cfg(feature = "wim-lyrics")]
+mod wim_lyrics;
 mod waveform_peaks;
 
 use decoder::Decoder;
