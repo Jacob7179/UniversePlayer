@@ -29,6 +29,9 @@ internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
     if (name != null && (extension == "zip" || extension == "gz")) {
         return readLocalBytes(context, uri)?.let { readLyricArchive(it, name) }
     }
+    if (name != null && extension in extendedArchiveExtensions) {
+        return readExtendedArchiveLyrics(context, uri, name)
+    }
     val scoreLimit = name?.let(::scoreFileLimit)
     val limit = when (extension) {
         "ewpx", "ewsx" -> 128L * 1024 * 1024
