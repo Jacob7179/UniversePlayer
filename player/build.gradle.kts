@@ -82,11 +82,14 @@ val downloadFfmpeg = tasks.register("downloadFfmpeg") {
 val sdkNdkPath = androidComponents.sdkComponents.ndkDirectory.map { it.asFile.absolutePath }
 val ffmpegScript = rootProject.layout.projectDirectory.file("scripts/build-ffmpeg-android.sh")
 val ffmpegLibraries = layout.buildDirectory.dir("ffmpeg/libs")
+val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
 val ffmpegTasks = androidTargets.keys.map { abi ->
     tasks.register<Exec>("buildFfmpeg${abi.replace('-', '_')}") {
         val workDirectory = layout.buildDirectory.dir("ffmpeg/work/$ffmpegVersion/$abi")
         val outputDirectory = ffmpegLibraries.map { it.dir(abi) }
         dependsOn(downloadFfmpeg)
+        inputs.property("lyricsAsr", lyricsAsr)
+        environment("LYRICS_ASR", lyricsAsr.toString())
         inputs.files(ffmpegScript, ffmpegArchive)
         inputs.property("ndkPath", sdkNdkPath)
         inputs.property("minimumSdk", minimumSdk)
