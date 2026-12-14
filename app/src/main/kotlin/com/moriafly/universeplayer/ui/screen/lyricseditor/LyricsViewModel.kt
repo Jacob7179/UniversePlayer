@@ -16,7 +16,7 @@ import com.moriafly.universeplayer.data.lyrics.LyricsExportRequest
 import com.moriafly.universeplayer.data.lyrics.lyricSourceFits
 import com.moriafly.universeplayer.data.lyrics.playbackLyricDelay
 import com.moriafly.universeplayer.data.lyrics.playbackLyrics
-import com.moriafly.universeplayer.data.lyrics.readImportedLyrics
+import com.moriafly.universeplayer.data.lyrics.readSelectedLyrics
 import com.moriafly.universeplayer.lyrics.LyricCompanionKind
 import com.moriafly.universeplayer.lyrics.LyricsFormat
 import com.moriafly.universeplayer.lyrics.canSaveLyrics
@@ -69,7 +69,7 @@ internal class LyricsViewModel(
     }
 
     fun attachLyrics(id: UUID, uri: Uri) = edit {
-        val lyrics = withContext(Dispatchers.IO) { readImportedLyrics(application, uri) }.orEmpty()
+        val lyrics = withContext(Dispatchers.IO) { readSelectedLyrics(application, listOf(uri), draft = false) }.orEmpty()
         require(lyrics.isNotBlank())
         val trackId = library.resolveTrackId(id)
         settings.edit().putString("lyrics.$trackId", lyrics).apply()
@@ -150,9 +150,9 @@ internal class LyricsViewModel(
         }
     }
 
-    fun importLyricsDraft(id: UUID, uri: Uri) = edit {
+    fun importLyricsDraft(id: UUID, uris: List<Uri>) = edit {
         importIntoOpenEditor(id) {
-            withContext(Dispatchers.IO) { readImportedLyrics(application, uri) }
+            withContext(Dispatchers.IO) { readSelectedLyrics(application, uris, draft = true) }
         }
     }
 
