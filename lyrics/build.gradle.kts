@@ -24,9 +24,11 @@ kotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
 
 val lyricsArchives = providers.gradleProperty("lyricsArchives").map(String::toBooleanStrict).getOrElse(false)
 if (lyricsArchives) {
-    android.sourceSets.getByName("main").kotlin.srcDir("src/lyricsArchives/kotlin")
-    android.sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricsArchivesTest/kotlin")
     android.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    androidComponents.onVariants { variant ->
+        variant.sources.kotlin?.addStaticSourceDirectory("src/lyricsArchives/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsArchivesTest/kotlin")
+    }
     dependencies {
         implementation("org.apache.commons:commons-compress:1.28.0")
         implementation("org.tukaani:xz:1.10")
