@@ -3,8 +3,6 @@ package com.moriafly.universeplayer.data.lyrics
 import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
-import android.provider.OpenableColumns
-import com.moriafly.universeplayer.data.library.readLocalText
 import com.moriafly.universeplayer.lyrics.canSaveLyrics
 import com.moriafly.universeplayer.lyrics.decodeDiskImageLyrics
 import com.moriafly.universeplayer.lyrics.decodeExecutableLyricMetadata
@@ -15,15 +13,9 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
 /** Only the document explicitly chosen in the lyric picker; never invoked by the media scanner. */
-internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
-    val name = try {
-        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-            ?.use { if (it.moveToFirst()) it.getString(0) else null }
-    } catch (_: IllegalArgumentException) {
-        null
-    } ?: uri.lastPathSegment.orEmpty()
+internal suspend fun readInspectionLyrics(context: Context, uri: Uri, name: String, extension: String): String? {
+    if (uri.scheme != "content" && uri.scheme != "file") return null
     val work = currentCoroutineContext()
-    val extension = name.substringAfterLast('.', "").lowercase()
     val source = when (extension) {
         "exe", "dll", "so", "elf" -> {
             val selected = context.contentResolver.openFileDescriptor(uri, "r") ?: return null
@@ -56,7 +48,7 @@ internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
                 decodeDiskImageLyrics(input.channel, name) { work.ensureActive() }
             }
         }
-        else -> return readLocalText(context, uri)?.takeIf { it.isNotBlank() && '\u0000' !in it && lyricSourceFits(it) }
+        else -> return null
     }
     work.ensureActive()
     return source?.takeIf { lyricSourceFits(it) && canSaveLyrics(it) }
