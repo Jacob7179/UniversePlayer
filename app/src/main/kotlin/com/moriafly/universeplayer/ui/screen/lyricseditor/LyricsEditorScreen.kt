@@ -38,8 +38,10 @@ import com.moriafly.universeplayer.data.lyrics.LYRIC_DELAY_STEP_MILLIS
 import com.moriafly.universeplayer.lyrics.LyricSyncDocument
 import com.moriafly.universeplayer.lyrics.LyricSyncRow
 import com.moriafly.universeplayer.lyrics.LyricsFormat
+import com.moriafly.universeplayer.lyrics.exportedLyricSource
 import com.moriafly.universeplayer.lyrics.formatLrcTime
 import com.moriafly.universeplayer.lyrics.lyricsFormat
+import com.moriafly.universeplayer.lyrics.replaceEditableLyricSource
 import com.moriafly.universeplayer.player.PlaybackService
 import com.moriafly.universeplayer.ui.component.MenuAction
 import com.moriafly.universeplayer.ui.component.OptionsMenu
@@ -198,10 +200,11 @@ private fun LyricsSourceField(editor: LyricsEditorState.Ready, format: LyricsFor
         LyricsFormat.TTML -> stringResource(R.string.lyrics_ttml_source)
         else -> format.extension.uppercase()
     }
-    var input by remember(editor.song.id) { mutableStateOf(TextFieldValue(editor.source)) }
-    val field = if (input.text == editor.source) input else TextFieldValue(
-        editor.source,
-        TextRange(input.selection.end.coerceAtMost(editor.source.length)),
+    val visibleSource = exportedLyricSource(editor.source)
+    var input by remember(editor.song.id) { mutableStateOf(TextFieldValue(visibleSource)) }
+    val field = if (input.text == visibleSource) input else TextFieldValue(
+        visibleSource,
+        TextRange(input.selection.end.coerceAtMost(visibleSource.length)),
     )
     GlasmioGroupedList {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -210,7 +213,7 @@ private fun LyricsSourceField(editor: LyricsEditorState.Ready, format: LyricsFor
                 value = field,
                 onValueChange = {
                     input = it
-                    onChange(it.text)
+                    onChange(replaceEditableLyricSource(editor.source, it.text))
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 132.dp, max = 340.dp).semantics { contentDescription = label },
                 enabled = !editor.working,

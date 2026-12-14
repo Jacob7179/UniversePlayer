@@ -7,6 +7,7 @@ import com.moriafly.universeplayer.lyrics.LyricsFormat
 import com.moriafly.universeplayer.lyrics.canSaveLyrics
 import com.moriafly.universeplayer.lyrics.decodeLyricFile
 import com.moriafly.universeplayer.lyrics.exportedLyricSource
+import com.moriafly.universeplayer.lyrics.replaceEditableLyricSource
 import com.moriafly.universeplayer.lyrics.lyricsFormat
 import com.moriafly.universeplayer.lyrics.parseLyrics
 import org.junit.Assert.assertEquals
@@ -87,6 +88,21 @@ class AdditionalLyricsFormatsTest {
         assertEquals(listOf("A", "B"), parseLyrics(saved).map { it.text })
         assertEquals(original, exportedLyricSource(saved))
         assertEquals("spl", lyricsFormat(saved).extension)
+    }
+
+    @Test
+    fun editingVisibleSourcePreservesExplicitSplWithoutShowingItsHint() {
+        val original = "[00:01.00]A\n[00:03.00]\n[00:05.00]B"
+        val saved = requireNotNull(decodeLyricFile(original.encodeToByteArray(), "song.spl"))
+        assertEquals(original, exportedLyricSource(saved))
+        val edited = original.replace("]A", "]Edited")
+        val updated = replaceEditableLyricSource(saved, edited)
+        assertEquals(LyricsFormat.SPL, lyricsFormat(updated))
+        assertEquals("Edited", parseLyrics(updated).first().text)
+        assertEquals(3000L, parseLyrics(updated).first().endMillis)
+        assertEquals(edited, exportedLyricSource(updated))
+        assertEquals("", replaceEditableLyricSource(updated, ""))
+        assertEquals(edited, replaceEditableLyricSource(original, edited))
     }
 
     @Test

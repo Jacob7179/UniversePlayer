@@ -46,6 +46,17 @@ fun exportedLyricSource(source: String): String = when {
     else -> source
 }
 
+/** Update visible source text without exposing or losing the import format hint. */
+fun replaceEditableLyricSource(previous: String, edited: String): String {
+    if (edited.isBlank()) return edited
+    val prefix = when {
+        previous.startsWith(SPL_HINT) -> SPL_HINT
+        previous.startsWith(LRC_HINT) -> LRC_HINT
+        else -> return edited
+    }
+    return prefix + exportedLyricSource(edited)
+}
+
 private fun validLyricSource(text: String): Boolean =
     text.isNotBlank() && '\u0000' !in text && text.toByteArray(Charsets.UTF_8).size <= MAX_LYRIC_BYTES
 
