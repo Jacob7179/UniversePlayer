@@ -7,6 +7,8 @@ plugins {
     alias(libs.plugins.room)
 }
 
+val lyricDocuments = providers.gradleProperty("lyricDocuments").orNull == "true"
+
 android {
     namespace = "com.moriafly.universeplayer"
     compileSdk {
@@ -22,6 +24,13 @@ android {
         versionName = "0.1.0"
         ndk.abiFilters.addAll(listOf("arm64-v8a", "x86_64"))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    if (lyricDocuments) {
+        sourceSets.getByName("main").kotlin.srcDir("src/lyricDocuments/kotlin")
+        sourceSets.getByName("androidTest").kotlin.srcDir("src/lyricDocumentsTest/kotlin")
+    } else {
+        sourceSets.getByName("main").kotlin.srcDir("src/noLyricDocuments/kotlin")
     }
 
     compileOptions {
