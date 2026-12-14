@@ -8,7 +8,6 @@ plugins {
 }
 
 val lyricsAsr = providers.gradleProperty("lyricsAsr").map(String::toBooleanStrict).getOrElse(false)
-
 val lyricsOcr = providers.gradleProperty("lyricsOcr").map(String::toBooleanStrict).getOrElse(false)
 
 android {
@@ -39,7 +38,15 @@ android {
         sourceSets.getByName("main").kotlin.srcDir("src/recognition/kotlin")
         sourceSets.getByName("androidTest").kotlin.srcDir("src/recognitionTest/kotlin")
     }
-    if (lyricsOcr) packaging.resources.merges += setOf("META-INF/LICENSE.txt", "META-INF/NOTICE.txt")
+    if (lyricsOcr) {
+        packaging.resources.merges += setOf("META-INF/LICENSE.txt", "META-INF/NOTICE.txt")
+        // The video reader lives in an independent opt-in patch. No FFmpeg changes for OCR alone.
+        val useVideoReader = providers.gradleProperty("lyricsVideo").map(String::toBooleanStrict).getOrElse(false) &&
+            rootProject.file("player/src/lyricsVideo/kotlin").isDirectory
+        sourceSets.getByName("main").kotlin.srcDir(
+            if (useVideoReader) "src/lyricsVideoOcr/kotlin" else "src/noLyricsVideoOcr/kotlin",
+        )
+    }
     for ((engine, enabled) in listOf("Asr" to lyricsAsr, "Ocr" to lyricsOcr)) {
         if (enabled) {
             sourceSets.getByName("main").apply {

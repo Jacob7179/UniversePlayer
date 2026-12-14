@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.lyrics.MAX_HOSTER_KMA_LYRIC_BYTES
+import com.moriafly.universeplayer.lyrics.decodeVideoBitmapLyricCues
 import com.moriafly.universeplayer.lyrics.hosterKmaLyricCues
 import java.io.File
 import kotlinx.coroutines.currentCoroutineContext
@@ -44,6 +45,16 @@ private suspend fun recognizeImages(context: Context, files: List<Uri>): String?
         }
         in rasterLyricExtensions -> withOcrFile(context, source, ".raster", MAX_RASTER_LYRIC_BYTES.toLong()) { file ->
             withLyricDocumentOcr(context, models) { recognize -> readRasterImageLyrics(file, extension, recognize) }
+        }
+        "mp4", "mkv", "avi", "mov", "webm", "flv", "wmv", "ts", "m2ts", "mpg" -> {
+            val reader = bitmapVideoReader ?: return null
+            val records = context.contentResolver.openFileDescriptor(source, "r")?.use { local ->
+                if (local.statSize !in 1..(256L * 1024 * 1024)) return null
+                currentCoroutineContext().ensureActive()
+                reader(File("/proc/self/fd/${local.fd}"))
+            } ?: return null
+            currentCoroutineContext().ensureActive()
+            recognizeTimedBitmapLyrics(context, decodeVideoBitmapLyricCues(records), models)
         }
         else -> null
     }
