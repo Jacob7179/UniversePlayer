@@ -5,3 +5,4 @@
 -keep class com.moriafly.universeplayer.playback.DwgLyricNative {
     native <methods>;
 }
+-keep class com.moriafly.universeplayer.playback.WimLyricNative { native <methods>; }

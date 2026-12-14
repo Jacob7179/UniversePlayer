@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
+val lyricsInspection = providers.gradleProperty("lyricsInspection").map(String::toBooleanStrict).getOrElse(false)
 // The optional native codec is only needed for compressed DiffScope projects.
 val packedDspx = providers.gradleProperty("packedDspx").map { it.toBoolean() }.orElse(false).get()
 val lyricDocuments = providers.gradleProperty("lyricDocuments").orNull == "true"
@@ -30,6 +31,10 @@ android {
 }
 
 androidComponents.onVariants { variant ->
+    if (lyricsInspection) {
+        variant.sources.kotlin!!.addStaticSourceDirectory("src/lyricsInspection/kotlin")
+        variant.androidTest?.sources?.kotlin?.addStaticSourceDirectory("src/lyricsInspectionTest/kotlin")
+    }
     val codecSource = if (packedDspx) "src/zstd/kotlin" else "src/plain/kotlin"
     variant.sources.kotlin!!.addStaticSourceDirectory(codecSource)
     if (lyricDocuments) {

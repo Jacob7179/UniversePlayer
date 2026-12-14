@@ -26,6 +26,10 @@ internal suspend fun readImportedLyrics(context: Context, uri: Uri): String? {
     if (name != null && supportsDocumentLyrics(name)) {
         return readDocumentLyrics(context, uri, name)?.takeIf(::lyricSourceFits)
     }
+    when (extension) {
+        "exe", "dll", "so", "elf", "wim", "esd", "iso", "img", "vhd", "vpc", "vhdx", "vmdk", "vdi", "qcow2", "dmg" ->
+            return readInspectionLyrics(context, uri, name.orEmpty(), extension)
+    }
     if (name != null && (extension == "zip" || extension == "gz")) {
         return readLocalBytes(context, uri)?.let { readLyricArchive(it, name) }
     }
