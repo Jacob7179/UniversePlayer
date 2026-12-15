@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Ойуу, PDF эбэтэр растр субтитрын тиэкиһин ситимэ суох аах</string>
+    <string name="lyrics_ocr_model">Төрүт билэни кытта биир эбэтэр икки tessdata_fast 4.1.0 билэни тал: eng, chi_sim, chi_tra, jpn эбэтэр kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Уларыйбатах tessdata_fast 4.1.0 тыл моделин тал.</string>
+</resources>

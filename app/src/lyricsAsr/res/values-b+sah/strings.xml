@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Тэрил аудиотун суругунан киллэр (12 мүнүүтэҕэ диэри)</string>
+    <string name="lyrics_audio_model_bad">Уларыйбатах кыра Vosk модели ZIP билэтин тал: en-us-0.15 эбэтэр cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Аудиобилэни кытта vosk-model-small-cn-0.22.zip эбэтэр vosk-model-small-en-us-0.15.zip билэни тал.</string>
+</resources>
