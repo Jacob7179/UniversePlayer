@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">I-scan ang library para sa ReplayGain</string>
+    <string name="replay_gain_scan_local">I-save sa app ang gain ng track at album</string>
+    <string name="replay_gain_scan_result">%1$d track · %2$d album · %3$d track ang nilaktawan</string>
+    <string name="replay_gain_scan_stop">Ihinto ang pag-scan ng ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">Nahinto ang pag-scan ng ReplayGain</string>
+    <string name="replay_gain_scan_failed">Hindi ma-save ang mga resulta ng ReplayGain</string>
+    <string name="replay_gain_preamp">Preamp ng ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Pigilan ang clipping ng ReplayGain</string>
+    <string name="replay_gain_tags_title">Isulat ang mga tag ng ReplayGain</string>
+    <string name="replay_gain_tags_description">I-save ang nasukat na gain sa mga audio file</string>
+    <string name="replay_gain_tags_preparing">Sinusuri ang mga na-scan na file</string>
+    <string name="replay_gain_tags_confirm">Isulat ang nasukat na halaga ng ReplayGain sa %1$d audio file? Papalitan ang kasalukuyang mga tag ng gain ng mga track o album na ito. Hindi masusulatan ang %2$d file.</string>
+    <string name="replay_gain_tags_write">Isulat ang mga tag</string>
+    <string name="replay_gain_tags_stop">Ihinto ang pagsulat ng mga tag ng ReplayGain</string>
+    <string name="replay_gain_tags_stopped">Nahinto matapos magsulat ng %1$d file</string>
+    <string name="replay_gain_tags_empty">I-scan muna ang library para sa ReplayGain</string>
+    <string name="replay_gain_tags_result">%1$d naisulat · %2$d walang pagbabago · %3$d nilaktawan · %4$d nabigo</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d naisulat · %2$d walang pagbabago · %3$d nilaktawan · %4$d nabigo · %5$d kailangang i-refresh ang library</string>
+    <string name="replay_gain_track_suggestion">Iminungkahing gain ng track (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Gain ng track sa file</string>
+    <string name="replay_gain_album_embedded">Gain ng album sa file</string>
+    <string name="replay_gain_track_save">I-save ang gain ng track sa app</string>
+    <string name="replay_gain_track_write">Isulat ang tag ng gain ng track</string>
+    <string name="replay_gain_track_confirm">Palitan ng nasukat na gain ang tag ng gain ng track sa audio file na ito?</string>
+    <string name="replay_gain_track_saving">Sine-save…</string>
+    <string name="replay_gain_track_saved">Na-save</string>
+    <string name="replay_gain_track_source_changed">I-refresh ang library</string>
+    <string name="replay_gain_track_preparing">Sinusuri…</string>
+    <string name="replay_gain_track_permission">Naghihintay ng pahintulot</string>
+    <string name="replay_gain_track_writing">Isinusulat…</string>
+    <string name="replay_gain_track_written">Naisulat</string>
+    <string name="replay_gain_track_unchanged">Tugma na ang tag</string>
+    <string name="replay_gain_track_skipped">Nilaktawan</string>
+    <string name="replay_gain_track_backup">Pinanatili ang backup</string>
+    <string name="replay_gain_track_failed">Nabigo</string>
+    <string name="replay_gain_track_local_only">Sa storage lang ng app</string>
+</resources>

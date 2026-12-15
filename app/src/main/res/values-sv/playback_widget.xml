@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Uppspelningskontroller</string>
+    <string name="playback_widget_description">Återuppta och styr musiken från hemskärmen</string>
+    <string name="widget_choose_music">Välj musik</string>
+</resources>

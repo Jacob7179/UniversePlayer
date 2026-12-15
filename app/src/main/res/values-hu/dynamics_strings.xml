@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dinamika</string>
+    <string name="eq_dynamics_pcm_only">A dinamikafeldolgozás PCM-kimenettel használható</string>
+    <string name="eq_compressor">Kompresszor</string>
+    <string name="eq_compressor_threshold">Küszöb</string>
+    <string name="eq_compressor_ratio">Arány</string>
+    <string name="eq_compressor_knee">Térdszélesség</string>
+    <string name="eq_compressor_attack">Felfutás</string>
+    <string name="eq_dynamics_release">Lecsengés</string>
+    <string name="eq_compressor_makeup">Kompenzáló erősítés</string>
+    <string name="eq_limiter_input_gain">Bemeneti erősítés</string>
+    <string name="eq_limiter_ceiling">Kimeneti korlát</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

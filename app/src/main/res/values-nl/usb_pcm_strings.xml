@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Voorkeur voor exclusieve USB-PCM</string>
+    <string name="usb_pcm_output_route">Exclusieve USB-DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-bits PCM met gehele getallen</string>
+    <string name="usb_pcm_source_bits">Bitdiepte van de bron</string>
+    <string name="usb_pcm_verification">Bitperfect-verificatie</string>
+    <string name="usb_pcm_verified">Geverifieerd</string>
+    <string name="usb_pcm_unverified">Niet geverifieerd</string>
+</resources>

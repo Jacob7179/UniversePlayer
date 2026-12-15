@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">लाइब्रेरी में ReplayGain स्कैन करें</string>
+    <string name="replay_gain_scan_local">ट्रैक और एल्बम का गेन ऐप में सहेजें</string>
+    <string name="replay_gain_scan_result">%1$d ट्रैक, %2$d एल्बम; %3$d ट्रैक छोड़े गए</string>
+    <string name="replay_gain_scan_stop">ReplayGain स्कैन रोकें</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain स्कैन रोक दिया गया</string>
+    <string name="replay_gain_scan_failed">ReplayGain के नतीजे सहेजे नहीं जा सके</string>
+    <string name="replay_gain_preamp">ReplayGain प्रीऐम्प</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain क्लिपिंग रोकें</string>
+    <string name="replay_gain_tags_title">ReplayGain टैग लिखें</string>
+    <string name="replay_gain_tags_description">मापा गया गेन ऑडियो फ़ाइलों में सहेजें</string>
+    <string name="replay_gain_tags_preparing">स्कैन की गई फ़ाइलें जाँची जा रही हैं</string>
+    <string name="replay_gain_tags_confirm">स्कैन से पाए गए ReplayGain मान %1$d ऑडियो फ़ाइलों में लिखें? इन ट्रैक या एल्बम के मौजूदा गेन टैग बदल दिए जाएँगे। %2$d फ़ाइलों में लिखा नहीं जा सकता।</string>
+    <string name="replay_gain_tags_write">टैग लिखें</string>
+    <string name="replay_gain_tags_stop">ReplayGain टैग लिखना रोकें</string>
+    <string name="replay_gain_tags_stopped">%1$d फ़ाइलों में लिखने के बाद रोका गया</string>
+    <string name="replay_gain_tags_empty">पहले लाइब्रेरी में ReplayGain स्कैन करें</string>
+    <string name="replay_gain_tags_result">%1$d में लिखा गया, %2$d बिना बदलाव, %3$d छोड़ी गईं, %4$d विफल</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d में लिखा गया, %2$d बिना बदलाव, %3$d छोड़ी गईं, %4$d विफल, %5$d के लिए लाइब्रेरी रीफ़्रेश करें</string>
+    <string name="replay_gain_track_suggestion">सुझाया गया ट्रैक गेन (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">फ़ाइल का ट्रैक गेन</string>
+    <string name="replay_gain_album_embedded">फ़ाइल का एल्बम गेन</string>
+    <string name="replay_gain_track_save">ट्रैक गेन ऐप में सहेजें</string>
+    <string name="replay_gain_track_write">ट्रैक गेन टैग लिखें</string>
+    <string name="replay_gain_track_confirm">इस ऑडियो फ़ाइल के ट्रैक गेन टैग को मापे गए गेन से बदलें?</string>
+    <string name="replay_gain_track_saving">सहेजा जा रहा है…</string>
+    <string name="replay_gain_track_saved">सहेजा गया</string>
+    <string name="replay_gain_track_source_changed">लाइब्रेरी रीफ़्रेश करें</string>
+    <string name="replay_gain_track_preparing">जाँचा जा रहा है…</string>
+    <string name="replay_gain_track_permission">अनुमति की प्रतीक्षा है</string>
+    <string name="replay_gain_track_writing">लिखा जा रहा है…</string>
+    <string name="replay_gain_track_written">लिखा गया</string>
+    <string name="replay_gain_track_unchanged">टैग पहले से मेल खाता है</string>
+    <string name="replay_gain_track_skipped">छोड़ा गया</string>
+    <string name="replay_gain_track_backup">बैकअप रखा गया</string>
+    <string name="replay_gain_track_failed">विफल</string>
+    <string name="replay_gain_track_local_only">केवल ऐप के स्टोरेज में</string>
+</resources>

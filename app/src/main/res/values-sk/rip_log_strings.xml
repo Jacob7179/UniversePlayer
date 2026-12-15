@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Protokoly kopírovania CD</string>
+    <string name="rip_log_attach">Pripojiť protokol kopírovania CD</string>
+    <string name="rip_log_empty">Importujte protokol spolu s albumom alebo ho tu pripojte</string>
+    <string name="rip_log_importing">Importuje sa protokol kopírovania CD…</string>
+    <string name="rip_log_invalid">Vyberte protokol extrakcie z Exact Audio Copy alebo XLD</string>
+    <string name="rip_log_read_failed">Protokol kopírovania CD sa nepodarilo načítať</string>
+    <string name="rip_log_show_report">Zobraziť správu o extrakcii</string>
+    <string name="rip_log_show_raw">Zobraziť pôvodný protokol</string>
+    <string name="rip_log_copy">Skopírovať pôvodný protokol</string>
+    <string name="rip_log_extraction">Výsledok extrakcie v protokole</string>
+    <string name="rip_log_errors">Protokol hlási chyby</string>
+    <string name="rip_log_no_errors">Protokol nehlási chyby</string>
+    <string name="rip_log_no_status">Výsledok nebol zaznamenaný</string>
+    <string name="rip_log_accurate_rip">Výsledok AccurateRip v protokole</string>
+    <string name="rip_log_accuracy_match">Zhoda</string>
+    <string name="rip_log_accuracy_mismatch">Nezhoda</string>
+    <string name="rip_log_drive_settings">Nastavenia mechaniky</string>
+    <string name="rip_log_version">Verzia nástroja</string>
+    <string name="rip_log_drive">Mechanika</string>
+    <string name="rip_log_read_mode">Režim čítania</string>
+    <string name="rip_log_read_offset">Korekcia posunu čítania</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Obísť vyrovnávaciu pamäť zvuku</string>
+    <string name="rip_log_c2">Ukazovatele chýb C2</string>
+    <string name="rip_log_range">Vybraný rozsah</string>
+    <string name="rip_log_track">Stopa %1$d</string>
+    <string name="rip_log_file">Názov súboru</string>
+    <string name="rip_log_track_quality">Kvalita stopy</string>
+    <string name="rip_log_test_crc">CRC testu</string>
+    <string name="rip_log_copy_crc">CRC kópie</string>
+    <string name="rip_log_crc_comparison">Porovnanie CRC v protokole</string>
+    <string name="rip_log_crc_agrees">CRC testu a kópie sa zhodujú</string>
+    <string name="rip_log_crc_differs">CRC testu a kópie sa nezhodujú</string>
+    <string name="rip_log_confidence">Zaznamenaná miera istoty</string>
+</resources>

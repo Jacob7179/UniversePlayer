@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Přepsat místní zvuk (nejvýše 12 min)</string>
+    <string name="lyrics_audio_model_bad">Vyberte neupravený ZIP s malým modelem Vosk: en-us-0.15 nebo cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Spolu se zvukem vyberte vosk-model-small-cn-0.22.zip nebo vosk-model-small-en-us-0.15.zip.</string>
+</resources>

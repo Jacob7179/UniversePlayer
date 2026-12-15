@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Föredra exklusivt läge för USB-PCM</string>
+    <string name="usb_pcm_output_route">Exklusiv USB-DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-bitars heltals-PCM</string>
+    <string name="usb_pcm_source_bits">Källans bitdjup</string>
+    <string name="usb_pcm_verification">Bitperfekt verifiering</string>
+    <string name="usb_pcm_verified">Verifierad</string>
+    <string name="usb_pcm_unverified">Inte verifierad</string>
+</resources>

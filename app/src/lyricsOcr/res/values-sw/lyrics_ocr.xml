@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Soma picha, PDF au manukuu ya picha bila intaneti</string>
+    <string name="lyrics_ocr_model">Chagua faili chanzo pamoja na faili moja au mawili ya tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn au kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Chagua modeli ya lugha ya tessdata_fast 4.1.0 ambayo haijabadilishwa.</string>
+</resources>

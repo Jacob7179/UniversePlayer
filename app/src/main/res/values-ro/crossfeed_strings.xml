@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Amestec între canalele căștilor</string>
+    <string name="crossfeed_off">Dezactivat</string>
+    <string name="crossfeed_gentle">Ușor</string>
+    <string name="crossfeed_default">Implicit</string>
+    <string name="crossfeed_strong">Puternic</string>
+    <string name="crossfeed_mix">Proporție de amestec</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Se aplică redării stereo PCM pe Android</string>
+</resources>

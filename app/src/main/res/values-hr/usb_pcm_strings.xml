@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Daj prednost isključivom USB PCM izlazu</string>
+    <string name="usb_pcm_output_route">Isključivi izlaz preko USB DAC-a</string>
+    <string name="usb_pcm_output_encoding">Cjelobrojni PCM (%1$d bita)</string>
+    <string name="usb_pcm_source_bits">Dubina bita izvora</string>
+    <string name="usb_pcm_verification">Provjera bitne vjernosti</string>
+    <string name="usb_pcm_verified">Provjereno</string>
+    <string name="usb_pcm_unverified">Nije provjereno</string>
+</resources>

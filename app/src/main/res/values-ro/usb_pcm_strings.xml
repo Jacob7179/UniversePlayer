@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Preferă ieșirea USB PCM exclusivă</string>
+    <string name="usb_pcm_output_route">USB DAC exclusiv</string>
+    <string name="usb_pcm_output_encoding">PCM întreg pe %1$d biți</string>
+    <string name="usb_pcm_source_bits">Adâncimea de biți a sursei</string>
+    <string name="usb_pcm_verification">Verificare bit-perfect</string>
+    <string name="usb_pcm_verified">Verificat</string>
+    <string name="usb_pcm_unverified">Neverificat</string>
+</resources>

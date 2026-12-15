@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Надавати перевагу монопольному виходу USB PCM</string>
+    <string name="usb_pcm_output_route">Монопольний вихід USB DAC</string>
+    <string name="usb_pcm_output_encoding">Цілочисельний %1$d-бітний PCM</string>
+    <string name="usb_pcm_source_bits">Розрядність джерела</string>
+    <string name="usb_pcm_verification">Перевірка bit-perfect</string>
+    <string name="usb_pcm_verified">Перевірено</string>
+    <string name="usb_pcm_unverified">Не перевірено</string>
+</resources>

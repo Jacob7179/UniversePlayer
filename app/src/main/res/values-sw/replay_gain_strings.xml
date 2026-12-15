@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Tambaza maktaba kwa ReplayGain</string>
+    <string name="replay_gain_scan_local">Hifadhi viwango vya uongezaji vya nyimbo na albamu kwenye programu</string>
+    <string name="replay_gain_scan_result">Nyimbo %1$d, albamu %2$d, nyimbo %3$d zimerukwa</string>
+    <string name="replay_gain_scan_stop">Sitisha utambazaji wa ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">Utambazaji wa ReplayGain umesitishwa</string>
+    <string name="replay_gain_scan_failed">Imeshindwa kuhifadhi matokeo ya ReplayGain</string>
+    <string name="replay_gain_preamp">Kikuza sauti cha awali cha ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Zuia upotoshaji wa sauti wa ReplayGain</string>
+    <string name="replay_gain_tags_title">Andika lebo za ReplayGain</string>
+    <string name="replay_gain_tags_description">Hifadhi viwango vya uongezaji vilivyopimwa kwenye faili za sauti</string>
+    <string name="replay_gain_tags_preparing">Inakagua faili zilizotambazwa</string>
+    <string name="replay_gain_tags_confirm">Uandike thamani za ReplayGain zilizopimwa kwenye faili %1$d za sauti? Lebo zilizopo za uongezaji za nyimbo au albamu hizi zitabadilishwa. Faili %2$d haziwezi kuandikiwa.</string>
+    <string name="replay_gain_tags_write">Andika lebo</string>
+    <string name="replay_gain_tags_stop">Acha kuandika lebo za ReplayGain</string>
+    <string name="replay_gain_tags_stopped">Imesitishwa baada ya kuandika faili %1$d</string>
+    <string name="replay_gain_tags_empty">Tambaza maktaba kwa ReplayGain kwanza</string>
+    <string name="replay_gain_tags_result">Zilizoandikwa: %1$d · Zisizobadilishwa: %2$d · Zilizorukwa: %3$d · Zilizoshindikana: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">Zilizoandikwa: %1$d · Zisizobadilishwa: %2$d · Zilizorukwa: %3$d · Zilizoshindikana: %4$d · Zinazohitaji kuonyesha upya maktaba: %5$d</string>
+    <string name="replay_gain_track_suggestion">Uongezaji unaopendekezwa wa wimbo (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Uongezaji wa wimbo kwenye faili</string>
+    <string name="replay_gain_album_embedded">Uongezaji wa albamu kwenye faili</string>
+    <string name="replay_gain_track_save">Hifadhi uongezaji wa wimbo kwenye programu</string>
+    <string name="replay_gain_track_write">Andika lebo ya uongezaji wa wimbo</string>
+    <string name="replay_gain_track_confirm">Ubadilishe lebo ya uongezaji wa wimbo kwenye faili hii ya sauti kwa kiwango kilichopimwa?</string>
+    <string name="replay_gain_track_saving">Inahifadhi…</string>
+    <string name="replay_gain_track_saved">Imehifadhiwa</string>
+    <string name="replay_gain_track_source_changed">Onyesha upya maktaba</string>
+    <string name="replay_gain_track_preparing">Inakagua…</string>
+    <string name="replay_gain_track_permission">Inasubiri ruhusa ya kufikia</string>
+    <string name="replay_gain_track_writing">Inaandika…</string>
+    <string name="replay_gain_track_written">Imeandikwa</string>
+    <string name="replay_gain_track_unchanged">Lebo tayari inalingana</string>
+    <string name="replay_gain_track_skipped">Imerukwa</string>
+    <string name="replay_gain_track_backup">Nakala rudufu imebakizwa</string>
+    <string name="replay_gain_track_failed">Imeshindikana</string>
+    <string name="replay_gain_track_local_only">Kwenye hifadhi ya programu pekee</string>
+</resources>

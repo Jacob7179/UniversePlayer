@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ছবি, PDF বা বিটম্যাপ সাবটাইটেল অফলাইনে পড়ুন</string>
+    <string name="lyrics_ocr_model">উৎসের সঙ্গে tessdata_fast 4.1.0-এর এক বা দুটি ফাইল বেছে নিন: eng, chi_sim, chi_tra, jpn বা kor (.traineddata)।</string>
+    <string name="lyrics_ocr_rejected">পরিবর্তন করা হয়নি এমন tessdata_fast 4.1.0 ভাষার মডেল বেছে নিন।</string>
+</resources>

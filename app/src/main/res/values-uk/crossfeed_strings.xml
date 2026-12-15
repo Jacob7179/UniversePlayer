@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Перехресне підмішування для навушників</string>
+    <string name="crossfeed_off">Вимкнено</string>
+    <string name="crossfeed_gentle">Слабке</string>
+    <string name="crossfeed_default">Типове</string>
+    <string name="crossfeed_strong">Сильне</string>
+    <string name="crossfeed_mix">Частка підмішування</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Застосовується до стереовідтворення PCM в Android</string>
+</resources>

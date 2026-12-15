@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dinàmica</string>
+    <string name="eq_dynamics_pcm_only">El processament de dinàmica està disponible amb la sortida PCM</string>
+    <string name="eq_compressor">Compressor</string>
+    <string name="eq_compressor_threshold">Llindar</string>
+    <string name="eq_compressor_ratio">Relació</string>
+    <string name="eq_compressor_knee">Amplada del genoll</string>
+    <string name="eq_compressor_attack">Atac</string>
+    <string name="eq_dynamics_release">Relaxació</string>
+    <string name="eq_compressor_makeup">Guany de compensació</string>
+    <string name="eq_limiter_input_gain">Guany d’entrada</string>
+    <string name="eq_limiter_ceiling">Sostre de sortida</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

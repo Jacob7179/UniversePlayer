@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Kizárólagos USB PCM előnyben részesítése</string>
+    <string name="usb_pcm_output_route">Kizárólagos USB DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d bites egész PCM</string>
+    <string name="usb_pcm_source_bits">Forrás bitmélysége</string>
+    <string name="usb_pcm_verification">Bitpontos átvitel ellenőrzése</string>
+    <string name="usb_pcm_verified">Ellenőrizve</string>
+    <string name="usb_pcm_unverified">Nincs ellenőrizve</string>
+</resources>

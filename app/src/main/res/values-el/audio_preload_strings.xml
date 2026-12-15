@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Προανάλυση ήχου</string>
+    <string name="audio_preload_description">Τοπική αποθήκευση κυματομορφών και μετρήσεων ηχηρότητας</string>
+    <string name="audio_preload_automatic">Ανάλυση ήχου μετά τη σάρωση</string>
+    <string name="audio_preload_idle">Έτοιμο για ανάλυση</string>
+    <string name="audio_preload_running">Αναλύεται η βιβλιοθήκη</string>
+    <string name="audio_preload_complete">Η ανάλυση ολοκληρώθηκε</string>
+    <string name="audio_preload_cancelled">Η ανάλυση διακόπηκε</string>
+    <string name="audio_preload_stopping">Διακοπή ανάλυσης…</string>
+    <string name="audio_preload_failed">Δεν ήταν δυνατή η ανάγνωση της βιβλιοθήκης</string>
+    <string name="audio_preload_result">%1$d αναλύθηκαν, %2$d από την προσωρινή μνήμη, %3$d απέτυχαν</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Διακοπή ανάλυσης</string>
+    <string name="audio_preload_continue">Συνέχεια ανάλυσης</string>
+    <string name="audio_preload_start">Ανάλυση ολόκληρης της βιβλιοθήκης</string>
+</resources>

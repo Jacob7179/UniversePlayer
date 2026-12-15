@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Mabadiliko ya ukubwa wa sauti</string>
+    <string name="eq_dynamics_pcm_only">Uchakataji wa mabadiliko ya ukubwa wa sauti unapatikana kwenye towe la PCM</string>
+    <string name="eq_compressor">Kibana sauti</string>
+    <string name="eq_compressor_threshold">Kizingiti</string>
+    <string name="eq_compressor_ratio">Uwiano</string>
+    <string name="eq_compressor_knee">Upana wa mpito</string>
+    <string name="eq_compressor_attack">Muda wa kuanza kubana</string>
+    <string name="eq_dynamics_release">Muda wa kuacha kubana</string>
+    <string name="eq_compressor_makeup">Uongezaji wa kufidia</string>
+    <string name="eq_limiter_input_gain">Uongezaji wa ingizo</string>
+    <string name="eq_limiter_ceiling">Kikomo cha juu cha towe</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

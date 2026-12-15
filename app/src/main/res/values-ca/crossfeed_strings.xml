@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Alimentació creuada per a auriculars</string>
+    <string name="crossfeed_off">Desactivada</string>
+    <string name="crossfeed_gentle">Suau</string>
+    <string name="crossfeed_default">Per defecte</string>
+    <string name="crossfeed_strong">Intensa</string>
+    <string name="crossfeed_mix">Mescla</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">S’aplica a la reproducció PCM estèreo d’Android</string>
+</resources>

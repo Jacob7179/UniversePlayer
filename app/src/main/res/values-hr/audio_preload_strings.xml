@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Predanaliza zvuka</string>
+    <string name="audio_preload_description">Lokalno predmemoriraj valne oblike i mjerenja glasnoće</string>
+    <string name="audio_preload_automatic">Analiziraj zvuk nakon skeniranja</string>
+    <string name="audio_preload_idle">Spremno za analizu</string>
+    <string name="audio_preload_running">Analizira se zbirka</string>
+    <string name="audio_preload_complete">Analiza dovršena</string>
+    <string name="audio_preload_cancelled">Analiza zaustavljena</string>
+    <string name="audio_preload_stopping">Zaustavljanje analize…</string>
+    <string name="audio_preload_failed">Zbirku nije moguće učitati</string>
+    <string name="audio_preload_result">Analizirano: %1$d, u predmemoriji: %2$d, neuspjelo: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Zaustavi analizu</string>
+    <string name="audio_preload_continue">Nastavi analizu</string>
+    <string name="audio_preload_start">Analiziraj cijelu zbirku</string>
+</resources>

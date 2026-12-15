@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Buksan ang audio file</string>
+    <string name="no_audio_selected">Pumili ng audio file na patutugtugin</string>
+    <string name="play">Patugtugin</string>
+    <string name="pause">I-pause</string>
+    <string name="playback_failed">Hindi mapatugtog ang file na ito</string>
+    <string name="dsd_output">Output ng DSD</string>
+    <string name="output_pcm_float">32-bit float PCM</string>
+    <string name="output_d2p">DSD sa PCM (D2P)</string>
+    <string name="output_native_dsd">Native na DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s bawat channel</string>
+    <string name="playback_channels">%1$d channel</string>
+    <string name="playback_output_details">Mga detalye ng output ng pag-play</string>
+    <string name="playback_output_route">Daan ng output</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Sample rate</string>
+    <string name="playback_output_carrier_rate">Carrier rate ng DoP</string>
+    <string name="playback_output_bit_rate">Bit rate ng DSD</string>
+    <string name="playback_output_channels">Mga channel</string>
+    <string name="playback_output_unknown">Hindi magagamit</string>
+    <string name="system_output_failed">Hindi ma-play sa pamamagitan ng Android audio output</string>
+    <string name="audio_focus_failed">Ginagamit ng ibang app ang audio output</string>
+    <string name="waiting_for_audio_focus">Hinihintay matapos ang ibang audio</string>
+    <string name="usb_dac_missing">Magkonekta ng USB DAC para sa DSD output na ito</string>
+    <string name="usb_dac_multiple">Iwanang nakakonekta ang isang USB DAC</string>
+    <string name="usb_dac_permission_denied">Hindi pinahintulutan ang USB DAC</string>
+    <string name="usb_dac_format_failed">Hindi nagsimula ang USB DAC sa napiling format ng DSD</string>
+    <string name="usb_dac_stream_failed">Biglang nahinto ang pag-play sa USB DAC</string>
+    <string name="usb_dac_disconnected">Nadiskonekta ang USB DAC</string>
+    <string name="recent_audio_unavailable">Hindi magagamit ang huling file</string>
+    <string name="recent_audio_save_failed">Hindi maidagdag ang file na ito sa mga kamakailang pinatugtog</string>
+</resources>

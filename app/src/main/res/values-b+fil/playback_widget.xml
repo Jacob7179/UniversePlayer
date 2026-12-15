@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Mga kontrol sa pag-play</string>
+    <string name="playback_widget_description">Ipagpatuloy at kontrolin ang musika mula sa Home screen</string>
+    <string name="widget_choose_music">Pumili ng musika</string>
+</resources>

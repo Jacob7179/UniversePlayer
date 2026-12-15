@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Αναγνώριση κειμένου σε εικόνες, PDF ή υπότιτλους bitmap χωρίς σύνδεση</string>
+    <string name="lyrics_ocr_model">Επιλέξτε την πηγή μαζί με ένα ή δύο αρχεία tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ή kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Επιλέξτε ένα μη τροποποιημένο γλωσσικό μοντέλο tessdata_fast 4.1.0.</string>
+</resources>

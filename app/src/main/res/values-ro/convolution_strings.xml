@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Reverberație prin convoluție</string>
+    <string name="impulse_response">Răspuns la impuls</string>
+    <string name="impulse_response_select">Alege un fișier audio local de cel mult 6 secunde</string>
+    <string name="impulse_response_loading">Se citește răspunsul la impuls…</string>
+    <string name="impulse_response_clear">Elimină răspunsul la impuls</string>
+    <string name="impulse_response_failed">Răspunsul la impuls nu a putut fi actualizat. Alege un fișier audio care poate fi citit, de cel mult 6 secunde</string>
+    <string name="convolution_mix">Proporția semnalului cu efect</string>
+    <string name="convolution_pcm_only">Reverberația prin convoluție este disponibilă la ieșirea PCM Android</string>
+</resources>

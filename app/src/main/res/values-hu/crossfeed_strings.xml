@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Csatornaáthallás fejhallgatóhoz</string>
+    <string name="crossfeed_off">Ki</string>
+    <string name="crossfeed_gentle">Enyhe</string>
+    <string name="crossfeed_default">Alapértelmezett</string>
+    <string name="crossfeed_strong">Erős</string>
+    <string name="crossfeed_mix">Keverés</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Az Android sztereó PCM-lejátszására érvényes</string>
+</resources>

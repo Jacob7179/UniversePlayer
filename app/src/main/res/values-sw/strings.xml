@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Fungua faili la sauti</string>
+    <string name="no_audio_selected">Chagua faili la sauti la kucheza</string>
+    <string name="play">Cheza</string>
+    <string name="pause">Sitisha kwa muda</string>
+    <string name="playback_failed">Faili hili halikuweza kuchezwa</string>
+    <string name="dsd_output">Towe la DSD</string>
+    <string name="output_pcm_float">PCM ya biti 32 ya nukta inayoelea</string>
+    <string name="output_d2p">DSD kwenda PCM (D2P)</string>
+    <string name="output_native_dsd">DSD asilia</string>
+    <string name="playback_dsd_bit_rate">Biti %1$,d kwa sekunde kwa kila chaneli</string>
+    <string name="playback_channels">Chaneli %1$d</string>
+    <string name="playback_output_details">Maelezo ya towe la uchezaji</string>
+    <string name="playback_output_route">Njia ya towe</string>
+    <string name="playback_output_encoding">Umbizo</string>
+    <string name="playback_output_sample_rate">Kiwango cha uchukuaji sampuli</string>
+    <string name="playback_output_carrier_rate">Kiwango cha kibebaji cha DoP</string>
+    <string name="playback_output_bit_rate">Kiwango cha biti cha DSD</string>
+    <string name="playback_output_channels">Chaneli</string>
+    <string name="playback_output_unknown">Haipatikani</string>
+    <string name="system_output_failed">Sauti haikuweza kuchezwa kupitia towe la Android</string>
+    <string name="audio_focus_failed">Towe la sauti linatumiwa na programu nyingine</string>
+    <string name="waiting_for_audio_focus">Inasubiri sauti nyingine iishe</string>
+    <string name="usb_dac_missing">Unganisha DAC ya USB ili kutumia towe hili la DSD</string>
+    <string name="usb_dac_multiple">Acha DAC moja tu ya USB ikiwa imeunganishwa</string>
+    <string name="usb_dac_permission_denied">Ruhusa ya kutumia DAC ya USB imekataliwa</string>
+    <string name="usb_dac_format_failed">DAC ya USB haikuweza kuanza kwa umbizo la DSD lililochaguliwa</string>
+    <string name="usb_dac_stream_failed">Uchezaji kupitia DAC ya USB umekatika bila kutarajiwa</string>
+    <string name="usb_dac_disconnected">DAC ya USB imetenganishwa</string>
+    <string name="recent_audio_unavailable">Faili la mwisho halipatikani</string>
+    <string name="recent_audio_save_failed">Faili hili halikuweza kuhifadhiwa kwenye orodha ya vilivyochezwa karibuni</string>
+</resources>

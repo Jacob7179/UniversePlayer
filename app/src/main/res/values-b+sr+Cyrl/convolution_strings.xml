@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Конволуциона реверберација</string>
+    <string name="impulse_response">Импулсни одзив</string>
+    <string name="impulse_response_select">Изабери локалну аудио-датотеку у трајању до 6 секунди</string>
+    <string name="impulse_response_loading">Учитавање импулсног одзива…</string>
+    <string name="impulse_response_clear">Уклони импулсни одзив</string>
+    <string name="impulse_response_failed">Импулсни одзив није ажуриран. Изабери читљиву аудио-датотеку у трајању до 6 секунди</string>
+    <string name="convolution_mix">Удео ефекта</string>
+    <string name="convolution_pcm_only">Конволуциона реверберација је доступна преко PCM излаза Android-а</string>
+</resources>

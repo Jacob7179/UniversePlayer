@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Reverb konvolusi</string>
+    <string name="impulse_response">Respons impuls</string>
+    <string name="impulse_response_select">Pilih fail audio setempat sehingga 6 saat</string>
+    <string name="impulse_response_loading">Membaca respons impuls…</string>
+    <string name="impulse_response_clear">Buang respons impuls</string>
+    <string name="impulse_response_failed">Respons impuls tidak dapat dikemas kini. Pilih fail audio yang boleh dibaca dan bertempoh sehingga 6 saat.</string>
+    <string name="convolution_mix">Nisbah kesan reverb</string>
+    <string name="convolution_pcm_only">Reverb konvolusi tersedia dengan output PCM Android</string>
+</resources>

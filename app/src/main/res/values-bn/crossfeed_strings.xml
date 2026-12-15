@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">হেডফোন ক্রসফিড</string>
+    <string name="crossfeed_off">বন্ধ</string>
+    <string name="crossfeed_gentle">মৃদু</string>
+    <string name="crossfeed_default">ডিফল্ট</string>
+    <string name="crossfeed_strong">জোরালো</string>
+    <string name="crossfeed_mix">মিশ্রণের অনুপাত</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android-এ স্টেরিও PCM প্লেব্যাকে প্রযোজ্য</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Згорткова реверберація</string>
+    <string name="impulse_response">Імпульсна характеристика</string>
+    <string name="impulse_response_select">Виберіть локальний аудіофайл тривалістю до 6 секунд</string>
+    <string name="impulse_response_loading">Зчитування імпульсної характеристики…</string>
+    <string name="impulse_response_clear">Видалити імпульсну характеристику</string>
+    <string name="impulse_response_failed">Не вдалося оновити імпульсну характеристику. Виберіть аудіофайл тривалістю до 6 секунд, який можна прочитати</string>
+    <string name="convolution_mix">Частка обробленого сигналу</string>
+    <string name="convolution_pcm_only">Згорткова реверберація доступна з виходом PCM в Android</string>
+</resources>

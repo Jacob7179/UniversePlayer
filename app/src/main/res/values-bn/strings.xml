@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">অডিও ফাইল খুলুন</string>
+    <string name="no_audio_selected">বাজানোর জন্য অডিও ফাইল বেছে নিন</string>
+    <string name="play">বাজান</string>
+    <string name="pause">বিরতি দিন</string>
+    <string name="playback_failed">এই ফাইলটি বাজানো যায়নি</string>
+    <string name="dsd_output">DSD আউটপুট</string>
+    <string name="output_pcm_float">৩২-বিট ফ্লোট PCM</string>
+    <string name="output_d2p">DSD থেকে PCM (D2P)</string>
+    <string name="output_native_dsd">নেটিভ DSD</string>
+    <string name="playback_dsd_bit_rate">প্রতি চ্যানেলে %1$,d বিট/সেকেন্ড</string>
+    <string name="playback_channels">%1$dটি চ্যানেল</string>
+    <string name="playback_output_details">প্লেব্যাক আউটপুটের বিবরণ</string>
+    <string name="playback_output_route">আউটপুটের পথ</string>
+    <string name="playback_output_encoding">ফরম্যাট</string>
+    <string name="playback_output_sample_rate">স্যাম্পল রেট</string>
+    <string name="playback_output_carrier_rate">DoP ক্যারিয়ার রেট</string>
+    <string name="playback_output_bit_rate">DSD বিট রেট</string>
+    <string name="playback_output_channels">চ্যানেল</string>
+    <string name="playback_output_unknown">উপলভ্য নয়</string>
+    <string name="system_output_failed">Android অডিও আউটপুট দিয়ে বাজানো যায়নি</string>
+    <string name="audio_focus_failed">অন্য একটি অ্যাপ অডিও আউটপুট ব্যবহার করছে</string>
+    <string name="waiting_for_audio_focus">অন্য অডিও শেষ হওয়ার অপেক্ষায়</string>
+    <string name="usb_dac_missing">এই DSD আউটপুটের জন্য একটি USB DAC সংযুক্ত করুন</string>
+    <string name="usb_dac_multiple">শুধু একটি USB DAC সংযুক্ত রাখুন</string>
+    <string name="usb_dac_permission_denied">USB DAC ব্যবহার করার অনুমতি দেওয়া হয়নি</string>
+    <string name="usb_dac_format_failed">নির্বাচিত DSD ফরম্যাটে USB DAC চালু করা যায়নি</string>
+    <string name="usb_dac_stream_failed">USB DAC-এর প্লেব্যাক হঠাৎ বন্ধ হয়েছে</string>
+    <string name="usb_dac_disconnected">USB DAC সংযোগ বিচ্ছিন্ন হয়েছে</string>
+    <string name="recent_audio_unavailable">শেষে খোলা ফাইলটি উপলভ্য নয়</string>
+    <string name="recent_audio_save_failed">সম্প্রতি বাজানো ফাইলের তালিকায় এটি রাখা যায়নি</string>
+</resources>

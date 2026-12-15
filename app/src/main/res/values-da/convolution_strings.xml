@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Konvolutionsrumklang</string>
+    <string name="impulse_response">Impulsrespons</string>
+    <string name="impulse_response_select">Vælg en lokal lydfil på højst 6 sekunder</string>
+    <string name="impulse_response_loading">Læser impulsrespons …</string>
+    <string name="impulse_response_clear">Fjern impulsrespons</string>
+    <string name="impulse_response_failed">Impulsresponsen kunne ikke opdateres. Vælg en læsbar lydfil på højst 6 sekunder</string>
+    <string name="convolution_mix">Rumklangsniveau</string>
+    <string name="convolution_pcm_only">Konvolutionsrumklang er tilgængelig med Androids PCM-udgang</string>
+</resources>

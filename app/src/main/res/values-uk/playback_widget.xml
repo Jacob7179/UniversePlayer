@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Керування відтворенням</string>
+    <string name="playback_widget_description">Продовжуйте відтворення й керуйте музикою з головного екрана</string>
+    <string name="widget_choose_music">Вибрати музику</string>
+</resources>

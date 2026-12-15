@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Hangfájl megnyitása</string>
+    <string name="no_audio_selected">Válassz hangfájlt a lejátszáshoz</string>
+    <string name="play">Lejátszás</string>
+    <string name="pause">Szünet</string>
+    <string name="playback_failed">A fájl nem játszható le</string>
+    <string name="dsd_output">DSD-kimenet</string>
+    <string name="output_pcm_float">32 bites lebegőpontos PCM</string>
+    <string name="output_d2p">DSD átalakítása PCM-mé (D2P)</string>
+    <string name="output_native_dsd">Natív DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s csatornánként</string>
+    <string name="playback_channels">%1$d csatorna</string>
+    <string name="playback_output_details">A hangkimenet részletei</string>
+    <string name="playback_output_route">Kimeneti útvonal</string>
+    <string name="playback_output_encoding">Formátum</string>
+    <string name="playback_output_sample_rate">Mintavételi frekvencia</string>
+    <string name="playback_output_carrier_rate">DoP vivőfrekvencia</string>
+    <string name="playback_output_bit_rate">DSD bitráta</string>
+    <string name="playback_output_channels">Csatornák</string>
+    <string name="playback_output_unknown">Nem érhető el</string>
+    <string name="system_output_failed">A lejátszás nem indítható az Android hangkimenetén</string>
+    <string name="audio_focus_failed">A hangkimenetet másik alkalmazás használja</string>
+    <string name="waiting_for_audio_focus">Várakozás a másik hang lejátszásának befejezésére</string>
+    <string name="usb_dac_missing">Ehhez a DSD-kimenethez csatlakoztass USB DAC eszközt</string>
+    <string name="usb_dac_multiple">Csak egy USB DAC eszköz maradjon csatlakoztatva</string>
+    <string name="usb_dac_permission_denied">Az USB DAC hozzáférési engedélye megtagadva</string>
+    <string name="usb_dac_format_failed">Az USB DAC nem indult el a választott DSD-formátumban</string>
+    <string name="usb_dac_stream_failed">Az USB DAC lejátszása váratlanul leállt</string>
+    <string name="usb_dac_disconnected">Az USB DAC leválasztva</string>
+    <string name="recent_audio_unavailable">A legutóbbi fájl nem érhető el</string>
+    <string name="recent_audio_save_failed">A fájl nem menthető a legutóbb lejátszottak közé</string>
+</resources>

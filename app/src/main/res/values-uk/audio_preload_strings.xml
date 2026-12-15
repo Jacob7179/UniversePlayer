@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Попередній аналіз аудіо</string>
+    <string name="audio_preload_description">Зберігати форму хвилі та вимірювання гучності на пристрої</string>
+    <string name="audio_preload_automatic">Аналізувати аудіо після сканування</string>
+    <string name="audio_preload_idle">Готово до аналізу</string>
+    <string name="audio_preload_running">Аналіз медіатеки</string>
+    <string name="audio_preload_complete">Аналіз завершено</string>
+    <string name="audio_preload_cancelled">Аналіз зупинено</string>
+    <string name="audio_preload_stopping">Зупинення аналізу…</string>
+    <string name="audio_preload_failed">Не вдалося прочитати медіатеку</string>
+    <string name="audio_preload_result">Проаналізовано: %1$d, з кешу: %2$d, помилок: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Зупинити аналіз</string>
+    <string name="audio_preload_continue">Продовжити аналіз</string>
+    <string name="audio_preload_start">Проаналізувати всю медіатеку</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Предпочитане на ексклузивен USB PCM</string>
+    <string name="usb_pcm_output_route">Ексклузивен USB DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-битов целочислен PCM</string>
+    <string name="usb_pcm_source_bits">Битова дълбочина на източника</string>
+    <string name="usb_pcm_verification">Проверка за точно съвпадение на битовете</string>
+    <string name="usb_pcm_verified">Проверено</string>
+    <string name="usb_pcm_unverified">Непроверено</string>
+</resources>

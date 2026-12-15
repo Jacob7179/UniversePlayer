@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Toiston säätimet</string>
+    <string name="playback_widget_description">Jatka toistoa ja hallitse sitä aloitusnäytöstä</string>
+    <string name="widget_choose_music">Valitse musiikki</string>
+</resources>

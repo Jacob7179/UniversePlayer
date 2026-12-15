@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Sök igenom biblioteket för ReplayGain</string>
+    <string name="replay_gain_scan_local">Spara förstärkningsvärden för låtar och album i appen</string>
+    <string name="replay_gain_scan_result">%1$d låtar, %2$d album, %3$d låtar överhoppade</string>
+    <string name="replay_gain_scan_stop">Stoppa ReplayGain-analysen</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain-analysen stoppades</string>
+    <string name="replay_gain_scan_failed">Det gick inte att spara resultaten från ReplayGain</string>
+    <string name="replay_gain_preamp">ReplayGain-förförstärkning</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Förhindra klippning med ReplayGain</string>
+    <string name="replay_gain_tags_title">Skriv ReplayGain-taggar</string>
+    <string name="replay_gain_tags_description">Spara uppmätta förstärkningsvärden i ljudfilerna</string>
+    <string name="replay_gain_tags_preparing">Kontrollerar analyserade filer</string>
+    <string name="replay_gain_tags_confirm">Vill du skriva uppmätta ReplayGain-värden till %1$d ljudfiler? Befintliga förstärkningstaggar för dessa låtar eller album ersätts. Det går inte att skriva till %2$d filer.</string>
+    <string name="replay_gain_tags_write">Skriv taggar</string>
+    <string name="replay_gain_tags_stop">Sluta skriva ReplayGain-taggar</string>
+    <string name="replay_gain_tags_stopped">Stoppade efter skrivning till %1$d filer</string>
+    <string name="replay_gain_tags_empty">Analysera först biblioteket med ReplayGain</string>
+    <string name="replay_gain_tags_result">%1$d skrivna, %2$d oförändrade, %3$d överhoppade, %4$d misslyckade</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d skrivna, %2$d oförändrade, %3$d överhoppade, %4$d misslyckade, %5$d kräver biblioteksuppdatering</string>
+    <string name="replay_gain_track_suggestion">Föreslagen låtförstärkning (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Låtförstärkning i filen</string>
+    <string name="replay_gain_album_embedded">Albumförstärkning i filen</string>
+    <string name="replay_gain_track_save">Spara låtförstärkning i appen</string>
+    <string name="replay_gain_track_write">Skriv tagg för låtförstärkning</string>
+    <string name="replay_gain_track_confirm">Ersätta taggen för låtförstärkning i ljudfilen med det uppmätta värdet?</string>
+    <string name="replay_gain_track_saving">Sparar …</string>
+    <string name="replay_gain_track_saved">Sparad</string>
+    <string name="replay_gain_track_source_changed">Uppdatera biblioteket</string>
+    <string name="replay_gain_track_preparing">Kontrollerar …</string>
+    <string name="replay_gain_track_permission">Väntar på åtkomst</string>
+    <string name="replay_gain_track_writing">Skriver …</string>
+    <string name="replay_gain_track_written">Skriven</string>
+    <string name="replay_gain_track_unchanged">Taggen matchar redan</string>
+    <string name="replay_gain_track_skipped">Överhoppad</string>
+    <string name="replay_gain_track_backup">Säkerhetskopian behölls</string>
+    <string name="replay_gain_track_failed">Misslyckades</string>
+    <string name="replay_gain_track_local_only">Endast i appens lagring</string>
+</resources>

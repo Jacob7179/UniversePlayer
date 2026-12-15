@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Convolution reverb</string>
+    <string name="impulse_response">Impulse response</string>
+    <string name="impulse_response_select">Pumili ng lokal na audio file na hanggang 6 na segundo</string>
+    <string name="impulse_response_loading">Binabasa ang impulse response…</string>
+    <string name="impulse_response_clear">Alisin ang impulse response</string>
+    <string name="impulse_response_failed">Hindi ma-update ang impulse response. Pumili ng nababasang audio file na hanggang 6 na segundo</string>
+    <string name="convolution_mix">Halo ng epekto</string>
+    <string name="convolution_pcm_only">Magagamit ang convolution reverb sa Android PCM na output</string>
+</resources>

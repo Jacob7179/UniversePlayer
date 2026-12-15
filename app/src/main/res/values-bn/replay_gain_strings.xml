@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">লাইব্রেরিতে ReplayGain স্ক্যান করুন</string>
+    <string name="replay_gain_scan_local">ট্র্যাক ও অ্যালবামের গেইন অ্যাপে সংরক্ষণ করুন</string>
+    <string name="replay_gain_scan_result">%1$dটি ট্র্যাক ও %2$dটি অ্যালবাম, %3$dটি ট্র্যাক বাদ দেওয়া হয়েছে</string>
+    <string name="replay_gain_scan_stop">ReplayGain স্ক্যান বন্ধ করুন</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain স্ক্যান বন্ধ হয়েছে</string>
+    <string name="replay_gain_scan_failed">ReplayGain-এর ফল সংরক্ষণ করা যায়নি</string>
+    <string name="replay_gain_preamp">ReplayGain প্রিঅ্যাম্প</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain ক্লিপিং রোধ করুন</string>
+    <string name="replay_gain_tags_title">ReplayGain ট্যাগ লিখুন</string>
+    <string name="replay_gain_tags_description">পরিমাপ করা গেইন অডিও ফাইলে সংরক্ষণ করুন</string>
+    <string name="replay_gain_tags_preparing">স্ক্যান করা ফাইল যাচাই করা হচ্ছে</string>
+    <string name="replay_gain_tags_confirm">স্ক্যান থেকে পাওয়া ReplayGain-এর মান %1$dটি অডিও ফাইলে লিখবেন? এই ট্র্যাক বা অ্যালবামের বিদ্যমান গেইন ট্যাগ প্রতিস্থাপিত হবে। %2$dটি ফাইলে লেখা যাবে না।</string>
+    <string name="replay_gain_tags_write">ট্যাগ লিখুন</string>
+    <string name="replay_gain_tags_stop">ReplayGain ট্যাগ লেখা বন্ধ করুন</string>
+    <string name="replay_gain_tags_stopped">%1$dটি ফাইলে লেখার পর বন্ধ হয়েছে</string>
+    <string name="replay_gain_tags_empty">আগে লাইব্রেরিতে ReplayGain স্ক্যান করুন</string>
+    <string name="replay_gain_tags_result">%1$dটিতে লেখা হয়েছে, %2$dটি অপরিবর্তিত, %3$dটি বাদ, %4$dটি ব্যর্থ</string>
+    <string name="replay_gain_tags_refresh_failed">%1$dটিতে লেখা হয়েছে, %2$dটি অপরিবর্তিত, %3$dটি বাদ, %4$dটি ব্যর্থ, %5$dটির জন্য লাইব্রেরি রিফ্রেশ করতে হবে</string>
+    <string name="replay_gain_track_suggestion">প্রস্তাবিত ট্র্যাক গেইন (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">ফাইলের ট্র্যাক গেইন</string>
+    <string name="replay_gain_album_embedded">ফাইলের অ্যালবাম গেইন</string>
+    <string name="replay_gain_track_save">ট্র্যাক গেইন অ্যাপে সংরক্ষণ করুন</string>
+    <string name="replay_gain_track_write">ট্র্যাক গেইন ট্যাগ লিখুন</string>
+    <string name="replay_gain_track_confirm">এই অডিও ফাইলের ট্র্যাক গেইন ট্যাগ পরিমাপ করা গেইন দিয়ে প্রতিস্থাপন করবেন?</string>
+    <string name="replay_gain_track_saving">সংরক্ষণ করা হচ্ছে…</string>
+    <string name="replay_gain_track_saved">সংরক্ষিত</string>
+    <string name="replay_gain_track_source_changed">লাইব্রেরি রিফ্রেশ করুন</string>
+    <string name="replay_gain_track_preparing">যাচাই করা হচ্ছে…</string>
+    <string name="replay_gain_track_permission">অনুমতির অপেক্ষায়</string>
+    <string name="replay_gain_track_writing">লেখা হচ্ছে…</string>
+    <string name="replay_gain_track_written">লেখা হয়েছে</string>
+    <string name="replay_gain_track_unchanged">ট্যাগ ইতিমধ্যেই মেলে</string>
+    <string name="replay_gain_track_skipped">বাদ দেওয়া হয়েছে</string>
+    <string name="replay_gain_track_backup">ব্যাকআপ রাখা হয়েছে</string>
+    <string name="replay_gain_track_failed">ব্যর্থ</string>
+    <string name="replay_gain_track_local_only">শুধু অ্যাপের স্টোরেজে</string>
+</resources>

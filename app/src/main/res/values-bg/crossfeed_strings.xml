@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Кръстосано смесване за слушалки</string>
+    <string name="crossfeed_off">Изкл.</string>
+    <string name="crossfeed_gentle">Леко</string>
+    <string name="crossfeed_default">По подразбиране</string>
+    <string name="crossfeed_strong">Силно</string>
+    <string name="crossfeed_mix">Дял на смесване</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Прилага се при стереовъзпроизвеждане през PCM в Android</string>
+</resources>

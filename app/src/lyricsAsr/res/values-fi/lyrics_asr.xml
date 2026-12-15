@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Litteroi paikallista ääntä (enintään 12 min)</string>
+    <string name="lyrics_audio_model_bad">Valitse pieni, muokkaamaton Vosk-malli ZIP-tiedostona: en-us-0.15 tai cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Valitse äänitiedosto ja joko vosk-model-small-cn-0.22.zip tai vosk-model-small-en-us-0.15.zip.</string>
+</resources>

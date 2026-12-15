@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">डायनैमिक्स</string>
+    <string name="eq_dynamics_pcm_only">डायनैमिक्स प्रोसेसिंग PCM आउटपुट पर उपलब्ध है</string>
+    <string name="eq_compressor">कंप्रेसर</string>
+    <string name="eq_compressor_threshold">सीमा</string>
+    <string name="eq_compressor_ratio">अनुपात</string>
+    <string name="eq_compressor_knee">नी की चौड़ाई</string>
+    <string name="eq_compressor_attack">अटैक समय</string>
+    <string name="eq_dynamics_release">रिलीज़ समय</string>
+    <string name="eq_compressor_makeup">मेकअप गेन</string>
+    <string name="eq_limiter_input_gain">इनपुट गेन</string>
+    <string name="eq_limiter_ceiling">आउटपुट की अधिकतम सीमा</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

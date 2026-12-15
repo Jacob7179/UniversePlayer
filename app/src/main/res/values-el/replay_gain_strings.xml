@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Ανάλυση βιβλιοθήκης με ReplayGain</string>
+    <string name="replay_gain_scan_local">Αποθήκευση της ενίσχυσης κομματιών και άλμπουμ στην εφαρμογή</string>
+    <string name="replay_gain_scan_result">%1$d κομμάτια, %2$d άλμπουμ, %3$d κομμάτια παραλείφθηκαν</string>
+    <string name="replay_gain_scan_stop">Διακοπή ανάλυσης ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">Η ανάλυση ReplayGain διακόπηκε</string>
+    <string name="replay_gain_scan_failed">Δεν ήταν δυνατή η αποθήκευση των αποτελεσμάτων ReplayGain</string>
+    <string name="replay_gain_preamp">Προενίσχυση ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Αποτροπή ψαλιδισμού με ReplayGain</string>
+    <string name="replay_gain_tags_title">Εγγραφή ετικετών ReplayGain</string>
+    <string name="replay_gain_tags_description">Αποθήκευση τιμών ενίσχυσης στα αρχεία ήχου</string>
+    <string name="replay_gain_tags_preparing">Έλεγχος αναλυμένων αρχείων</string>
+    <string name="replay_gain_tags_confirm">Εγγραφή των τιμών ReplayGain που μετρήθηκαν σε %1$d αρχεία ήχου; Οι υπάρχουσες ετικέτες ενίσχυσης για τα κομμάτια ή τα άλμπουμ θα αντικατασταθούν. Δεν είναι δυνατή η εγγραφή σε %2$d αρχεία.</string>
+    <string name="replay_gain_tags_write">Εγγραφή ετικετών</string>
+    <string name="replay_gain_tags_stop">Διακοπή εγγραφής ετικετών ReplayGain</string>
+    <string name="replay_gain_tags_stopped">Διακόπηκε μετά την εγγραφή %1$d αρχείων</string>
+    <string name="replay_gain_tags_empty">Αναλύστε πρώτα τη βιβλιοθήκη με ReplayGain</string>
+    <string name="replay_gain_tags_result">%1$d εγγράφηκαν, %2$d αμετάβλητα, %3$d παραλείφθηκαν, %4$d απέτυχαν</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d εγγράφηκαν, %2$d αμετάβλητα, %3$d παραλείφθηκαν, %4$d απέτυχαν, %5$d απαιτούν ανανέωση βιβλιοθήκης</string>
+    <string name="replay_gain_track_suggestion">Προτεινόμενη ενίσχυση κομματιού (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Ενίσχυση κομματιού στο αρχείο</string>
+    <string name="replay_gain_album_embedded">Ενίσχυση άλμπουμ στο αρχείο</string>
+    <string name="replay_gain_track_save">Αποθήκευση ενίσχυσης κομματιού στην εφαρμογή</string>
+    <string name="replay_gain_track_write">Εγγραφή ετικέτας ενίσχυσης κομματιού</string>
+    <string name="replay_gain_track_confirm">Αντικατάσταση της ετικέτας ενίσχυσης κομματιού στο αρχείο ήχου με την τιμή που μετρήθηκε;</string>
+    <string name="replay_gain_track_saving">Αποθήκευση…</string>
+    <string name="replay_gain_track_saved">Αποθηκεύτηκε</string>
+    <string name="replay_gain_track_source_changed">Ανανέωση βιβλιοθήκης</string>
+    <string name="replay_gain_track_preparing">Έλεγχος…</string>
+    <string name="replay_gain_track_permission">Αναμονή για άδεια πρόσβασης</string>
+    <string name="replay_gain_track_writing">Εγγραφή…</string>
+    <string name="replay_gain_track_written">Εγγράφηκε</string>
+    <string name="replay_gain_track_unchanged">Η ετικέτα ταιριάζει ήδη</string>
+    <string name="replay_gain_track_skipped">Παραλείφθηκε</string>
+    <string name="replay_gain_track_backup">Διατηρήθηκε αντίγραφο ασφαλείας</string>
+    <string name="replay_gain_track_failed">Αποτυχία</string>
+    <string name="replay_gain_track_local_only">Μόνο στον χώρο αποθήκευσης της εφαρμογής</string>
+</resources>

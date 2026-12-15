@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Recunoaște offline textul din imagini, documente PDF sau subtitrări bitmap</string>
+    <string name="lyrics_ocr_model">Alege sursa împreună cu unul sau două fișiere tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn sau kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Alege un model de limbă tessdata_fast 4.1.0 nemodificat.</string>
+</resources>

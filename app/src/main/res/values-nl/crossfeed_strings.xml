@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Crossfeed voor hoofdtelefoons</string>
+    <string name="crossfeed_off">Uit</string>
+    <string name="crossfeed_gentle">Licht</string>
+    <string name="crossfeed_default">Standaard</string>
+    <string name="crossfeed_strong">Sterk</string>
+    <string name="crossfeed_mix">Mengverhouding</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Geldt voor stereo via PCM van Android</string>
+</resources>

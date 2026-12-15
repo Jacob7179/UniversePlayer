@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Kuulokkeiden ristisyöttö</string>
+    <string name="crossfeed_off">Pois päältä</string>
+    <string name="crossfeed_gentle">Kevyt</string>
+    <string name="crossfeed_default">Oletus</string>
+    <string name="crossfeed_strong">Voimakas</string>
+    <string name="crossfeed_mix">Sekoitussuhde</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Koskee Androidin stereo-PCM-toistoa</string>
+</resources>

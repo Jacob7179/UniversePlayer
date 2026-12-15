@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Konvoluční dozvuk</string>
+    <string name="impulse_response">Impulzní odezva</string>
+    <string name="impulse_response_select">Vyberte místní zvukový soubor dlouhý nejvýše 6 sekund</string>
+    <string name="impulse_response_loading">Načítání impulzní odezvy…</string>
+    <string name="impulse_response_clear">Odebrat impulzní odezvu</string>
+    <string name="impulse_response_failed">Impulzní odezvu se nepodařilo změnit. Vyberte čitelný zvukový soubor dlouhý nejvýše 6 sekund</string>
+    <string name="convolution_mix">Podíl efektu</string>
+    <string name="convolution_pcm_only">Konvoluční dozvuk je k dispozici při výstupu PCM v Androidu</string>
+</resources>

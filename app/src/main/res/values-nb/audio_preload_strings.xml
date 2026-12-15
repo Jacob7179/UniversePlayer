@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Forhåndsanalyse av lyd</string>
+    <string name="audio_preload_description">Mellomlagre bølgeformer og lydstyrkemålinger lokalt</string>
+    <string name="audio_preload_automatic">Analyser lyden etter skanning</string>
+    <string name="audio_preload_idle">Klar for analyse</string>
+    <string name="audio_preload_running">Analyserer biblioteket</string>
+    <string name="audio_preload_complete">Analysen er fullført</string>
+    <string name="audio_preload_cancelled">Analysen er stoppet</string>
+    <string name="audio_preload_stopping">Stopper analyse…</string>
+    <string name="audio_preload_failed">Kunne ikke lese biblioteket</string>
+    <string name="audio_preload_result">%1$d analysert, %2$d fra hurtiglageret, %3$d mislyktes</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Stopp analyse</string>
+    <string name="audio_preload_continue">Fortsett analyse</string>
+    <string name="audio_preload_start">Analyser hele biblioteket</string>
+</resources>

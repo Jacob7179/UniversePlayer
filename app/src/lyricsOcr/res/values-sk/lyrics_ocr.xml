@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Rozpoznávať text z obrázkov, PDF alebo rastrových titulkov bez pripojenia</string>
+    <string name="lyrics_ocr_model">Vyberte zdroj a jeden alebo dva súbory tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn alebo kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Vyberte neupravený jazykový model tessdata_fast 4.1.0.</string>
+</resources>

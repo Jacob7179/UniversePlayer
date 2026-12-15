@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Бутони за възпроизвеждане</string>
+    <string name="playback_widget_description">Възобновявайте и управлявайте музиката от началния екран</string>
+    <string name="widget_choose_music">Избиране на музика</string>
+</resources>

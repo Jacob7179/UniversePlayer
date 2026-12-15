@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Динамика</string>
+    <string name="eq_dynamics_pcm_only">Обработката на динамиката е налична с PCM изход</string>
+    <string name="eq_compressor">Компресор</string>
+    <string name="eq_compressor_threshold">Праг</string>
+    <string name="eq_compressor_ratio">Коефициент на компресия</string>
+    <string name="eq_compressor_knee">Ширина на прехода</string>
+    <string name="eq_compressor_attack">Атака</string>
+    <string name="eq_dynamics_release">Отпускане</string>
+    <string name="eq_compressor_makeup">Компенсиращо усилване</string>
+    <string name="eq_limiter_input_gain">Входно усилване</string>
+    <string name="eq_limiter_ceiling">Граница на изхода</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

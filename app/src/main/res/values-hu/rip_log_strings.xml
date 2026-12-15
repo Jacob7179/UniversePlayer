@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">CD-beolvasási naplók</string>
+    <string name="rip_log_attach">CD-beolvasási napló csatolása</string>
+    <string name="rip_log_empty">Importáld a naplót az albummal együtt, vagy csatold itt</string>
+    <string name="rip_log_importing">CD-beolvasási napló importálása…</string>
+    <string name="rip_log_invalid">Válassz egy Exact Audio Copy vagy XLD beolvasási naplót</string>
+    <string name="rip_log_read_failed">A CD-beolvasási napló nem olvasható</string>
+    <string name="rip_log_show_report">Beolvasási jelentés megjelenítése</string>
+    <string name="rip_log_show_raw">Eredeti napló megjelenítése</string>
+    <string name="rip_log_copy">Eredeti napló másolása</string>
+    <string name="rip_log_extraction">Naplózott beolvasási eredmény</string>
+    <string name="rip_log_errors">A napló hibákat jelez</string>
+    <string name="rip_log_no_errors">A napló nem jelez hibát</string>
+    <string name="rip_log_no_status">Nincs rögzített eredmény</string>
+    <string name="rip_log_accurate_rip">Naplózott AccurateRip-eredmény</string>
+    <string name="rip_log_accuracy_match">Egyezés</string>
+    <string name="rip_log_accuracy_mismatch">Nincs egyezés</string>
+    <string name="rip_log_drive_settings">Meghajtóbeállítások</string>
+    <string name="rip_log_version">Eszközverzió</string>
+    <string name="rip_log_drive">Meghajtó</string>
+    <string name="rip_log_read_mode">Olvasási mód</string>
+    <string name="rip_log_read_offset">Olvasási eltolás korrekciója</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Hanggyorsítótár megkerülése</string>
+    <string name="rip_log_c2">C2 hibamutatók</string>
+    <string name="rip_log_range">Kiválasztott tartomány</string>
+    <string name="rip_log_track">%1$d. sáv</string>
+    <string name="rip_log_file">Fájlnév</string>
+    <string name="rip_log_track_quality">Sávminőség</string>
+    <string name="rip_log_test_crc">Teszt CRC</string>
+    <string name="rip_log_copy_crc">Másolat CRC</string>
+    <string name="rip_log_crc_comparison">Naplózott CRC-összehasonlítás</string>
+    <string name="rip_log_crc_agrees">A teszt és a másolat CRC-je egyezik</string>
+    <string name="rip_log_crc_differs">A teszt és a másolat CRC-je eltér</string>
+    <string name="rip_log_confidence">Rögzített megbízhatósági érték</string>
+</resources>

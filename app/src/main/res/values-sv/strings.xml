@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Öppna ljudfil</string>
+    <string name="no_audio_selected">Välj en ljudfil att spela upp</string>
+    <string name="play">Spela upp</string>
+    <string name="pause">Pausa</string>
+    <string name="playback_failed">Det gick inte att spela upp filen</string>
+    <string name="dsd_output">DSD-utgång</string>
+    <string name="output_pcm_float">32-bitars flyttals-PCM</string>
+    <string name="output_d2p">DSD till PCM (D2P)</string>
+    <string name="output_native_dsd">Äkta DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s per kanal</string>
+    <string name="playback_channels">%1$d kanaler</string>
+    <string name="playback_output_details">Uppgifter om ljudutgången</string>
+    <string name="playback_output_route">Utgångsväg</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Samplingsfrekvens</string>
+    <string name="playback_output_carrier_rate">DoP-bärfrekvens</string>
+    <string name="playback_output_bit_rate">Bithastighet för DSD</string>
+    <string name="playback_output_channels">Kanaler</string>
+    <string name="playback_output_unknown">Inte tillgänglig</string>
+    <string name="system_output_failed">Det gick inte att spela upp via Androids ljudutgång</string>
+    <string name="audio_focus_failed">Ljudutgången används av en annan app</string>
+    <string name="waiting_for_audio_focus">Väntar på att annat ljud ska spelas klart</string>
+    <string name="usb_dac_missing">Anslut en USB-DAC för den här DSD-utgången</string>
+    <string name="usb_dac_multiple">Låt bara en USB-DAC vara ansluten</string>
+    <string name="usb_dac_permission_denied">Åtkomst till USB-DAC nekades</string>
+    <string name="usb_dac_format_failed">USB-DAC kunde inte starta i det valda DSD-formatet</string>
+    <string name="usb_dac_stream_failed">Uppspelningen via USB-DAC stoppades oväntat</string>
+    <string name="usb_dac_disconnected">USB-DAC frånkopplad</string>
+    <string name="recent_audio_unavailable">Den senaste filen är inte tillgänglig</string>
+    <string name="recent_audio_save_failed">Det gick inte att spara filen bland de senast spelade</string>
+</resources>

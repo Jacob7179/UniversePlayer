@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Otvori zvučnu datoteku</string>
+    <string name="no_audio_selected">Odaberi zvučnu datoteku za reprodukciju</string>
+    <string name="play">Reproduciraj</string>
+    <string name="pause">Pauziraj</string>
+    <string name="playback_failed">Ovu datoteku nije moguće reproducirati</string>
+    <string name="dsd_output">DSD izlaz</string>
+    <string name="output_pcm_float">32-bitni PCM s pomičnim zarezom</string>
+    <string name="output_d2p">Pretvorba iz DSD-a u PCM (D2P)</string>
+    <string name="output_native_dsd">Izvorni DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s po kanalu</string>
+    <string name="playback_channels">%1$d kan.</string>
+    <string name="playback_output_details">Pojedinosti izlaza reprodukcije</string>
+    <string name="playback_output_route">Izlazni put</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Frekvencija uzorkovanja</string>
+    <string name="playback_output_carrier_rate">Frekvencija DoP nositelja</string>
+    <string name="playback_output_bit_rate">Brzina prijenosa DSD-a</string>
+    <string name="playback_output_channels">Kanali</string>
+    <string name="playback_output_unknown">Nedostupno</string>
+    <string name="system_output_failed">Reprodukcija preko Androidova zvučnog izlaza nije moguća</string>
+    <string name="audio_focus_failed">Zvučni izlaz upotrebljava druga aplikacija</string>
+    <string name="waiting_for_audio_focus">Čeka se završetak drugog zvuka</string>
+    <string name="usb_dac_missing">Poveži USB DAC za ovaj DSD izlaz</string>
+    <string name="usb_dac_multiple">Ostavi povezan samo jedan USB DAC</string>
+    <string name="usb_dac_permission_denied">Pristup USB DAC-u je odbijen</string>
+    <string name="usb_dac_format_failed">USB DAC nije mogao pokrenuti odabrani DSD format</string>
+    <string name="usb_dac_stream_failed">Reprodukcija preko USB DAC-a neočekivano je zaustavljena</string>
+    <string name="usb_dac_disconnected">USB DAC je odspojen</string>
+    <string name="recent_audio_unavailable">Posljednja datoteka nije dostupna</string>
+    <string name="recent_audio_save_failed">Ovu datoteku nije moguće dodati u nedavno reproducirane</string>
+</resources>

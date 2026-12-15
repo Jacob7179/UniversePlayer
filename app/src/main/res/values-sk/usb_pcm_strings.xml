@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Uprednostniť výhradný výstup USB PCM</string>
+    <string name="usb_pcm_output_route">Výhradný výstup USB DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-bitové celočíselné PCM</string>
+    <string name="usb_pcm_source_bits">Bitová hĺbka zdroja</string>
+    <string name="usb_pcm_verification">Overenie bitovej zhody</string>
+    <string name="usb_pcm_verified">Overené</string>
+    <string name="usb_pcm_unverified">Neoverené</string>
+</resources>

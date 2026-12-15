@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Crossfeed headphone</string>
+    <string name="crossfeed_off">Mati</string>
+    <string name="crossfeed_gentle">Ringan</string>
+    <string name="crossfeed_default">Lalai</string>
+    <string name="crossfeed_strong">Kuat</string>
+    <string name="crossfeed_mix">Nisbah campuran</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Berlaku untuk main balik PCM stereo di Android</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Preskenovať knižnicu pre ReplayGain</string>
+    <string name="replay_gain_scan_local">Uložiť zosilnenia skladieb a albumov v aplikácii</string>
+    <string name="replay_gain_scan_result">Skladby: %1$d · Albumy: %2$d · Preskočené skladby: %3$d</string>
+    <string name="replay_gain_scan_stop">Zastaviť skenovanie ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">Skenovanie ReplayGain zastavené</string>
+    <string name="replay_gain_scan_failed">Výsledky ReplayGain sa nepodarilo uložiť</string>
+    <string name="replay_gain_preamp">Predzosilnenie ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Zabrániť orezaniu pri použití ReplayGain</string>
+    <string name="replay_gain_tags_title">Zapísať značky ReplayGain</string>
+    <string name="replay_gain_tags_description">Uložiť namerané zosilnenia do zvukových súborov</string>
+    <string name="replay_gain_tags_preparing">Kontrolujú sa preskenované súbory</string>
+    <string name="replay_gain_tags_confirm">Zapísať namerané hodnoty ReplayGain do zvukových súborov (%1$d)? Pôvodné značky zosilnenia týchto skladieb a albumov sa nahradia. Súbory, do ktorých nie je možné zapisovať: %2$d.</string>
+    <string name="replay_gain_tags_write">Zapísať značky</string>
+    <string name="replay_gain_tags_stop">Zastaviť zápis značiek ReplayGain</string>
+    <string name="replay_gain_tags_stopped">Zápis zastavený. Zapísané súbory: %1$d</string>
+    <string name="replay_gain_tags_empty">Najprv preskenujte knižnicu pre ReplayGain</string>
+    <string name="replay_gain_tags_result">Zapísané: %1$d · Bez zmeny: %2$d · Preskočené: %3$d · Chyby: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">Zapísané: %1$d · Bez zmeny: %2$d · Preskočené: %3$d · Chyby: %4$d · Potrebujú obnoviť v knižnici: %5$d</string>
+    <string name="replay_gain_track_suggestion">Odporúčané zosilnenie skladby (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Zosilnenie skladby zo súboru</string>
+    <string name="replay_gain_album_embedded">Zosilnenie albumu zo súboru</string>
+    <string name="replay_gain_track_save">Uložiť zosilnenie skladby v aplikácii</string>
+    <string name="replay_gain_track_write">Zapísať značku zosilnenia skladby</string>
+    <string name="replay_gain_track_confirm">Nahradiť značku zosilnenia tohto súboru nameranou hodnotou?</string>
+    <string name="replay_gain_track_saving">Ukladá sa…</string>
+    <string name="replay_gain_track_saved">Uložené</string>
+    <string name="replay_gain_track_source_changed">Obnoviť knižnicu</string>
+    <string name="replay_gain_track_preparing">Kontroluje sa…</string>
+    <string name="replay_gain_track_permission">Čaká sa na oprávnenie</string>
+    <string name="replay_gain_track_writing">Zapisuje sa…</string>
+    <string name="replay_gain_track_written">Zapísané</string>
+    <string name="replay_gain_track_unchanged">Značka už zodpovedá</string>
+    <string name="replay_gain_track_skipped">Preskočené</string>
+    <string name="replay_gain_track_backup">Záloha zachovaná</string>
+    <string name="replay_gain_track_failed">Nepodarilo sa</string>
+    <string name="replay_gain_track_local_only">Len v úložisku aplikácie</string>
+</resources>

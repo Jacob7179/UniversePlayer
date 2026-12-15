@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Hang előzetes elemzése</string>
+    <string name="audio_preload_description">Hullámformák és hangerőmérések helyi gyorsítótárazása</string>
+    <string name="audio_preload_automatic">Hangelemzés keresés után</string>
+    <string name="audio_preload_idle">Elemzésre kész</string>
+    <string name="audio_preload_running">Könyvtár elemzése</string>
+    <string name="audio_preload_complete">Az elemzés befejeződött</string>
+    <string name="audio_preload_cancelled">Az elemzés leállt</string>
+    <string name="audio_preload_stopping">Elemzés leállítása…</string>
+    <string name="audio_preload_failed">A könyvtár nem olvasható</string>
+    <string name="audio_preload_result">Elemezve: %1$d · Gyorsítótárban: %2$d · Sikertelen: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Elemzés leállítása</string>
+    <string name="audio_preload_continue">Elemzés folytatása</string>
+    <string name="audio_preload_start">A teljes könyvtár elemzése</string>
+</resources>

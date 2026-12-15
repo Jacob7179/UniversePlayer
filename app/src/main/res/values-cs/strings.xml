@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Otevřít zvukový soubor</string>
+    <string name="no_audio_selected">Vyberte zvukový soubor k přehrání</string>
+    <string name="play">Přehrát</string>
+    <string name="pause">Pozastavit</string>
+    <string name="playback_failed">Tento soubor se nepodařilo přehrát</string>
+    <string name="dsd_output">Výstup DSD</string>
+    <string name="output_pcm_float">32bitové PCM s plovoucí řádovou čárkou</string>
+    <string name="output_d2p">Převod DSD na PCM (D2P)</string>
+    <string name="output_native_dsd">Nativní DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s na kanál</string>
+    <string name="playback_channels">Kanály: %1$d</string>
+    <string name="playback_output_details">Podrobnosti zvukového výstupu</string>
+    <string name="playback_output_route">Cesta výstupu</string>
+    <string name="playback_output_encoding">Formát</string>
+    <string name="playback_output_sample_rate">Vzorkovací frekvence</string>
+    <string name="playback_output_carrier_rate">Nosná frekvence DoP</string>
+    <string name="playback_output_bit_rate">Přenosová rychlost DSD</string>
+    <string name="playback_output_channels">Kanály</string>
+    <string name="playback_output_unknown">Nedostupné</string>
+    <string name="system_output_failed">Přehrávání přes zvukový výstup Androidu se nezdařilo</string>
+    <string name="audio_focus_failed">Zvukový výstup používá jiná aplikace</string>
+    <string name="waiting_for_audio_focus">Čekání na konec jiného přehrávání</string>
+    <string name="usb_dac_missing">Pro tento výstup DSD připojte USB DAC</string>
+    <string name="usb_dac_multiple">Nechte připojený jen jeden USB DAC</string>
+    <string name="usb_dac_permission_denied">Přístup k USB DAC byl zamítnut</string>
+    <string name="usb_dac_format_failed">USB DAC se nepodařilo spustit ve zvoleném formátu DSD</string>
+    <string name="usb_dac_stream_failed">Přehrávání přes USB DAC neočekávaně skončilo</string>
+    <string name="usb_dac_disconnected">USB DAC odpojen</string>
+    <string name="recent_audio_unavailable">Poslední soubor není dostupný</string>
+    <string name="recent_audio_save_failed">Soubor se nepodařilo uložit mezi naposledy přehrané</string>
+</resources>

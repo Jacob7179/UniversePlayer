@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Andika sauti iliyo kwenye kifaa kuwa maandishi (hadi dakika 12)</string>
+    <string name="lyrics_audio_model_bad">Chagua faili la ZIP la modeli ndogo ya Vosk ambayo haijabadilishwa: en-us-0.15 au cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Chagua faili la sauti pamoja na vosk-model-small-cn-0.22.zip au vosk-model-small-en-us-0.15.zip.</string>
+</resources>

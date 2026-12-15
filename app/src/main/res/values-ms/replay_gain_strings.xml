@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Imbas ReplayGain di pustaka</string>
+    <string name="replay_gain_scan_local">Simpan gandaan trek dan album dalam apl</string>
+    <string name="replay_gain_scan_result">%1$d trek dan %2$d album disimpan, %3$d trek dilangkau</string>
+    <string name="replay_gain_scan_stop">Hentikan pemindaian ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">Pemindaian ReplayGain dihentikan</string>
+    <string name="replay_gain_scan_failed">Hasil ReplayGain tidak boleh disimpan</string>
+    <string name="replay_gain_preamp">Prapenguat ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Cegah kliping ReplayGain</string>
+    <string name="replay_gain_tags_title">Tulis tag ReplayGain</string>
+    <string name="replay_gain_tags_description">Simpan gandaan hasil pengukuran ke fail audio</string>
+    <string name="replay_gain_tags_preparing">Memeriksa fail yang diimbas</string>
+    <string name="replay_gain_tags_confirm">Tulis nilai ReplayGain yang diimbas kepada %1$d fail audio? Tag gandaan trek atau album yang sedia ada akan diganti. %2$d fail tidak boleh ditulis.</string>
+    <string name="replay_gain_tags_write">Tulis tag</string>
+    <string name="replay_gain_tags_stop">Hentikan penulisan tag ReplayGain</string>
+    <string name="replay_gain_tags_stopped">Dihentikan selepas menulis %1$d fail</string>
+    <string name="replay_gain_tags_empty">Imbas ReplayGain di pustaka terlebih dahulu</string>
+    <string name="replay_gain_tags_result">%1$d ditulis, %2$d tidak berubah, %3$d dilangkau, %4$d gagal</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d ditulis, %2$d tidak berubah, %3$d dilangkau, %4$d gagal, %5$d perlu memuat semula pustaka</string>
+    <string name="replay_gain_track_suggestion">Cadangan gandaan trek (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Gandaan trek dalam fail</string>
+    <string name="replay_gain_album_embedded">Gandaan album dalam fail</string>
+    <string name="replay_gain_track_save">Simpan gandaan trek dalam apl</string>
+    <string name="replay_gain_track_write">Tulis tag gandaan trek</string>
+    <string name="replay_gain_track_confirm">Tukar tag gandaan trek di fail audio ini dengan nilai hasil pengukuran?</string>
+    <string name="replay_gain_track_saving">Menyimpan…</string>
+    <string name="replay_gain_track_saved">Disimpan</string>
+    <string name="replay_gain_track_source_changed">Muat semula pustaka</string>
+    <string name="replay_gain_track_preparing">Memeriksa…</string>
+    <string name="replay_gain_track_permission">Menunggu izin capaian</string>
+    <string name="replay_gain_track_writing">Menulis…</string>
+    <string name="replay_gain_track_written">Ditulis</string>
+    <string name="replay_gain_track_unchanged">Tag sudah sesuai</string>
+    <string name="replay_gain_track_skipped">Dilewati</string>
+    <string name="replay_gain_track_backup">Sandaran dipertahankan</string>
+    <string name="replay_gain_track_failed">Gagal</string>
+    <string name="replay_gain_track_local_only">Hanya dalam storan apl</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Registres d’extracció</string>
+    <string name="rip_log_attach">Adjunta un registre d’extracció</string>
+    <string name="rip_log_empty">Importa un registre amb l’àlbum o adjunta’l aquí</string>
+    <string name="rip_log_importing">S’està important el registre d’extracció…</string>
+    <string name="rip_log_invalid">Tria un registre d’extracció d’Exact Audio Copy o XLD</string>
+    <string name="rip_log_read_failed">No s’ha pogut llegir el registre d’extracció</string>
+    <string name="rip_log_show_report">Mostra l’informe d’extracció</string>
+    <string name="rip_log_show_raw">Mostra el registre original</string>
+    <string name="rip_log_copy">Copia el registre original</string>
+    <string name="rip_log_extraction">Resultat d’extracció registrat</string>
+    <string name="rip_log_errors">Errors que indica el registre</string>
+    <string name="rip_log_no_errors">El registre no indica cap error</string>
+    <string name="rip_log_no_status">Cap resultat registrat</string>
+    <string name="rip_log_accurate_rip">Resultat d’AccurateRip registrat</string>
+    <string name="rip_log_accuracy_match">S’ha registrat una coincidència</string>
+    <string name="rip_log_accuracy_mismatch">No coincideix</string>
+    <string name="rip_log_drive_settings">Configuració de la unitat</string>
+    <string name="rip_log_version">Versió de l’eina</string>
+    <string name="rip_log_drive">Unitat</string>
+    <string name="rip_log_read_mode">Mode de lectura</string>
+    <string name="rip_log_read_offset">Correcció del desplaçament de lectura</string>
+    <string name="rip_log_accurate_stream">Flux precís</string>
+    <string name="rip_log_cache">Eludeix la memòria cau d’àudio</string>
+    <string name="rip_log_c2">Indicadors C2</string>
+    <string name="rip_log_range">Interval seleccionat</string>
+    <string name="rip_log_track">Pista %1$d</string>
+    <string name="rip_log_file">Nom del fitxer</string>
+    <string name="rip_log_track_quality">Qualitat de la pista</string>
+    <string name="rip_log_test_crc">CRC de la prova</string>
+    <string name="rip_log_copy_crc">CRC de la còpia</string>
+    <string name="rip_log_crc_comparison">Comparació de CRC registrada</string>
+    <string name="rip_log_crc_agrees">Els CRC de la prova i la còpia coincideixen</string>
+    <string name="rip_log_crc_differs">Els CRC de la prova i la còpia són diferents</string>
+    <string name="rip_log_confidence">Confiança registrada</string>
+</resources>

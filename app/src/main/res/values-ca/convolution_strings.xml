@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Reverberació per convolució</string>
+    <string name="impulse_response">Resposta a l’impuls</string>
+    <string name="impulse_response_select">Tria un fitxer d’àudio local de fins a 6 segons</string>
+    <string name="impulse_response_loading">S’està llegint la resposta a l’impuls…</string>
+    <string name="impulse_response_clear">Elimina la resposta a l’impuls</string>
+    <string name="impulse_response_failed">No s’ha pogut actualitzar la resposta a l’impuls. Tria un fitxer d’àudio llegible de fins a 6 segons</string>
+    <string name="convolution_mix">Mescla de l’efecte</string>
+    <string name="convolution_pcm_only">La reverberació per convolució està disponible amb la sortida PCM d’Android</string>
+</resources>

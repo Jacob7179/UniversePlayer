@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Krydsblanding til hovedtelefoner</string>
+    <string name="crossfeed_off">Fra</string>
+    <string name="crossfeed_gentle">Mild</string>
+    <string name="crossfeed_default">Standard</string>
+    <string name="crossfeed_strong">Kraftig</string>
+    <string name="crossfeed_mix">Blanding</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Gælder stereoafspilning via Androids PCM-udgang</string>
+</resources>

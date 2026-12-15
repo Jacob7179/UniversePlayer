@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Afspilningsknapper</string>
+    <string name="playback_widget_description">Genoptag og styr musikken fra startskærmen</string>
+    <string name="widget_choose_music">Vælg musik</string>
+</resources>

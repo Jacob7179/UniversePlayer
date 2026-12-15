@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Jurnale de extragere</string>
+    <string name="rip_log_attach">Atașează jurnalul de extragere</string>
+    <string name="rip_log_empty">Importă un jurnal odată cu albumul sau atașează-l aici</string>
+    <string name="rip_log_importing">Se importă jurnalul de extragere…</string>
+    <string name="rip_log_invalid">Alege un jurnal de extragere Exact Audio Copy sau XLD</string>
+    <string name="rip_log_read_failed">Jurnalul de extragere nu a putut fi citit</string>
+    <string name="rip_log_show_report">Afișează raportul de extragere</string>
+    <string name="rip_log_show_raw">Afișează jurnalul original</string>
+    <string name="rip_log_copy">Copiază jurnalul original</string>
+    <string name="rip_log_extraction">Rezultatul extragerii din raport</string>
+    <string name="rip_log_errors">Jurnalul conține erori</string>
+    <string name="rip_log_no_errors">Nu sunt raportate erori în jurnal</string>
+    <string name="rip_log_no_status">Niciun rezultat înregistrat</string>
+    <string name="rip_log_accurate_rip">Rezultatul AccurateRip din jurnal</string>
+    <string name="rip_log_accuracy_match">Potrivire raportată</string>
+    <string name="rip_log_accuracy_mismatch">Verificarea potrivirii a eșuat</string>
+    <string name="rip_log_drive_settings">Setările unității</string>
+    <string name="rip_log_version">Versiunea instrumentului</string>
+    <string name="rip_log_drive">Unitate</string>
+    <string name="rip_log_read_mode">Mod de citire</string>
+    <string name="rip_log_read_offset">Corecția decalajului de citire</string>
+    <string name="rip_log_accurate_stream">Flux precis</string>
+    <string name="rip_log_cache">Ocolește memoria cache audio</string>
+    <string name="rip_log_c2">Indicatori C2</string>
+    <string name="rip_log_range">Interval selectat</string>
+    <string name="rip_log_track">Piesa %1$d</string>
+    <string name="rip_log_file">Nume fișier</string>
+    <string name="rip_log_track_quality">Calitatea piesei</string>
+    <string name="rip_log_test_crc">CRC de test</string>
+    <string name="rip_log_copy_crc">CRC la copiere</string>
+    <string name="rip_log_crc_comparison">Comparația CRC din jurnal</string>
+    <string name="rip_log_crc_agrees">Valorile CRC de test și de copiere coincid</string>
+    <string name="rip_log_crc_differs">Valorile CRC de test și de copiere diferă</string>
+    <string name="rip_log_confidence">Nivel de încredere înregistrat</string>
+</resources>

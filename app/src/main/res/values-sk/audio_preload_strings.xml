@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Predbežná analýza zvuku</string>
+    <string name="audio_preload_description">Ukladať priebehy a merania hlasitosti do zariadenia</string>
+    <string name="audio_preload_automatic">Analyzovať zvuk po skenovaní</string>
+    <string name="audio_preload_idle">Pripravené na analýzu</string>
+    <string name="audio_preload_running">Analyzuje sa knižnica</string>
+    <string name="audio_preload_complete">Analýza dokončená</string>
+    <string name="audio_preload_cancelled">Analýza zastavená</string>
+    <string name="audio_preload_stopping">Zastavuje sa analýza…</string>
+    <string name="audio_preload_failed">Knižnicu sa nepodarilo načítať</string>
+    <string name="audio_preload_result">Analyzované: %1$d · Vo vyrovnávacej pamäti: %2$d · Chyby: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Zastaviť analýzu</string>
+    <string name="audio_preload_continue">Pokračovať v analýze</string>
+    <string name="audio_preload_start">Analyzovať celú knižnicu</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">CD-rippelogger</string>
+    <string name="rip_log_attach">Legg ved rippelogg</string>
+    <string name="rip_log_empty">Importér en logg med albumet eller legg ved en her</string>
+    <string name="rip_log_importing">Importerer rippelogg…</string>
+    <string name="rip_log_invalid">Velg en rippelogg fra Exact Audio Copy eller XLD</string>
+    <string name="rip_log_read_failed">Kunne ikke lese rippeloggen</string>
+    <string name="rip_log_show_report">Vis ripperapport</string>
+    <string name="rip_log_show_raw">Vis opprinnelig logg</string>
+    <string name="rip_log_copy">Kopier opprinnelig logg</string>
+    <string name="rip_log_extraction">Ripperesultat ifølge loggen</string>
+    <string name="rip_log_errors">Feil rapportert i loggen</string>
+    <string name="rip_log_no_errors">Ingen feil rapportert i loggen</string>
+    <string name="rip_log_no_status">Ingen resultater registrert</string>
+    <string name="rip_log_accurate_rip">AccurateRip-resultat ifølge loggen</string>
+    <string name="rip_log_accuracy_match">Samsvar rapportert</string>
+    <string name="rip_log_accuracy_mismatch">Ingen samsvar</string>
+    <string name="rip_log_drive_settings">Innstillinger for stasjonen</string>
+    <string name="rip_log_version">Verktøyversjon</string>
+    <string name="rip_log_drive">Stasjon</string>
+    <string name="rip_log_read_mode">Lesemodus</string>
+    <string name="rip_log_read_offset">Korrigering av leseforskyvning</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Omgå lydhurtiglageret</string>
+    <string name="rip_log_c2">C2-feilpekere</string>
+    <string name="rip_log_range">Utvalgt område</string>
+    <string name="rip_log_track">Spor %1$d</string>
+    <string name="rip_log_file">Filnavn</string>
+    <string name="rip_log_track_quality">Sporkvalitet</string>
+    <string name="rip_log_test_crc">Test-CRC</string>
+    <string name="rip_log_copy_crc">Kopi-CRC</string>
+    <string name="rip_log_crc_comparison">CRC-sammenligning i loggen</string>
+    <string name="rip_log_crc_agrees">Test- og kopi-CRC samsvarer</string>
+    <string name="rip_log_crc_differs">Test- og kopi-CRC samsvarer ikke</string>
+    <string name="rip_log_confidence">Loggført konfidensnivå</string>
+</resources>

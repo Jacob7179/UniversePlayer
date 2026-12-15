@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Дневници копирања CD-а</string>
+    <string name="rip_log_attach">Приложи дневник копирања</string>
+    <string name="rip_log_empty">Увези дневник уз албум или га приложи овде</string>
+    <string name="rip_log_importing">Увоз дневника копирања…</string>
+    <string name="rip_log_invalid">Изабери дневник копирања из програма Exact Audio Copy или XLD</string>
+    <string name="rip_log_read_failed">Није могуће учитати дневник копирања</string>
+    <string name="rip_log_show_report">Прикажи извештај о копирању</string>
+    <string name="rip_log_show_raw">Прикажи изворни дневник</string>
+    <string name="rip_log_copy">Копирај изворни дневник</string>
+    <string name="rip_log_extraction">Забележени резултат копирања</string>
+    <string name="rip_log_errors">Грешке забележене у дневнику</string>
+    <string name="rip_log_no_errors">У дневнику нема забележених грешака</string>
+    <string name="rip_log_no_status">Нема забележеног резултата</string>
+    <string name="rip_log_accurate_rip">Забележени резултат провере AccurateRip</string>
+    <string name="rip_log_accuracy_match">Забележено је подударање</string>
+    <string name="rip_log_accuracy_mismatch">Нема подударања</string>
+    <string name="rip_log_drive_settings">Подешавања уређаја</string>
+    <string name="rip_log_version">Верзија алата</string>
+    <string name="rip_log_drive">Уређај</string>
+    <string name="rip_log_read_mode">Режим читања</string>
+    <string name="rip_log_read_offset">Исправка помераја при читању</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Заобиђи аудио-кеш</string>
+    <string name="rip_log_c2">Показивачи грешака C2</string>
+    <string name="rip_log_range">Изабрани опсег</string>
+    <string name="rip_log_track">Песма %1$d</string>
+    <string name="rip_log_file">Назив датотеке</string>
+    <string name="rip_log_track_quality">Квалитет песме</string>
+    <string name="rip_log_test_crc">CRC теста</string>
+    <string name="rip_log_copy_crc">CRC копије</string>
+    <string name="rip_log_crc_comparison">Забележено поређење CRC вредности</string>
+    <string name="rip_log_crc_agrees">CRC теста и CRC копије се подударају</string>
+    <string name="rip_log_crc_differs">CRC теста и CRC копије се разликују</string>
+    <string name="rip_log_confidence">Забележена поузданост</string>
+</resources>

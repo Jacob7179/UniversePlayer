@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Comenzi de redare</string>
+    <string name="playback_widget_description">Reia și controlează muzica din ecranul principal</string>
+    <string name="widget_choose_music">Alege muzica</string>
+</resources>

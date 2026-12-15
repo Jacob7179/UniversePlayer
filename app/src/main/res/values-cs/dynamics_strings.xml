@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dynamika</string>
+    <string name="eq_dynamics_pcm_only">Zpracování dynamiky je k dispozici při výstupu PCM</string>
+    <string name="eq_compressor">Kompresor</string>
+    <string name="eq_compressor_threshold">Práh</string>
+    <string name="eq_compressor_ratio">Kompresní poměr</string>
+    <string name="eq_compressor_knee">Šířka kolena</string>
+    <string name="eq_compressor_attack">Náběh</string>
+    <string name="eq_dynamics_release">Doběh</string>
+    <string name="eq_compressor_makeup">Kompenzační zesílení</string>
+    <string name="eq_limiter_input_gain">Vstupní zesílení</string>
+    <string name="eq_limiter_ceiling">Limit výstupu</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

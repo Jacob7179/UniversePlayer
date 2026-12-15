@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Log ekstraksi</string>
+    <string name="rip_log_attach">Lampirkan log ekstraksi</string>
+    <string name="rip_log_empty">Import log bersama album atau lampirkan di sini</string>
+    <string name="rip_log_importing">Mengimport log ekstraksi…</string>
+    <string name="rip_log_invalid">Pilih log ekstraksi dari Exact Audio Copy atau XLD</string>
+    <string name="rip_log_read_failed">Log ekstraksi tidak boleh dibaca</string>
+    <string name="rip_log_show_report">Paparkan laporan ekstraksi</string>
+    <string name="rip_log_show_raw">Paparkan log asli</string>
+    <string name="rip_log_copy">Salin log asli</string>
+    <string name="rip_log_extraction">Hasil ekstraksi tercatat</string>
+    <string name="rip_log_errors">Log mencatat kesalahan</string>
+    <string name="rip_log_no_errors">Tiada kesalahan yang tercatat</string>
+    <string name="rip_log_no_status">Tiada hasil tercatat</string>
+    <string name="rip_log_accurate_rip">Hasil AccurateRip tercatat</string>
+    <string name="rip_log_accuracy_match">Tercatat cocok</string>
+    <string name="rip_log_accuracy_mismatch">Tidak sepadan</string>
+    <string name="rip_log_drive_settings">Tetapan pemacu optik</string>
+    <string name="rip_log_version">Versi alat</string>
+    <string name="rip_log_drive">Pemacu optik</string>
+    <string name="rip_log_read_mode">Mod baca</string>
+    <string name="rip_log_read_offset">Koreksi offset pembacaan</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Pintas cache audio</string>
+    <string name="rip_log_c2">Penunjuk kesalahan C2</string>
+    <string name="rip_log_range">Julat terpilih</string>
+    <string name="rip_log_track">Trek %1$d</string>
+    <string name="rip_log_file">Nama fail</string>
+    <string name="rip_log_track_quality">Kualitas trek</string>
+    <string name="rip_log_test_crc">CRC pengujian</string>
+    <string name="rip_log_copy_crc">CRC penyalinan</string>
+    <string name="rip_log_crc_comparison">Perbandingan CRC dalam log</string>
+    <string name="rip_log_crc_agrees">CRC pengujian dan penyalinan cocok</string>
+    <string name="rip_log_crc_differs">CRC pengujian dan penyalinan berbeda</string>
+    <string name="rip_log_confidence">Tingkat keyakinan tercatat</string>
+</resources>

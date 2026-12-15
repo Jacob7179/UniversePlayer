@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Uchanganuzi wa sauti mapema</string>
+    <string name="audio_preload_description">Hifadhi maumbo ya mawimbi na vipimo vya ukubwa wa sauti kwenye kifaa</string>
+    <string name="audio_preload_automatic">Changanua sauti baada ya kutambaza</string>
+    <string name="audio_preload_idle">Tayari kuchanganua</string>
+    <string name="audio_preload_running">Inachanganua maktaba</string>
+    <string name="audio_preload_complete">Uchanganuzi umekamilika</string>
+    <string name="audio_preload_cancelled">Uchanganuzi umesitishwa</string>
+    <string name="audio_preload_stopping">Inasitisha uchanganuzi…</string>
+    <string name="audio_preload_failed">Imeshindwa kusoma maktaba</string>
+    <string name="audio_preload_result">Zilizochanganuliwa: %1$d · Zilizohifadhiwa: %2$d · Zilizoshindikana: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Sitisha uchanganuzi</string>
+    <string name="audio_preload_continue">Endelea kuchanganua</string>
+    <string name="audio_preload_start">Changanua maktaba yote</string>
+</resources>

@@ -16,4 +16,24 @@
     <locale android:name="id" />
     <locale android:name="vi" />
     <locale android:name="th" />
+    <locale android:name="nl" />
+    <locale android:name="sv" />
+    <locale android:name="da" />
+    <locale android:name="nb" />
+    <locale android:name="fi" />
+    <locale android:name="el" />
+    <locale android:name="cs" />
+    <locale android:name="sk" />
+    <locale android:name="hu" />
+    <locale android:name="ro" />
+    <locale android:name="uk" />
+    <locale android:name="bg" />
+    <locale android:name="hr" />
+    <locale android:name="sr-Cyrl" />
+    <locale android:name="ca" />
+    <locale android:name="ms" />
+    <locale android:name="hi" />
+    <locale android:name="bn" />
+    <locale android:name="fil" />
+    <locale android:name="sw" />
 </locale-config>

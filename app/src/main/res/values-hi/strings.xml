@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ऑडियो फ़ाइल खोलें</string>
+    <string name="no_audio_selected">चलाने के लिए ऑडियो फ़ाइल चुनें</string>
+    <string name="play">चलाएँ</string>
+    <string name="pause">रोकें</string>
+    <string name="playback_failed">यह फ़ाइल नहीं चलाई जा सकी</string>
+    <string name="dsd_output">DSD आउटपुट</string>
+    <string name="output_pcm_float">32-बिट फ़्लोट PCM</string>
+    <string name="output_d2p">DSD से PCM (D2P)</string>
+    <string name="output_native_dsd">नेटिव DSD</string>
+    <string name="playback_dsd_bit_rate">हर चैनल में %1$,d बिट/सेकंड</string>
+    <string name="playback_channels">%1$d चैनल</string>
+    <string name="playback_output_details">प्लेबैक आउटपुट की जानकारी</string>
+    <string name="playback_output_route">आउटपुट पथ</string>
+    <string name="playback_output_encoding">फ़ॉर्मैट</string>
+    <string name="playback_output_sample_rate">सैंपल रेट</string>
+    <string name="playback_output_carrier_rate">DoP कैरियर रेट</string>
+    <string name="playback_output_bit_rate">DSD बिट रेट</string>
+    <string name="playback_output_channels">चैनल</string>
+    <string name="playback_output_unknown">उपलब्ध नहीं</string>
+    <string name="system_output_failed">Android के ऑडियो आउटपुट से नहीं चला सके</string>
+    <string name="audio_focus_failed">दूसरा ऐप ऑडियो आउटपुट इस्तेमाल कर रहा है</string>
+    <string name="waiting_for_audio_focus">अन्य ऑडियो के ख़त्म होने की प्रतीक्षा है</string>
+    <string name="usb_dac_missing">इस DSD आउटपुट के लिए USB DAC कनेक्ट करें</string>
+    <string name="usb_dac_multiple">केवल एक USB DAC कनेक्ट रखें</string>
+    <string name="usb_dac_permission_denied">USB DAC के इस्तेमाल की अनुमति नहीं मिली</string>
+    <string name="usb_dac_format_failed">USB DAC चुने गए DSD फ़ॉर्मैट में चालू नहीं हो सका</string>
+    <string name="usb_dac_stream_failed">USB DAC का प्लेबैक अचानक बंद हो गया</string>
+    <string name="usb_dac_disconnected">USB DAC डिस्कनेक्ट हो गया</string>
+    <string name="recent_audio_unavailable">पिछली फ़ाइल उपलब्ध नहीं है</string>
+    <string name="recent_audio_save_failed">यह फ़ाइल हाल के प्लेबैक में नहीं सहेजी जा सकी</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Avaa äänitiedosto</string>
+    <string name="no_audio_selected">Valitse soitettava äänitiedosto</string>
+    <string name="play">Soita</string>
+    <string name="pause">Keskeytä</string>
+    <string name="playback_failed">Tätä tiedostoa ei voitu toistaa</string>
+    <string name="dsd_output">DSD-lähtö</string>
+    <string name="output_pcm_float">32-bittinen liukuluku-PCM</string>
+    <string name="output_d2p">DSD:stä PCM:ksi (D2P)</string>
+    <string name="output_native_dsd">Natiivi DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s kanavaa kohti</string>
+    <string name="playback_channels">%1$d kanavaa</string>
+    <string name="playback_output_details">Äänilähdön tiedot</string>
+    <string name="playback_output_route">Äänen ulostuloreitti</string>
+    <string name="playback_output_encoding">Muoto</string>
+    <string name="playback_output_sample_rate">Näytteenottotaajuus</string>
+    <string name="playback_output_carrier_rate">DoP-kantoaallon taajuus</string>
+    <string name="playback_output_bit_rate">DSD-bittinopeus</string>
+    <string name="playback_output_channels">Kanavat</string>
+    <string name="playback_output_unknown">Ei saatavilla</string>
+    <string name="system_output_failed">Toisto Androidin äänilähdön kautta ei onnistunut</string>
+    <string name="audio_focus_failed">Toinen sovellus käyttää äänilähtöä</string>
+    <string name="waiting_for_audio_focus">Odotetaan muun toiston päättymistä</string>
+    <string name="usb_dac_missing">Yhdistä USB-DAC, jotta voit käyttää tätä DSD-lähtöä</string>
+    <string name="usb_dac_multiple">Jätä vain yksi USB-DAC liitetyksi</string>
+    <string name="usb_dac_permission_denied">USB-DACin käyttöoikeutta ei myönnetty</string>
+    <string name="usb_dac_format_failed">USB-DAC ei käynnistynyt valitussa DSD-muodossa</string>
+    <string name="usb_dac_stream_failed">Toisto USB-DACin kautta keskeytyi odottamatta</string>
+    <string name="usb_dac_disconnected">USB-DAC irrotettu</string>
+    <string name="recent_audio_unavailable">Viimeksi avattu tiedosto ei ole saatavilla</string>
+    <string name="recent_audio_save_failed">Tiedostoa ei voitu tallentaa toistohistoriaan</string>
+</resources>

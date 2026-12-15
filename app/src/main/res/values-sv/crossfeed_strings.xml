@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Korsmatning för hörlurar</string>
+    <string name="crossfeed_off">Av</string>
+    <string name="crossfeed_gentle">Mild</string>
+    <string name="crossfeed_default">Standard</string>
+    <string name="crossfeed_strong">Stark</string>
+    <string name="crossfeed_mix">Mix</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Gäller stereoåtergivning via Androids PCM-utgång</string>
+</resources>

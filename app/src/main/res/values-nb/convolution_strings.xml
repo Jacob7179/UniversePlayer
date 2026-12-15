@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Konvolusjonsklang</string>
+    <string name="impulse_response">Impulsrespons</string>
+    <string name="impulse_response_select">Velg en lokal lydfil opp til 6 sekunder</string>
+    <string name="impulse_response_loading">Leser impulsrespons…</string>
+    <string name="impulse_response_clear">Fjern impulsrespons</string>
+    <string name="impulse_response_failed">Kunne ikke oppdatere impulsresponsen. Velg en lesbar lydfil opp til 6 sekunder</string>
+    <string name="convolution_mix">Andel effektsignal</string>
+    <string name="convolution_pcm_only">Konvolusjonsklang er tilgjengelig med PCM-utgang i Android</string>
+</resources>

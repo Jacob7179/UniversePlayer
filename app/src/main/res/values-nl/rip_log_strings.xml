@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Riplogboeken</string>
+    <string name="rip_log_attach">Riplogboek toevoegen</string>
+    <string name="rip_log_empty">Importeer een logboek met het album of voeg er hier een toe</string>
+    <string name="rip_log_importing">Riplogboek importeren…</string>
+    <string name="rip_log_invalid">Kies een riplogboek van Exact Audio Copy of XLD</string>
+    <string name="rip_log_read_failed">Kan het riplogboek niet lezen</string>
+    <string name="rip_log_show_report">Riprapport tonen</string>
+    <string name="rip_log_show_raw">Oorspronkelijk logboek tonen</string>
+    <string name="rip_log_copy">Oorspronkelijk logboek kopiëren</string>
+    <string name="rip_log_extraction">Gerapporteerd ripresultaat</string>
+    <string name="rip_log_errors">Fouten gemeld in het logboek</string>
+    <string name="rip_log_no_errors">Geen fouten gemeld in het logboek</string>
+    <string name="rip_log_no_status">Geen resultaat vastgelegd</string>
+    <string name="rip_log_accurate_rip">AccurateRip-resultaat in het logboek</string>
+    <string name="rip_log_accuracy_match">Overeenkomst gemeld</string>
+    <string name="rip_log_accuracy_mismatch">Geen overeenkomst</string>
+    <string name="rip_log_drive_settings">Stationsinstellingen</string>
+    <string name="rip_log_version">Versie van het programma</string>
+    <string name="rip_log_drive">Station</string>
+    <string name="rip_log_read_mode">Leesmodus</string>
+    <string name="rip_log_read_offset">Correctie van leesoffset</string>
+    <string name="rip_log_accurate_stream">Nauwkeurige leesstroom (Accurate Stream)</string>
+    <string name="rip_log_cache">Audiocache omzeilen</string>
+    <string name="rip_log_c2">C2-aanwijzers</string>
+    <string name="rip_log_range">Geselecteerd bereik</string>
+    <string name="rip_log_track">Track %1$d</string>
+    <string name="rip_log_file">Bestandsnaam</string>
+    <string name="rip_log_track_quality">Trackkwaliteit</string>
+    <string name="rip_log_test_crc">Test-CRC</string>
+    <string name="rip_log_copy_crc">Kopie-CRC</string>
+    <string name="rip_log_crc_comparison">CRC-vergelijking in het logboek</string>
+    <string name="rip_log_crc_agrees">Test-CRC en kopie-CRC komen overeen</string>
+    <string name="rip_log_crc_differs">Test-CRC en kopie-CRC verschillen</string>
+    <string name="rip_log_confidence">Vastgelegde betrouwbaarheid</string>
+</resources>

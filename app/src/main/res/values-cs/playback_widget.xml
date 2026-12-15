@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Ovládání přehrávání</string>
+    <string name="playback_widget_description">Pokračujte v poslechu a ovládejte hudbu z plochy</string>
+    <string name="widget_choose_music">Vybrat hudbu</string>
+</resources>

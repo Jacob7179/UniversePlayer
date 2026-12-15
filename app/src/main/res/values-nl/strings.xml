@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Audiobestand openen</string>
+    <string name="no_audio_selected">Kies een audiobestand om af te spelen</string>
+    <string name="play">Afspelen</string>
+    <string name="pause">Pauzeren</string>
+    <string name="playback_failed">Kan dit bestand niet afspelen</string>
+    <string name="dsd_output">DSD-uitvoer</string>
+    <string name="output_pcm_float">32-bits PCM met zwevende komma</string>
+    <string name="output_d2p">DSD naar PCM (D2P)</string>
+    <string name="output_native_dsd">Native DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s per kanaal</string>
+    <string name="playback_channels">%1$d kanalen</string>
+    <string name="playback_output_details">Details van audio-uitvoer</string>
+    <string name="playback_output_route">Uitvoerpad</string>
+    <string name="playback_output_encoding">Indeling</string>
+    <string name="playback_output_sample_rate">Bemonsteringsfrequentie</string>
+    <string name="playback_output_carrier_rate">DoP-draaggolffrequentie</string>
+    <string name="playback_output_bit_rate">DSD-bitsnelheid</string>
+    <string name="playback_output_channels">Kanalen</string>
+    <string name="playback_output_unknown">Niet beschikbaar</string>
+    <string name="system_output_failed">Kan niet afspelen via de audio-uitvoer van Android</string>
+    <string name="audio_focus_failed">Een andere app gebruikt de audio-uitvoer</string>
+    <string name="waiting_for_audio_focus">Wachten tot andere audio klaar is</string>
+    <string name="usb_dac_missing">Sluit een USB-DAC aan voor deze DSD-uitvoer</string>
+    <string name="usb_dac_multiple">Laat één USB-DAC aangesloten</string>
+    <string name="usb_dac_permission_denied">Toegang tot de USB-DAC is geweigerd</string>
+    <string name="usb_dac_format_failed">Kan de USB-DAC niet starten in de geselecteerde DSD-indeling</string>
+    <string name="usb_dac_stream_failed">Het afspelen via de USB-DAC is onverwacht gestopt</string>
+    <string name="usb_dac_disconnected">USB-DAC losgekoppeld</string>
+    <string name="recent_audio_unavailable">Het laatste bestand is niet beschikbaar</string>
+    <string name="recent_audio_save_failed">Kan dit bestand niet opslaan in de recente afspeellijst</string>
+</resources>

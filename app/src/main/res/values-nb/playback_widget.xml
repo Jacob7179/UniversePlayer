@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Avspillingskontroller</string>
+    <string name="playback_widget_description">Fortsett og styr avspillingen fra startskjermen</string>
+    <string name="widget_choose_music">Velg musikk</string>
+</resources>

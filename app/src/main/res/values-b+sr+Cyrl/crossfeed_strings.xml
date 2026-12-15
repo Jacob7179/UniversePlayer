@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Унакрсно мешање канала у слушалицама</string>
+    <string name="crossfeed_off">Искључено</string>
+    <string name="crossfeed_gentle">Благо</string>
+    <string name="crossfeed_default">Подразумевано</string>
+    <string name="crossfeed_strong">Јако</string>
+    <string name="crossfeed_mix">Удео мешања</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Примењује се на стерео репродукцију преко PCM излаза Android-а</string>
+</resources>

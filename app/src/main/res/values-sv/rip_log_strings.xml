@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Rippningsloggar</string>
+    <string name="rip_log_attach">Bifoga rippningslogg</string>
+    <string name="rip_log_empty">Importera en logg med albumet eller bifoga en här</string>
+    <string name="rip_log_importing">Importerar rippningslogg …</string>
+    <string name="rip_log_invalid">Välj en rippningslogg från Exact Audio Copy eller XLD</string>
+    <string name="rip_log_read_failed">Det gick inte att läsa rippningsloggen</string>
+    <string name="rip_log_show_report">Visa rippningsrapport</string>
+    <string name="rip_log_show_raw">Visa ursprunglig logg</string>
+    <string name="rip_log_copy">Kopiera ursprunglig logg</string>
+    <string name="rip_log_extraction">Rapporterat rippningsresultat</string>
+    <string name="rip_log_errors">Fel rapporterade i loggen</string>
+    <string name="rip_log_no_errors">Inga fel rapporterade i loggen</string>
+    <string name="rip_log_no_status">Inget resultat registrerat</string>
+    <string name="rip_log_accurate_rip">AccurateRip-resultat i loggen</string>
+    <string name="rip_log_accuracy_match">Matchning rapporterad</string>
+    <string name="rip_log_accuracy_mismatch">Ingen matchning</string>
+    <string name="rip_log_drive_settings">Enhetsinställningar</string>
+    <string name="rip_log_version">Verktygsversion</string>
+    <string name="rip_log_drive">Läsare</string>
+    <string name="rip_log_read_mode">Läsläge</string>
+    <string name="rip_log_read_offset">Korrigering av läsförskjutning</string>
+    <string name="rip_log_accurate_stream">Exakt läsström (Accurate Stream)</string>
+    <string name="rip_log_cache">Kringgå ljudcachen</string>
+    <string name="rip_log_c2">C2-pekare</string>
+    <string name="rip_log_range">Valt intervall</string>
+    <string name="rip_log_track">Spår %1$d</string>
+    <string name="rip_log_file">Filnamn</string>
+    <string name="rip_log_track_quality">Spårkvalitet</string>
+    <string name="rip_log_test_crc">CRC för test</string>
+    <string name="rip_log_copy_crc">CRC för kopia</string>
+    <string name="rip_log_crc_comparison">CRC-jämförelse i loggen</string>
+    <string name="rip_log_crc_agrees">CRC för test och kopia matchar</string>
+    <string name="rip_log_crc_differs">CRC för test och kopia skiljer sig åt</string>
+    <string name="rip_log_confidence">Registrerad konfidens</string>
+</resources>

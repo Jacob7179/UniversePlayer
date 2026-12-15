@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Μεταγραφή τοπικού ήχου (έως 12 λεπτά)</string>
+    <string name="lyrics_audio_model_bad">Επιλέξτε ένα μη τροποποιημένο αρχείο ZIP με μικρό μοντέλο Vosk: en-us-0.15 ή cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Επιλέξτε ήχο μαζί με vosk-model-small-cn-0.22.zip ή vosk-model-small-en-us-0.15.zip.</string>
+</resources>
