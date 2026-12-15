@@ -1,5 +1,6 @@
 package com.moriafly.universeplayer.ui.screen.settings
 
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,6 +67,9 @@ internal fun SettingsScreen(
                     SettingLink(Setting.APPEARANCE, onOpen, symbol = "circle.lefthalf.filled")
                     SettingLink(Setting.LYRICS, onOpen, symbol = "quote.bubble.fill")
                     SettingLink(Setting.PLAYBACK, onOpen, symbol = "play.circle.fill")
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        SettingLink(Setting.LANGUAGE, onOpen, symbol = "globe")
+                    }
                 }
             }
         }
@@ -98,6 +102,9 @@ internal fun SettingsScreen(
                         SettingChoices(ThemeMode.entries, preferences.theme, { stringResource(it.label) }) {
                             viewModel.setPreferences(preferences.copy(theme = it))
                         }
+                    }
+                    Setting.LANGUAGE -> item {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) LanguageSettings()
                     }
                     Setting.BACKGROUND -> item {
                         SettingChoices(PlayerBackgroundMode.entries, preferences.playerBackground, { stringResource(it.label) }) {

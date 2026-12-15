@@ -20,6 +20,7 @@ internal enum class Setting(override val title: Int) : SettingsPage {
     SYNC_RESULTS(R.string.playlist_sync_results),
 
     THEME(R.string.theme_mode),
+    LANGUAGE(R.string.app_language),
     BACKGROUND(R.string.player_background),
     BACKGROUND_SPEED(R.string.player_background_speed),
     WAVEFORM_HEIGHT(R.string.waveform_height),
