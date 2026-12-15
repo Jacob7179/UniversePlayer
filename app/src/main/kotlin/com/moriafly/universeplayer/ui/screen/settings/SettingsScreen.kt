@@ -66,13 +66,14 @@ internal fun SettingsScreen(
                     SettingLink(Setting.APPEARANCE, onOpen, symbol = "circle.lefthalf.filled")
                     SettingLink(Setting.LYRICS, onOpen, symbol = "quote.bubble.fill")
                     SettingLink(Setting.PLAYBACK, onOpen, symbol = "play.circle.fill")
-                    SettingLink(Setting.LANGUAGE, onOpen, symbol = "globe")
+                    SettingLink(Setting.LANGUAGE, onOpen, currentLanguageLabel(), symbol = "globe")
                 }
             }
         }
         is Setting -> {
             val playback = preferences.playback
             val lyrics = preferences.lyricsDisplay
+            val languages = if (page == Setting.LANGUAGE) rememberLanguageOptions() else emptyList()
             val report = if (page == Setting.SYNC_RESULTS) {
                 viewModel.playlistSync.collectAsStateWithLifecycle().value.report
             } else null
@@ -81,7 +82,7 @@ internal fun SettingsScreen(
                 listState = listState,
                 bottomPadding = bottomPadding,
                 onNavigateBack = onBack,
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = if (page == Setting.LANGUAGE) Arrangement.Top else Arrangement.spacedBy(14.dp),
             ) {
                 when (page) {
                     Setting.LIBRARY -> librarySettings(preferences, viewModel, onOpen)
@@ -100,7 +101,7 @@ internal fun SettingsScreen(
                             viewModel.setPreferences(preferences.copy(theme = it))
                         }
                     }
-                    Setting.LANGUAGE -> item { LanguageSettings() }
+                    Setting.LANGUAGE -> languageSettings(languages)
                     Setting.BACKGROUND -> item {
                         SettingChoices(PlayerBackgroundMode.entries, preferences.playerBackground, { stringResource(it.label) }) {
                             viewModel.setPreferences(preferences.copy(playerBackground = it))
@@ -253,14 +254,25 @@ internal fun <T> SettingChoices(
 ) {
     SettingsGroup {
         for (option in options) {
-            val isSelected = option == current
-            GlasmioListRow(
-                title = label(option),
-                modifier = Modifier.semantics { selected = isSelected },
-                showDisclosure = false,
-                trailing = if (isSelected) ({ SfIcon("checkmark", null, tint = GlasmioTheme.colors.accent) }) else null,
-                onClick = { onSelect(option) },
-            )
+            SettingChoice(label(option), option == current) { onSelect(option) }
         }
     }
+}
+
+@Composable
+internal fun SettingChoice(
+    title: String,
+    isSelected: Boolean,
+    modifier: Modifier = Modifier,
+    showTopSeparator: Boolean = true,
+    onSelect: () -> Unit,
+) {
+    GlasmioListRow(
+        title = title,
+        modifier = modifier.semantics { selected = isSelected },
+        showTopSeparator = showTopSeparator,
+        showDisclosure = false,
+        trailing = if (isSelected) ({ SfIcon("checkmark", null, tint = GlasmioTheme.colors.accent) }) else null,
+        onClick = onSelect,
+    )
 }

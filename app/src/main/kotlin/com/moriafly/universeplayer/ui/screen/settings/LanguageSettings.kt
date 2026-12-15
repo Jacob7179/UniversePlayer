@@ -1,28 +1,50 @@
 package com.moriafly.universeplayer.ui.screen.settings
 
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.moriafly.universeplayer.MainActivity
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.settings.AppLocales
+import io.github.neoruaa.glasmio.core.IosPageHorizontalPadding
+import io.github.neoruaa.glasmio.ui.glasmioGroupedListRowBackground
 import java.util.Locale
 
+internal data class LanguageOption(val locale: Locale?, val label: String)
+
 @Composable
-internal fun LanguageSettings() {
-    val context = LocalContext.current
-    val activity = LocalActivity.current as? MainActivity ?: return
-    val options = remember(context) {
-        listOf<Locale?>(null) + AppLocales.supported(context).sortedBy { it.languageLabel() }
+internal fun currentLanguageLabel(): String =
+    (LocalActivity.current as? MainActivity)?.selectedLanguage?.languageLabel()
+        ?: stringResource(R.string.theme_system)
+
+@Composable
+internal fun rememberLanguageOptions(): List<LanguageOption> {
+    val context = LocalContext.current.applicationContext
+    val languages = remember(context) {
+        AppLocales.supported(context).map { LanguageOption(it, it.languageLabel()) }.sortedBy { it.label }
     }
-    SettingChoices(
-        options = options,
-        current = activity.selectedLanguage,
-        label = { locale -> locale?.languageLabel() ?: stringResource(R.string.theme_system) },
-        onSelect = activity::setAppLanguage,
-    )
+    val system = stringResource(R.string.theme_system)
+    return remember(languages, system) { listOf(LanguageOption(null, system)) + languages }
+}
+
+internal fun LazyListScope.languageSettings(options: List<LanguageOption>) {
+    itemsIndexed(options, key = { _, option -> option.locale?.toLanguageTag() ?: "system" }) { index, option ->
+        val activity = LocalActivity.current as? MainActivity ?: return@itemsIndexed
+        SettingChoice(
+            title = option.label,
+            isSelected = option.locale == activity.selectedLanguage,
+            modifier = Modifier.padding(horizontal = IosPageHorizontalPadding)
+                .glasmioGroupedListRowBackground(first = index == 0, last = index == options.lastIndex),
+            showTopSeparator = index > 0,
+            onSelect = { activity.setAppLanguage(option.locale) },
+        )
+    }
 }
 
 private fun Locale.languageLabel(): String = when (toLanguageTag()) {
