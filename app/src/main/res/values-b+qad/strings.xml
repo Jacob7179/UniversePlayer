@@ -73,7 +73,7 @@
     <string name="listening_range_label">%1$s – %2$s</string>
     <string name="listening_start_date">ǝʇɐp ʇɹɐʇS</string>
     <string name="listening_end_date">ǝʇɐp puƎ</string>
-    <string name="listening_invalid_dates"> sɐ sǝʇɐp ɹǝʇuƎYYYY-MM-DDʇsɹᴉɟ ǝʇɐp ʇɹɐʇs ǝɥʇ ɥʇᴉʍ </string>
+    <string name="listening_invalid_dates">ʇsɹᴉɟ ǝʇɐp ʇɹɐʇs ǝɥʇ ɥʇᴉʍ YYYY-MM-DD sɐ sǝʇɐp ɹǝʇuƎ</string>
     <string name="listening_apply">ʎꞁddⱯ</string>
     <string name="listening_current">pǝʇɔǝꞁǝS</string>
     <string name="listening_time">ǝɯᴉʇ ᵷuᴉuǝʇsᴉꞀ</string>
@@ -278,7 +278,7 @@
     <string name="eq_remove">ǝʌoɯǝꓤ</string>
     <string name="eq_import"> ʇɹodɯIEQʇǝsǝɹd </string>
     <string name="eq_export"> ʇɹodxƎEQʇǝsǝɹd </string>
-    <string name="eq_export_json">UniversePlayer(uosɾ˙) ʇǝsǝɹd </string>
+    <string name="eq_export_json">(.json) ʇǝsǝɹd UniversePlayer</string>
     <string name="eq_export_text">(ʇxʇ˙) dɯɐǝɹd ɥʇᴉʍ sᵷuᴉʇʇǝs ɹǝʇꞁᴉℲ</string>
     <string name="eq_imported_name">ʇǝsǝɹd pǝʇɹodɯI</string>
     <string name="eq_import_success">EQpǝᴉꞁddɐ puɐ pǝʇɹodɯᴉ ʇǝsǝɹd </string>

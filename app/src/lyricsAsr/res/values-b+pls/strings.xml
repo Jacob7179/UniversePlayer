@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Thentaxin tha soon thi jai (jeꞌo 12 xrachuꞌa)</string>
+    <string name="lyrics_audio_model_bad">Dinchieꞌe naa xroon Vosk chjan ZIP naꞌi chethe: en-us-0.15 ke cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Dinchieꞌe soon ko vosk-model-small-cn-0.22.zip ke vosk-model-small-en-us-0.15.zip.</string>
+</resources>

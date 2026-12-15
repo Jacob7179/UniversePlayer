@@ -271,8 +271,8 @@
     <string name="eq_remove">بواڠ</string>
     <string name="eq_import">ايمڤورت ڤراتيتاڤ EQ</string>
     <string name="eq_export">ايکسڤورت ڤراتيتاڤ EQ</string>
-    <string name="eq_export_json">ڤراتيتاڤ UniversePlayer (.جسون)</string>
-    <string name="eq_export_text">تتڤن ڤناڤيس دڠن ڤراڤيڠوات (.تکست)</string>
+    <string name="eq_export_json">ڤراتيتاڤ UniversePlayer (.json)</string>
+    <string name="eq_export_text">تتڤن ڤناڤيس دڠن ڤراڤيڠوات (.txt)</string>
     <string name="eq_imported_name">ڤراتيتاڤ يڠ دأيمڤورت</string>
     <string name="eq_import_success">ڤراتيتاڤ EQ دأيمڤورت دان دݢوناکن</string>
     <string name="eq_export_success">ڤراتيتاڤ EQ دأيکسڤورت</string>

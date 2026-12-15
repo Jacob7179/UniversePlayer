@@ -87,14 +87,14 @@
     <string name="listening_top_albums">L-aktar albums mismugħa</string>
     <string name="library">Librerija</string>
     <string name="search">Fittex</string>
-    <string name="settings">Settings</string>
+    <string name="settings">Preferenzi</string>
     <string name="playback_settings">Daqq</string>
     <string name="theme_mode">Tema</string>
     <string name="now_playing">Qed jindaqq</string>
     <string name="songs">Kanzunetti</string>
     <string name="albums">Albums</string>
     <string name="artists">Artisti</string>
-    <string name="playlists">Playlists</string>
+    <string name="playlists">Listi tad-daqq</string>
     <string name="favorites">Favoriti</string>
     <string name="history">Indaqqu dan l-aħħar</string>
     <string name="recently_added">Miżjuda dan l-aħħar</string>

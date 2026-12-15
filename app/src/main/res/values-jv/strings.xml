@@ -276,7 +276,7 @@
     <string name="eq_imported_name">Prasetèl diimpor</string>
     <string name="eq_import_success">Prasetèl EQ wis diimpor lan ditrapaké</string>
     <string name="eq_export_success">Prasetèl EQ wis dièkspor</string>
-    <string name="eq_preamp">Preamp</string>
+    <string name="eq_preamp">Panguwat wiwitan</string>
     <string name="eq_headroom">Cadangan level otomatis</string>
     <string name="eq_limiter">Wates puncak sampel</string>
     <string name="pause_on_usb_audio_connect">Jeda nalika piranti audio USB nyambung</string>
@@ -528,7 +528,7 @@
     <string name="rip_log_accuracy_mismatch">Ora cocog</string>
     <string name="rip_log_drive_settings">Setelan drive</string>
     <string name="rip_log_version">Vèrsi piranti lunak</string>
-    <string name="rip_log_drive">Drive</string>
+    <string name="rip_log_drive">Pamaos cakram</string>
     <string name="rip_log_read_mode">Mode maca</string>
     <string name="rip_log_read_offset">Koreksi offset maca</string>
     <string name="rip_log_accurate_stream">Accurate Stream</string>
@@ -617,7 +617,7 @@
     <string name="analysis_legend_loud">0 dBFS</string>
     <string name="analysis_spectrum_time">Wektu</string>
     <string name="analysis_spectrum_frequency">Frekuènsi</string>
-    <string name="analysis_spectrum_level">Level</string>
+    <string name="analysis_spectrum_level">Tataran</string>
     <string name="analysis_estimated_dr">Prakiraan rentang dinamis</string>
     <string name="analysis_file_size">Ukuran berkas sumber</string>
     <string name="prefer_usb_pcm">Utamakaké output PCM USB èksklusif</string>

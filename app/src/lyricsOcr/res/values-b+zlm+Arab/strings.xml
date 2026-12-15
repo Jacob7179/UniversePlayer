@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lyrics_ocr">باچ ايميج, PDF اتاو ساري کات بيتماڤ سچارا لوار تالين</string>
-    <string name="lyrics_ocr_model">ڤيليه سومبر بيسيرتا ساتو اتاو دوا فاءيل tessdata_fast 4.1.0: يڠ, چي_سيم, چي_ترا, جڤن, اتاو کور (.تراينيدداتا).</string>
+    <string name="lyrics_ocr_model">ڤيليه سومبر برساما ساتو اتاو دوا فايل tessdata_fast 4.1.0: eng، chi_sim، chi_tra، jpn اتاو kor (.traineddata).</string>
     <string name="lyrics_ocr_rejected">ڤيليه موديل بهاس tessdata_fast 4.1.0 يڠ بلوم ديموديفيکاسي.</string>
 </resources>

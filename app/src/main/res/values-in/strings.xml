@@ -177,7 +177,7 @@
     <string name="favorite">Tambahkan ke favorit</string>
     <string name="unfavorite">Hapus dari favorit</string>
     <string name="rate_song">Beri rating lagu</string>
-    <string name="song_rating">Rating</string>
+    <string name="song_rating">Penilaian lagu</string>
     <string name="song_rating_none">Tanpa rating</string>
     <string name="possible_duplicates">Kemungkinan duplikat</string>
     <string name="no_possible_duplicates">Tidak ditemukan lagu yang cocok</string>
@@ -289,7 +289,7 @@
     <string name="eq_above_nyquist">%1$s (di atas rentang keluaran)</string>
     <string name="eq_unavailable_bands">%1$d filter melewati rentang frekuensi keluaran</string>
     <string name="eq_add_filter">Tambahkan filter</string>
-    <string name="eq_edit_filter">Edit filter</string>
+    <string name="eq_edit_filter">Ubah penyaring</string>
     <string name="eq_remove_filter">Hapus filter</string>
     <string name="eq_filter_type">Jenis filter</string>
     <string name="eq_frequency">Frekuensi (Hz)</string>
@@ -617,14 +617,14 @@
     <string name="analysis_legend_loud">0 dBFS</string>
     <string name="analysis_spectrum_time">Waktu</string>
     <string name="analysis_spectrum_frequency">Frekuensi</string>
-    <string name="analysis_spectrum_level">Level</string>
+    <string name="analysis_spectrum_level">Tingkat sinyal</string>
     <string name="analysis_estimated_dr">Perkiraan rentang dinamis</string>
     <string name="analysis_file_size">Ukuran file sumber</string>
     <string name="prefer_usb_pcm">Utamakan PCM USB eksklusif</string>
     <string name="usb_pcm_output_route">USB DAC eksklusif</string>
     <string name="usb_pcm_output_encoding">PCM bilangan bulat %1$d bit</string>
     <string name="usb_pcm_source_bits">Kedalaman bit sumber</string>
-    <string name="usb_pcm_verification">Verifikasi bit-perfect</string>
+    <string name="usb_pcm_verification">Periksa kesamaan setiap bit</string>
     <string name="usb_pcm_verified">Terverifikasi</string>
     <string name="usb_pcm_unverified">Belum diverifikasi</string>
 </resources>

@@ -254,7 +254,7 @@
     <string name="follow_lyrics">Følg afspilningen</string>
     <string name="lyrics_focus">Fokusér på sangteksten</string>
     <string name="lyrics_show_controls">Vis afspilningsknapper</string>
-    <string name="lyric_timing">Timing</string>
+    <string name="lyric_timing">Tidsjustering</string>
     <string name="lyric_delay_value">%1$+.1f s</string>
     <string name="lyric_earlier">Tidligere</string>
     <string name="lyric_later">Senere</string>
@@ -356,7 +356,7 @@
     <string name="transition_songs">Slå overgange til</string>
     <string name="transition_style">Overgangsstil</string>
     <string name="crossfade">Krydsfade</string>
-    <string name="smart_mix">Smart mix</string>
+    <string name="smart_mix">Intelligent miks</string>
     <string name="crossfade_active">Krydsfader</string>
     <string name="smart_mix_active">Mixer</string>
     <string name="tempo_matching_active">Tilpasser tempo</string>
@@ -395,7 +395,7 @@
     <string name="edit_smart_playlist">Redigér smart afspilningsliste</string>
     <string name="smart_playlist_empty">Ingen numre opfylder disse regler</string>
     <string name="smart_playlist_presets">Vælg en skabelon</string>
-    <string name="smart_match">Match</string>
+    <string name="smart_match">Tilpasning</string>
     <string name="smart_match_all">Alle regler</string>
     <string name="smart_match_any">Mindst én regel</string>
     <string name="smart_add_rule">Tilføj regel</string>

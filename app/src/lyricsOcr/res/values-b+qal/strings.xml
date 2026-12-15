@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lyrics_ocr">Розпізнавати текст на зображеннях, у PDF або растрових субтитрах без інтернету</string>
-    <string name="lyrics_ocr_model">Виберіть джерело разом з одним або двома файлами tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn або kor (.traineddata).</string>
+    <string name="lyrics_ocr_model">Виберіть жерело разом з одним або двома файлами tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn або kor (.traineddata).</string>
     <string name="lyrics_ocr_rejected">Виберіть незмінену мовну модель tessdata_fast 4.1.0.</string>
 </resources>

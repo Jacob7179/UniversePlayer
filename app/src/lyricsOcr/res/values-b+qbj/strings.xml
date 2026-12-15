@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lyrics_ocr">Batja gambar, PDF, ataoe soebtitel bitmap setjara offline</string>
-    <string name="lyrics_ocr_model">Pilih soember beserta satoe ataoe doea file tessdata_fast 4.1.0: eng, tjhi_sim, tjhi_tra, djpn, ataoe kor (.traineddata).</string>
+    <string name="lyrics_ocr_model">Pilih soember beserta satoe ataoe doea file tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn, ataoe kor (.traineddata).</string>
     <string name="lyrics_ocr_rejected">Pilih model bahasa tessdata_fast 4.1.0 jang beloem dimodifikasi.</string>
 </resources>

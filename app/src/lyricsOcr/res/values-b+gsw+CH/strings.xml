@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="lyrics_ocr">Text in Bildern, PDF-Dateien oder Bitmap-Untertiteln offline erkennen</string>
-    <string name="lyrics_ocr_model">Wähle die Quelldatei mit ere oder zwei Dateien aus tessdata_fast 4.1.0 aus: eng, chi_sim, chi_tra, jpn oder kor (.traineddata).</string>
-    <string name="lyrics_ocr_rejected">Wähle ein unverändertes Sprachmodell aus tessdata_fast 4.1.0.</string>
+    <string name="lyrics_ocr">Text i Bilder, PDF-Dateie oder Bitmap-Untertitel ohni Internet läse</string>
+    <string name="lyrics_ocr_model">Suech zur Quälldatei ei oder zwöi tessdata_fast 4.1.0-Dateie us: eng, chi_sim, chi_tra, jpn oder kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Suech es unveränderets Sprachmodell vo tessdata_fast 4.1.0 us.</string>
 </resources>

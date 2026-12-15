@@ -137,6 +137,7 @@
     <string name="queue_song_search">Título, artista o álbum</string>
     <plurals name="queue_song_selection">
         <item quantity="one">%d canción seleccionada</item>
+        <item quantity="many">%d canciones seleccionadas</item>
         <item quantity="other">%d canciones seleccionadas</item>
     </plurals>
     <string name="play_next">Reproducir a continuación</string>
@@ -195,18 +196,22 @@
     <string name="duplicate_remove_details">Los archivos de audio se quedan en tu dispositivo. Las listas, los favoritos y el historial de escucha pasan a usar la versión que conserves</string>
     <plurals name="duplicate_remove_title">
         <item quantity="one">¿Quitar %d versión?</item>
+        <item quantity="many">¿Quitar %d versiones?</item>
         <item quantity="other">¿Quitar %d versiones?</item>
     </plurals>
     <plurals name="duplicate_removed">
         <item quantity="one">Se quitó %d versión de la biblioteca</item>
+        <item quantity="many">Se quitaron %d versiones de la biblioteca</item>
         <item quantity="other">Se quitaron %d versiones de la biblioteca</item>
     </plurals>
     <plurals name="duplicate_marked">
         <item quantity="one">%d versión marcada para quitarla</item>
+        <item quantity="many">%d versiones marcadas para quitarlas</item>
         <item quantity="other">%d versiones marcadas para quitarlas</item>
     </plurals>
     <plurals name="song_rating_stars">
         <item quantity="one">%d estrella</item>
+        <item quantity="many">%d estrellas</item>
         <item quantity="other">%d estrellas</item>
     </plurals>
     <string name="lyrics">Letra</string>
@@ -247,6 +252,7 @@
     <string name="importing">Indexando música</string>
     <plurals name="song_count">
         <item quantity="one">%1$d pista</item>
+        <item quantity="many">%1$d pistas</item>
         <item quantity="other">%1$d pistas</item>
     </plurals>
     <string name="progress">Posición de reproducción</string>
@@ -263,6 +269,7 @@
     <string name="lyric_tap_sync_play">Reproducí primero esta canción</string>
     <plurals name="lyric_tap_sync_range">
         <item quantity="one">Esa línea está a más de %1$d segundo de la reproducción. Probá con una más cercana</item>
+        <item quantity="many">Esa línea está a más de %1$d segundos de la reproducción. Probá con una más cercana</item>
         <item quantity="other">Esa línea está a más de %1$d segundos de la reproducción. Probá con una más cercana</item>
     </plurals>
     <string name="lyric_tap_synced">Letra sincronizada para esta canción</string>
@@ -431,10 +438,12 @@
     <string name="smart_rule_not_in_last_days">Fuera del periodo indicado</string>
     <plurals name="smart_rule_in_last_summary">
         <item quantity="one">En el último día (%1$s)</item>
+        <item quantity="many">En los últimos %1$s días</item>
         <item quantity="other">En los últimos %1$s días</item>
     </plurals>
     <plurals name="smart_rule_outside_last_summary">
         <item quantity="one">Antes del último día (%1$s)</item>
+        <item quantity="many">Antes de los últimos %1$s días</item>
         <item quantity="other">Antes de los últimos %1$s días</item>
     </plurals>
     <string name="smart_rule_seconds_value">%1$s s</string>
@@ -453,6 +462,7 @@
     <string name="add_to_saved_queue">Añadir a una cola guardada</string>
     <plurals name="queue_missing_tracks">
         <item quantity="one">%1$d pista no está disponible</item>
+        <item quantity="many">%1$d pistas no están disponibles</item>
         <item quantity="other">%1$d pistas no están disponibles</item>
     </plurals>
     <string name="edit_lyrics">Editar la letra</string>

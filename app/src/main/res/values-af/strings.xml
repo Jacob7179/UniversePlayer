@@ -220,7 +220,7 @@
     <string name="waveform_progress">Golfvorm-vorderingsbalk</string>
     <string name="waveform_height">Golfvormhoogte</string>
     <string name="waveform_height_short">Laag</string>
-    <string name="waveform_height_medium">Medium</string>
+    <string name="waveform_height_medium">Middelmatig</string>
     <string name="waveform_height_tall">Hoog</string>
     <string name="spectrum_style">Regstreekse spektrum</string>
     <string name="spectrum_off">Af</string>

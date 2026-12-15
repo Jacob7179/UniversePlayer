@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ko tcidu lo pixra .a lo PDF .a lo pixra vorme valsi ca lo nu na jorne lo kibro</string>
+    <string name="lyrics_ocr_model">ko cuxna lo krasi jo\'u pa .a re tessdata_fast 4.1.0 datnyvei: eng, chi_sim, chi_tra, jpn .a kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">ko cuxna lo na se galfi tessdata_fast 4.1.0 bangu morna.</string>
+</resources>

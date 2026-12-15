@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="lyrics_transcribe">Transkriber lokal ljod (opptil 12 min)</string>
+    <string name="lyrics_transcribe">Transkriber lokal ljod (upp til 12 min)</string>
     <string name="lyrics_audio_model_bad">Vel ein umodifisert ZIP med ein liten Vosk-modell: en-us-0.15 eller cn-0.22.</string>
-    <string name="lyrics_audio_model_needed">Vel lydfila saman med vosk-model-small-cn-0.22.zip eller vosk-model-small-en-us-0.15.zip.</string>
+    <string name="lyrics_audio_model_needed">Vel ljodfili saman med vosk-model-small-cn-0.22.zip eller vosk-model-small-en-us-0.15.zip.</string>
 </resources>

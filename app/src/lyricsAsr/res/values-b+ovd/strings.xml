@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Djär lokalt liuoð til tekst (ögst 12 min)</string>
+    <string name="lyrics_audio_model_bad">Wel iet ZIP min ien liten Vosk-modell so it ir endræð: en-us-0.15 eld cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Wel vosk-model-small-cn-0.22.zip eld vosk-model-small-en-us-0.15.zip ijuop min liuoðfilem.</string>
+</resources>

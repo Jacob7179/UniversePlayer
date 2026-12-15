@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">K\'elo lok\'omba, PDF o sts\'ib ta yibel lok\'omba mu tsakbiluk</string>
+    <string name="lyrics_ocr_model">T\'ujo yibel xchi\'uk jun o chib tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">T\'ujo jun slo\'ilal k\'op tessdata_fast 4.1.0 mu jelbiluk.</string>
+</resources>

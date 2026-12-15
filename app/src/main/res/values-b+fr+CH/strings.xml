@@ -644,7 +644,7 @@
     <string name="usb_pcm_output_route">DAC USB en mode exclusif</string>
     <string name="usb_pcm_output_encoding">PCM entier sur %1$d bits</string>
     <string name="usb_pcm_source_bits">Profondeur en bits de la source</string>
-    <string name="usb_pcm_verification">Vérification bit-perfect</string>
+    <string name="usb_pcm_verification">Vérification de l’intégrité bit à bit</string>
     <string name="usb_pcm_verified">Vérifié</string>
     <string name="usb_pcm_unverified">Non vérifié</string>
 </resources>

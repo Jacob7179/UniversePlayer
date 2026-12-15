@@ -222,7 +222,7 @@
     <string name="waveform_height_short">Laag</string>
     <string name="waveform_height_medium">Middel</string>
     <string name="waveform_height_tall">Hoog</string>
-    <string name="spectrum_style">Live spectrum</string>
+    <string name="spectrum_style">Spectrumbalken</string>
     <string name="spectrum_off">Uit</string>
     <string name="spectrum_bars">Balken</string>
     <string name="spectrum_line">Lijn</string>
@@ -254,7 +254,7 @@
     <string name="follow_lyrics">Afspelen volgen</string>
     <string name="lyrics_focus">Songtekst centraal</string>
     <string name="lyrics_show_controls">Afspeelknoppen tonen</string>
-    <string name="lyric_timing">Timing</string>
+    <string name="lyric_timing">Tijdafstemming</string>
     <string name="lyric_delay_value">%1$+.1f s</string>
     <string name="lyric_earlier">Eerder</string>
     <string name="lyric_later">Later</string>
@@ -355,7 +355,7 @@
     <string name="playback_rate_dsd">Directe USB-uitvoer behoudt de oorspronkelijke snelheid en toonhoogte</string>
     <string name="transition_songs">Overgangen inschakelen</string>
     <string name="transition_style">Overgangsstijl</string>
-    <string name="crossfade">Crossfade</string>
+    <string name="crossfade">Overvloeien</string>
     <string name="smart_mix">Slimme mix</string>
     <string name="crossfade_active">Crossfade bezig</string>
     <string name="smart_mix_active">Mixen</string>
@@ -562,7 +562,7 @@
     <string name="dsd_output">DSD-uitvoer</string>
     <string name="output_pcm_float">32-bits PCM met zwevende komma</string>
     <string name="output_d2p">DSD naar PCM (D2P)</string>
-    <string name="output_native_dsd">Native DSD</string>
+    <string name="output_native_dsd">DSD rechtstreeks</string>
     <string name="playback_dsd_bit_rate">%1$,d bit/s per kanaal</string>
     <string name="playback_channels">%1$d kanalen</string>
     <string name="playback_output_details">Details van audio-uitvoer</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="lyrics_ocr">离线识别图片、PDF 或位图字幕</string>
-    <string name="lyrics_ocr_model">请选择源文件及一至两个 tessdata_fast 4.1.0 模型：eng、chi_sim、chi_tra、jpn 或 kor（.traineddata）。</string>
-    <string name="lyrics_ocr_rejected">请选择未修改的 tessdata_fast 4.1.0 语言模型。</string>
+    <string name="lyrics_ocr">𓁹𓏛𓏛𓀤𓏛𓂋𓏛𓂻𓂋𓏞𓇯𓉐𓂜 PDF</string>
+    <string name="lyrics_ocr_model">𓏛𓂧𓏥1𓂽𓂻2𓀀𓍊𓇳𓂻𓏛𓂧4𓇳𓂈1𓇳𓂈0 𓂋𓏤𓇳𓏤𓂋𓏥𓇳𓏥𓂋𓏪𓇳𓏪𓂋𓏥𓏤𓇳𓏥𓏤𓂋𓏥𓏥𓇳𓏥𓏥 tessdata_fast 4.1.0 eng chi_sim chi_tra jpn kor .traineddata</string>
+    <string name="lyrics_ocr_rejected">𓀀𓍊𓇳𓂻𓏛𓉿𓊃𓂧4𓇳𓂈1𓇳𓂈0 tessdata_fast 4.1.0</string>
 </resources>

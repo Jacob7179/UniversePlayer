@@ -278,7 +278,7 @@
     <string name="eq_remove">Quitâh</string>
     <string name="eq_import">Importâh preahûtte del ecualiçadôh</string>
     <string name="eq_export">Êpportâh preahûtte del ecualiçadôh</string>
-    <string name="eq_export_json">Preahûtte de UniversePlayer (.jçon)</string>
+    <string name="eq_export_json">Preahûtte de UniversePlayer (.json)</string>
     <string name="eq_export_text">Configuraçión de firtrô con preamplificaçión (.txt)</string>
     <string name="eq_imported_name">Preahûtte importao</string>
     <string name="eq_import_success">Preahûtte del ecualiçadôh importao y aplicao</string>

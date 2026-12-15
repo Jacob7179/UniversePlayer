@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lyrics_transcribe">(uᴉɯ 21 oʇ dn) oᴉpnɐ ꞁɐɔoꞁ ǝqᴉɹɔsuɐɹ⊥</string>
-    <string name="lyrics_audio_model_bad"> pǝᴉɟᴉpoɯun uɐ ʇɔǝꞁǝSVosk˙22˙0-uɔ ɹo 51˙0-sn-uǝ :ԀIZ ꞁǝpoɯ ꞁꞁɐɯs </string>
-    <string name="lyrics_audio_model_needed"> ɥʇᴉʍ ɹǝɥʇǝᵷoʇ oᴉpnɐ ʇɔǝꞁǝSvosk-model-small-cn-0.22.zip ɹo vosk-model-small-en-us-0.15.zip˙</string>
+    <string name="lyrics_audio_model_bad">˙cn-0.22 ɹo en-us-0.15 :ZIP ꞁǝpoɯ ꞁꞁɐɯs Vosk pǝᴉɟᴉpoɯun uɐ ʇɔǝꞁǝS</string>
+    <string name="lyrics_audio_model_needed">˙vosk-model-small-en-us-0.15.zip ɹo vosk-model-small-cn-0.22.zip ɥʇᴉʍ ɹǝɥʇǝᵷoʇ oᴉpnɐ ʇɔǝꞁǝS</string>
 </resources>

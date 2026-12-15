@@ -617,14 +617,14 @@
     <string name="analysis_legend_loud">0 dBFS</string>
     <string name="analysis_spectrum_time">Masa</string>
     <string name="analysis_spectrum_frequency">Frekuensi</string>
-    <string name="analysis_spectrum_level">Level</string>
+    <string name="analysis_spectrum_level">Aras isyarat</string>
     <string name="analysis_estimated_dr">Perkiraan julat dinamis</string>
     <string name="analysis_file_size">Ukuran fail sumber</string>
     <string name="prefer_usb_pcm">Utamakan PCM USB eksklusif</string>
     <string name="usb_pcm_output_route">USB DAC eksklusif</string>
     <string name="usb_pcm_output_encoding">PCM integer %1$d bit</string>
     <string name="usb_pcm_source_bits">Kedalaman bit sumber</string>
-    <string name="usb_pcm_verification">Pengesahan bit-perfect</string>
+    <string name="usb_pcm_verification">Pengesahan padanan setiap bit</string>
     <string name="usb_pcm_verified">Disahkan</string>
     <string name="usb_pcm_unverified">Belum disahkan</string>
 </resources>

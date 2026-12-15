@@ -320,7 +320,7 @@
     <string name="replay_gain_off">Av</string>
     <string name="replay_gain_track">Etter spor</string>
     <string name="replay_gain_album">Etter album</string>
-    <string name="equalizer_flat">Flat</string>
+    <string name="equalizer_flat">Flatt</string>
     <string name="equalizer_bass">Bassforsterkning</string>
     <string name="equalizer_vocal">Vokal</string>
     <string name="equalizer_bright">Lys</string>

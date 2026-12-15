@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Loõq pilte, PDF-faili vai pildialuskirju võrguilda</string>
+    <string name="lyrics_ocr_model">Valliq läte ja üts vai kats tessdata_fast 4.1.0 faili: eng, chi_sim, chi_tra, jpn vai kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Valliq muutmalda tessdata_fast 4.1.0 kiilemudel.</string>
+</resources>

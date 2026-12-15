@@ -107,7 +107,7 @@
     <string name="scan_device">Скенирај го уредот</string>
     <string name="refresh_library">Освежи ја библиотеката</string>
     <string name="empty_library">Додај музика во библиотеката</string>
-    <string name="empty_collection">Тука сè уште нема песни</string>
+    <string name="empty_collection">Тука сѐ уште нема песни</string>
     <string name="loading">Се вчитува</string>
     <string name="search_hint">Песни, изведувачи, албуми или плејлисти</string>
     <string name="no_results">Нема резултати</string>
@@ -156,7 +156,7 @@
     <string name="playlist_sync_running">Се синхронизираат плејлистите</string>
     <string name="playlist_sync_automatic">Синхронизирај при отворање на апликацијата</string>
     <string name="playlist_sync_results">Резултати од синхронизацијата</string>
-    <string name="playlist_sync_no_results">Сè уште нема резултати од синхронизацијата</string>
+    <string name="playlist_sync_no_results">Сѐ уште нема резултати од синхронизацијата</string>
     <string name="playlist_sync_disconnect">Прекини ја врската со папката</string>
     <string name="playlist_sync_summary">Увезени: %1$d · Извезени: %2$d · Копии поради конфликт: %3$d · Проблеми: %4$d</string>
     <string name="playlist_sync_up_to_date">Плејлистите се ажурирани</string>

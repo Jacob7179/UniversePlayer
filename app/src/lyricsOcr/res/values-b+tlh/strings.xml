@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">rarbe\'taHvIS jan, mIlloghmey, PDF pagh nagh ghItlhmey tIlaD</string>
+    <string name="lyrics_ocr_model">mung yIwIv; wa\' cha\' joq tessdata_fast 4.1.0 tamey tIwIv: eng, chi_sim, chi_tra, jpn pagh kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">tessdata_fast 4.1.0 Hol pat choHbe\'lu\'bogh yIwIv.</string>
+</resources>

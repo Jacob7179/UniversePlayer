@@ -177,7 +177,7 @@
     <string name="favorite">Tambahkan ke favorit</string>
     <string name="unfavorite">Hapoes dari favorit</string>
     <string name="rate_song">Beri rating lagoe</string>
-    <string name="song_rating">Rating</string>
+    <string name="song_rating">Penilaian lagoe</string>
     <string name="song_rating_none">Tanpa rating</string>
     <string name="possible_duplicates">Kemoengkinan doeplikat</string>
     <string name="no_possible_duplicates">Tidak ditemoekan lagoe jang tjotjok</string>
@@ -271,7 +271,7 @@
     <string name="eq_remove">Hapoes</string>
     <string name="eq_import">Impor prasetel EQ</string>
     <string name="eq_export">Ekspor prasetel EQ</string>
-    <string name="eq_export_json">Prasetel UniversePlayer (.djson)</string>
+    <string name="eq_export_json">Prasetel UniversePlayer (.json)</string>
     <string name="eq_export_text">Setelan filter dengan prapengoeat (.txt)</string>
     <string name="eq_imported_name">Prasetel jang diimpor</string>
     <string name="eq_import_success">Prasetel EQ diimpor dan diterapkan</string>
@@ -289,7 +289,7 @@
     <string name="eq_above_nyquist">%1$s (di atas rentang keloearan)</string>
     <string name="eq_unavailable_bands">%1$d filter melewati rentang frekoeensi keloearan</string>
     <string name="eq_add_filter">Tambahkan filter</string>
-    <string name="eq_edit_filter">Edit filter</string>
+    <string name="eq_edit_filter">Oebah penjaring</string>
     <string name="eq_remove_filter">Hapoes filter</string>
     <string name="eq_filter_type">Djenis filter</string>
     <string name="eq_frequency">Frekoeensi (Hz)</string>
@@ -617,14 +617,14 @@
     <string name="analysis_legend_loud">0 dBFS</string>
     <string name="analysis_spectrum_time">Waktoe</string>
     <string name="analysis_spectrum_frequency">Frekoeensi</string>
-    <string name="analysis_spectrum_level">Level</string>
+    <string name="analysis_spectrum_level">Tingkat isjarat</string>
     <string name="analysis_estimated_dr">Perkiraan rentang dinamis</string>
     <string name="analysis_file_size">Oekoeran file soember</string>
     <string name="prefer_usb_pcm">Oetamakan PCM USB ekskloesif</string>
     <string name="usb_pcm_output_route">USB DAC ekskloesif</string>
     <string name="usb_pcm_output_encoding">PCM bilangan boelat %1$d bit</string>
     <string name="usb_pcm_source_bits">Kedalaman bit soember</string>
-    <string name="usb_pcm_verification">Verifikasi bit-perfetjt</string>
+    <string name="usb_pcm_verification">Periksa kesamaan setiap bit</string>
     <string name="usb_pcm_verified">Terverifikasi</string>
     <string name="usb_pcm_unverified">Beloem diverifikasi</string>
 </resources>

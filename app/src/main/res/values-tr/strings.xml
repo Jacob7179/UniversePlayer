@@ -548,7 +548,7 @@
     <string name="rip_log_track">Parça %1$d</string>
     <string name="rip_log_file">Dosya adı</string>
     <string name="rip_log_track_quality">Parça kalitesi</string>
-    <string name="rip_log_test_crc">Test CRC</string>
+    <string name="rip_log_test_crc">Sınama CRC’si</string>
     <string name="rip_log_copy_crc">Kopya CRC</string>
     <string name="rip_log_crc_comparison">Günlükteki CRC karşılaştırması</string>
     <string name="rip_log_crc_agrees">Test ve kopya CRC değerleri eşleşiyor</string>

@@ -528,7 +528,7 @@
     <string name="rip_log_accuracy_mismatch">Kump neet euverein</string>
     <string name="rip_log_drive_settings">Drive-instellinge</string>
     <string name="rip_log_version">Versie van ’t instrument</string>
-    <string name="rip_log_drive">Drive</string>
+    <string name="rip_log_drive">Sjiëflaezer</string>
     <string name="rip_log_read_mode">Laesmodus</string>
     <string name="rip_log_read_offset">Correctie van de laesversjoevung</string>
     <string name="rip_log_accurate_stream">Accurate Stream</string>
@@ -552,7 +552,7 @@
     <string name="dsd_output">DSD-oetgaank</string>
     <string name="output_pcm_float">32-bits PCM mit drievende komma</string>
     <string name="output_d2p">Van DSD nao PCM (D2P)</string>
-    <string name="output_native_dsd">Native DSD</string>
+    <string name="output_native_dsd">DSD rechsstreeks</string>
     <string name="playback_dsd_bit_rate">%1$,d bit/s per kanaal</string>
     <string name="playback_channels">%1$d kanale</string>
     <string name="playback_output_details">Details van de aafspeeloetgaank</string>

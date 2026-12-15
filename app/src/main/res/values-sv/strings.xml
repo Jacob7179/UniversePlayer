@@ -28,7 +28,7 @@
     <string name="crossfeed_gentle">Mild</string>
     <string name="crossfeed_default">Standard</string>
     <string name="crossfeed_strong">Stark</string>
-    <string name="crossfeed_mix">Mix</string>
+    <string name="crossfeed_mix">Blandning</string>
     <string name="crossfeed_percent">%1$d%%</string>
     <string name="crossfeed_stereo_pcm">Gäller stereoåtergivning via Androids PCM-utgång</string>
     <string name="eq_dynamics">Dynamik</string>

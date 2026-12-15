@@ -217,7 +217,7 @@
     <string name="waveform_height_short">Leeg</string>
     <string name="waveform_height_medium">Middel</string>
     <string name="waveform_height_tall">Hoog</string>
-    <string name="spectrum_style">Live spectrum</string>
+    <string name="spectrum_style">Spectrumbalkskes</string>
     <string name="spectrum_off">Uit</string>
     <string name="spectrum_bars">Balken</string>
     <string name="spectrum_line">Lijn</string>
@@ -528,7 +528,7 @@
     <string name="rip_log_accuracy_mismatch">Komt nie overeen</string>
     <string name="rip_log_drive_settings">Drive-instellingen</string>
     <string name="rip_log_version">Versie van ’t hulpmiddel</string>
-    <string name="rip_log_drive">Drive</string>
+    <string name="rip_log_drive">Schijfleezer</string>
     <string name="rip_log_read_mode">Leesstand</string>
     <string name="rip_log_read_offset">Correctie veur leesverschuiving</string>
     <string name="rip_log_accurate_stream">Accurate Stream</string>
@@ -552,7 +552,7 @@
     <string name="dsd_output">DSD-uitgang</string>
     <string name="output_pcm_float">32-bits PCM meej drijvende komma</string>
     <string name="output_d2p">Van DSD naor PCM (D2P)</string>
-    <string name="output_native_dsd">Native DSD</string>
+    <string name="output_native_dsd">DSD rechtstreeks</string>
     <string name="playback_dsd_bit_rate">%1$,d bit/s per kanaal</string>
     <string name="playback_channels">%1$d kanalen</string>
     <string name="playback_output_details">Details van de afspeuluitgang</string>
