@@ -191,4 +191,6 @@
     <locale android:name="qbn" />
     <locale android:name="qbo" />
     <locale android:name="qbr" />
+    <locale android:name="qby" />
+    <locale android:name="qbz" />
 </locale-config>

@@ -143,5 +143,7 @@ private fun Locale.languageLabel(): String = when (toLanguageTag()) {
     "qbn" -> "龙语"
     "qbo" -> "纳美语"
     "qbr" -> "古埃及语"
+    "qby" -> "ChatGPT（中文）"
+    "qbz" -> "ChatGPT（English）"
     else -> getDisplayName(this)
 }

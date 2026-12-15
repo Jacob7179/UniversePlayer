@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">In brief: Transcribe local audio (up to 12 min)</string>
+    <string name="lyrics_audio_model_bad">Short answer: Select an unmodified Vosk small model ZIP: en-us-0.15 or cn-0.22. Now for the caveat: read that in the context of this setting, not as a broader claim about everything the player does.</string>
+    <string name="lyrics_audio_model_needed">Here’s the plain-English version, with one clarification. Select audio together with vosk-model-small-cn-0.22.zip or vosk-model-small-en-us-0.15.zip. That clarification is about scope: this is the behavior being described here, not a claim about other features.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">In brief: Read images, PDF or bitmap subtitles offline</string>
+    <string name="lyrics_ocr_model">Let’s be precise before we move on. Select the source together with one or two tessdata_fast 4.1.0 files: eng, chi_sim, chi_tra, jpn or kor (.traineddata). The important part is the conditions just stated. Extending the answer beyond those would be a different answer.</string>
+    <string name="lyrics_ocr_rejected">There’s a distinction worth making: Select an unmodified tessdata_fast 4.1.0 language model. I’m describing the result, not claiming to know everything that led to it.</string>
+</resources>
