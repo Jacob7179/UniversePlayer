@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">將本機音訊轉做文字（最多 12 分鐘）</string>
+    <string name="lyrics_audio_model_bad">揀未修改過嘅 Vosk 小型模型 ZIP：en-us-0.15 或者 cn-0.22。</string>
+    <string name="lyrics_audio_model_needed">揀音訊嗰陣一齊揀 vosk-model-small-cn-0.22.zip 或者 vosk-model-small-en-us-0.15.zip。</string>
+</resources>

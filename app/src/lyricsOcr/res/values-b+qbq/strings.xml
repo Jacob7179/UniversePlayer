@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Laehurlia iā PDF iā urneudro laehurlikēlia daor izula urnegīmigon</string>
+    <string name="lyrics_ocr_model">Gōvilaros se mēre iā 2 urneiderenna tessdata_fast 4.1.0 iderēbagon: eng, chi_sim, chi_tra, jpn iā kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Valyrioo urneiderennon gōvilirose tessdata_fast 4.1.0 iderēbagon.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">šdj twtw, PDF, rḫ-pw mdw m twtw nn ṯꜣs rwty</string>
+    <string name="lyrics_ocr_model">stp tpḥ.t ḥnꜥ sš wꜥ rḫ-pw sšwy n tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn rḫ-pw kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">stp qj n mdw n tessdata_fast 4.1.0 jwty ḫpr.</string>
+</resources>

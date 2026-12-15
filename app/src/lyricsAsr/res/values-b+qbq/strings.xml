@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Gēlarion kesȳ līqir 12 tubēdaria gēlarudirigon</string>
+    <string name="lyrics_audio_model_bad">Urneiderennon andȳ Vosk gōvilirose ZIP iderēbagon: en-us-0.15 iā cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Gēlarion se vosk-model-small-cn-0.22.zip iā vosk-model-small-en-us-0.15.zip iderēbagon.</string>
+</resources>

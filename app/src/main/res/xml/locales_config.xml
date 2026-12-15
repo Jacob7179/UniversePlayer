@@ -175,4 +175,20 @@
     <locale android:name="qav" />
     <locale android:name="qaw" />
     <locale android:name="qay" />
+    <locale android:name="qaz" />
+    <locale android:name="qbf" />
+    <locale android:name="qbh" />
+    <locale android:name="qbi" />
+    <locale android:name="qbl" />
+    <locale android:name="qbm" />
+    <locale android:name="qbp" />
+    <locale android:name="qbq" />
+    <locale android:name="qbs" />
+    <locale android:name="yue" />
+    <locale android:name="qbv" />
+    <locale android:name="qbw" />
+    <locale android:name="qbx" />
+    <locale android:name="qbn" />
+    <locale android:name="qbo" />
+    <locale android:name="qbr" />
 </locale-config>

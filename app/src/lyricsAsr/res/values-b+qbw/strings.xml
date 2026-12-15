@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">离线把音频转成文字（最多 12 分钟）</string>
+    <string name="lyrics_audio_model_bad">选个没改过的 Vosk 小模型 ZIP：en-us-0.15 或者 cn-0.22。</string>
+    <string name="lyrics_audio_model_needed">音频要和 vosk-model-small-cn-0.22.zip 或者 vosk-model-small-en-us-0.15.zip 一道选。</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">B8 5F 02 00 00 C3</string>
+    <string name="lyrics_audio_model_bad">B8 60 02 00 00 C3</string>
+    <string name="lyrics_audio_model_needed">B8 61 02 00 00 C3</string>
+</resources>

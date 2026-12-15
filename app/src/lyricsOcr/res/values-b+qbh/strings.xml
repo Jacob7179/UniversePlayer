@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">++++++++[&gt;+++++++++++&lt;-]&gt;.[-]&lt;+++++++[&gt;+++++++++++&lt;-]&gt;.[-]&lt;</string>
+    <string name="lyrics_ocr_model">++++++++[&gt;+++++++++++&lt;-]&gt;.[-]&lt;++++++[&gt;+++++++++++++&lt;-]&gt;.[-]&lt;</string>
+    <string name="lyrics_ocr_rejected">++++++++[&gt;+++++++++++&lt;-]&gt;.[-]&lt;++++++++[&gt;++++++++++&lt;-]&gt;-.[-]&lt;</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Lì\'u pamä fìtseng pam (sìn ne 12 min)</string>
+    <string name="lyrics_audio_model_bad">Ftxey Voskä relkatit ahì\'i a ke lolatem, ZIP: en-us-0.15 fu cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Ftxey pam nìwotx hu vosk-model-small-cn-0.22.zip fu vosk-model-small-en-us-0.15.zip.</string>
+</resources>

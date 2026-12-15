@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">\\A(?:lyrics\\.ocr)\\Z</string>
+    <string name="lyrics_ocr_model">\\A(?:lyrics\\.ocr_model)\\Z</string>
+    <string name="lyrics_ocr_rejected">\\A(?:lyrics\\.ocr_rejected)\\Z</string>
+</resources>
