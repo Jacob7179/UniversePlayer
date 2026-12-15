@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">LOCALE_C</string>
+    <string name="audio_preload_title">analysis_preload(analysis)</string>
+    <string name="audio_preload_description">cache_put(cache, waveform, loudness)</string>
+    <string name="audio_preload_automatic">set_scan_callback(scan, analysis_preload)</string>
+    <string name="audio_preload_idle">analysis-&gt;state == READY</string>
+    <string name="audio_preload_running">for (size_t i = 0; i &lt; library-&gt;track_count; ++i) analyze_track(&amp;library-&gt;tracks[i])</string>
+    <string name="audio_preload_complete">analysis-&gt;state == COMPLETE</string>
+    <string name="audio_preload_cancelled">analysis-&gt;state == STOPPED</string>
+    <string name="audio_preload_stopping">analysis-&gt;state == STOPPING</string>
+    <string name="audio_preload_failed">!library_read(library)</string>
+    <string name="audio_preload_result">analysis_summary(analysis, scanned, cached, failed); show(\"%1$d\", \"%2$d\", \"%3$d\")</string>
+    <string name="audio_preload_count">analysis_progress(analysis, done, total); show(\"%1$d\", \"%2$d\")</string>
+    <string name="audio_preload_stop">analysis_cancel(analysis)</string>
+    <string name="audio_preload_continue">analysis_resume(analysis)</string>
+    <string name="audio_preload_start">for (size_t i = 0; i &lt; library-&gt;track_count; ++i) analyze_track(&amp;library-&gt;tracks[i])</string>
+    <string name="convolution_reverb">signal_convolve(signal, impulse)</string>
+    <string name="impulse_response">convolution-&gt;impulse</string>
+    <string name="impulse_response_select">pick_audio_file_if(duration_at_most, 6)</string>
+    <string name="impulse_response_loading">impulse-&gt;state == LOADING</string>
+    <string name="impulse_response_clear">convolution-&gt;impulse = NULL</string>
+    <string name="impulse_response_failed">if (!update_impulse(impulse)) pick_readable_impulse(6)</string>
+    <string name="convolution_mix">convolution-&gt;wet_mix</string>
+    <string name="convolution_pcm_only">output-&gt;route == ANDROID_PCM; show(\"Android\")</string>
+    <string name="crossfeed">stereo_crossfeed(stereo)</string>
+    <string name="crossfeed_off">crossfeed-&gt;enabled = 0</string>
+    <string name="crossfeed_gentle">crossfeed-&gt;preset = GENTLE</string>
+    <string name="crossfeed_default">crossfeed-&gt;preset = DEFAULT</string>
+    <string name="crossfeed_strong">crossfeed-&gt;preset = STRONG</string>
+    <string name="crossfeed_mix">crossfeed-&gt;mix</string>
+    <string name="crossfeed_percent">percent(crossfeed-&gt;mix); show(\"%1$d%%\")</string>
+    <string name="crossfeed_stereo_pcm">output-&gt;route == ANDROID_PCM &amp;&amp; output-&gt;channels == 2; show(\"Android\")</string>
+    <string name="eq_dynamics">audio-&gt;dynamics</string>
+    <string name="eq_dynamics_pcm_only">output_is_pcm(output); show(\"PCM\")</string>
+    <string name="eq_compressor">create_compressor()</string>
+    <string name="eq_compressor_threshold">compressor-&gt;threshold</string>
+    <string name="eq_compressor_ratio">compressor-&gt;ratio</string>
+    <string name="eq_compressor_knee">compressor-&gt;knee_width</string>
+    <string name="eq_compressor_attack">compressor-&gt;attack</string>
+    <string name="eq_dynamics_release">compressor-&gt;release</string>
+    <string name="eq_compressor_makeup">compressor-&gt;makeup_gain</string>
+    <string name="eq_limiter_input_gain">limiter-&gt;input_gain</string>
+    <string name="eq_limiter_ceiling">limiter-&gt;output_ceiling</string>
+    <string name="eq_dynamics_db">decibels(level); show(\"%1$.1f\", \"dB\")</string>
+    <string name="eq_dynamics_ratio">ratio(compression); show(\"%1$.1f\")</string>
+    <string name="eq_dynamics_ms">milliseconds(duration); show(\"%1$.0f\")</string>
+    <string name="backup_title">backup_local(backup)</string>
+    <string name="backup_export">backup_export(backup)</string>
+    <string name="backup_open">backup_open(backup)</string>
+    <string name="backup_previous">library_restore_previous(library)</string>
+    <string name="backup_reconnect">picker_music_folder(picker)</string>
+    <string name="backup_pending_files">backup_pending_files(backup, count); show(\"%1$d\")</string>
+    <string name="backup_working">backup_prepare(backup, library)</string>
+    <string name="backup_contents">backup_of(backup, library, playlists, queues, lyrics, history, settings); music_copy_separately(music)</string>
+    <string name="backup_switch_confirmation">library_keep_previous(library); library_restore(library, selected); sync_pause(sync); app_reopen(app)</string>
+    <string name="backup_restore_confirm">backup_restore(backup)</string>
+    <string name="backup_switch">library_switch_to(library, selected)</string>
+    <string name="backup_preview_counts">backup_preview(backup, songs, playlists); show(\"%1$d\", \"%2$d\")</string>
+    <string name="backup_saved">backup-&gt;result == SAVED</string>
+    <string name="backup_failed">backup-&gt;result == FAILED</string>
+    <string name="listening_stats">history_stats(history)</string>
+    <string name="listening_history">history_entries(history)</string>
+    <string name="listening_daily">history_group_by_day(history)</string>
+    <string name="listening_period">history-&gt;date_range</string>
+    <string name="listening_today">date_today(date)</string>
+    <string name="listening_week">date_subtract_days(today, 7)</string>
+    <string name="listening_thirty_days">date_subtract_days(today, 30)</string>
+    <string name="listening_month">date_current_month(date)</string>
+    <string name="listening_year">date_current_year(date)</string>
+    <string name="listening_all">history_all(history)</string>
+    <string name="listening_custom">date_custom_range(date)</string>
+    <string name="listening_range_label">date_range(date, start, end); show(\"%1$s\", \"%2$s\")</string>
+    <string name="listening_start_date">date-&gt;start</string>
+    <string name="listening_end_date">date-&gt;end</string>
+    <string name="listening_invalid_dates">parse_range(schema, &amp;range) &amp;&amp; range.start &lt;= range.end; show(\"YYYY-MM-DD\")</string>
+    <string name="listening_apply">date_apply(date)</string>
+    <string name="listening_current">selection != NULL</string>
+    <string name="listening_time">history_total_time(history)</string>
+    <string name="listening_plays">history_counted_plays(history)</string>
+    <string name="listening_completions">history_completed_tracks(history)</string>
+    <string name="listening_count_rule">play_count_if(play, elapsed &gt;= min(seconds(30), track-&gt;duration / 2)); play_finish_if(play, from_start &amp;&amp; to_end &amp;&amp; !skipped)</string>
+    <string name="listening_day_counts">history_totals(history, counted, completed); show(\"%1$d\", \"%2$d\")</string>
+    <string name="listening_empty">history_count_in_range(history, range) == 0</string>
+    <string name="listening_top_tracks">history_rank_by(history, TRACK)</string>
+    <string name="listening_top_artists">history_rank_by(history, ARTIST)</string>
+    <string name="listening_top_albums">history_rank_by(history, ALBUM)</string>
+    <string name="library">library</string>
+    <string name="search">library_search(library)</string>
+    <string name="settings">settings</string>
+    <string name="playback_settings">settings-&gt;playback</string>
+    <string name="theme_mode">theme-&gt;mode</string>
+    <string name="now_playing">player_current(player)</string>
+    <string name="songs">library-&gt;songs</string>
+    <string name="albums">library-&gt;albums</string>
+    <string name="artists">library-&gt;artists</string>
+    <string name="playlists">library-&gt;playlists</string>
+    <string name="favorites">library-&gt;favorites</string>
+    <string name="history">history_recent(history)</string>
+    <string name="recently_added">library_recently_added(library)</string>
+    <string name="genres">library-&gt;genres</string>
+    <string name="folders">library-&gt;folders</string>
+    <string name="unknown_folder">NULL</string>
+    <string name="unknown_artist">NULL</string>
+    <string name="import_audio">library_import_music(library)</string>
+    <string name="import_folder">picker_folder(picker)</string>
+    <string name="scan_device">device_scan(device)</string>
+    <string name="refresh_library">library_refresh(library)</string>
+    <string name="empty_library">library_add_music(library)</string>
+    <string name="empty_collection">collection-&gt;song_count == 0</string>
+    <string name="loading">task_is_pending(task)</string>
+    <string name="search_hint">search_scope(search, SONGS, ARTISTS, ALBUMS, PLAYLISTS)</string>
+    <string name="no_results">result_count == 0</string>
+    <string name="filter_songs">filter_songs(songs, song_count, predicate)</string>
+    <string name="all_songs">for (size_t i = 0; i &lt; library-&gt;song_count; ++i) visit(&amp;library-&gt;songs[i])</string>
+    <string name="imported">scan_stats(scan, indexed, skipped); show(\"%1$d\", \"%2$d\")</string>
+    <string name="operation_failed">operation-&gt;result == FAILED</string>
+    <string name="previous">player_previous(player)</string>
+    <string name="next">player_next(player)</string>
+    <string name="back">navigation_back(navigation)</string>
+    <string name="close">window_close(window)</string>
+    <string name="more">menu_more(menu)</string>
+    <string name="shuffle">queue_shuffle(queue)</string>
+    <string name="shuffle_on">queue-&gt;shuffle_enabled = 1</string>
+    <string name="shuffle_off">queue-&gt;shuffle_enabled = 0</string>
+    <string name="repeat_off">player-&gt;repeat = OFF</string>
+    <string name="repeat_all">player-&gt;repeat = ALL</string>
+    <string name="repeat_one">player-&gt;repeat = ONE</string>
+    <string name="player_audio_output">player-&gt;audio_output</string>
+    <string name="player_audio_output_unavailable">player_audio_output_can_select(player) == 0</string>
+    <string name="queue">player-&gt;queue</string>
+    <string name="up_next">player_resume(player)</string>
+    <string name="queue_from_local_library">queue-&gt;source == LOCAL_LIBRARY</string>
+    <string name="clear_upcoming">queue_upcoming_clear(queue)</string>
+    <string name="clear_queue_history">queue_played_clear(queue)</string>
+    <string name="add_songs_to_queue">queue_add_all(queue, songs)</string>
+    <string name="queue_song_search">queue_find(queue, TITLE, ARTIST, ALBUM)</string>
+    <plurals name="queue_song_selection">
+        <item quantity="other">selected_song_count(selection); show(\"%d\")</item>
+    </plurals>
+    <string name="play_next">queue_play_next(queue, track)</string>
+    <string name="play_later">queue_add(queue, track)</string>
+    <string name="move_up">queue_move(queue, track, index - 1)</string>
+    <string name="move_down">queue_move(queue, track, index + 1)</string>
+    <string name="remove">collection_remove(collection, item)</string>
+    <string name="new_playlist">create_playlist()</string>
+    <string name="import_playlist">playlist_import_file(playlist)</string>
+    <string name="export_playlist">playlist_export_file(playlist)</string>
+    <string name="playlist_imported">playlist_import_stats(playlist, matched, unmatched); show(\"%1$d\", \"%2$d\")</string>
+    <string name="playlist_exported">playlist_export_stats(playlist, count); show(\"%1$d\")</string>
+    <string name="playlist_no_matches">playlist-&gt;local_track_count == 0</string>
+    <string name="playlist_sync">playlist_sync(playlist)</string>
+    <string name="playlist_sync_choose_folder">playlist-&gt;sync_folder</string>
+    <string name="playlist_sync_now">playlist_sync_now(playlist)</string>
+    <string name="playlist_sync_running">playlist-&gt;sync_state == RUNNING</string>
+    <string name="playlist_sync_automatic">app_set_open_handler(app, playlist_sync)</string>
+    <string name="playlist_sync_results">playlist_sync_results(playlist)</string>
+    <string name="playlist_sync_no_results">playlist_sync_results(playlist) == NULL</string>
+    <string name="playlist_sync_disconnect">playlist-&gt;sync_folder = NULL</string>
+    <string name="playlist_sync_summary">sync_summary(sync, imported, exported, conflicts, issues); show(\"%1$d\", \"%2$d\", \"%3$d\", \"%4$d\")</string>
+    <string name="playlist_sync_up_to_date">sync-&gt;result == UP_TO_DATE</string>
+    <string name="playlist_sync_folder_failed">sync_folder_can_read(sync) == 0</string>
+    <string name="playlist_sync_folder_copy">sync_folder_copy(sync, name); show(\"%1$s\")</string>
+    <string name="playlist_sync_unmatched">sync_unmatched_count(sync, count); show(\"%1$d\")</string>
+    <string name="playlist_sync_missing">link_file_exists(link) == 0 &amp;&amp; playlist_available(playlist)</string>
+    <string name="playlist_sync_unavailable">playlist_can_read(playlist) == 0 || playlist_can_write(playlist) == 0</string>
+    <string name="playlist_sync_changed">sync_mark_dirty(sync); sync_retry(sync)</string>
+    <string name="playlist_sync_recovery_pending">sync_recovery_pending(sync, count); show(\"%1$d\")</string>
+    <string name="name">item-&gt;name</string>
+    <string name="save">item_save(item)</string>
+    <string name="cancel">operation_cancel(operation)</string>
+    <string name="rename">item_rename(item)</string>
+    <string name="delete_playlist">playlist_delete(playlist)</string>
+    <string name="delete_playlist_prompt">confirm(playlist_delete(playlist, name)); show(\"%1$s\")</string>
+    <string name="add_to_playlist">playlist_add(playlist, track)</string>
+    <string name="remove_from_playlist">playlist_remove(playlist, track)</string>
+    <string name="favorite">favorites_add(favorites, song)</string>
+    <string name="unfavorite">favorites_remove(favorites, song)</string>
+    <string name="rate_song">song_rate(song)</string>
+    <string name="song_rating">song-&gt;rating</string>
+    <string name="song_rating_none">NULL</string>
+    <string name="possible_duplicates">library_possible_duplicates(library)</string>
+    <string name="no_possible_duplicates">duplicate_count == 0</string>
+    <string name="duplicate_keep_instructions">every_group_has_kept_version(groups, group_count)</string>
+    <string name="duplicate_audition_hint">set_dup_handlers(duplicates, player_play, keep_version)</string>
+    <string name="duplicate_keep_version">versions_keep(versions, current)</string>
+    <string name="duplicate_uncheck_version">versions_mark_for_removal(versions, current)</string>
+    <string name="duplicate_keep_recommended">versions_keep_recommended(versions)</string>
+    <string name="duplicate_keep_all">versions_keep_all(versions)</string>
+    <string name="duplicate_remove_selected">review_marked_versions(versions, version_count)</string>
+    <string name="duplicate_remove">library_remove(library, track)</string>
+    <string name="duplicate_working">task-&gt;state == RUNNING</string>
+    <string name="duplicate_catalog_changed">library_changed(library); groups_review(groups)</string>
+    <string name="duplicate_remove_details">audio_files_keep(audio_files); playlists_redirect(playlists, kept); favorites_redirect(favorites, kept); history_redirect(history, kept)</string>
+    <plurals name="duplicate_remove_title">
+        <item quantity="other">confirm(duplicates_remove(duplicates, count)); show(\"%d\")</item>
+    </plurals>
+    <plurals name="duplicate_removed">
+        <item quantity="other">duplicates_removed(duplicates, count); show(\"%d\")</item>
+    </plurals>
+    <plurals name="duplicate_marked">
+        <item quantity="other">duplicates_marked(duplicates, count); show(\"%d\")</item>
+    </plurals>
+    <plurals name="song_rating_stars">
+        <item quantity="other">rating_stars(rating, count); show(\"%d\")</item>
+    </plurals>
+    <string name="lyrics">track-&gt;lyrics</string>
+    <string name="no_lyrics">NULL</string>
+    <string name="attach_lyrics">picker_lyrics_file(picker)</string>
+    <string name="sleep_timer">create_sleep_timer()</string>
+    <string name="timer_off">timer-&gt;enabled = 0</string>
+    <string name="timer_minutes">timer_after(timer, minutes); show(\"%1$d\")</string>
+    <string name="timer_remaining">timer_remaining(timer, duration); show(\"%1$s\")</string>
+    <string name="theme">theme</string>
+    <string name="waveform_progress">progress-&gt;waveform</string>
+    <string name="waveform_height">waveform-&gt;height</string>
+    <string name="waveform_height_short">waveform-&gt;height = SHORT</string>
+    <string name="waveform_height_medium">waveform-&gt;height = MEDIUM</string>
+    <string name="waveform_height_tall">waveform-&gt;height = TALL</string>
+    <string name="spectrum_style">spectrum_live(spectrum)</string>
+    <string name="spectrum_off">spectrum-&gt;enabled = 0</string>
+    <string name="spectrum_bars">spectrum-&gt;style = BARS</string>
+    <string name="spectrum_line">spectrum-&gt;style = LINE</string>
+    <string name="spectrum_dots">spectrum-&gt;style = DOTS</string>
+    <string name="spectrum_color">spectrum-&gt;color</string>
+    <string name="spectrum_color_white">spectrum-&gt;color = WHITE</string>
+    <string name="spectrum_color_artwork">spectrum-&gt;color = ARTWORK</string>
+    <string name="theme_system">theme-&gt;mode = SYSTEM</string>
+    <string name="theme_light">theme-&gt;mode = LIGHT</string>
+    <string name="theme_dark">theme-&gt;mode = DARK</string>
+    <string name="sort">songs_sort(songs)</string>
+    <string name="sort_title">qsort(songs, song_count, sizeof *songs, compare_song_title)</string>
+    <string name="sort_artist">qsort(songs, song_count, sizeof *songs, compare_song_artist)</string>
+    <string name="sort_album">qsort(songs, song_count, sizeof *songs, compare_song_album)</string>
+    <string name="sort_added">qsort(songs, song_count, sizeof *songs, compare_song_date_added)</string>
+    <string name="sort_duration">qsort(songs, song_count, sizeof *songs, compare_song_duration)</string>
+    <string name="sort_descending">compare_descending</string>
+    <string name="sort_ascending">compare_ascending</string>
+    <string name="lyric_size">lyrics-&gt;font_size</string>
+    <string name="keep_lyrics_awake">screen_keep_awake_while(screen, lyrics-&gt;visible)</string>
+    <string name="details">file_details(file)</string>
+    <string name="importing">library-&gt;index_state == RUNNING</string>
+    <plurals name="song_count">
+        <item quantity="other">track_count; show(\"%1$d\")</item>
+    </plurals>
+    <string name="progress">player-&gt;position</string>
+    <string name="player_media_volume">player-&gt;media_volume</string>
+    <string name="follow_lyrics">lyrics_follow_playback(lyrics)</string>
+    <string name="lyrics_focus">lyrics_focus(lyrics)</string>
+    <string name="lyrics_show_controls">lyrics_show_controls(lyrics)</string>
+    <string name="lyric_timing">lyrics-&gt;timing</string>
+    <string name="lyric_delay_value">lyrics_delay(lyrics, seconds); show(\"%1$+.1f\")</string>
+    <string name="lyric_earlier">lyrics_shift_earlier(lyrics)</string>
+    <string name="lyric_later">lyrics_shift_later(lyrics)</string>
+    <string name="lyric_tap_sync">set_tap_handler(lyrics, sync_line_time)</string>
+    <string name="lyric_tap_sync_hint">for (size_t i = 0; i &lt; lyrics-&gt;line_count; ++i) set_start_handler(&amp;lyrics-&gt;lines[i], sync_line_time)</string>
+    <string name="lyric_tap_sync_play">player_play(player, track)</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="other">timing_distance(timing, line) &gt; seconds(limit); lyrics_select_closer_line(lyrics); show(\"%1$d\")</item>
+    </plurals>
+    <string name="lyric_tap_synced">lyrics-&gt;sync_state == COMPLETE</string>
+    <string name="lyric_reset_timing">timing_reset(timing)</string>
+    <string name="equalizer">equalizer</string>
+    <string name="eq_enabled">equalizer-&gt;enabled = 1</string>
+    <string name="eq_mode">equalizer-&gt;mode</string>
+    <string name="eq_graphic">equalizer-&gt;mode = GRAPHIC</string>
+    <string name="eq_parametric">equalizer-&gt;mode = PARAMETRIC</string>
+    <string name="eq_presets">equalizer-&gt;presets</string>
+    <string name="eq_save_preset">presets_save(presets, current)</string>
+    <string name="eq_delete_preset">presets_delete(presets, selected)</string>
+    <string name="eq_remove">equalizer_remove(equalizer, selected)</string>
+    <string name="eq_import">presets_import_file(presets); show(\"EQ\")</string>
+    <string name="eq_export">presets_export_file(presets); show(\"EQ\")</string>
+    <string name="eq_export_json">presets_serialize(presets, format); show(\"UniversePlayer\", \".json\")</string>
+    <string name="eq_export_text">presets_serialize_filters(presets, format); show(\".txt\")</string>
+    <string name="eq_imported_name">imported_preset-&gt;name</string>
+    <string name="eq_import_success">if (read_preset(&amp;preset)) eq_apply(equalizer, &amp;preset); show(\"EQ\")</string>
+    <string name="eq_export_success">presets-&gt;export_state == COMPLETE; show(\"EQ\")</string>
+    <string name="eq_preamp">equalizer-&gt;preamp</string>
+    <string name="eq_headroom">equalizer-&gt;headroom = AUTO</string>
+    <string name="eq_limiter">equalizer_enable_sample_peak_limiter(equalizer)</string>
+    <string name="pause_on_usb_audio_connect">usb_on_connect(usb, pause); show(\"USB\")</string>
+    <string name="pause_on_bluetooth_audio_connect">bluetooth_on_connect(bluetooth, pause); show(\"Bluetooth\")</string>
+    <string name="eq_response">equalizer-&gt;frequency_response</string>
+    <string name="eq_sample_rate">output-&gt;sample_rate</string>
+    <string name="eq_effective_preamp">equalizer-&gt;effective_preamp</string>
+    <string name="eq_peak">equalizer-&gt;peak_response</string>
+    <string name="eq_pcm_only">equalizer-&gt;output == ANDROID_PCM; show(\"Android\")</string>
+    <string name="eq_above_nyquist">frequency_above_nyquist(frequency, value); show(\"%1$s\")</string>
+    <string name="eq_unavailable_bands">filters_above_nyquist(filters, count); show(\"%1$d\")</string>
+    <string name="eq_add_filter">filters_add(filters)</string>
+    <string name="eq_edit_filter">filters_edit(filters)</string>
+    <string name="eq_remove_filter">filters_remove(filters)</string>
+    <string name="eq_filter_type">filter-&gt;type</string>
+    <string name="eq_frequency">filter-&gt;frequency; show(\"Hz\")</string>
+    <string name="eq_gain">filter-&gt;gain; show(\"dB\")</string>
+    <string name="eq_quality">filter-&gt;q</string>
+    <string name="eq_filter_enabled">filter-&gt;enabled = 1</string>
+    <string name="eq_filter_off">filter-&gt;enabled = 0</string>
+    <string name="eq_filter_ranges">filter_require(filter, frequency_in_range(frequency, 10, 40000) &amp;&amp; gain_in_range(gain, -24, 24) &amp;&amp; q_in_range(q, 0.1, 30)); show(\"Hz\", \"dB\")</string>
+    <string name="eq_filter_item">filter_summary(filter, index, type); show(\"%1$d\", \"%2$s\")</string>
+    <string name="eq_filter_summary">filter_response(filter, frequency, q); show(\"%1$s\", \"%2$.2f\")</string>
+    <string name="eq_filter_gain_summary">filter_response(filter, frequency, gain, q); show(\"%1$s\", \"%2$s\", \"%3$.2f\")</string>
+    <string name="eq_peaking">filter-&gt;type = PEAKING</string>
+    <string name="eq_low_shelf">filter-&gt;type = LOW_SHELF</string>
+    <string name="eq_high_shelf">filter-&gt;type = HIGH_SHELF</string>
+    <string name="eq_low_pass">filter-&gt;type = LOW_PASS</string>
+    <string name="eq_high_pass">filter-&gt;type = HIGH_PASS</string>
+    <string name="eq_band_pass">filter-&gt;type = BAND_PASS</string>
+    <string name="eq_notch">filter-&gt;type = NOTCH</string>
+    <string name="eq_all_pass">filter-&gt;type = ALL_PASS</string>
+    <string name="replay_gain">replay_gain</string>
+    <string name="replay_gain_off">replay_gain-&gt;mode = OFF</string>
+    <string name="replay_gain_track">replay_gain-&gt;mode = TRACK</string>
+    <string name="replay_gain_album">replay_gain-&gt;mode = ALBUM</string>
+    <string name="equalizer_flat">equalizer-&gt;preset = FLAT</string>
+    <string name="equalizer_bass">equalizer-&gt;preset = BASS</string>
+    <string name="equalizer_vocal">equalizer-&gt;preset = VOCAL</string>
+    <string name="equalizer_bright">equalizer-&gt;preset = BRIGHT</string>
+    <string name="lyrics_overlay">lyrics-&gt;overlay</string>
+    <string name="reorder_queue">queue_reorder(queue)</string>
+    <string name="queue_empty">queue-&gt;upcoming_count == 0</string>
+    <string name="edit_tags">tags_edit(tags)</string>
+    <string name="tag_album_artist">tags-&gt;album_artist</string>
+    <string name="tag_genre">tags-&gt;genre</string>
+    <string name="tag_date">tags-&gt;release_date</string>
+    <string name="tag_cover">tags-&gt;cover_art</string>
+    <string name="tag_choose_cover">picker_cover_art(picker)</string>
+    <string name="tag_cover_selected">selection != NULL</string>
+    <string name="tag_remove_cover">tags_remove_embedded_cover(tags)</string>
+    <string name="tag_keep_cover">tags_keep_original_cover(tags)</string>
+    <string name="tags_saved">tags-&gt;write_state == SAVED</string>
+    <string name="tag_read_failed">tags-&gt;read_state == FAILED</string>
+    <string name="tag_save_failed">tags-&gt;write_state == FAILED</string>
+    <string name="tag_write_access_required">permissions_require(permissions, EDIT_SOURCE_AUDIO)</string>
+    <string name="tag_refresh_failed">tags-&gt;write_state == SAVED; library_refresh(library)</string>
+    <string name="tag_backup_retained">tags-&gt;write_state == FAILED &amp;&amp; backup-&gt;audio_copy != NULL</string>
+    <string name="playback_behavior">player-&gt;behavior</string>
+    <string name="song_transitions">player-&gt;transitions</string>
+    <string name="playback_rate">player-&gt;rate</string>
+    <string name="playback_speed">player-&gt;speed</string>
+    <string name="playback_speed_multiplier">speed_multiplier(speed, value); show(\"%1$s\")</string>
+    <string name="playback_pitch">player-&gt;pitch</string>
+    <string name="pitch_semitones">pitch_semitones(pitch, value); show(\"%1$+d\")</string>
+    <string name="original_pitch">pitch_original(pitch)</string>
+    <string name="reset_playback_rate">player_reset_speed_and_pitch(player)</string>
+    <string name="playback_rate_rejected">output_supports_rate(output, speed, pitch) == 0</string>
+    <string name="playback_rate_dsd">output_is_direct_usb(output); player_use_original_rate(player); show(\"USB\")</string>
+    <string name="transition_songs">transitions-&gt;enabled = 1</string>
+    <string name="transition_style">transitions-&gt;style</string>
+    <string name="crossfade">transitions-&gt;style = CROSSFADE</string>
+    <string name="smart_mix">transitions-&gt;style = SMART_MIX</string>
+    <string name="crossfade_active">crossfade-&gt;state == ACTIVE</string>
+    <string name="smart_mix_active">smart_mix-&gt;state == MIXING</string>
+    <string name="tempo_matching_active">tempo-&gt;state == MATCHING</string>
+    <string name="crossfade_duration">crossfade-&gt;duration</string>
+    <string name="crossfade_seconds">seconds(duration); show(\"%1$d\")</string>
+    <string name="gapless_playback">player-&gt;gapless = 1</string>
+    <string name="skip_unavailable_tracks">queue-&gt;skip_unavailable = 1</string>
+    <string name="local_autoplay">autoplay-&gt;enabled = 1</string>
+    <string name="local_autoplay_suggestion">library_recommend(library, 0)</string>
+    <string name="local_autoplay_suspended">autoplay-&gt;paused = player-&gt;repeat != OFF</string>
+    <string name="restart_with_previous">if (player-&gt;position &gt; 3) player_restart(player); else player_previous(player)</string>
+    <string name="restore_playback_position">player-&gt;remember_position = 1</string>
+    <string name="resume_playback_on_launch">app_set_open_handler(app, player_resume)</string>
+    <string name="allow_concurrent_playback">audio_focus-&gt;mode = SHARED</string>
+    <string name="lyrics_translations">lyrics-&gt;show_translations = 1</string>
+    <string name="lyrics_pronunciation">lyrics-&gt;show_pronunciation = 1</string>
+    <string name="lyrics_highlight_words">lyrics-&gt;highlight_timed_words = 1</string>
+    <string name="lyrics_companion_size">lyrics-&gt;secondary_font_size</string>
+    <string name="lyrics_overlay_settings">overlay_settings(overlay)</string>
+    <string name="lyrics_overlay_size">overlay-&gt;lyrics_font_size</string>
+    <string name="lyrics_overlay_translations">overlay-&gt;show_translations = 1</string>
+    <string name="lyrics_overlay_next_line">overlay-&gt;show_next_line = 1</string>
+    <string name="queue_history">queue-&gt;played</string>
+    <string name="lyrics_options">lyrics_options(lyrics)</string>
+    <string name="pause_following_lyrics">lyrics-&gt;follow_playback = 0</string>
+    <string name="player_artwork">track-&gt;album_artwork</string>
+    <string name="player_background">player-&gt;background</string>
+    <string name="player_background_while_playing">background-&gt;animate = player_is_playing(player)</string>
+    <string name="player_background_always">background-&gt;animate = 1</string>
+    <string name="player_background_still">background_use_still_artwork_colors(background)</string>
+    <string name="player_background_theme">background_use_theme_colors(background)</string>
+    <string name="player_background_speed">background-&gt;motion_speed</string>
+    <string name="most_played">tracks_rank_by(tracks, PLAY_COUNT)</string>
+    <string name="smart_playlist">create_smart_playlist()</string>
+    <string name="new_smart_playlist">smart_playlist_create(smart_playlist)</string>
+    <string name="edit_smart_playlist">smart_playlist_edit(smart_playlist)</string>
+    <string name="smart_playlist_empty">find_matching_track(tracks, track_count, rules) == NULL</string>
+    <string name="smart_playlist_presets">picker_rule_template(picker)</string>
+    <string name="smart_match">rules-&gt;match_mode</string>
+    <string name="smart_match_all">rules_match_all(rules, rule_count, track)</string>
+    <string name="smart_match_any">rules_match_any(rules, rule_count, track)</string>
+    <string name="smart_add_rule">rules_add(rules)</string>
+    <string name="smart_edit_rule">rules_edit(rules)</string>
+    <string name="smart_save_rule">rules_save(rules)</string>
+    <string name="smart_remove_rule">rules_remove(rules)</string>
+    <string name="smart_sort_direction">smart_playlist-&gt;sort_direction</string>
+    <string name="smart_ascending">smart_playlist-&gt;sort_direction = ASCENDING</string>
+    <string name="smart_track_limit">smart_playlist-&gt;max_tracks</string>
+    <string name="smart_time_limit">smart_playlist-&gt;max_minutes</string>
+    <string name="smart_no_limit">smart_playlist-&gt;limit = UNLIMITED</string>
+    <string name="smart_preview">smart_playlist_preview(smart_playlist, library)</string>
+    <string name="smart_rule_detail">rule_summary(rule, field, condition); show(\"%1$s\", \"%2$s\")</string>
+    <string name="smart_rule_field">rule-&gt;field</string>
+    <string name="smart_rule_condition">rule-&gt;condition</string>
+    <string name="smart_rule_days">rule-&gt;days</string>
+    <string name="smart_rule_seconds">rule-&gt;seconds</string>
+    <string name="smart_rule_number">rule-&gt;number</string>
+    <string name="smart_rule_text">rule-&gt;text</string>
+    <string name="smart_rule_genre">rule-&gt;field = GENRE</string>
+    <string name="smart_rule_folder">rule-&gt;field = FOLDER</string>
+    <string name="smart_rule_play_count">rule-&gt;field = PLAY_COUNT</string>
+    <string name="smart_rule_last_played">rule-&gt;field = LAST_PLAYED</string>
+    <string name="smart_rule_is_favorite">track_is_favorite(track)</string>
+    <string name="smart_rule_not_favorite">!track_is_favorite(track)</string>
+    <string name="smart_rule_is">field_equals(field, value)</string>
+    <string name="smart_rule_is_not">!field_equals(field, value)</string>
+    <string name="smart_rule_contains">field_contains(field, value)</string>
+    <string name="smart_rule_excludes">!field_contains(field, value)</string>
+    <string name="smart_rule_at_least">field &gt;= minimum</string>
+    <string name="smart_rule_at_most">field &lt;= maximum</string>
+    <string name="smart_rule_in_last_days">timestamp &gt;= date_subtract_days(now, days)</string>
+    <string name="smart_rule_not_in_last_days">timestamp &lt; date_subtract_days(now, days)</string>
+    <plurals name="smart_rule_in_last_summary">
+        <item quantity="other">history_played_within_days(history, days); show(\"%1$s\")</item>
+    </plurals>
+    <plurals name="smart_rule_outside_last_summary">
+        <item quantity="other">history_played_before_days(history, days); show(\"%1$s\")</item>
+    </plurals>
+    <string name="smart_rule_seconds_value">seconds(value); show(\"%1$s\")</string>
+    <string name="smart_invalid_limit">input_is_blank(input) || input_as_number(input) &gt; 0</string>
+    <string name="playback_queues">player-&gt;queues</string>
+    <string name="session_queue">&amp;queue_manager-&gt;session</string>
+    <string name="current_queue">queue_manager-&gt;current</string>
+    <string name="queue_preview">queue_preview(queue)</string>
+    <string name="save_current_queue">queues_save(queues, current)</string>
+    <string name="switch_queue">queues_activate(queues, selected)</string>
+    <string name="play_queue">player_play_queue(player, selected)</string>
+    <string name="delete_saved_queue">queues_delete(queues, saved)</string>
+    <string name="delete_active_queue_prompt">confirm(queues_delete(queues, name) &amp;&amp; queues_activate(queues, SESSION)); show(\"%1$s\")</string>
+    <string name="delete_queue_prompt">confirm(queues_delete(queues, name)); show(\"%1$s\")</string>
+    <string name="play_in_new_queue">player_play_queue(player, create_queue())</string>
+    <string name="add_to_saved_queue">queues_saved_add(queues, track)</string>
+    <plurals name="queue_missing_tracks">
+        <item quantity="other">queue_unavailable(queue, count); show(\"%1$d\")</item>
+    </plurals>
+    <string name="edit_lyrics">lyrics_edit(lyrics)</string>
+    <string name="export_lyrics">lyrics_export(lyrics)</string>
+    <string name="lyrics_exported">lyrics-&gt;export_state == COMPLETE</string>
+    <string name="lyrics_source">lyrics_text_and_source(lyrics)</string>
+    <string name="synchronize_lyrics">timing_sync(timing)</string>
+    <string name="lyrics_text">lyrics-&gt;text</string>
+    <string name="lyrics_lrc_source">lyrics_source(lyrics, LRC)</string>
+    <string name="lyrics_ttml_source">lyrics_source(lyrics, TTML)</string>
+    <string name="lyrics_too_long">lyrics_length(lyrics) &gt; MAX_EDITABLE</string>
+    <string name="lyrics_draft_write_failed">draft_save(draft) == NULL</string>
+    <string name="lyrics_invalid_source">input_has_lyrics_text(input) || input_has_valid_timed_source(input)</string>
+    <string name="lyrics_draft_recovered">draft_recovered(draft)</string>
+    <string name="discard_lyrics_draft">draft_discard(draft)</string>
+    <string name="lyrics_discard_prompt">confirm(draft_discard(draft) &amp;&amp; lyrics_restore_saved(lyrics))</string>
+    <string name="restore_original_lyrics">lyrics_restore_original(lyrics)</string>
+    <string name="lyrics_restore_prompt">confirm(lyrics_remove_override(lyrics) &amp;&amp; library_lyrics(library) != NULL)</string>
+    <string name="lyrics_convert_to_lrc">draft_convert(draft, LRC)</string>
+    <string name="lyrics_convert_prompt">draft_keep(draft, main_lyrics, translations, line_timings); show(\"LRC\")</string>
+    <string name="lyrics_enter_text">draft_add_lyrics(draft)</string>
+    <string name="lyrics_play_edited_track">player_play(player, track); timing_sync(timing, track)</string>
+    <string name="lyrics_stamp_now">timing_stamp(timing, now); show(\"%1$s\")</string>
+    <string name="lyrics_replay_line">player_seek_to(player, line-&gt;start); player_play(player)</string>
+    <string name="lyrics_clear_timestamp">line-&gt;timestamp = NULL</string>
+    <string name="lyrics_stamp_outside_range">timestamp_overlaps(timestamp, other_line) || !timing_range_contains(timing, timestamp)</string>
+    <string name="lyrics_line_selection">lyrics_line_index(lyrics, current, total); show(\"%1$d\", \"%2$d\")</string>
+    <string name="playback_widget">widget_controls(widget)</string>
+    <string name="playback_widget_description">home_on_action(home, resume); home_bind(home, player-&gt;controls)</string>
+    <string name="widget_choose_music">picker_music(picker)</string>
+    <string name="replay_gain_scan">for (size_t i = 0; i &lt; library-&gt;track_count; ++i) replay_gain_scan(&amp;library-&gt;tracks[i]); show(\"ReplayGain\")</string>
+    <string name="replay_gain_scan_local">replay_gain_save_local(replay_gain, track_gain, album_gain)</string>
+    <string name="replay_gain_scan_result">replay_gain_scan_stats(replay_gain, tracks, albums, skipped); show(\"%1$d\", \"%2$d\", \"%3$d\")</string>
+    <string name="replay_gain_scan_stop">replay_gain_scan_cancel(replay_gain); show(\"ReplayGain\")</string>
+    <string name="replay_gain_scan_cancelled">replay_gain-&gt;scan-&gt;state == STOPPED; show(\"ReplayGain\")</string>
+    <string name="replay_gain_scan_failed">replay_gain-&gt;scan-&gt;state == FAILED; show(\"ReplayGain\")</string>
+    <string name="replay_gain_preamp">replay_gain-&gt;preamp; show(\"ReplayGain\")</string>
+    <string name="replay_gain_decibels">decibels(gain); show(\"%1$d\", \"dB\")</string>
+    <string name="replay_gain_prevent_clipping">replay_gain-&gt;prevent_clipping = 1; show(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_title">replay_gain_write_tags(replay_gain); show(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_description">files_write_measured_gain(files)</string>
+    <string name="replay_gain_tags_preparing">for (size_t i = 0; i &lt; file_count; ++i) if (files[i].scanned) check_file(&amp;files[i])</string>
+    <string name="replay_gain_tags_confirm">confirm(tags_overwrite_gain(tags, writable, unavailable)); show(\"%1$d\", \"%2$d\", \"ReplayGain\")</string>
+    <string name="replay_gain_tags_write">tags_write(tags)</string>
+    <string name="replay_gain_tags_stop">replay_gain_write_cancel(replay_gain); show(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_stopped">replay_gain_write_stopped_at(replay_gain, written); show(\"%1$d\")</string>
+    <string name="replay_gain_tags_empty">replay_gain_scan_has_results(replay_gain) == 0; show(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_result">replay_gain_write_stats(replay_gain, written, unchanged, skipped, failed); show(\"%1$d\", \"%2$d\", \"%3$d\", \"%4$d\")</string>
+    <string name="replay_gain_tags_refresh_failed">replay_gain_write_stats(replay_gain, written, unchanged, skipped, failed, refresh); show(\"%1$d\", \"%2$d\", \"%3$d\", \"%4$d\", \"%5$d\")</string>
+    <string name="replay_gain_track_suggestion">replay_gain_suggest_track_gain(replay_gain, target); show(\"−18 LUFS\")</string>
+    <string name="replay_gain_track_embedded">tags-&gt;track_gain</string>
+    <string name="replay_gain_album_embedded">tags-&gt;album_gain</string>
+    <string name="replay_gain_track_save">replay_gain_save_track_gain(replay_gain)</string>
+    <string name="replay_gain_track_write">tags_write_track_gain(tags)</string>
+    <string name="replay_gain_track_confirm">confirm(tags_replace_track_gain(tags, measured))</string>
+    <string name="replay_gain_track_saving">track_gain-&gt;state == SAVING</string>
+    <string name="replay_gain_track_saved">track_gain-&gt;state == SAVED</string>
+    <string name="replay_gain_track_source_changed">library_refresh(library)</string>
+    <string name="replay_gain_track_preparing">track_gain-&gt;state == CHECKING</string>
+    <string name="replay_gain_track_permission">track_gain-&gt;state == AWAITING_PERMISSION</string>
+    <string name="replay_gain_track_writing">track_gain-&gt;state == WRITING</string>
+    <string name="replay_gain_track_written">track_gain-&gt;state == WRITTEN</string>
+    <string name="replay_gain_track_unchanged">tags-&gt;track_gain == measured</string>
+    <string name="replay_gain_track_skipped">track_gain-&gt;state == SKIPPED</string>
+    <string name="replay_gain_track_backup">backup-&gt;audio_copy != NULL</string>
+    <string name="replay_gain_track_failed">track_gain-&gt;state == FAILED</string>
+    <string name="replay_gain_track_local_only">track_gain-&gt;location == APP_STORAGE</string>
+    <string name="rip_logs">album-&gt;rip_logs</string>
+    <string name="rip_log_attach">album_attach_rip_log(album)</string>
+    <string name="rip_log_empty">if (!album-&gt;rip_log) pick_rip_log(&amp;log)</string>
+    <string name="rip_log_importing">rip_log-&gt;import_state == LOADING</string>
+    <string name="rip_log_invalid">pick_rip_log(&amp;log) &amp;&amp; (log.tool == EAC || log.tool == XLD); show(\"Exact Audio Copy\")</string>
+    <string name="rip_log_read_failed">rip_log-&gt;read_state == FAILED</string>
+    <string name="rip_log_show_report">rip_log_show_report(rip_log)</string>
+    <string name="rip_log_show_raw">rip_log_show_raw(rip_log)</string>
+    <string name="rip_log_copy">clipboard_copy(clipboard, rip_log_raw(rip_log))</string>
+    <string name="rip_log_extraction">rip_log_result(rip_log)</string>
+    <string name="rip_log_errors">rip_log-&gt;error_count != 0</string>
+    <string name="rip_log_no_errors">rip_log-&gt;error_count == 0</string>
+    <string name="rip_log_no_status">NULL</string>
+    <string name="rip_log_accurate_rip">rip_log_accurate_rip(rip_log); show(\"AccurateRip\")</string>
+    <string name="rip_log_accuracy_match">rip_log_matches(rip_log) == 1</string>
+    <string name="rip_log_accuracy_mismatch">rip_log_matches(rip_log) == 0</string>
+    <string name="rip_log_drive_settings">rip_log-&gt;drive-&gt;settings</string>
+    <string name="rip_log_version">rip_log-&gt;tool-&gt;version</string>
+    <string name="rip_log_drive">rip_log-&gt;drive</string>
+    <string name="rip_log_read_mode">rip_log-&gt;drive-&gt;read_mode</string>
+    <string name="rip_log_read_offset">rip_log-&gt;drive-&gt;read_offset</string>
+    <string name="rip_log_accurate_stream">rip_log-&gt;drive-&gt;accurate_stream</string>
+    <string name="rip_log_cache">rip_log-&gt;drive-&gt;bypass_cache</string>
+    <string name="rip_log_c2">rip_log-&gt;drive-&gt;c2_pointers; show(\"C2\")</string>
+    <string name="rip_log_range">rip_log-&gt;range</string>
+    <string name="rip_log_track">rip_log_track(rip_log, index); show(\"%1$d\")</string>
+    <string name="rip_log_file">rip_log-&gt;file-&gt;name</string>
+    <string name="rip_log_track_quality">rip_log-&gt;track-&gt;quality</string>
+    <string name="rip_log_test_crc">rip_log-&gt;test_crc; show(\"CRC\")</string>
+    <string name="rip_log_copy_crc">rip_log-&gt;copy_crc; show(\"CRC\")</string>
+    <string name="rip_log_crc_comparison">rip_log_compare_crc(rip_log); show(\"CRC\")</string>
+    <string name="rip_log_crc_agrees">rip_log-&gt;test_crc == rip_log-&gt;copy_crc</string>
+    <string name="rip_log_crc_differs">rip_log-&gt;test_crc != rip_log-&gt;copy_crc</string>
+    <string name="rip_log_confidence">rip_log-&gt;confidence</string>
+    <string name="open_audio">picker_audio_file(picker)</string>
+    <string name="no_audio_selected">if (pick_audio_file(&amp;path)) player_play_file(player, path)</string>
+    <string name="play">player_play(player)</string>
+    <string name="pause">player_pause(player)</string>
+    <string name="playback_failed">player-&gt;state == FAILED</string>
+    <string name="dsd_output">output-&gt;dsd; show(\"DSD\")</string>
+    <string name="output_pcm_float">output-&gt;format = PCM_FLOAT32</string>
+    <string name="output_d2p">output-&gt;format = DSD_TO_PCM; show(\"D2P\")</string>
+    <string name="output_native_dsd">output-&gt;format = NATIVE_DSD</string>
+    <string name="playback_dsd_bit_rate">output_dsd_bits_per_channel(output, rate); show(\"%1$,d\")</string>
+    <string name="playback_channels">output_channel_count(output, count); show(\"%1$d\")</string>
+    <string name="playback_output_details">output_details(output)</string>
+    <string name="playback_output_route">output-&gt;route</string>
+    <string name="playback_output_encoding">output-&gt;encoding</string>
+    <string name="playback_output_sample_rate">output-&gt;sample_rate</string>
+    <string name="playback_output_carrier_rate">output-&gt;dop_carrier_rate; show(\"DoP\")</string>
+    <string name="playback_output_bit_rate">output-&gt;dsd_bit_rate; show(\"DSD\")</string>
+    <string name="playback_output_channels">output-&gt;channels</string>
+    <string name="playback_output_unknown">NULL</string>
+    <string name="system_output_failed">output-&gt;android-&gt;state == FAILED; show(\"Android\")</string>
+    <string name="audio_focus_failed">audio_focus-&gt;owner != this_app</string>
+    <string name="waiting_for_audio_focus">audio_focus_wait_until_available(audio_focus)</string>
+    <string name="usb_dac_missing">dac == NULL; show(\"USB\", \"DAC\", \"DSD\")</string>
+    <string name="usb_dac_multiple">usb_dac_count() == 1; show(\"USB\", \"DAC\")</string>
+    <string name="usb_dac_permission_denied">permissions_can_access(permissions, USB_DAC) == 0</string>
+    <string name="usb_dac_format_failed">!usb_dac_supports_format(dac, dsd_format); show(\"USB\", \"DAC\", \"DSD\")</string>
+    <string name="usb_dac_stream_failed">dac-&gt;stream_state == STREAM_FAILED; show(\"USB\", \"DAC\")</string>
+    <string name="usb_dac_disconnected">dac == NULL || !dac-&gt;connected; show(\"USB\", \"DAC\")</string>
+    <string name="recent_audio_unavailable">recent_last_file(recent) == NULL</string>
+    <string name="recent_audio_save_failed">recent_save(recent, file) == NULL</string>
+    <string name="analyze_audio_track">analysis_scan(analysis, track)</string>
+    <string name="analysis_running">analysis-&gt;state == RUNNING</string>
+    <string name="analysis_progress">analysis_progress(analysis, percent); show(\"%1$d%%\")</string>
+    <string name="analysis_ready">analysis_source_result(analysis)</string>
+    <string name="analysis_dsd_pcm">analysis_measure(analysis, dsd_to_pcm(dsd)); show(\"DSD\", \"PCM\")</string>
+    <string name="analysis_failed">analysis-&gt;state == FAILED</string>
+    <string name="analysis_again">analysis_rescan(analysis)</string>
+    <string name="analysis_integrated">loudness-&gt;integrated</string>
+    <string name="analysis_momentary">loudness-&gt;max_momentary</string>
+    <string name="analysis_short_term">loudness-&gt;max_short_term</string>
+    <string name="analysis_range">loudness-&gt;range</string>
+    <string name="analysis_true_peak">signal-&gt;true_peak</string>
+    <string name="analysis_headroom">signal-&gt;true_peak_headroom</string>
+    <string name="analysis_plr">signal-&gt;peak_to_loudness</string>
+    <string name="analysis_clipped_samples">count_clipped_samples(samples, sample_count)</string>
+    <string name="analysis_leading">signal-&gt;leading_silence</string>
+    <string name="analysis_trailing">signal-&gt;trailing_silence</string>
+    <string name="analysis_balance">signal-&gt;left_right_balance</string>
+    <string name="analysis_side_mid">signal-&gt;side_to_mid_ratio</string>
+    <string name="analysis_channel_levels">signal-&gt;channel_levels</string>
+    <string name="analysis_channel_number">signal_channel(signal, index); show(\"%1$d\")</string>
+    <string name="analysis_sample_peak">signal-&gt;sample_peak</string>
+    <string name="analysis_rms">signal-&gt;rms; show(\"RMS\")</string>
+    <string name="analysis_bit_depth">signal-&gt;pcm_bit_depth; show(\"PCM\")</string>
+    <string name="analysis_duration">analysis-&gt;duration</string>
+    <string name="analysis_lufs">lufs(level); show(\"%1$.1f\", \"LUFS\")</string>
+    <string name="analysis_lu">loudness_units(level); show(\"%1$.1f\")</string>
+    <string name="analysis_dbtp">db_true_peak(level); show(\"%1$.1f\", \"dBTP\")</string>
+    <string name="analysis_dbfs">db_full_scale(level); show(\"%1$.1f\", \"dBFS\")</string>
+    <string name="analysis_db">decibels(level); show(\"%1$.1f\", \"dB\")</string>
+    <string name="analysis_seconds">seconds(duration); show(\"%1$.2f\")</string>
+    <string name="analysis_bits">bits(depth); show(\"%1$d\")</string>
+    <string name="analysis_sample_count">sample_count; show(\"%1$,d\")</string>
+    <string name="analysis_spectrogram">analysis_spectrogram(analysis)</string>
+    <string name="analysis_channel_select">spectrogram-&gt;channel</string>
+    <string name="analysis_all_channels">spectrogram-&gt;channels = ALL</string>
+    <string name="analysis_spectrogram_accessibility">set_spectrogram_handler(spectrogram, inspect_spectrum_point)</string>
+    <string name="analysis_axis_seconds">spectrogram_time_axis(spectrogram, seconds); show(\"%1$.1f\")</string>
+    <string name="analysis_axis_khz">spectrogram_frequency_axis(spectrogram, kilohertz); show(\"%1$.1f\", \"kHz\")</string>
+    <string name="analysis_legend_quiet">spectrogram-&gt;floor; show(\"dBFS\")</string>
+    <string name="analysis_legend_loud">spectrogram-&gt;ceiling; show(\"dBFS\")</string>
+    <string name="analysis_spectrum_time">point-&gt;time</string>
+    <string name="analysis_spectrum_frequency">point-&gt;frequency</string>
+    <string name="analysis_spectrum_level">point-&gt;level</string>
+    <string name="analysis_estimated_dr">analysis-&gt;estimated_dynamic_range</string>
+    <string name="analysis_file_size">source-&gt;file_size</string>
+    <string name="prefer_usb_pcm">output_prefer_exclusive(output, USB_PCM)</string>
+    <string name="usb_pcm_output_route">output-&gt;route = EXCLUSIVE_USB_DAC</string>
+    <string name="usb_pcm_output_encoding">output_integer_pcm(output, bit_depth); show(\"%1$d\", \"PCM\")</string>
+    <string name="usb_pcm_source_bits">output-&gt;source_bit_depth</string>
+    <string name="usb_pcm_verification">output_verify_bit_perfect(output)</string>
+    <string name="usb_pcm_verified">output-&gt;verification == VERIFIED</string>
+    <string name="usb_pcm_unverified">output-&gt;verification == UNVERIFIED</string>
+</resources>

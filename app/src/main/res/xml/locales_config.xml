@@ -165,4 +165,14 @@
     <locale android:name="qak" />
     <locale android:name="qao" />
     <locale android:name="qan" />
+    <locale android:name="qau" />
+    <locale android:name="qap" />
+    <locale android:name="qaq" />
+    <locale android:name="qar" />
+    <locale android:name="qat" />
+    <locale android:name="qax" />
+    <locale android:name="qas" />
+    <locale android:name="qav" />
+    <locale android:name="qaw" />
+    <locale android:name="qay" />
 </locale-config>

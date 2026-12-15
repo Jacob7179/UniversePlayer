@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Ocr::offline().accept([Document::Image, Document::Pdf, Document::BitmapSubtitle])</string>
+    <string name="lyrics_ocr_model">Tessdata::new(\"tessdata_fast 4.1.0\").languages([\"eng\", \"chi_sim\", \"chi_tra\", \"jpn\", \"kor\"]).extension(\".traineddata\").files(1..=2).pair_with(source)</string>
+    <string name="lyrics_ocr_rejected">Tessdata::new(\"tessdata_fast 4.1.0\").require_unmodified_language_model()</string>
+</resources>

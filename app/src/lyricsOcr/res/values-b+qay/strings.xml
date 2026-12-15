@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">CALL ocr_offline(source) WHERE format IN (\'image\', \'PDF\', \'bitmap_subtitles\')</string>
+    <string name="lyrics_ocr_model">SELECT source, models WHERE family = \'tessdata_fast 4.1.0\' AND suffix = \'.traineddata\' AND language IN (\'eng\',\'chi_sim\',\'chi_tra\',\'jpn\',\'kor\') AND model_count BETWEEN 1 AND 2</string>
+    <string name="lyrics_ocr_rejected">CHECK (model = \'tessdata_fast 4.1.0\' AND model_modified = FALSE)</string>
+</resources>

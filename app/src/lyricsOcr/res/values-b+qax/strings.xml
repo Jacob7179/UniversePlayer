@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ocr.read(images, \"PDF\", bitmapSubtitles, { offline: true })</string>
+    <string name="lyrics_ocr_model">ocr.chooseModels(\"tessdata_fast\", \"4.1.0\", \".traineddata\", { languages: [\"eng\", \"chi_sim\", \"chi_tra\", \"jpn\", \"kor\"], count: [1, 2], source: true })</string>
+    <string name="lyrics_ocr_rejected">ocr.chooseModel(\"tessdata_fast\", \"4.1.0\", { unmodified: true })</string>
+</resources>

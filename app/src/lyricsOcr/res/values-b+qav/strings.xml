@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">lea r8, [image]; lea r9, [PDF]; lea r10, [bitmap_subtitles]; call ocr_offline</string>
+    <string name="lyrics_ocr_model">lea rcx, [tessdata_fast 4.1.0]; lea rdx, [.traineddata]; lea r8, [eng,chi_sim,chi_tra,jpn,kor]; call choose_source_and_1_or_2_models</string>
+    <string name="lyrics_ocr_rejected">lea rcx, [tessdata_fast 4.1.0]; call require_original_model</string>
+</resources>

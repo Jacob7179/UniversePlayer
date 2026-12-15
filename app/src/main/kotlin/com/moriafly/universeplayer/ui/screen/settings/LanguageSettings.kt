@@ -117,5 +117,15 @@ private fun Locale.languageLabel(): String = when (toLanguageTag()) {
     "qak" -> "象形文字"
     "qao" -> "数学"
     "qan" -> "楔形文字"
+    "qau" -> "二进制语"
+    "qap" -> "Python语"
+    "qaq" -> "Java语"
+    "qar" -> "C语言"
+    "qat" -> "易语言"
+    "qax" -> "JavaScript语"
+    "qas" -> "弗雷曼语"
+    "qav" -> "汇编语"
+    "qaw" -> "Rust语"
+    "qay" -> "SQL语"
     else -> getDisplayName(this)
 }

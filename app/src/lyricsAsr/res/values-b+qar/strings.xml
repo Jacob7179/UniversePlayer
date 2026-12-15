@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">if (local_audio-&gt;duration &lt;= 12 * 60) asr_transcribe(local_audio)</string>
+    <string name="lyrics_audio_model_bad">pick_zip(&amp;model) &amp;&amp; vosk_validate(&amp;model); show(\"Vosk\", \"ZIP\", \"en-us-0.15\", \"cn-0.22\")</string>
+    <string name="lyrics_audio_model_needed">picker_choose(picker, audio_file, vosk_model); show(\"vosk-model-small-cn-0.22.zip\", \"vosk-model-small-en-us-0.15.zip\")</string>
+</resources>

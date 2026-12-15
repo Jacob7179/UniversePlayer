@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">0101 00110100</string>
+    <string name="lyrics_audio_model_bad">0101 00110101</string>
+    <string name="lyrics_audio_model_needed">0101 00110110</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">本地音频.转写 (最大分钟数, 12)</string>
+    <string name="lyrics_audio_model_bad">模型.选择未修改的小型模型 (“Vosk”, “ZIP”, “en-us-0.15”, “cn-0.22”)</string>
+    <string name="lyrics_audio_model_needed">转写.选择输入 (音频, “vosk-model-small-cn-0.22.zip”, “vosk-model-small-en-us-0.15.zip”)</string>
+</resources>

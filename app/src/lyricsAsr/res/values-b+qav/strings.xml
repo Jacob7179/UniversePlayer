@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">cmp [duration], 720; ja .limit_12_min; call transcribe</string>
+    <string name="lyrics_audio_model_bad">call check_Vosk_small_ZIP; lea r8, [en-us-0.15]; lea r9, [cn-0.22]; call require_original_model</string>
+    <string name="lyrics_audio_model_needed">lea rcx, [audio]; lea r8, [vosk-model-small-cn-0.22.zip]; lea r9, [vosk-model-small-en-us-0.15.zip]; call choose_audio_model</string>
+</resources>

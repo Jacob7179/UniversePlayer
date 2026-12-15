@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">locale = \"python\"</string>
+    <string name="audio_preload_title">audio.preanalyze()</string>
+    <string name="audio_preload_description">cache.store_local(waveforms, loudness.measurements)</string>
+    <string name="audio_preload_automatic">scan.then(audio.analyze)</string>
+    <string name="audio_preload_idle">analyzer.ready</string>
+    <string name="audio_preload_running">analyzer.running</string>
+    <string name="audio_preload_complete">analyzer.done</string>
+    <string name="audio_preload_cancelled">analyzer.stopped</string>
+    <string name="audio_preload_stopping">analyzer.stopping</string>
+    <string name="audio_preload_failed">not library.readable</string>
+    <string name="audio_preload_result">dict(analyzed=\"%1$d\", cached=\"%2$d\", failed=\"%3$d\")</string>
+    <string name="audio_preload_count">\"%1$d / %2$d\"</string>
+    <string name="audio_preload_stop">analyzer.stop()</string>
+    <string name="audio_preload_continue">analyzer.resume()</string>
+    <string name="audio_preload_start">analyzer.scan(library.all_tracks)</string>
+    <string name="convolution_reverb">reverb.convolve(signal, impulse)</string>
+    <string name="impulse_response">reverb.impulse_response</string>
+    <string name="impulse_response_select">choose(audio.local_files, max_seconds=6)</string>
+    <string name="impulse_response_loading">impulse.loading</string>
+    <string name="impulse_response_clear">reverb.clear_impulse()</string>
+    <string name="impulse_response_failed">choose(audio.readable_files, max_seconds=6, retry=True)</string>
+    <string name="convolution_mix">reverb.wet</string>
+    <string name="convolution_pcm_only">Android.output.format == \"PCM\"</string>
+    <string name="crossfeed">headphones.crossfeed</string>
+    <string name="crossfeed_off">crossfeed.enabled = False</string>
+    <string name="crossfeed_gentle">crossfeed.preset = gentle</string>
+    <string name="crossfeed_default">crossfeed.restore_defaults()</string>
+    <string name="crossfeed_strong">crossfeed.preset = strong</string>
+    <string name="crossfeed_mix">crossfeed.mix</string>
+    <string name="crossfeed_percent">\"%1$d%%\"</string>
+    <string name="crossfeed_stereo_pcm">Android.output.format == \"PCM\" and audio.channels == 2</string>
+    <string name="eq_dynamics">audio.dynamics</string>
+    <string name="eq_dynamics_pcm_only">PCM.effects.dynamics.available</string>
+    <string name="eq_compressor">dynamics.compressor</string>
+    <string name="eq_compressor_threshold">compressor.threshold</string>
+    <string name="eq_compressor_ratio">compressor.ratio</string>
+    <string name="eq_compressor_knee">compressor.knee_width</string>
+    <string name="eq_compressor_attack">compressor.attack</string>
+    <string name="eq_dynamics_release">dynamics.release</string>
+    <string name="eq_compressor_makeup">compressor.makeup_gain</string>
+    <string name="eq_limiter_input_gain">limiter.input_gain</string>
+    <string name="eq_limiter_ceiling">limiter.ceiling</string>
+    <string name="eq_dynamics_db">\"%1$.1f dB\"</string>
+    <string name="eq_dynamics_ratio">\"%1$.1f:1\"</string>
+    <string name="eq_dynamics_ms">\"%1$.0f ms\"</string>
+    <string name="backup_title">backup.local</string>
+    <string name="backup_export">backup.export(library)</string>
+    <string name="backup_open">backup.open()</string>
+    <string name="backup_previous">library.restore_previous()</string>
+    <string name="backup_reconnect">choose(music.folders)</string>
+    <string name="backup_pending_files">dict(pending_reconnect=\"%1$d\")</string>
+    <string name="backup_working">backup.prepare(library)</string>
+    <string name="backup_contents">backup.pack(library, playlists, queues, lyrics.saved, history, settings) and music.files.keep_copy()</string>
+    <string name="backup_switch_confirmation">app.reopen(backup.selected, preserve_previous=True, pause_auto_playlist_sync=True)</string>
+    <string name="backup_restore_confirm">backup.restore()</string>
+    <string name="backup_switch">library.switch()</string>
+    <string name="backup_preview_counts">dict(tracks=\"%1$d\", playlists=\"%2$d\")</string>
+    <string name="backup_saved">backup.saved</string>
+    <string name="backup_failed">backup.failed</string>
+    <string name="listening_stats">history.stats</string>
+    <string name="listening_history">history.listens</string>
+    <string name="listening_daily">history.group_by(day)</string>
+    <string name="listening_period">history.range</string>
+    <string name="listening_today">date.today()</string>
+    <string name="listening_week">history.last_days(7)</string>
+    <string name="listening_thirty_days">history.last_days(30)</string>
+    <string name="listening_month">history.this_month()</string>
+    <string name="listening_year">history.this_year()</string>
+    <string name="listening_all">history.all()</string>
+    <string name="listening_custom">choose(history.date_range)</string>
+    <string name="listening_range_label">range_labels(\"%1$s\", \"%2$s\", \" – \")</string>
+    <string name="listening_start_date">history.range.start</string>
+    <string name="listening_end_date">history.range.end</string>
+    <string name="listening_invalid_dates">date.parse_range(\"YYYY-MM-DD\", ascending=True)</string>
+    <string name="listening_apply">filters.apply()</string>
+    <string name="listening_current">selection.current</string>
+    <string name="listening_time">history.total_duration()</string>
+    <string name="listening_plays">history.counted</string>
+    <string name="listening_completions">history.finished</string>
+    <string name="listening_count_rule">history.count_at(min(30, track.seconds / 2)) and history.finish_only_if(track.from_start and track.reached_end and not track.skipped)</string>
+    <string name="listening_day_counts">dict(counted=\"%1$d\", finished=\"%2$d\")</string>
+    <string name="listening_empty">len(history.in_range()) == 0</string>
+    <string name="listening_top_tracks">history.top(tracks)</string>
+    <string name="listening_top_artists">history.top(artists)</string>
+    <string name="listening_top_albums">history.top(albums)</string>
+    <string name="library">list(library.tracks)</string>
+    <string name="search">library.search(query or \"\")</string>
+    <string name="settings">vars(app.settings)</string>
+    <string name="playback_settings">player.settings</string>
+    <string name="theme_mode">appearance.theme</string>
+    <string name="now_playing">player.current</string>
+    <string name="songs">library.tracks</string>
+    <string name="albums">library.albums</string>
+    <string name="artists">library.artists</string>
+    <string name="playlists">library.playlists</string>
+    <string name="favorites">library.favorites</string>
+    <string name="history">history.recent()</string>
+    <string name="recently_added">library.recent_additions()</string>
+    <string name="genres">library.genres</string>
+    <string name="folders">library.folders</string>
+    <string name="unknown_folder">track.folder is None</string>
+    <string name="unknown_artist">track.artist is None</string>
+    <string name="import_audio">library.import_audio()</string>
+    <string name="import_folder">choose(library.folders)</string>
+    <string name="scan_device">device.scan_audio()</string>
+    <string name="refresh_library">library.refresh()</string>
+    <string name="empty_library">library.add_music()</string>
+    <string name="empty_collection">len(collection.tracks) == 0</string>
+    <string name="loading">request.pending</string>
+    <string name="search_hint">search.in_fields(tracks, artists, albums, playlists)</string>
+    <string name="no_results">len(search.results) == 0</string>
+    <string name="filter_songs">tracks.filter()</string>
+    <string name="all_songs">library.all_tracks</string>
+    <string name="imported">dict(indexed=\"%1$d\", skipped=\"%2$d\")</string>
+    <string name="operation_failed">operation.failed</string>
+    <string name="previous">player.move(-1)</string>
+    <string name="next">player.move(+1)</string>
+    <string name="back">navigation.pop()</string>
+    <string name="close">dialog.close()</string>
+    <string name="more">menu.more()</string>
+    <string name="shuffle">queue.shuffle()</string>
+    <string name="shuffle_on">queue.shuffled</string>
+    <string name="shuffle_off">not queue.shuffled</string>
+    <string name="repeat_off">player.repeat = None</string>
+    <string name="repeat_all">player.repeat = queue</string>
+    <string name="repeat_one">player.repeat = track</string>
+    <string name="player_audio_output">audio.output</string>
+    <string name="player_audio_output_unavailable">not audio.can_select_output</string>
+    <string name="queue">list(player.queue)</string>
+    <string name="up_next">player.resume()</string>
+    <string name="queue_from_local_library">queue.source = library.local</string>
+    <string name="clear_upcoming">queue.clear_upcoming()</string>
+    <string name="clear_queue_history">queue.clear_history()</string>
+    <string name="add_songs_to_queue">queue.extend(selection.tracks)</string>
+    <string name="queue_song_search">search.in_fields(title, artist, album)</string>
+    <plurals name="queue_song_selection">
+        <item quantity="other">selection.count(\"%d\", tracks)</item>
+    </plurals>
+    <string name="play_next">queue.insert_next(track)</string>
+    <string name="play_later">queue.append(track)</string>
+    <string name="move_up">queue.move_up(track)</string>
+    <string name="move_down">queue.move_down(track)</string>
+    <string name="remove">selection.remove()</string>
+    <string name="new_playlist">playlists.create()</string>
+    <string name="import_playlist">playlists.import_file()</string>
+    <string name="export_playlist">playlists.export_file()</string>
+    <string name="playlist_imported">dict(imported=\"%1$d\", unmatched=\"%2$d\")</string>
+    <string name="playlist_exported">playlist.exported(track_count=\"%1$d\")</string>
+    <string name="playlist_no_matches">len(playlist.local_matches) == 0</string>
+    <string name="playlist_sync">playlists.sync</string>
+    <string name="playlist_sync_choose_folder">choose(playlists.sync_dir)</string>
+    <string name="playlist_sync_now">playlists.sync_now()</string>
+    <string name="playlist_sync_running">playlists.sync_running</string>
+    <string name="playlist_sync_automatic">app.on_open(playlists.sync_now)</string>
+    <string name="playlist_sync_results">playlists.sync_results</string>
+    <string name="playlist_sync_no_results">playlists.sync_results is None</string>
+    <string name="playlist_sync_disconnect">playlists.unlink_sync_dir()</string>
+    <string name="playlist_sync_summary">dict(imported=\"%1$d\", exported=\"%2$d\", conflicts=\"%3$d\", issues=\"%4$d\")</string>
+    <string name="playlist_sync_up_to_date">playlists.up_to_date</string>
+    <string name="playlist_sync_folder_failed">not playlists.sync_dir.readable</string>
+    <string name="playlist_sync_folder_copy">folder.copy(label=\"%1$s\")</string>
+    <string name="playlist_sync_unmatched">dict(unmatched_local=\"%1$d\")</string>
+    <string name="playlist_sync_missing">not playlist.linked_file.exists() and playlist.available</string>
+    <string name="playlist_sync_unavailable">not (playlist.readable or playlist.writable)</string>
+    <string name="playlist_sync_changed">playlist.changed_during_sync and playlists.sync_again()</string>
+    <string name="playlist_sync_recovery_pending">dict(pending_recovery=\"%1$d\")</string>
+    <string name="name">item.name</string>
+    <string name="save">changes.save()</string>
+    <string name="cancel">operation.cancel()</string>
+    <string name="rename">item.rename()</string>
+    <string name="delete_playlist">playlists.delete(selection.current)</string>
+    <string name="delete_playlist_prompt">confirm(playlists.delete, \"%1$s\")</string>
+    <string name="add_to_playlist">playlist.append(track)</string>
+    <string name="remove_from_playlist">playlist.remove(track)</string>
+    <string name="favorite">favorites.add(track)</string>
+    <string name="unfavorite">favorites.remove(track)</string>
+    <string name="rate_song">ratings.set(track)</string>
+    <string name="song_rating">track.rating</string>
+    <string name="song_rating_none">track.rating is None</string>
+    <string name="possible_duplicates">library.find_duplicates()</string>
+    <string name="no_possible_duplicates">len(duplicates.matches) == 0</string>
+    <string name="duplicate_keep_instructions">all(group.keep_count &gt;= 1 for group in duplicates.groups)</string>
+    <string name="duplicate_audition_hint">tap(version, play) and check(version, keep)</string>
+    <string name="duplicate_keep_version">duplicates.keep(version)</string>
+    <string name="duplicate_uncheck_version">duplicates.mark_for_removal(version)</string>
+    <string name="duplicate_keep_recommended">duplicates.keep_recommended()</string>
+    <string name="duplicate_keep_all">duplicates.keep_all()</string>
+    <string name="duplicate_remove_selected">duplicates.review_removals()</string>
+    <string name="duplicate_remove">library.remove_tracks(selection)</string>
+    <string name="duplicate_working">operation.running</string>
+    <string name="duplicate_catalog_changed">library.changed and duplicates.review_again()</string>
+    <string name="duplicate_remove_details">device.keep(audio.files) and redirect_refs(playlists, favorites, history, to=version.retained)</string>
+    <plurals name="duplicate_remove_title">
+        <item quantity="other">confirm(duplicates.remove, \"%d\", versions)</item>
+    </plurals>
+    <plurals name="duplicate_removed">
+        <item quantity="other">library.removed_versions(\"%d\", versions)</item>
+    </plurals>
+    <plurals name="duplicate_marked">
+        <item quantity="other">duplicates.marked_for_removal(\"%d\", versions)</item>
+    </plurals>
+    <plurals name="song_rating_stars">
+        <item quantity="other">rating.stars(\"%d\", stars)</item>
+    </plurals>
+    <string name="lyrics">track.lyrics or ()</string>
+    <string name="no_lyrics">not lyrics.local</string>
+    <string name="attach_lyrics">choose(lyrics.files)</string>
+    <string name="sleep_timer">player.sleep_timer</string>
+    <string name="timer_off">timer.enabled = False</string>
+    <string name="timer_minutes">\"%1$d min\"</string>
+    <string name="timer_remaining">player.stop_after(\"%1$s\")</string>
+    <string name="theme">app.appearance</string>
+    <string name="waveform_progress">player.progress_bar = waveform</string>
+    <string name="waveform_height">waveform.height</string>
+    <string name="waveform_height_short">waveform.height = size.short</string>
+    <string name="waveform_height_medium">waveform.height = size.medium</string>
+    <string name="waveform_height_tall">waveform.height = size.tall</string>
+    <string name="spectrum_style">spectrum.live</string>
+    <string name="spectrum_off">spectrum.enabled = False</string>
+    <string name="spectrum_bars">spectrum.style = bars</string>
+    <string name="spectrum_line">spectrum.style = line</string>
+    <string name="spectrum_dots">spectrum.style = dots</string>
+    <string name="spectrum_color">spectrum.color</string>
+    <string name="spectrum_color_white">spectrum.color = white</string>
+    <string name="spectrum_color_artwork">spectrum.color = artwork.palette</string>
+    <string name="theme_system">theme.follow_system()</string>
+    <string name="theme_light">theme.light()</string>
+    <string name="theme_dark">theme.dark()</string>
+    <string name="sort">tracks.sort()</string>
+    <string name="sort_title">sort.key = title</string>
+    <string name="sort_artist">sort.key = artist</string>
+    <string name="sort_album">sort.key = album</string>
+    <string name="sort_added">sort.key = date_added</string>
+    <string name="sort_duration">sort.key = duration</string>
+    <string name="sort_descending">sort.descending = True</string>
+    <string name="sort_ascending">sort.descending = False</string>
+    <string name="lyric_size">lyrics.font_size</string>
+    <string name="keep_lyrics_awake">screen.keep_awake(while_visible=lyrics)</string>
+    <string name="details">audio.file.metadata</string>
+    <string name="importing">library.indexing</string>
+    <plurals name="song_count">
+        <item quantity="other">playlist.count(\"%1$d\", tracks)</item>
+    </plurals>
+    <string name="progress">player.position</string>
+    <string name="player_media_volume">audio.media_volume</string>
+    <string name="follow_lyrics">lyrics.follow(player.position)</string>
+    <string name="lyrics_focus">lyrics.focus()</string>
+    <string name="lyrics_show_controls">player.controls.show()</string>
+    <string name="lyric_timing">lyrics.timing</string>
+    <string name="lyric_delay_value">\"%1$+.1f s\"</string>
+    <string name="lyric_earlier">lyrics.shift_earlier()</string>
+    <string name="lyric_later">lyrics.shift_later()</string>
+    <string name="lyric_tap_sync">lyrics.on_tap(sync)</string>
+    <string name="lyric_tap_sync_hint">tap(line.start, sync_track)</string>
+    <string name="lyric_tap_sync_play">player.play(track)</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="other">abs(line.time - player.position) &gt; seconds(\"%1$d\", seconds_unit) and choose_nearer_line()</item>
+    </plurals>
+    <string name="lyric_tap_synced">track.lyrics.synced</string>
+    <string name="lyric_reset_timing">lyrics.timing.reset()</string>
+    <string name="equalizer">audio.equalizer</string>
+    <string name="eq_enabled">EQ.enabled = True</string>
+    <string name="eq_mode">EQ.mode</string>
+    <string name="eq_graphic">EQ.mode = graphic</string>
+    <string name="eq_parametric">EQ.mode = parametric</string>
+    <string name="eq_presets">EQ.presets</string>
+    <string name="eq_save_preset">EQ.save_preset(EQ.current)</string>
+    <string name="eq_delete_preset">EQ.delete_preset()</string>
+    <string name="eq_remove">EQ.remove(selection)</string>
+    <string name="eq_import">EQ.import_preset()</string>
+    <string name="eq_export">EQ.export_preset()</string>
+    <string name="eq_export_json">EQ.export(\"UniversePlayer\", \".json\")</string>
+    <string name="eq_export_text">EQ.export(filters.with_preamp(), \".txt\")</string>
+    <string name="eq_imported_name">EQ.preset.source = imported</string>
+    <string name="eq_import_success">EQ.imported and EQ.applied</string>
+    <string name="eq_export_success">EQ.exported</string>
+    <string name="eq_preamp">EQ.preamp</string>
+    <string name="eq_headroom">EQ.auto_headroom</string>
+    <string name="eq_limiter">EQ.sample_peak_limiter</string>
+    <string name="pause_on_usb_audio_connect">USB.on_connect(player.pause)</string>
+    <string name="pause_on_bluetooth_audio_connect">Bluetooth.on_connect(player.pause)</string>
+    <string name="eq_response">EQ.frequency_response</string>
+    <string name="eq_sample_rate">audio.sample_rate</string>
+    <string name="eq_effective_preamp">EQ.effective_preamp</string>
+    <string name="eq_peak">max(EQ.response)</string>
+    <string name="eq_pcm_only">Android.output.format == \"PCM\" and EQ.enabled</string>
+    <string name="eq_above_nyquist">EQ.filter(\"%1$s\").frequency &gt; output.nyquist</string>
+    <string name="eq_unavailable_bands">dict(filters_above_range=\"%1$d\")</string>
+    <string name="eq_add_filter">EQ.filters.add()</string>
+    <string name="eq_edit_filter">EQ.filters.edit()</string>
+    <string name="eq_remove_filter">EQ.filters.remove()</string>
+    <string name="eq_filter_type">filter.type</string>
+    <string name="eq_frequency">filter.frequency(\"Hz\")</string>
+    <string name="eq_gain">filter.gain(\"dB\")</string>
+    <string name="eq_quality">filter.q</string>
+    <string name="eq_filter_enabled">filter.enabled = True</string>
+    <string name="eq_filter_off">filter.enabled = False</string>
+    <string name="eq_filter_ranges">dict(Hz=(\"10\", \"40,000\"), dB=(\"−24\", \"+24\"), Q=(0.1, 30))</string>
+    <string name="eq_filter_item">EQ.filter_item(\"%1$d\", \"%2$s\")</string>
+    <string name="eq_filter_summary">\"%1$s · Q %2$.2f\"</string>
+    <string name="eq_filter_gain_summary">\"%1$s · %2$s · Q %3$.2f\"</string>
+    <string name="eq_peaking">filter.kind = peaking</string>
+    <string name="eq_low_shelf">filter.kind = low_shelf</string>
+    <string name="eq_high_shelf">filter.kind = high_shelf</string>
+    <string name="eq_low_pass">filter.kind = low_pass</string>
+    <string name="eq_high_pass">filter.kind = high_pass</string>
+    <string name="eq_band_pass">filter.kind = band_pass</string>
+    <string name="eq_notch">filter.kind = notch</string>
+    <string name="eq_all_pass">filter.kind = all_pass</string>
+    <string name="replay_gain">volume.normalize</string>
+    <string name="replay_gain_off">ReplayGain.enabled = False</string>
+    <string name="replay_gain_track">ReplayGain.scope = track</string>
+    <string name="replay_gain_album">ReplayGain.scope = album</string>
+    <string name="equalizer_flat">EQ.flat()</string>
+    <string name="equalizer_bass">EQ.boost(bass)</string>
+    <string name="equalizer_vocal">EQ.boost(vocals)</string>
+    <string name="equalizer_bright">EQ.boost(treble)</string>
+    <string name="lyrics_overlay">lyrics.float_window</string>
+    <string name="reorder_queue">queue.reorder()</string>
+    <string name="queue_empty">len(queue.upcoming) == 0</string>
+    <string name="edit_tags">track.tags.edit()</string>
+    <string name="tag_album_artist">tags.album_artist</string>
+    <string name="tag_genre">tags.genre</string>
+    <string name="tag_date">tags.release_date</string>
+    <string name="tag_cover">tags.cover</string>
+    <string name="tag_choose_cover">choose(tags.covers)</string>
+    <string name="tag_cover_selected">tags.cover.selected</string>
+    <string name="tag_remove_cover">tags.remove_embedded_cover()</string>
+    <string name="tag_keep_cover">tags.keep_original_cover()</string>
+    <string name="tags_saved">audio.file.tags.saved</string>
+    <string name="tag_read_failed">not audio.file.tags.readable</string>
+    <string name="tag_save_failed">not audio.file.tags.saved</string>
+    <string name="tag_write_access_required">audio.file.request_write_access()</string>
+    <string name="tag_refresh_failed">tags.saved and library.refresh(track)</string>
+    <string name="tag_backup_retained">not tags.saved and app.storage.has(backup.original_audio)</string>
+    <string name="playback_behavior">player.behavior</string>
+    <string name="song_transitions">player.transitions</string>
+    <string name="playback_rate">player.rate</string>
+    <string name="playback_speed">player.speed</string>
+    <string name="playback_speed_multiplier">\"%1$s×\"</string>
+    <string name="playback_pitch">player.pitch</string>
+    <string name="pitch_semitones">pitch.shift(\"%1$+d\", semitones)</string>
+    <string name="original_pitch">track.original_pitch</string>
+    <string name="reset_playback_rate">player.rate.reset()</string>
+    <string name="playback_rate_rejected">not audio.output.accepts(player.rate)</string>
+    <string name="playback_rate_dsd">USB.direct and player.speed == track.original_speed and player.pitch == track.original_pitch</string>
+    <string name="transition_songs">player.transition_between(tracks)</string>
+    <string name="transition_style">transition.style</string>
+    <string name="crossfade">transition.crossfade()</string>
+    <string name="smart_mix">transition.smart_mix()</string>
+    <string name="crossfade_active">transition.crossfading</string>
+    <string name="smart_mix_active">transition.mixing</string>
+    <string name="tempo_matching_active">transition.matching_tempo</string>
+    <string name="crossfade_duration">crossfade.duration</string>
+    <string name="crossfade_seconds">\"%1$d s\"</string>
+    <string name="gapless_playback">player.gapless = True</string>
+    <string name="skip_unavailable_tracks">player.skip_if(not track.available)</string>
+    <string name="local_autoplay">player.autoplay</string>
+    <string name="local_autoplay_suggestion">library.suggest_track()</string>
+    <string name="local_autoplay_suspended">autoplay.wait_if(player.repeat)</string>
+    <string name="restart_with_previous">previous.restart_after(seconds=3)</string>
+    <string name="restore_playback_position">player.remember_position()</string>
+    <string name="resume_playback_on_launch">app.on_open(player.resume_if_active)</string>
+    <string name="allow_concurrent_playback">audio.mix_with_other_apps = True</string>
+    <string name="lyrics_translations">lyrics.translations.visible = True</string>
+    <string name="lyrics_pronunciation">lyrics.pronunciation.visible = True</string>
+    <string name="lyrics_highlight_words">lyrics.highlight(timed_words)</string>
+    <string name="lyrics_companion_size">lyrics.secondary.font_size</string>
+    <string name="lyrics_overlay_settings">lyrics.float_window.settings</string>
+    <string name="lyrics_overlay_size">lyrics.float_window.font_size</string>
+    <string name="lyrics_overlay_translations">lyrics.float_window.show(translations)</string>
+    <string name="lyrics_overlay_next_line">lyrics.float_window.show(next_line)</string>
+    <string name="queue_history">queue.history</string>
+    <string name="lyrics_options">lyrics.options</string>
+    <string name="pause_following_lyrics">lyrics.unfollow()</string>
+    <string name="player_artwork">album.artwork</string>
+    <string name="player_background">player.background</string>
+    <string name="player_background_while_playing">background.animate_if(player.playing)</string>
+    <string name="player_background_always">background.animate()</string>
+    <string name="player_background_still">background.freeze_palette()</string>
+    <string name="player_background_theme">background.use_theme_palette()</string>
+    <string name="player_background_speed">background.motion_speed</string>
+    <string name="most_played">tracks.sort_by(history.plays, descending=True)</string>
+    <string name="smart_playlist">playlists.smart</string>
+    <string name="new_smart_playlist">playlists.create_smart()</string>
+    <string name="edit_smart_playlist">playlists.edit_smart()</string>
+    <string name="smart_playlist_empty">len(tracks.match(rules)) == 0</string>
+    <string name="smart_playlist_presets">choose(playlist.templates)</string>
+    <string name="smart_match">rules.match_mode</string>
+    <string name="smart_match_all">all(rule.matches for rule in rules)</string>
+    <string name="smart_match_any">any(rule.matches for rule in rules)</string>
+    <string name="smart_add_rule">rules.add()</string>
+    <string name="smart_edit_rule">rules.edit()</string>
+    <string name="smart_save_rule">rules.save()</string>
+    <string name="smart_remove_rule">rules.remove()</string>
+    <string name="smart_sort_direction">sort.direction</string>
+    <string name="smart_ascending">sort.ascending = True</string>
+    <string name="smart_track_limit">playlist.max_tracks</string>
+    <string name="smart_time_limit">playlist.max_duration.minutes</string>
+    <string name="smart_no_limit">playlist.limit = None</string>
+    <string name="smart_preview">playlist.preview()</string>
+    <string name="smart_rule_detail">\"%1$s · %2$s\"</string>
+    <string name="smart_rule_field">rule.field</string>
+    <string name="smart_rule_condition">rule.condition</string>
+    <string name="smart_rule_days">duration.days</string>
+    <string name="smart_rule_seconds">duration.seconds</string>
+    <string name="smart_rule_number">rule.numeric_value</string>
+    <string name="smart_rule_text">rule.text</string>
+    <string name="smart_rule_genre">track.genre</string>
+    <string name="smart_rule_folder">track.folder</string>
+    <string name="smart_rule_play_count">history.play_count(track)</string>
+    <string name="smart_rule_last_played">history.last_played(track)</string>
+    <string name="smart_rule_is_favorite">track in favorites</string>
+    <string name="smart_rule_not_favorite">track not in favorites</string>
+    <string name="smart_rule_is">field == value</string>
+    <string name="smart_rule_is_not">field != value</string>
+    <string name="smart_rule_contains">value in field</string>
+    <string name="smart_rule_excludes">value not in field</string>
+    <string name="smart_rule_at_least">field &gt;= value</string>
+    <string name="smart_rule_at_most">field &lt;= value</string>
+    <string name="smart_rule_in_last_days">date.within_last_days(days)</string>
+    <string name="smart_rule_not_in_last_days">not date.within_last_days(days)</string>
+    <plurals name="smart_rule_in_last_summary">
+        <item quantity="other">date.within_last_days(\"%1$s\", days)</item>
+    </plurals>
+    <plurals name="smart_rule_outside_last_summary">
+        <item quantity="other">not date.within_last_days(\"%1$s\", days)</item>
+    </plurals>
+    <string name="smart_rule_seconds_value">\"%1$s s\"</string>
+    <string name="smart_invalid_limit">limit is None or limit &gt; 0</string>
+    <string name="playback_queues">player.queues</string>
+    <string name="session_queue">queue.session</string>
+    <string name="current_queue">queue.active</string>
+    <string name="queue_preview">queue.preview()</string>
+    <string name="save_current_queue">queues.save(queue.active)</string>
+    <string name="switch_queue">queues.switch()</string>
+    <string name="play_queue">player.play_queue(selection)</string>
+    <string name="delete_saved_queue">queues.delete(selection)</string>
+    <string name="delete_active_queue_prompt">confirm(queues.delete_and_switch, \"%1$s\", queue.session)</string>
+    <string name="delete_queue_prompt">confirm(queues.delete, \"%1$s\")</string>
+    <string name="play_in_new_queue">player.play_in(queues.create())</string>
+    <string name="add_to_saved_queue">queue.saved.append(track)</string>
+    <plurals name="queue_missing_tracks">
+        <item quantity="other">queue.missing(\"%1$d\", tracks)</item>
+    </plurals>
+    <string name="edit_lyrics">lyrics.edit()</string>
+    <string name="export_lyrics">lyrics.export()</string>
+    <string name="lyrics_exported">lyrics.exported</string>
+    <string name="lyrics_source">lyrics.text_and_source</string>
+    <string name="synchronize_lyrics">lyrics.sync()</string>
+    <string name="lyrics_text">lyrics.text</string>
+    <string name="lyrics_lrc_source">lyrics.source(\"LRC\")</string>
+    <string name="lyrics_ttml_source">lyrics.source(\"TTML\")</string>
+    <string name="lyrics_too_long">len(lyrics.text) &gt; editor.max_length</string>
+    <string name="lyrics_draft_write_failed">lyrics.draft.save_failed</string>
+    <string name="lyrics_invalid_source">lyrics.text_valid or lyrics.timed_source_valid</string>
+    <string name="lyrics_draft_recovered">lyrics.draft.recovered</string>
+    <string name="discard_lyrics_draft">lyrics.draft.discard()</string>
+    <string name="lyrics_discard_prompt">confirm(lyrics.revert_to_saved)</string>
+    <string name="restore_original_lyrics">lyrics.restore_original()</string>
+    <string name="lyrics_restore_prompt">confirm(lyrics.use_library_source)</string>
+    <string name="lyrics_convert_to_lrc">lyrics.draft.convert(\"LRC\")</string>
+    <string name="lyrics_convert_prompt">LRC.pack(lyrics.main, translations, line_timings)</string>
+    <string name="lyrics_enter_text">lyrics.text.append()</string>
+    <string name="lyrics_play_edited_track">player.go_to(track, then=lyrics.sync)</string>
+    <string name="lyrics_stamp_now">line.set_timestamp(\"%1$s\")</string>
+    <string name="lyrics_replay_line">player.play_from(line.time)</string>
+    <string name="lyrics_clear_timestamp">line.clear_timestamp()</string>
+    <string name="lyrics_stamp_outside_range">line.overlaps_other or not line.time.valid</string>
+    <string name="lyrics_line_selection">line_progress(\"%1$d\", \"%2$d\")</string>
+    <string name="playback_widget">player.controls</string>
+    <string name="playback_widget_description">home.widget.bind(player.resume, player.controls)</string>
+    <string name="widget_choose_music">choose(music)</string>
+    <string name="replay_gain_scan">ReplayGain.scan(library)</string>
+    <string name="replay_gain_scan_local">app.save(ReplayGain.track_values, ReplayGain.album_values)</string>
+    <string name="replay_gain_scan_result">dict(tracks=\"%1$d\", albums=\"%2$d\", skipped=\"%3$d\")</string>
+    <string name="replay_gain_scan_stop">ReplayGain.stop_scan()</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain.scan_stopped</string>
+    <string name="replay_gain_scan_failed">ReplayGain.save_failed</string>
+    <string name="replay_gain_preamp">ReplayGain.preamp</string>
+    <string name="replay_gain_decibels">\"%1$d dB\"</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain.prevent_clipping()</string>
+    <string name="replay_gain_tags_title">ReplayGain.write_tags()</string>
+    <string name="replay_gain_tags_description">audio.tags.save(ReplayGain.measured)</string>
+    <string name="replay_gain_tags_preparing">scanned_files.checking</string>
+    <string name="replay_gain_tags_confirm">confirm(ReplayGain.overwrite_tags, writable=\"%1$d\", read_only=\"%2$d\")</string>
+    <string name="replay_gain_tags_write">tags.write()</string>
+    <string name="replay_gain_tags_stop">ReplayGain.stop_tag_write()</string>
+    <string name="replay_gain_tags_stopped">ReplayGain.stopped_after(\"%1$d\")</string>
+    <string name="replay_gain_tags_empty">ReplayGain.require_scan(library)</string>
+    <string name="replay_gain_tags_result">dict(written=\"%1$d\", unchanged=\"%2$d\", skipped=\"%3$d\", failed=\"%4$d\")</string>
+    <string name="replay_gain_tags_refresh_failed">dict(written=\"%1$d\", unchanged=\"%2$d\", skipped=\"%3$d\", failed=\"%4$d\", needs_refresh=\"%5$d\")</string>
+    <string name="replay_gain_track_suggestion">ReplayGain.suggest(track, target=\"−18 LUFS\")</string>
+    <string name="replay_gain_track_embedded">audio.file.tags.track_gain</string>
+    <string name="replay_gain_album_embedded">audio.file.tags.album_gain</string>
+    <string name="replay_gain_track_save">app.save(ReplayGain.track_value)</string>
+    <string name="replay_gain_track_write">tags.write(track_gain)</string>
+    <string name="replay_gain_track_confirm">confirm(tags.replace_track_gain, ReplayGain.measured)</string>
+    <string name="replay_gain_track_saving">tag.saving</string>
+    <string name="replay_gain_track_saved">tag.saved</string>
+    <string name="replay_gain_track_source_changed">library.refresh()</string>
+    <string name="replay_gain_track_preparing">tag.checking</string>
+    <string name="replay_gain_track_permission">tag.awaiting_access</string>
+    <string name="replay_gain_track_writing">tag.writing</string>
+    <string name="replay_gain_track_written">tag.written</string>
+    <string name="replay_gain_track_unchanged">tag.current == tag.measured</string>
+    <string name="replay_gain_track_skipped">tag.skipped</string>
+    <string name="replay_gain_track_backup">backup.retained</string>
+    <string name="replay_gain_track_failed">tag.failed</string>
+    <string name="replay_gain_track_local_only">tag.scope = app.storage</string>
+    <string name="rip_logs">rip.logs</string>
+    <string name="rip_log_attach">rip.attach_log()</string>
+    <string name="rip_log_empty">rip.import_with(album) or rip.attach_here()</string>
+    <string name="rip_log_importing">rip.log.importing</string>
+    <string name="rip_log_invalid">choose(rip.logs, tools=(\"Exact Audio Copy\", \"XLD\"))</string>
+    <string name="rip_log_read_failed">not rip.log.readable</string>
+    <string name="rip_log_show_report">show(rip.report)</string>
+    <string name="rip_log_show_raw">show(rip.log.original)</string>
+    <string name="rip_log_copy">copy(rip.log.original)</string>
+    <string name="rip_log_extraction">rip.log.extraction_result</string>
+    <string name="rip_log_errors">rip.log.errors</string>
+    <string name="rip_log_no_errors">len(rip.log.errors) == 0</string>
+    <string name="rip_log_no_status">rip.log.result is None</string>
+    <string name="rip_log_accurate_rip">rip.log[\"AccurateRip\"]</string>
+    <string name="rip_log_accuracy_match">rip.log.match</string>
+    <string name="rip_log_accuracy_mismatch">not rip.log.match</string>
+    <string name="rip_log_drive_settings">rip.drive.settings</string>
+    <string name="rip_log_version">rip.tool.version</string>
+    <string name="rip_log_drive">rip.drive</string>
+    <string name="rip_log_read_mode">rip.drive.read_mode</string>
+    <string name="rip_log_read_offset">rip.drive.offset_correction</string>
+    <string name="rip_log_accurate_stream">rip.drive.accurate_stream</string>
+    <string name="rip_log_cache">rip.drive.bypass_cache</string>
+    <string name="rip_log_c2">rip.drive.C2_pointers</string>
+    <string name="rip_log_range">rip.selected_range</string>
+    <string name="rip_log_track">rip.track(\"%1$d\")</string>
+    <string name="rip_log_file">rip.file.name</string>
+    <string name="rip_log_track_quality">rip.track.quality</string>
+    <string name="rip_log_test_crc">rip.test_CRC</string>
+    <string name="rip_log_copy_crc">rip.copy_CRC</string>
+    <string name="rip_log_crc_comparison">rip.log.compare_CRC()</string>
+    <string name="rip_log_crc_agrees">rip.test_CRC == rip.copy_CRC</string>
+    <string name="rip_log_crc_differs">rip.test_CRC != rip.copy_CRC</string>
+    <string name="rip_log_confidence">rip.log.confidence</string>
+    <string name="open_audio">audio.open_file()</string>
+    <string name="no_audio_selected">choose(audio.playable_files)</string>
+    <string name="play">player.play()</string>
+    <string name="pause">player.pause()</string>
+    <string name="playback_failed">not player.can_play(audio.file)</string>
+    <string name="dsd_output">output.format = \"DSD\"</string>
+    <string name="output_pcm_float">PCM.encoding = float32</string>
+    <string name="output_d2p">convert(\"DSD\", \"PCM\", \"D2P\")</string>
+    <string name="output_native_dsd">DSD.native_output</string>
+    <string name="playback_dsd_bit_rate">bit_rate(\"%1$,d bit/s\", per=channel)</string>
+    <string name="playback_channels">channel_count(\"%1$d ch\")</string>
+    <string name="playback_output_details">player.output.details</string>
+    <string name="playback_output_route">audio.output.route</string>
+    <string name="playback_output_encoding">audio.output.format</string>
+    <string name="playback_output_sample_rate">audio.output.sample_rate</string>
+    <string name="playback_output_carrier_rate">DoP.carrier_rate</string>
+    <string name="playback_output_bit_rate">DSD.bit_rate</string>
+    <string name="playback_output_channels">audio.output.channels</string>
+    <string name="playback_output_unknown">audio.output is None</string>
+    <string name="system_output_failed">not Android.audio_output.playable</string>
+    <string name="audio_focus_failed">audio.focus.owner != app</string>
+    <string name="waiting_for_audio_focus">audio.wait_for_focus()</string>
+    <string name="usb_dac_missing">USB_DAC.require(format=\"DSD\")</string>
+    <string name="usb_dac_multiple">len(USB_DAC.connected) == 1</string>
+    <string name="usb_dac_permission_denied">not USB_DAC.permission</string>
+    <string name="usb_dac_format_failed">not USB_DAC.supports(DSD.selected_format)</string>
+    <string name="usb_dac_stream_failed">USB_DAC.stream.interrupted</string>
+    <string name="usb_dac_disconnected">not USB_DAC.connected</string>
+    <string name="recent_audio_unavailable">not history.last_file.available</string>
+    <string name="recent_audio_save_failed">not history.save(audio.file)</string>
+    <string name="analyze_audio_track">audio.analyze(track)</string>
+    <string name="analysis_running">audio.local_analysis.running</string>
+    <string name="analysis_progress">audio.analysis_progress(\"%1$d%%\")</string>
+    <string name="analysis_ready">audio.source.analysis</string>
+    <string name="analysis_dsd_pcm">measure(convert(\"DSD\", \"PCM\"))</string>
+    <string name="analysis_failed">audio.analysis.failed</string>
+    <string name="analysis_again">audio.analyze_again()</string>
+    <string name="analysis_integrated">loudness.integrated</string>
+    <string name="analysis_momentary">max(loudness.momentary)</string>
+    <string name="analysis_short_term">max(loudness.short_term)</string>
+    <string name="analysis_range">loudness.range</string>
+    <string name="analysis_true_peak">signal.true_peak</string>
+    <string name="analysis_headroom">headroom(signal.true_peak)</string>
+    <string name="analysis_plr">ratio(signal.peak, loudness.integrated)</string>
+    <string name="analysis_clipped_samples">signal.clipped_samples</string>
+    <string name="analysis_leading">signal.leading_silence</string>
+    <string name="analysis_trailing">signal.trailing_silence</string>
+    <string name="analysis_balance">balance(left, right)</string>
+    <string name="analysis_side_mid">ratio(side, mid)</string>
+    <string name="analysis_channel_levels">channels.levels</string>
+    <string name="analysis_channel_number">channel(\"%1$d\")</string>
+    <string name="analysis_sample_peak">signal.sample_peak</string>
+    <string name="analysis_rms">signal.RMS</string>
+    <string name="analysis_bit_depth">PCM.bit_depth</string>
+    <string name="analysis_duration">analysis.duration</string>
+    <string name="analysis_lufs">\"%1$.1f LUFS\"</string>
+    <string name="analysis_lu">\"%1$.1f LU\"</string>
+    <string name="analysis_dbtp">\"%1$.1f dBTP\"</string>
+    <string name="analysis_dbfs">\"%1$.1f dBFS\"</string>
+    <string name="analysis_db">\"%1$.1f dB\"</string>
+    <string name="analysis_seconds">\"%1$.2f s\"</string>
+    <string name="analysis_bits">\"%1$d bit\"</string>
+    <string name="analysis_sample_count">\"%1$,d\"</string>
+    <string name="analysis_spectrogram">analysis.spectrogram</string>
+    <string name="analysis_channel_select">choose(audio.channels)</string>
+    <string name="analysis_all_channels">audio.channels.all</string>
+    <string name="analysis_spectrogram_accessibility">spectrogram.on_tap(inspect(time, frequency, level))</string>
+    <string name="analysis_axis_seconds">\"%1$.1f s\"</string>
+    <string name="analysis_axis_khz">\"%1$.1f kHz\"</string>
+    <string name="analysis_legend_quiet">\"−95 dBFS\"</string>
+    <string name="analysis_legend_loud">\"0 dBFS\"</string>
+    <string name="analysis_spectrum_time">spectrum.time</string>
+    <string name="analysis_spectrum_frequency">spectrum.frequency</string>
+    <string name="analysis_spectrum_level">spectrum.level</string>
+    <string name="analysis_estimated_dr">estimate(signal.dynamic_range)</string>
+    <string name="analysis_file_size">audio.source.size</string>
+    <string name="prefer_usb_pcm">USB.preferred_output = PCM.exclusive</string>
+    <string name="usb_pcm_output_route">USB_DAC.exclusive</string>
+    <string name="usb_pcm_output_encoding">PCM.integer(\"%1$d-bit\")</string>
+    <string name="usb_pcm_source_bits">audio.source.bit_depth</string>
+    <string name="usb_pcm_verification">verify(output.bit_perfect)</string>
+    <string name="usb_pcm_verified">output.verified</string>
+    <string name="usb_pcm_unverified">not output.verified</string>
+</resources>

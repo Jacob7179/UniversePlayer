@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Talla marrin un-dumin a-lisan (a-12 zeman)</string>
+    <string name="lyrics_audio_model_bad">Qetha ZIP sha nethsaith Vosk min so dhaqraha: en-us-0.15 va cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Qetha marrin mi-vosk-model-small-cn-0.22.zip va vosk-model-small-en-us-0.15.zip.</string>
+</resources>

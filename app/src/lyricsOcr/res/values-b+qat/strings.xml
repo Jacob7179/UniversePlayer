@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">离线识别.读取 (图像, “PDF”, 位图字幕)</string>
+    <string name="lyrics_ocr_model">离线识别.选择输入 (源文件, “tessdata_fast 4.1.0”, “eng”, “chi_sim”, “chi_tra”, “jpn”, “kor”, “.traineddata”, 1, 2)</string>
+    <string name="lyrics_ocr_rejected">模型.选择原版 (“tessdata_fast 4.1.0”)</string>
+</resources>

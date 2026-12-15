@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">0101 00110111</string>
+    <string name="lyrics_ocr_model">0101 00111000</string>
+    <string name="lyrics_ocr_rejected">0101 00111001</string>
+</resources>
