@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">先析音聲</string>
+    <string name="audio_preload_description">波形與響度之數，暫存本機</string>
+    <string name="audio_preload_automatic">索曲既畢，乃析其音</string>
+    <string name="audio_preload_idle">可析</string>
+    <string name="audio_preload_running">方析樂藏</string>
+    <string name="audio_preload_complete">析畢</string>
+    <string name="audio_preload_cancelled">已止</string>
+    <string name="audio_preload_stopping">方止……</string>
+    <string name="audio_preload_failed">樂藏不可讀</string>
+    <string name="audio_preload_result">已析 %1$d，已存 %2$d，未果 %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">止析</string>
+    <string name="audio_preload_continue">續析</string>
+    <string name="audio_preload_start">盡析藏曲</string>
+</resources>

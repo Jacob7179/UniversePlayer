@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">耳機交饋</string>
+    <string name="crossfeed_off">不施</string>
+    <string name="crossfeed_gentle">輕</string>
+    <string name="crossfeed_default">常式</string>
+    <string name="crossfeed_strong">重</string>
+    <string name="crossfeed_mix">相參之比</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">惟 Android PCM 雙聲道奏用之</string>
+</resources>

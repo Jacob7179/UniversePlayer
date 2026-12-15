@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">奏樂諸鍵</string>
+    <string name="playback_widget_description">可自首屏續奏，亦可操其聲</string>
+    <string name="widget_choose_music">擇樂</string>
+</resources>

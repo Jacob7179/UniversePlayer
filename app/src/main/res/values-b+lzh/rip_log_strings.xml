@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">擷取之錄</string>
+    <string name="rip_log_attach">附擷取之錄</string>
+    <string name="rip_log_empty">可連同樂卷納錄，亦可附之於此</string>
+    <string name="rip_log_importing">方納擷取之錄……</string>
+    <string name="rip_log_invalid">擇 Exact Audio Copy 或 XLD 所出之擷取紀錄</string>
+    <string name="rip_log_read_failed">擷取之錄不可讀</string>
+    <string name="rip_log_show_report">覽擷取報告</string>
+    <string name="rip_log_show_raw">覽原錄</string>
+    <string name="rip_log_copy">鈔原錄</string>
+    <string name="rip_log_extraction">所報擷取之果</string>
+    <string name="rip_log_errors">錄載有誤</string>
+    <string name="rip_log_no_errors">錄未載誤</string>
+    <string name="rip_log_no_status">未誌其果</string>
+    <string name="rip_log_accurate_rip">所錄 AccurateRip 之果</string>
+    <string name="rip_log_accuracy_match">錄稱相合</string>
+    <string name="rip_log_accuracy_mismatch">不合</string>
+    <string name="rip_log_drive_settings">光碟機之設</string>
+    <string name="rip_log_version">器之版本</string>
+    <string name="rip_log_drive">光碟機</string>
+    <string name="rip_log_read_mode">讀取之式</string>
+    <string name="rip_log_read_offset">讀偏之校</string>
+    <string name="rip_log_accurate_stream">精確流</string>
+    <string name="rip_log_cache">避音聲快取</string>
+    <string name="rip_log_c2">C2 誤指標</string>
+    <string name="rip_log_range">所擇之界</string>
+    <string name="rip_log_track">第 %1$d 軌</string>
+    <string name="rip_log_file">檔名</string>
+    <string name="rip_log_track_quality">音軌之質</string>
+    <string name="rip_log_test_crc">試讀 CRC</string>
+    <string name="rip_log_copy_crc">複錄 CRC</string>
+    <string name="rip_log_crc_comparison">錄載 CRC 之校</string>
+    <string name="rip_log_crc_agrees">試與錄之 CRC 皆合</string>
+    <string name="rip_log_crc_differs">試與錄之 CRC 不合</string>
+    <string name="rip_log_confidence">錄載可信之數</string>
+</resources>
