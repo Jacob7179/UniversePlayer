@@ -63,6 +63,7 @@ private fun Locale.languageLabel(): String = when (toLanguageTag()) {
     "qae" -> "Shakespearean English"
     "qaf" -> "Anglish"
     "qag" -> "LOLCAT"
+    "qah" -> "三体语"
     "be-Latn" -> "Biełaruskaja"
     "tl" -> "Tagalog"
     "qya" -> "Quenya"

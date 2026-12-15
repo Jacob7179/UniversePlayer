@@ -159,4 +159,5 @@
     <locale android:name="tzo" />
     <locale android:name="got" />
     <locale android:name="qbd" />
+    <locale android:name="qah" />
 </locale-config>
