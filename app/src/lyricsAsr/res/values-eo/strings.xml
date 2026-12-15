@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transskribi lokan aŭdion (ĝis 12 min)</string>
+    <string name="lyrics_audio_model_bad">Elektu neŝanĝitan ZIP-dosieron de malgranda Vosk-modelo: en-us-0.15 aŭ cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Elektu la aŭdiodosieron kune kun vosk-model-small-cn-0.22.zip aŭ vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Төхөөрөмж дэх аудиог бичвэр болгох (12 мин хүртэл)</string>
+    <string name="lyrics_audio_model_bad">Өөрчлөөгүй Vosk жижиг загварын ZIP файлыг сонгоно уу: en-us-0.15 эсвэл cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Аудиотой хамт vosk-model-small-cn-0.22.zip эсвэл vosk-model-small-en-us-0.15.zip файлыг сонгоно уу.</string>
+</resources>

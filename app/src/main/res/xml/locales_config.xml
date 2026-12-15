@@ -69,4 +69,16 @@
     <locale android:name="lzh" />
     <locale android:name="zxx" />
     <locale android:name="qaa" />
+    <locale android:name="eo" />
+    <locale android:name="la" />
+    <locale android:name="cy" />
+    <locale android:name="ga" />
+    <locale android:name="be" />
+    <locale android:name="mn" />
+    <locale android:name="sq" />
+    <locale android:name="mk" />
+    <locale android:name="bs" />
+    <locale android:name="nn" />
+    <locale android:name="cbk" />
+    <locale android:name="so" />
 </locale-config>

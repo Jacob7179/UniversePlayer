@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Imagines, PDF vel titulos in imaginibus sine rete lege</string>
+    <string name="lyrics_ocr_model">Fontem cum uno vel duobus fasciculis tessdata_fast 4.1.0 elige: eng, chi_sim, chi_tra, jpn vel kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Exemplar linguae tessdata_fast 4.1.0 immutatum elige.</string>
+</resources>

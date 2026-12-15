@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transkripto audion nga pajisja (deri në 12 min)</string>
+    <string name="lyrics_audio_model_bad">Zgjidh një arkiv ZIP të pandryshuar me modelin e vogël Vosk: en-us-0.15 ose cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Zgjidh audion bashkë me vosk-model-small-cn-0.22.zip ose vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Adnabod testun mewn delweddau, PDF neu isdeitlau didfap all-lein</string>
+    <string name="lyrics_ocr_model">Dewiswch y ffynhonnell ac un neu ddwy ffeil tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn neu kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Dewiswch fodel iaith tessdata_fast 4.1.0 heb ei addasu.</string>
+</resources>

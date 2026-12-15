@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Aithin téacs in íomhánna, PDF nó fotheidil ghiotánmhapa as líne</string>
+    <string name="lyrics_ocr_model">Roghnaigh an fhoinse agus comhad nó dhó ó tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn nó kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Roghnaigh samhail teanga tessdata_fast 4.1.0 gan athrú.</string>
+</resources>

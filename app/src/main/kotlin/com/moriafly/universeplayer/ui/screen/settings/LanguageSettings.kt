@@ -43,5 +43,6 @@ private fun Locale.languageLabel(): String = when (language) {
     "lzh" -> "文言"
     "zxx" -> "😀"
     "qaa" -> "滚木语"
+    "cbk" -> "Chavacano de Zamboanga"
     else -> getDisplayName(this)
 }

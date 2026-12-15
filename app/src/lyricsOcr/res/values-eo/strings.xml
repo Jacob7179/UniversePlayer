@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Legi bildojn, PDF-dosierojn aŭ bildajn subtekstojn senrete</string>
+    <string name="lyrics_ocr_model">Elektu la fonton kune kun unu aŭ du dosieroj de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn aŭ kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Elektu neŝanĝitan lingvomodelon de tessdata_fast 4.1.0.</string>
+</resources>

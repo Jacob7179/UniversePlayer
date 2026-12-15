@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Le imagenes, PDF o subtitulos de mapa de bits sin internet</string>
+    <string name="lyrics_ocr_model">Escoge el fuente junto con uno o dos archivo tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Escoge un modelo de idioma tessdata_fast 4.1.0 sin modifica.</string>
+</resources>
