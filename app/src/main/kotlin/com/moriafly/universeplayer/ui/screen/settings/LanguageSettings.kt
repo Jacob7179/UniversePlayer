@@ -39,5 +39,8 @@ internal fun LanguageSettings() {
     )
 }
 
-private fun Locale.languageLabel(): String =
-    if (language == "lzh") "文言" else getDisplayName(this)
+private fun Locale.languageLabel(): String = when (language) {
+    "lzh" -> "文言"
+    "zxx" -> "😀"
+    else -> getDisplayName(this)
+}

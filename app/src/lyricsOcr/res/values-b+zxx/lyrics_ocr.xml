@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">🖼️📄🎬💬➡️🔤🌐🚫</string>
+    <string name="lyrics_ocr_model">📄➕1️⃣↔️2️⃣🤖⚡📄👆4️⃣⏺️1️⃣⏺️0️⃣ 🇺🇸🇨🇳🇹🇼🇯🇵🇰🇷</string>
+    <string name="lyrics_ocr_rejected">🤖⚡📄🔒👆4️⃣⏺️1️⃣⏺️0️⃣</string>
+</resources>

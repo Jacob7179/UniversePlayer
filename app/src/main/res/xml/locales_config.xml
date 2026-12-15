@@ -67,4 +67,5 @@
     <locale android:name="jv" />
     <locale android:name="he" />
     <locale android:name="lzh" />
+    <locale android:name="zxx" />
 </locale-config>

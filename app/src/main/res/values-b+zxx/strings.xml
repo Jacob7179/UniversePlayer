@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">🎵📄📂</string>
+    <string name="no_audio_selected">🎵📄👆▶️</string>
+    <string name="play">▶️</string>
+    <string name="pause">⏸️</string>
+    <string name="playback_failed">🎵📄▶️❌</string>
+    <string name="dsd_output">💿🔊📤</string>
+    <string name="output_pcm_float">3️⃣2️⃣🌊🔉</string>
+    <string name="output_d2p">💿➡️〰️🔉</string>
+    <string name="output_native_dsd">💿🎯🔊</string>
+    <string name="playback_dsd_bit_rate">%1$,d 🔢⏱️➡️🔊</string>
+    <string name="playback_channels">%1$d 🔊</string>
+    <string name="playback_output_details">▶️🔊📤ℹ️</string>
+    <string name="playback_output_route">🔊📤🛤️</string>
+    <string name="playback_output_encoding">📄⚙️</string>
+    <string name="playback_output_sample_rate">〰️🔢⏱️</string>
+    <string name="playback_output_carrier_rate">💿📶〰️⏱️</string>
+    <string name="playback_output_bit_rate">💿🔢⏱️</string>
+    <string name="playback_output_channels">🔊🔢</string>
+    <string name="playback_output_unknown">🚫</string>
+    <string name="system_output_failed">🤖🔊📤▶️❌</string>
+    <string name="audio_focus_failed">📱🔊📤🔒</string>
+    <string name="waiting_for_audio_focus">🔊⏳🏁</string>
+    <string name="usb_dac_missing">🔌🎛️➡️💿🔊</string>
+    <string name="usb_dac_multiple">1️⃣🔌🎛️✅</string>
+    <string name="usb_dac_permission_denied">🔌🎛️🔓❌</string>
+    <string name="usb_dac_format_failed">🔌🎛️💿⚙️▶️❌</string>
+    <string name="usb_dac_stream_failed">🔌🎛️▶️⏹️⚠️</string>
+    <string name="usb_dac_disconnected">🔌🎛️🔗✂️</string>
+    <string name="recent_audio_unavailable">⏪🎵📄🚫</string>
+    <string name="recent_audio_save_failed">🎵📄➡️▶️🕰️💾❌</string>
+</resources>

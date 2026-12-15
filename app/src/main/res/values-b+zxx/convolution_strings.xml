@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">🔊🏛️</string>
+    <string name="impulse_response">💥〰️</string>
+    <string name="impulse_response_select">📱🎵📄👆⏱️6️⃣</string>
+    <string name="impulse_response_loading">💥〰️📖⏳</string>
+    <string name="impulse_response_clear">💥〰️❌</string>
+    <string name="impulse_response_failed">💥〰️❌🔁📱🎵📄👆⏱️6️⃣</string>
+    <string name="convolution_mix">🏛️🎚️</string>
+    <string name="convolution_pcm_only">🤖🔉✅🏛️</string>
+</resources>
