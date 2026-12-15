@@ -49,6 +49,7 @@ import com.moriafly.universeplayer.data.playback.queue.StoredPlaybackQueue
 import com.moriafly.universeplayer.data.playback.queue.StoredQueueTrack
 import com.moriafly.universeplayer.data.playback.queue.suggestAutoplaySong
 import com.moriafly.universeplayer.data.playback.readPlaybackPreferences
+import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.playback.AudioPlayer
 import com.moriafly.universeplayer.playback.ConvolutionSettings
 import com.moriafly.universeplayer.playback.CrossfeedSettings
@@ -180,7 +181,7 @@ internal class PlaybackService : Service() {
             })
         }
         notifications.createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.now_playing), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, AppLocales.localized(this).getString(R.string.now_playing), NotificationManager.IMPORTANCE_LOW),
         )
         externalOutputs = ExternalAudioOutputObserver(getSystemService(AudioManager::class.java), ::onExternalOutputConnect)
         mutableQueueCatalog.value = queueStore.readCatalog()
@@ -731,7 +732,7 @@ internal class PlaybackService : Service() {
         if (song != null) mediaSession.isActive = true
         val notification = if (song != null) mediaNotification(song) else Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_song)
-            .setContentTitle(getString(R.string.now_playing))
+            .setContentTitle(AppLocales.localized(this).getString(R.string.now_playing))
             .setContentIntent(launchApp)
             .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED)
             .build()
@@ -1027,6 +1028,7 @@ internal class PlaybackService : Service() {
     }
 
     private fun mediaNotification(song: Song): Notification {
+        val strings = AppLocales.localized(this)
         val canPause = state.value.canPause
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_song)
@@ -1037,15 +1039,15 @@ internal class PlaybackService : Service() {
             .setDeleteIntent(command(STOP))
             .setOnlyAlertOnce(true)
             .addAction(Notification.Action.Builder(
-                Icon.createWithResource(this, R.drawable.ic_previous), getString(R.string.previous), command(PREVIOUS),
+                Icon.createWithResource(this, R.drawable.ic_previous), strings.getString(R.string.previous), command(PREVIOUS),
             ).build())
             .addAction(Notification.Action.Builder(
                 Icon.createWithResource(this, if (canPause) R.drawable.ic_pause else R.drawable.ic_play),
-                getString(if (canPause) R.string.pause else R.string.play),
+                strings.getString(if (canPause) R.string.pause else R.string.play),
                 command(if (canPause) PAUSE else PLAY),
             ).build())
             .addAction(Notification.Action.Builder(
-                Icon.createWithResource(this, R.drawable.ic_next), getString(R.string.next), command(NEXT),
+                Icon.createWithResource(this, R.drawable.ic_next), strings.getString(R.string.next), command(NEXT),
             ).build())
             .setStyle(Notification.MediaStyle().setMediaSession(mediaSession.sessionToken).setShowActionsInCompactView(0, 1, 2))
             .build()

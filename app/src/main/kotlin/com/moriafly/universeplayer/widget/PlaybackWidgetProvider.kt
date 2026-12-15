@@ -19,6 +19,7 @@ import com.moriafly.universeplayer.data.artwork.loadArtwork
 import com.moriafly.universeplayer.data.library.MusicLibraryRepository
 import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.data.playback.queue.PlaybackQueueStore
+import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.player.PlaybackService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -107,6 +108,7 @@ internal object PlaybackWidgets {
         val artwork: Bitmap? = null,
     ) {
         fun views(context: Context): RemoteViews {
+            val strings = AppLocales.localized(context)
             val open = PendingIntent.getActivity(
                 context, 0,
                 Intent(context, MainActivity::class.java).addFlags(
@@ -128,9 +130,9 @@ internal object PlaybackWidgets {
             fun configured(layout: Int) = RemoteViews(context.packageName, layout).apply {
                 setOnClickPendingIntent(R.id.widget_root, open)
                 if (layout != R.layout.playback_widget_mini) {
-                    setTextViewText(R.id.widget_title, title ?: context.getString(R.string.widget_choose_music))
+                    setTextViewText(R.id.widget_title, title ?: strings.getString(R.string.widget_choose_music))
                     setTextViewText(R.id.widget_artist, artist.ifBlank {
-                        if (hasSong) context.getString(R.string.unknown_artist) else ""
+                        if (hasSong) strings.getString(R.string.unknown_artist) else ""
                     })
                     if (thumbnail == null) {
                         setImageViewResource(R.id.widget_artwork, R.drawable.playback_widget_placeholder)
@@ -146,7 +148,9 @@ internal object PlaybackWidgets {
                 setInt(R.id.widget_previous, "setImageAlpha", if (hasSong) 255 else 102)
                 setInt(R.id.widget_next, "setImageAlpha", if (hasSong) 255 else 102)
                 setImageViewResource(R.id.widget_play, if (canPause) R.drawable.ic_pause else R.drawable.ic_play)
-                setContentDescription(R.id.widget_play, context.getString(when {
+                setContentDescription(R.id.widget_previous, strings.getString(R.string.previous))
+                setContentDescription(R.id.widget_next, strings.getString(R.string.next))
+                setContentDescription(R.id.widget_play, strings.getString(when {
                     !hasSong -> R.string.widget_choose_music
                     canPause -> R.string.pause
                     else -> R.string.play

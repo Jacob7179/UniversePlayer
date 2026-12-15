@@ -22,6 +22,7 @@ import com.moriafly.universeplayer.data.equalizer.readEqualizerPreset
 import com.moriafly.universeplayer.data.equalizer.readEqualizerSettings
 import com.moriafly.universeplayer.data.equalizer.saveEqualizer
 import com.moriafly.universeplayer.data.library.readLocalText
+import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.playback.EqualizerProfile
 import com.moriafly.universeplayer.playback.PlaybackFormat
 import com.moriafly.universeplayer.player.PlaybackService
@@ -138,7 +139,7 @@ internal class EqualizerViewModel(
             val name = application.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
                 ?.use { if (it.moveToFirst()) it.getString(0) else null }
             val fallback = name?.substringBeforeLast('.')?.takeIf(String::isNotBlank)
-                ?: application.getString(R.string.eq_imported_name)
+                ?: AppLocales.localized(application).getString(R.string.eq_imported_name)
             readEqualizerPreset(checkNotNull(readLocalText(application, uri)), fallback)
         }
         check(mutableEqualizer.value.presets.size < MaxEqualizerPresets)
@@ -150,7 +151,7 @@ internal class EqualizerViewModel(
         if (pendingEqualizerExport != null) return@edit
         val id = UUID.randomUUID()
         val profile = mutableEqualizer.value.profile
-        val name = application.getString(R.string.equalizer)
+        val name = AppLocales.localized(application).getString(R.string.equalizer)
         val format = service.value?.state?.value?.format as? PlaybackFormat.Pcm
         val text = withContext(Dispatchers.Default) { EqualizerPreset(id, name, profile).export(type, format?.sampleRateHz ?: 48_000) }
         if (pendingEqualizerExport == null) {
