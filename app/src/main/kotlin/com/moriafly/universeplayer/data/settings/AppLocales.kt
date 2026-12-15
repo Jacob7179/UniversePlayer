@@ -14,6 +14,7 @@ import java.util.Locale
 internal object AppLocales {
     private const val Preferences = "app_locales"
     private const val Override = "override"
+    private val ValencianResources = Locale.forLanguageTag("qcd")
     private const val AndroidNamespace = "http://schemas.android.com/apk/res/android"
 
     fun supported(context: Context): List<Locale> = buildList<Locale> {
@@ -26,50 +27,43 @@ internal object AppLocales {
         }
     }.distinct()
 
-    fun selected(context: Context): Locale? = requested(context)?.get(0)
+    fun selected(context: Context): Locale? =
+        (stored(context) ?: platformLocales(context))?.get(0)
 
-    /** Returns true when Android will normally deliver the change itself. */
-    fun select(context: Context, language: Locale?): Boolean {
-        val next = if (language == null) LocaleList.getEmptyLocaleList() else LocaleList(language)
-        val previous = platformLocales(context)
-        val written = if (previous == next) true else setPlatformLocales(context, next)
-        val edit = preferences(context).edit()
-        // Empty means an explicit “follow system”, distinct from no override.
-        if (written) edit.remove(Override) else edit.putString(Override, next.toLanguageTags())
-        edit.apply()
-        return written && previous != next
+    fun select(context: Context, language: Locale?) {
+        // Empty is an explicit “follow device”, not “use an old per-app choice”.
+        preferences(context).edit().putString(Override, language?.toLanguageTag().orEmpty()).apply()
     }
 
-    fun localized(context: Context): Context {
-        val target = effective(context)
-        if (context.resources.configuration.locales == target) return context
-        return context.createConfigurationContext(Configuration().apply { setLocales(target) })
+    fun overrideConfiguration(context: Context): Configuration? {
+        val override = stored(context)
+        // Leave Android's preference alone until the first in-app selection, unless
+        // it needs our packaged resource tag for Valencian.
+        val requested = override ?: platformLocales(context)
+        val device = if (requested == null || requested.isEmpty) systemLocales(context) else null
+        val primary = requested?.get(0) ?: device?.get(0)
+        val valencian = primary?.language == "ca" && primary.variant.equals("valencia", ignoreCase = true)
+        // The assembled APK discards the BCP 47 variant resource qualifier. Keep the
+        // real selection tag in preferences and map only Android resource lookups.
+        val locales = when {
+            valencian -> LocaleList(ValencianResources)
+            override == null -> return null
+            // More than one candidate lets Android promote a device language while matching.
+            else -> device ?: override
+        }
+        return Configuration().apply { setLocales(locales) }
     }
 
-    fun matchesResources(context: Context): Boolean =
-        context.resources.configuration.locales[0] == effective(context)[0]
+    fun localized(context: Context): Context =
+        overrideConfiguration(context)?.let(context::createConfigurationContext) ?: context
 
-    private fun effective(context: Context): LocaleList {
-        val device = systemLocales(context)
-        val requested = requested(context)
-        if (requested == null || requested.isEmpty) return device
-        val ordered = LinkedHashSet<Locale>()
-        for (index in 0 until requested.size()) requested[index]?.let(ordered::add)
-        for (index in 0 until device.size()) device[index]?.let(ordered::add)
-        return LocaleList(*ordered.toTypedArray())
-    }
-
-    private fun requested(context: Context): LocaleList? =
+    private fun stored(context: Context): LocaleList? =
         preferences(context).getString(Override, null)?.let(LocaleList::forLanguageTags)
-            ?: platformLocales(context)
 
     private fun preferences(context: Context) = context.getSharedPreferences(Preferences, Context.MODE_PRIVATE)
 
     private fun platformLocales(context: Context): LocaleList? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Android13.applicationLocales(context) else null
-
-    private fun setPlatformLocales(context: Context, locales: LocaleList): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && Android13.setApplicationLocales(context, locales)
 
     private fun systemLocales(context: Context): LocaleList =
         (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Android13.systemLocales(context) else null)
@@ -82,11 +76,5 @@ internal object AppLocales {
 
         fun systemLocales(context: Context): LocaleList? =
             runCatching { context.getSystemService(LocaleManager::class.java)?.systemLocales }.getOrNull()
-
-        fun setApplicationLocales(context: Context, locales: LocaleList): Boolean = runCatching {
-            val manager = context.getSystemService(LocaleManager::class.java) ?: return false
-            manager.applicationLocales = locales
-            manager.applicationLocales == locales
-        }.getOrDefault(false)
     }
 }

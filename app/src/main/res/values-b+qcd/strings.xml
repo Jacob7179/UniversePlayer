@@ -136,9 +136,7 @@
     <string name="add_songs_to_queue">Afig cançons a la cua</string>
     <string name="queue_song_search">Títol, artista o àlbum</string>
     <plurals name="queue_song_selection">
-        <item quantity="one">%d cançó seleccionada</item>
-        <item quantity="many">%d cançons seleccionades</item>
-        <item quantity="other">%d cançons seleccionades</item>
+        <item quantity="other">Cançons seleccionades: %d</item>
     </plurals>
     <string name="play_next">Reprodueix a continuació</string>
     <string name="play_later">Afig a la cua</string>
@@ -195,24 +193,16 @@
     <string name="duplicate_catalog_changed">La biblioteca ha canviat. Torna a revisar els grups</string>
     <string name="duplicate_remove_details">Els fitxers d’àudio es queden al dispositiu. Les llistes, les preferides i l’historial d’escolta fan servir la versió conservada</string>
     <plurals name="duplicate_remove_title">
-        <item quantity="one">Vols eliminar %d versió?</item>
-        <item quantity="many">Vols eliminar %d versions?</item>
-        <item quantity="other">Vols eliminar %d versions?</item>
+        <item quantity="other">Vols eliminar les versions seleccionades (%d)?</item>
     </plurals>
     <plurals name="duplicate_removed">
-        <item quantity="one">S’ha eliminat %d versió de la biblioteca</item>
-        <item quantity="many">S’han eliminat %d versions de la biblioteca</item>
-        <item quantity="other">S’han eliminat %d versions de la biblioteca</item>
+        <item quantity="other">Versions eliminades de la biblioteca: %d</item>
     </plurals>
     <plurals name="duplicate_marked">
-        <item quantity="one">S’ha marcat %d versió per eliminar-la</item>
-        <item quantity="many">S’han marcat %d versions per eliminar-les</item>
-        <item quantity="other">S’han marcat %d versions per eliminar-les</item>
+        <item quantity="other">Versions marcades per eliminar: %d</item>
     </plurals>
     <plurals name="song_rating_stars">
-        <item quantity="one">%d estrella</item>
-        <item quantity="many">%d estrelles</item>
-        <item quantity="other">%d estrelles</item>
+        <item quantity="other">Valoració en estrelles: %d</item>
     </plurals>
     <string name="lyrics">Lletres</string>
     <string name="no_lyrics">No hi ha cap lletra local</string>
@@ -251,9 +241,7 @@
     <string name="details">Detalls del fitxer</string>
     <string name="importing">S’està indexant la música</string>
     <plurals name="song_count">
-        <item quantity="one">%1$d pista</item>
-        <item quantity="many">%1$d pistes</item>
-        <item quantity="other">%1$d pistes</item>
+        <item quantity="other">Nombre de pistes: %1$d</item>
     </plurals>
     <string name="progress">Posició de reproducció</string>
     <string name="player_media_volume">Volum multimèdia</string>
@@ -268,9 +256,7 @@
     <string name="lyric_tap_sync_hint">Toca un vers quan comenci per sincronitzar tota la cançó</string>
     <string name="lyric_tap_sync_play">Reprodueix primer esta cançó</string>
     <plurals name="lyric_tap_sync_range">
-        <item quantity="one">Este vers és a més de %1$d segon. Prova’n un de més proper</item>
-        <item quantity="many">Este vers és a més de %1$d segons. Prova’n un de més proper</item>
-        <item quantity="other">Este vers és a més de %1$d segons. Prova’n un de més proper</item>
+        <item quantity="other">Este vers queda a més de %1$d s. Prova’n un de més proper</item>
     </plurals>
     <string name="lyric_tap_synced">S’ha sincronitzat la lletra d’esta cançó</string>
     <string name="lyric_reset_timing">Restableix la sincronització</string>
@@ -437,14 +423,10 @@
     <string name="smart_rule_in_last_days">Dins dels últims dies</string>
     <string name="smart_rule_not_in_last_days">Fora dels últims dies</string>
     <plurals name="smart_rule_in_last_summary">
-        <item quantity="one">Durant el darrer %1$s dia</item>
-        <item quantity="many">En els últims %1$s dies</item>
-        <item quantity="other">En els últims %1$s dies</item>
+        <item quantity="other">Dins del període recent (dies: %1$s)</item>
     </plurals>
     <plurals name="smart_rule_outside_last_summary">
-        <item quantity="one">Fa més de %1$s dia</item>
-        <item quantity="many">Abans dels últims %1$s dies</item>
-        <item quantity="other">Abans dels últims %1$s dies</item>
+        <item quantity="other">Abans del període recent (dies: %1$s)</item>
     </plurals>
     <string name="smart_rule_seconds_value">%1$s s</string>
     <string name="smart_invalid_limit">Introdueix un nombre positiu o deixa el camp buit</string>
@@ -461,9 +443,7 @@
     <string name="play_in_new_queue">Reprodueix en una cua nova</string>
     <string name="add_to_saved_queue">Afig a una cua guardada</string>
     <plurals name="queue_missing_tracks">
-        <item quantity="one">%1$d pista no està disponible</item>
-        <item quantity="many">%1$d pistes no estan disponibles</item>
-        <item quantity="other">%1$d pistes no estan disponibles</item>
+        <item quantity="other">Pistes no disponibles: %1$d</item>
     </plurals>
     <string name="edit_lyrics">Edita la lletra</string>
     <string name="export_lyrics">Exporta la lletra</string>

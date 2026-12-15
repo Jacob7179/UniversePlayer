@@ -41,23 +41,17 @@ class MainActivity : ComponentActivity() {
     }
     private lateinit var documents: PlayerDocuments
 
-    private val confirmAppLanguage = Runnable {
-        if (!isFinishing && !isDestroyed && !AppLocales.matchesResources(this)) recreate()
-    }
+    private var languageRecreationPending = false
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLocales.localized(newBase))
+        super.attachBaseContext(newBase)
+        AppLocales.overrideConfiguration(newBase)?.let(::applyOverrideConfiguration)
     }
 
     internal fun setAppLanguage(language: Locale?) {
-        if (AppLocales.selected(this) == language) return
-        val decor = window.decorView
-        decor.removeCallbacks(confirmAppLanguage)
-        if (AppLocales.select(this, language)) {
-            // Normally Android relaunches the activity; recover if the ROM accepts
-            // the locale but never delivers the resource configuration change.
-            decor.postDelayed(confirmAppLanguage, 500L)
-        } else {
+        AppLocales.select(this, language)
+        if (!languageRecreationPending) {
+            languageRecreationPending = true
             recreate()
         }
     }

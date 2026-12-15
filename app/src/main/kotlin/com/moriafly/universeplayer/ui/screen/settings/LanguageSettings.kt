@@ -2,7 +2,10 @@ package com.moriafly.universeplayer.ui.screen.settings
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.moriafly.universeplayer.MainActivity
@@ -17,11 +20,15 @@ internal fun LanguageSettings() {
     val options = remember(context) {
         listOf<Locale?>(null) + AppLocales.supported(context).sortedBy { it.languageLabel() }
     }
+    var current by remember(context) { mutableStateOf(AppLocales.selected(context)) }
     SettingChoices(
         options = options,
-        current = AppLocales.selected(context),
+        current = current,
         label = { locale -> locale?.languageLabel() ?: stringResource(R.string.theme_system) },
-        onSelect = activity::setAppLanguage,
+        onSelect = { language ->
+            current = language
+            activity.setAppLanguage(language)
+        },
     )
 }
 
