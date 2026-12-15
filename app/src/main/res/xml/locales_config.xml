@@ -162,4 +162,7 @@
     <locale android:name="qah" />
     <locale android:name="qai" />
     <locale android:name="qaj" />
+    <locale android:name="qak" />
+    <locale android:name="qao" />
+    <locale android:name="qan" />
 </locale-config>

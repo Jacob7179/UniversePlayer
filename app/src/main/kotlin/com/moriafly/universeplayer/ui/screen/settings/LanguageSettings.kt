@@ -114,5 +114,8 @@ private fun Locale.languageLabel(): String = when (toLanguageTag()) {
     "es" -> "Español (España)"
     "nl" -> "Nederlands (Nederland)"
     "zh-Hant" -> "繁體中文（台灣）"
+    "qak" -> "象形文字"
+    "qao" -> "数学"
+    "qan" -> "楔形文字"
     else -> getDisplayName(this)
 }
