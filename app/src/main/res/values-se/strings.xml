@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Giella</string>
+    <string name="listening_today">Odne</string>
+    <string name="library">Girjerádju</string>
+    <string name="search">Oza</string>
+    <string name="settings">Heivehusat</string>
+    <string name="songs">Lávlagat</string>
+    <string name="albums">Albummat</string>
+    <string name="artists">Artihstat</string>
+    <string name="folders">Máhpat</string>
+    <string name="previous">Ovddit</string>
+    <string name="next">Boahtte</string>
+    <string name="back">Ruovttoluotta</string>
+    <string name="close">Gidde</string>
+    <string name="name">Namma</string>
+    <string name="save">Vurke</string>
+    <string name="cancel">Šluhtte</string>
+    <string name="rename">Rievdat nama</string>
+    <string name="theme_system">Vuogádat</string>
+    <string name="theme_light">Čuovgat</string>
+    <string name="theme_dark">Seavdnjat</string>
+    <string name="sort_artist">Artiista</string>
+    <string name="smart_rule_text">Teaksta</string>
+    <string name="smart_rule_folder">Máhppa</string>
+    <string name="analysis_channel_select">Kanála</string>
+    <string name="analysis_spectrum_time">Áigi</string>
+</resources>

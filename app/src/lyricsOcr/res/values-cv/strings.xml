@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Ӳкерчӗк, PDF е растрлӑ субтитр текстне интернетсӗр палла</string>
+    <string name="lyrics_ocr_model">Ҫӑлкуҫпа пӗрле пӗр е икӗ tessdata_fast 4.1.0 файл суйла: eng, chi_sim, chi_tra, jpn е kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Улӑштарман tessdata_fast 4.1.0 чӗлхе моделне суйла.</string>
+</resources>

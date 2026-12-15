@@ -1,14 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_language">Viossa</string>
+    <string name="listening_today">Imadag</string>
+    <string name="listening_start_date">Hadjidag</string>
+    <string name="listening_end_date">Owaridag</string>
     <string name="search">Suha</string>
     <string name="now_playing">Lid imma</string>
     <string name="songs">Lid</string>
+    <string name="no_results">Nai jam finnayena ting</string>
     <string name="all_songs">Al lid</string>
+    <string name="previous">Lid dan</string>
+    <string name="next">Lid mirai</string>
+    <string name="close">Kini</string>
+    <string name="repeat_off">Nai gjen</string>
+    <string name="repeat_all">Gjen høøre al lid</string>
+    <string name="repeat_one">Gjen høøre ein lid</string>
+    <string name="up_next">Awen høøre</string>
+    <string name="play_next">Høøre de</string>
     <string name="name">Namae</string>
     <string name="lyrics">Kotoba fu lid</string>
+    <string name="spectrum_color_white">Shiro</string>
+    <string name="theme_light">Shiro</string>
+    <string name="theme_dark">Curo</string>
     <string name="sort_title">Namae fu lid</string>
+    <string name="sort_duration">Lidtid</string>
+    <string name="lyric_earlier">Plus dan</string>
+    <string name="lyric_later">Plus mirai</string>
+    <string name="queue_empty">Nai jam lid mirai</string>
+    <string name="smart_rule_number">Lasku</string>
+    <string name="smart_rule_text">Kakuyena ting</string>
+    <string name="current_queue">Imma</string>
     <string name="lyrics_text">Kotoba fu lid</string>
     <string name="play">Høøre</string>
+    <string name="pause">Benj</string>
     <string name="analysis_spectrum_time">Tid</string>
 </resources>

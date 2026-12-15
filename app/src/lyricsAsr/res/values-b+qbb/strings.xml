@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Lokale Ton in Text umsetze (bis 12 Min.)</string>
+    <string name="lyrics_audio_model_bad">Such e unverännerte ZIP-Dadei mit em kleene Vosk-Modell aus: en-us-0.15 oder cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Such zur Tondadei vosk-model-small-cn-0.22.zip oder vosk-model-small-en-us-0.15.zip aus.</string>
+</resources>

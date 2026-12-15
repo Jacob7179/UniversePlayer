@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">לייען בילדער, PDF אָדער ביטמאַפּ־אונטערקעפּלעך אָן אַן אינטערנעץ־פֿאַרבינדונג</string>
+    <string name="lyrics_ocr_model">קלײַב דעם קוואַל מיט איין אָדער צוויי tessdata_fast 4.1.0 טעקעס: eng, chi_sim, chi_tra, jpn אָדער kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">קלײַב אַן אומגעענדערטן tessdata_fast 4.1.0 שפּראַך־מאָדעל.</string>
+</resources>

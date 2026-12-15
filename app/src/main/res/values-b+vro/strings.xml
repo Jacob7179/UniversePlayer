@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Kiil</string>
+    <string name="listening_today">Täämbä</string>
+    <string name="library">Raamadukogo</string>
+    <string name="search">Otsi</string>
+    <string name="settings">Säädüq</string>
+    <string name="songs">Lauluq</string>
+    <string name="albums">Albumiq</string>
+    <string name="next">Järgmäne</string>
+    <string name="back">Tagasi</string>
+    <string name="close">Sulõ</string>
+    <string name="name">Nimi</string>
+    <string name="save">Salvesta</string>
+    <string name="cancel">Katkõsta</string>
+    <string name="sort_title">Päälkiri</string>
+    <string name="smart_rule_number">Arv</string>
+    <string name="smart_rule_text">Tekst</string>
+    <string name="play">Mängi</string>
+    <string name="pause">Paus</string>
+    <string name="analysis_spectrum_time">Aig</string>
+</resources>

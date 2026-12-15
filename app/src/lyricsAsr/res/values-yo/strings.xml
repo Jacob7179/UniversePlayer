@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Yí ohùn inú ẹ̀rọ padà sí ọ̀rọ̀ (tó ìṣẹ́jú 12)</string>
+    <string name="lyrics_audio_model_bad">Yan ZIP àwòṣe Vosk kékeré tí a kò yí padà: en-us-0.15 tàbí cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Yan ohùn pẹ̀lú vosk-model-small-cn-0.22.zip tàbí vosk-model-small-en-us-0.15.zip.</string>
+</resources>
