@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">ડાયનેમિક્સ</string>
+    <string name="eq_dynamics_pcm_only">PCM આઉટપુટ પર ડાયનેમિક્સ પ્રોસેસિંગ ઉપલબ્ધ છે</string>
+    <string name="eq_compressor">કમ્પ્રેસર</string>
+    <string name="eq_compressor_threshold">થ્રેશોલ્ડ</string>
+    <string name="eq_compressor_ratio">કમ્પ્રેશન ગુણોત્તર</string>
+    <string name="eq_compressor_knee">સંક્રમણની પહોળાઈ</string>
+    <string name="eq_compressor_attack">એટૅક સમય</string>
+    <string name="eq_dynamics_release">રિલીઝ સમય</string>
+    <string name="eq_compressor_makeup">વળતર ગેઇન</string>
+    <string name="eq_limiter_input_gain">ઇનપુટ ગેઇન</string>
+    <string name="eq_limiter_ceiling">આઉટપુટની મહત્તમ મર્યાદા</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

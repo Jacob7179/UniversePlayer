@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dinamika</string>
+    <string name="eq_dynamics_pcm_only">Dinamikaren prozesamendua PCM irteerarekin erabil daiteke</string>
+    <string name="eq_compressor">Konpresorea</string>
+    <string name="eq_compressor_threshold">Atalasea</string>
+    <string name="eq_compressor_ratio">Konpresio-erlazioa</string>
+    <string name="eq_compressor_knee">Belaunaren zabalera</string>
+    <string name="eq_compressor_attack">Eraso-denbora</string>
+    <string name="eq_dynamics_release">Askatze-denbora</string>
+    <string name="eq_compressor_makeup">Konpentsazio-irabazia</string>
+    <string name="eq_limiter_input_gain">Sarrerako irabazia</string>
+    <string name="eq_limiter_ceiling">Irteerako muga</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

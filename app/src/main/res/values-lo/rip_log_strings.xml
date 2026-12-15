@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">ບັນທຶກການດຶງສຽງ</string>
+    <string name="rip_log_attach">ແນບບັນທຶກການດຶງສຽງ</string>
+    <string name="rip_log_empty">ນຳເຂົ້າບັນທຶກກັບອາລະບ້ຳ ຫຼືແນບບັນທຶກຢູ່ນີ້</string>
+    <string name="rip_log_importing">ກຳລັງນຳເຂົ້າບັນທຶກການດຶງສຽງ…</string>
+    <string name="rip_log_invalid">ເລືອກບັນທຶກການດຶງສຽງຂອງ Exact Audio Copy ຫຼື XLD</string>
+    <string name="rip_log_read_failed">ອ່ານບັນທຶກການດຶງສຽງບໍ່ໄດ້</string>
+    <string name="rip_log_show_report">ສະແດງລາຍງານການດຶງສຽງ</string>
+    <string name="rip_log_show_raw">ສະແດງບັນທຶກຕົ້ນສະບັບ</string>
+    <string name="rip_log_copy">ສຳເນົາບັນທຶກຕົ້ນສະບັບ</string>
+    <string name="rip_log_extraction">ຜົນການດຶງສຽງຕາມບັນທຶກ</string>
+    <string name="rip_log_errors">ພົບຂໍ້ຜິດພາດໃນບັນທຶກ</string>
+    <string name="rip_log_no_errors">ບໍ່ພົບຂໍ້ຜິດພາດໃນບັນທຶກ</string>
+    <string name="rip_log_no_status">ບໍ່ມີຜົນທີ່ບັນທຶກໄວ້</string>
+    <string name="rip_log_accurate_rip">ຜົນ AccurateRip ຕາມບັນທຶກ</string>
+    <string name="rip_log_accuracy_match">ບັນທຶກວ່າກົງກັນ</string>
+    <string name="rip_log_accuracy_mismatch">ບໍ່ກົງກັນ</string>
+    <string name="rip_log_drive_settings">ການຕັ້ງຄ່າໄດຣຟ໌</string>
+    <string name="rip_log_version">ເວີຊັນເຄື່ອງມື</string>
+    <string name="rip_log_drive">ໄດຣຟ໌</string>
+    <string name="rip_log_read_mode">ໂໝດອ່ານ</string>
+    <string name="rip_log_read_offset">ການແກ້ຄ່າເລື່ອນຂອງການອ່ານ</string>
+    <string name="rip_log_accurate_stream">ກະແສສຽງແມ່ນຍຳ</string>
+    <string name="rip_log_cache">ຂ້າມແຄຊສຽງ</string>
+    <string name="rip_log_c2">ຕົວຊີ້ຂໍ້ຜິດພາດ C2</string>
+    <string name="rip_log_range">ຊ່ວງທີ່ເລືອກ</string>
+    <string name="rip_log_track">ເພງ %1$d</string>
+    <string name="rip_log_file">ຊື່ໄຟລ໌</string>
+    <string name="rip_log_track_quality">ຄຸນນະພາບເພງ</string>
+    <string name="rip_log_test_crc">CRC ຂອງການທົດສອບ</string>
+    <string name="rip_log_copy_crc">CRC ຂອງການສຳເນົາ</string>
+    <string name="rip_log_crc_comparison">ການປຽບທຽບ CRC ຕາມບັນທຶກ</string>
+    <string name="rip_log_crc_agrees">CRC ຂອງການທົດສອບ ແລະການສຳເນົາກົງກັນ</string>
+    <string name="rip_log_crc_differs">CRC ຂອງການທົດສອບ ແລະການສຳເນົາຕ່າງກັນ</string>
+    <string name="rip_log_confidence">ຄວາມເຊື່ອໝັ້ນຕາມບັນທຶກ</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">படங்கள், PDF அல்லது படவடிவ வசன வரிகளை இணையமின்றிப் படி</string>
+    <string name="lyrics_ocr_model">மூலத்துடன் ஒன்று அல்லது இரண்டு tessdata_fast 4.1.0 கோப்புகளைத் தேர்ந்தெடு: eng, chi_sim, chi_tra, jpn அல்லது kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">மாற்றப்படாத tessdata_fast 4.1.0 மொழி மாதிரியைத் தேர்ந்தெடு.</string>
+</resources>

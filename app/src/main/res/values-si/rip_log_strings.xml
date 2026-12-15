@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">ශ්‍රව්‍ය උපුටාගැනීමේ ලොග්</string>
+    <string name="rip_log_attach">උපුටාගැනීමේ ලොගයක් අමුණන්න</string>
+    <string name="rip_log_empty">ඇල්බමය සමඟ ලොගයක් ආයාත කරන්න හෝ මෙහි අමුණන්න</string>
+    <string name="rip_log_importing">උපුටාගැනීමේ ලොගය ආයාත කරමින්…</string>
+    <string name="rip_log_invalid">Exact Audio Copy හෝ XLD උපුටාගැනීමේ ලොගයක් තෝරන්න</string>
+    <string name="rip_log_read_failed">උපුටාගැනීමේ ලොගය කියවිය නොහැක</string>
+    <string name="rip_log_show_report">උපුටාගැනීමේ වාර්තාව පෙන්වන්න</string>
+    <string name="rip_log_show_raw">මුල් ලොගය පෙන්වන්න</string>
+    <string name="rip_log_copy">මුල් ලොගය පිටපත් කරන්න</string>
+    <string name="rip_log_extraction">වාර්තාවේ උපුටාගැනීමේ ප්‍රතිඵලය</string>
+    <string name="rip_log_errors">ලොගයේ දෝෂ වාර්තා වී ඇත</string>
+    <string name="rip_log_no_errors">ලොගයේ දෝෂ වාර්තා වී නැත</string>
+    <string name="rip_log_no_status">ප්‍රතිඵලයක් වාර්තා වී නැත</string>
+    <string name="rip_log_accurate_rip">ලොගයේ ඇති AccurateRip ප්‍රතිඵලය</string>
+    <string name="rip_log_accuracy_match">ගැළපීම වාර්තා වී ඇත</string>
+    <string name="rip_log_accuracy_mismatch">ගැළපීම අසාර්ථකයි</string>
+    <string name="rip_log_drive_settings">ධාවක සැකසුම්</string>
+    <string name="rip_log_version">මෙවලමේ අනුවාදය</string>
+    <string name="rip_log_drive">තැටි ධාවකය</string>
+    <string name="rip_log_read_mode">කියවීමේ ප්‍රකාරය</string>
+    <string name="rip_log_read_offset">කියවීමේ ඕෆ්සෙට් නිවැරදි කිරීම</string>
+    <string name="rip_log_accurate_stream">නිවැරදි දත්ත ප්‍රවාහය</string>
+    <string name="rip_log_cache">ශ්‍රව්‍ය කෑෂය මඟහරින්න</string>
+    <string name="rip_log_c2">C2 දර්ශක</string>
+    <string name="rip_log_range">තේරූ පරාසය</string>
+    <string name="rip_log_track">ගීතය %1$d</string>
+    <string name="rip_log_file">ගොනුවේ නම</string>
+    <string name="rip_log_track_quality">ගීතයේ ගුණාත්මකභාවය</string>
+    <string name="rip_log_test_crc">පරීක්ෂණ CRC</string>
+    <string name="rip_log_copy_crc">පිටපත් CRC</string>
+    <string name="rip_log_crc_comparison">ලොගයේ CRC සැසඳීම</string>
+    <string name="rip_log_crc_agrees">පරීක්ෂණයේ සහ පිටපතේ CRC ගැළපේ</string>
+    <string name="rip_log_crc_differs">පරීක්ෂණයේ සහ පිටපතේ CRC වෙනස් වේ</string>
+    <string name="rip_log_confidence">වාර්තාගත විශ්වාස මට්ටම</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">ReplayGain ಗಾಗಿ ಲೈಬ್ರರಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="replay_gain_scan_local">ಹಾಡು ಮತ್ತು ಆಲ್ಬಮ್ ಗೇನ್‌ಗಳನ್ನು ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಳಿಸಿ</string>
+    <string name="replay_gain_scan_result">%1$d ಹಾಡುಗಳು, %2$d ಆಲ್ಬಮ್‌ಗಳು, %3$d ಹಾಡುಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ</string>
+    <string name="replay_gain_scan_stop">ReplayGain ಸ್ಕ್ಯಾನ್ ನಿಲ್ಲಿಸಿ</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain ಸ್ಕ್ಯಾನ್ ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
+    <string name="replay_gain_scan_failed">ReplayGain ಫಲಿತಾಂಶಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ</string>
+    <string name="replay_gain_preamp">ReplayGain ಪ್ರೀಆಂಪ್</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain ಕ್ಲಿಪ್ಪಿಂಗ್ ತಡೆಯಿರಿ</string>
+    <string name="replay_gain_tags_title">ReplayGain ಟ್ಯಾಗ್‌ಗಳನ್ನು ಬರೆಯಿರಿ</string>
+    <string name="replay_gain_tags_description">ಅಳತೆ ಮಾಡಿದ ಗೇನ್‌ಗಳನ್ನು ಧ್ವನಿ ಫೈಲ್‌ಗಳಲ್ಲಿ ಉಳಿಸಿ</string>
+    <string name="replay_gain_tags_preparing">ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="replay_gain_tags_confirm">ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ReplayGain ಮೌಲ್ಯಗಳನ್ನು %1$d ಧ್ವನಿ ಫೈಲ್‌ಗಳಿಗೆ ಬರೆಯಬೇಕೇ? ಈ ಹಾಡುಗಳ ಅಥವಾ ಆಲ್ಬಮ್‌ಗಳ ಹಳೆಯ ಗೇನ್ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಬದಲಿಸಲಾಗುತ್ತದೆ. %2$d ಫೈಲ್‌ಗಳಿಗೆ ಬರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="replay_gain_tags_write">ಟ್ಯಾಗ್‌ಗಳನ್ನು ಬರೆಯಿರಿ</string>
+    <string name="replay_gain_tags_stop">ReplayGain ಟ್ಯಾಗ್ ಬರೆಯುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
+    <string name="replay_gain_tags_stopped">%1$d ಫೈಲ್‌ಗಳಿಗೆ ಬರೆದ ನಂತರ ನಿಂತಿದೆ</string>
+    <string name="replay_gain_tags_empty">ಮೊದಲು ReplayGain ಗಾಗಿ ಲೈಬ್ರರಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="replay_gain_tags_result">ಬರೆದವು: %1$d, ಬದಲಾಗದವು: %2$d, ಬಿಟ್ಟುಬಿಟ್ಟವು: %3$d, ವಿಫಲವಾದವು: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">ಬರೆದವು: %1$d, ಬದಲಾಗದವು: %2$d, ಬಿಟ್ಟುಬಿಟ್ಟವು: %3$d, ವಿಫಲವಾದವು: %4$d, ಲೈಬ್ರರಿ ರಿಫ್ರೆಶ್ ಬೇಕಾದವು: %5$d</string>
+    <string name="replay_gain_track_suggestion">ಶಿಫಾರಸು ಮಾಡಿದ ಹಾಡಿನ ಗೇನ್ (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">ಫೈಲ್‌ನ ಹಾಡಿನ ಗೇನ್</string>
+    <string name="replay_gain_album_embedded">ಫೈಲ್‌ನ ಆಲ್ಬಮ್ ಗೇನ್</string>
+    <string name="replay_gain_track_save">ಹಾಡಿನ ಗೇನ್ ಅನ್ನು ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಳಿಸಿ</string>
+    <string name="replay_gain_track_write">ಹಾಡಿನ ಗೇನ್ ಟ್ಯಾಗ್ ಬರೆಯಿರಿ</string>
+    <string name="replay_gain_track_confirm">ಈ ಧ್ವನಿ ಫೈಲ್‌ನ ಹಾಡಿನ ಗೇನ್ ಟ್ಯಾಗ್ ಅನ್ನು ಅಳತೆ ಮಾಡಿದ ಗೇನ್‌ನಿಂದ ಬದಲಿಸಬೇಕೇ?</string>
+    <string name="replay_gain_track_saving">ಉಳಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="replay_gain_track_saved">ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="replay_gain_track_source_changed">ಲೈಬ್ರರಿ ರಿಫ್ರೆಶ್ ಮಾಡಿ</string>
+    <string name="replay_gain_track_preparing">ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="replay_gain_track_permission">ಪ್ರವೇಶ ಅನುಮತಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</string>
+    <string name="replay_gain_track_writing">ಬರೆಯಲಾಗುತ್ತಿದೆ…</string>
+    <string name="replay_gain_track_written">ಬರೆಯಲಾಗಿದೆ</string>
+    <string name="replay_gain_track_unchanged">ಟ್ಯಾಗ್ ಈಗಾಗಲೇ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ</string>
+    <string name="replay_gain_track_skipped">ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ</string>
+    <string name="replay_gain_track_backup">ಬ್ಯಾಕಪ್ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ</string>
+    <string name="replay_gain_track_failed">ವಿಫಲವಾಗಿದೆ</string>
+    <string name="replay_gain_track_local_only">ಆ್ಯಪ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಮಾತ್ರ</string>
+</resources>

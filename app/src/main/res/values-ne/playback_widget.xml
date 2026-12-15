@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">प्लेब्याकका कन्ट्रोल</string>
+    <string name="playback_widget_description">होम स्क्रिनबाट सङ्गीत फेरि सुरु र नियन्त्रण गर्नुहोस्</string>
+    <string name="widget_choose_music">सङ्गीत छान्नुहोस्</string>
+</resources>

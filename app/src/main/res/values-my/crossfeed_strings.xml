@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">နားကြပ် ဘယ်ညာသံ ရောစပ်မှု</string>
+    <string name="crossfeed_off">ပိတ်</string>
+    <string name="crossfeed_gentle">ပျော့</string>
+    <string name="crossfeed_default">မူလသတ်မှတ်ချက်</string>
+    <string name="crossfeed_strong">ပြင်း</string>
+    <string name="crossfeed_mix">ရောစပ်အချိုး</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android စတီရီယို PCM ဖွင့်ရာတွင် သက်ရောက်သည်</string>
+</resources>

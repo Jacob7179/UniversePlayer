@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Bukak berkas audio</string>
+    <string name="no_audio_selected">Pilih berkas audio sing arep diputer</string>
+    <string name="play">Putar</string>
+    <string name="pause">Jeda</string>
+    <string name="playback_failed">Berkas iki ora bisa diputer</string>
+    <string name="dsd_output">Output DSD</string>
+    <string name="output_pcm_float">PCM titik ngambang 32-bit</string>
+    <string name="output_d2p">Konversi DSD menyang PCM (D2P)</string>
+    <string name="output_native_dsd">DSD murni</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s saben kanal</string>
+    <string name="playback_channels">Kanal: %1$d</string>
+    <string name="playback_output_details">Rincian output pamuteran</string>
+    <string name="playback_output_route">Jalur output</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Laju sampel</string>
+    <string name="playback_output_carrier_rate">Frekuènsi pembawa DoP</string>
+    <string name="playback_output_bit_rate">Laju bit DSD</string>
+    <string name="playback_output_channels">Kanal</string>
+    <string name="playback_output_unknown">Ora kasedhiya</string>
+    <string name="system_output_failed">Ora bisa muter liwat output audio Android</string>
+    <string name="audio_focus_failed">Output audio lagi dienggo aplikasi liya</string>
+    <string name="waiting_for_audio_focus">Nunggu audio liya rampung</string>
+    <string name="usb_dac_missing">Sambungaké USB DAC kanggo output DSD iki</string>
+    <string name="usb_dac_multiple">Cukup sambungaké siji USB DAC</string>
+    <string name="usb_dac_permission_denied">Idin kanggo USB DAC ditolak</string>
+    <string name="usb_dac_format_failed">USB DAC ora bisa diwiwiti nganggo format DSD sing dipilih</string>
+    <string name="usb_dac_stream_failed">Pamuteran USB DAC mandheg ndadak</string>
+    <string name="usb_dac_disconnected">USB DAC pedhot</string>
+    <string name="recent_audio_unavailable">Berkas pungkasan ora kasedhiya</string>
+    <string name="recent_audio_save_failed">Berkas ora bisa disimpen ing riwayat pamuteran</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Entzungailuetarako kanal-nahasketa gurutzatua</string>
+    <string name="crossfeed_off">Desaktibatuta</string>
+    <string name="crossfeed_gentle">Leuna</string>
+    <string name="crossfeed_default">Lehenetsia</string>
+    <string name="crossfeed_strong">Indartsua</string>
+    <string name="crossfeed_mix">Nahasketa</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Androiden PCM bidezko erreprodukzio estereoari aplikatzen zaio</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">හෙඩ්ෆෝන් නාලිකා හරස් මිශ්‍රණය</string>
+    <string name="crossfeed_off">අක්‍රිය</string>
+    <string name="crossfeed_gentle">මෘදු</string>
+    <string name="crossfeed_default">පෙරනිමි</string>
+    <string name="crossfeed_strong">ප්‍රබල</string>
+    <string name="crossfeed_mix">මිශ්‍රණ අනුපාතය</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android ස්ටීරියෝ PCM ධාවනයට අදාළ වේ</string>
+</resources>

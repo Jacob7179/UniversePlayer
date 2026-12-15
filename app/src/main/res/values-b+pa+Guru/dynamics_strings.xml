@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">ਡਾਇਨੈਮਿਕਸ</string>
+    <string name="eq_dynamics_pcm_only">PCM ਆਉਟਪੁੱਟ ਨਾਲ ਡਾਇਨੈਮਿਕਸ ਪ੍ਰੋਸੈਸਿੰਗ ਉਪਲਬਧ ਹੈ</string>
+    <string name="eq_compressor">ਕੰਪ੍ਰੈਸਰ</string>
+    <string name="eq_compressor_threshold">ਥ੍ਰੈਸ਼ਹੋਲਡ</string>
+    <string name="eq_compressor_ratio">ਕੰਪ੍ਰੈਸ਼ਨ ਅਨੁਪਾਤ</string>
+    <string name="eq_compressor_knee">ਤਬਦੀਲੀ ਦੀ ਚੌੜਾਈ</string>
+    <string name="eq_compressor_attack">ਅਟੈਕ ਸਮਾਂ</string>
+    <string name="eq_dynamics_release">ਰਿਲੀਜ਼ ਸਮਾਂ</string>
+    <string name="eq_compressor_makeup">ਭਰਪਾਈ ਗੇਨ</string>
+    <string name="eq_limiter_input_gain">ਇਨਪੁੱਟ ਗੇਨ</string>
+    <string name="eq_limiter_ceiling">ਆਉਟਪੁੱਟ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਹੱਦ</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

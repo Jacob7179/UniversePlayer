@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">سجلات استخراج الصوت</string>
+    <string name="rip_log_attach">إرفاق سجل استخراج</string>
+    <string name="rip_log_empty">استورد سجلًا مع الألبوم أو أرفقه هنا</string>
+    <string name="rip_log_importing">جارٍ استيراد سجل الاستخراج…</string>
+    <string name="rip_log_invalid">اختر سجل استخراج من Exact Audio Copy أو XLD</string>
+    <string name="rip_log_read_failed">تعذّرت قراءة سجل الاستخراج</string>
+    <string name="rip_log_show_report">عرض تقرير الاستخراج</string>
+    <string name="rip_log_show_raw">عرض السجل الأصلي</string>
+    <string name="rip_log_copy">نسخ السجل الأصلي</string>
+    <string name="rip_log_extraction">نتيجة الاستخراج الواردة في السجل</string>
+    <string name="rip_log_errors">يشير السجل إلى وجود أخطاء</string>
+    <string name="rip_log_no_errors">لا يشير السجل إلى وجود أخطاء</string>
+    <string name="rip_log_no_status">لا توجد نتيجة مسجّلة</string>
+    <string name="rip_log_accurate_rip">نتيجة AccurateRip المسجّلة</string>
+    <string name="rip_log_accuracy_match">أُبلغ عن تطابق</string>
+    <string name="rip_log_accuracy_mismatch">فشلت المطابقة</string>
+    <string name="rip_log_drive_settings">إعدادات محرك الأقراص</string>
+    <string name="rip_log_version">إصدار الأداة</string>
+    <string name="rip_log_drive">محرك الأقراص</string>
+    <string name="rip_log_read_mode">وضع القراءة</string>
+    <string name="rip_log_read_offset">تصحيح إزاحة القراءة</string>
+    <string name="rip_log_accurate_stream">تدفق دقيق</string>
+    <string name="rip_log_cache">تجاوز التخزين المؤقت للصوت</string>
+    <string name="rip_log_c2">مؤشرات C2</string>
+    <string name="rip_log_range">النطاق المحدّد</string>
+    <string name="rip_log_track">المقطع %1$d</string>
+    <string name="rip_log_file">اسم الملف</string>
+    <string name="rip_log_track_quality">جودة المقطع</string>
+    <string name="rip_log_test_crc">CRC الاختبار</string>
+    <string name="rip_log_copy_crc">CRC النسخة</string>
+    <string name="rip_log_crc_comparison">مقارنة CRC في السجل</string>
+    <string name="rip_log_crc_agrees">يتطابق CRC الاختبار مع CRC النسخة</string>
+    <string name="rip_log_crc_differs">يختلف CRC الاختبار عن CRC النسخة</string>
+    <string name="rip_log_confidence">درجة الثقة المسجّلة</string>
+</resources>

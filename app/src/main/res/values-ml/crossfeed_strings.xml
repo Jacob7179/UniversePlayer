@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">ഹെഡ്‌ഫോൺ ക്രോസ്‌ഫീഡ്</string>
+    <string name="crossfeed_off">ഓഫ്</string>
+    <string name="crossfeed_gentle">മൃദു</string>
+    <string name="crossfeed_default">സ്ഥിരസ്ഥിതി</string>
+    <string name="crossfeed_strong">ശക്തം</string>
+    <string name="crossfeed_mix">മിശ്രണം</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android PCM സ്റ്റീരിയോ പ്ലേബാക്കിന് ബാധകമാണ്</string>
+</resources>

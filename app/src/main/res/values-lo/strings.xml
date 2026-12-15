@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ເປີດໄຟລ໌ສຽງ</string>
+    <string name="no_audio_selected">ເລືອກໄຟລ໌ສຽງເພື່ອຫຼິ້ນ</string>
+    <string name="play">ຫຼິ້ນ</string>
+    <string name="pause">ຢຸດຊົ່ວຄາວ</string>
+    <string name="playback_failed">ຫຼິ້ນໄຟລ໌ນີ້ບໍ່ໄດ້</string>
+    <string name="dsd_output">ສຽງອອກ DSD</string>
+    <string name="output_pcm_float">PCM ຈຸດລອຍ 32 ບິດ</string>
+    <string name="output_d2p">ແປງ DSD ເປັນ PCM (D2P)</string>
+    <string name="output_native_dsd">DSD ໂດຍກົງ</string>
+    <string name="playback_dsd_bit_rate">%1$,d ບິດ/ວິນາທີຕໍ່ຊ່ອງ</string>
+    <string name="playback_channels">%1$d ຊ່ອງ</string>
+    <string name="playback_output_details">ລາຍລະອຽດສຽງອອກ</string>
+    <string name="playback_output_route">ເສັ້ນທາງສຽງອອກ</string>
+    <string name="playback_output_encoding">ຮູບແບບ</string>
+    <string name="playback_output_sample_rate">ອັດຕາຕົວຢ່າງສຽງ</string>
+    <string name="playback_output_carrier_rate">ອັດຕາສັນຍານພາ DoP</string>
+    <string name="playback_output_bit_rate">ອັດຕາບິດ DSD</string>
+    <string name="playback_output_channels">ຊ່ອງສຽງ</string>
+    <string name="playback_output_unknown">ບໍ່ພ້ອມໃຊ້</string>
+    <string name="system_output_failed">ຫຼິ້ນຜ່ານສຽງອອກຂອງ Android ບໍ່ໄດ້</string>
+    <string name="audio_focus_failed">ແອັບອື່ນກຳລັງໃຊ້ຊ່ອງສຽງອອກ</string>
+    <string name="waiting_for_audio_focus">ລໍຖ້າໃຫ້ສຽງອື່ນຫຼິ້ນຈົບ</string>
+    <string name="usb_dac_missing">ເຊື່ອມຕໍ່ USB DAC ເພື່ອໃຊ້ສຽງອອກ DSD ນີ້</string>
+    <string name="usb_dac_multiple">ເຊື່ອມ USB DAC ໄວ້ພຽງອັນດຽວ</string>
+    <string name="usb_dac_permission_denied">ບໍ່ໄດ້ຮັບສິດເຂົ້າໃຊ້ USB DAC</string>
+    <string name="usb_dac_format_failed">USB DAC ເລີ່ມເຮັດວຽກໃນຮູບແບບ DSD ທີ່ເລືອກບໍ່ໄດ້</string>
+    <string name="usb_dac_stream_failed">ການຫຼິ້ນຜ່ານ USB DAC ຢຸດໂດຍບໍ່ຄາດຄິດ</string>
+    <string name="usb_dac_disconnected">USB DAC ຖືກຕັດການເຊື່ອມຕໍ່</string>
+    <string name="recent_audio_unavailable">ໄຟລ໌ລ່າສຸດໃຊ້ບໍ່ໄດ້</string>
+    <string name="recent_audio_save_failed">ບັນທຶກໄຟລ໌ນີ້ໃສ່ລາຍການຫຼິ້ນຫວ່າງມໍ່ໆນີ້ບໍ່ໄດ້</string>
+</resources>

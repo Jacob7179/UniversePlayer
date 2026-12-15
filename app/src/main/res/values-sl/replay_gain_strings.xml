@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Analiziraj knjižnico z ReplayGain</string>
+    <string name="replay_gain_scan_local">V aplikacijo shrani ojačenje skladb in albumov</string>
+    <string name="replay_gain_scan_result">%1$d skladb, %2$d albumov, %3$d preskočenih skladb</string>
+    <string name="replay_gain_scan_stop">Ustavi analizo ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">Analiza ReplayGain je ustavljena</string>
+    <string name="replay_gain_scan_failed">Rezultatov ReplayGain ni bilo mogoče shraniti</string>
+    <string name="replay_gain_preamp">Predojačenje ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Prepreči rezanje signala pri ReplayGain</string>
+    <string name="replay_gain_tags_title">Zapiši oznake ReplayGain</string>
+    <string name="replay_gain_tags_description">Shrani izmerjeno ojačenje v zvočne datoteke</string>
+    <string name="replay_gain_tags_preparing">Preverjanje analiziranih datotek</string>
+    <string name="replay_gain_tags_confirm">Zapisati izmerjene vrednosti ReplayGain v %1$d zvočnih datotek? Obstoječe oznake ojačenja za te skladbe ali albume bodo zamenjane. %2$d datotek ni mogoče spremeniti.</string>
+    <string name="replay_gain_tags_write">Zapiši oznake</string>
+    <string name="replay_gain_tags_stop">Ustavi zapisovanje oznak ReplayGain</string>
+    <string name="replay_gain_tags_stopped">Ustavljeno po zapisovanju v %1$d datotek</string>
+    <string name="replay_gain_tags_empty">Najprej analiziraj knjižnico z ReplayGain</string>
+    <string name="replay_gain_tags_result">%1$d zapisanih, %2$d nespremenjenih, %3$d preskočenih, %4$d neuspešnih</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d zapisanih, %2$d nespremenjenih, %3$d preskočenih, %4$d neuspešnih, %5$d potrebuje osvežitev knjižnice</string>
+    <string name="replay_gain_track_suggestion">Predlagano ojačenje skladbe (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Ojačenje skladbe v datoteki</string>
+    <string name="replay_gain_album_embedded">Ojačenje albuma v datoteki</string>
+    <string name="replay_gain_track_save">Shrani ojačenje skladbe v aplikacijo</string>
+    <string name="replay_gain_track_write">Zapiši oznako ojačenja skladbe</string>
+    <string name="replay_gain_track_confirm">Zamenjati oznako ojačenja skladbe v tej zvočni datoteki z izmerjeno vrednostjo?</string>
+    <string name="replay_gain_track_saving">Shranjevanje…</string>
+    <string name="replay_gain_track_saved">Shranjeno</string>
+    <string name="replay_gain_track_source_changed">Osveži knjižnico</string>
+    <string name="replay_gain_track_preparing">Preverjanje…</string>
+    <string name="replay_gain_track_permission">Čakanje na dostop</string>
+    <string name="replay_gain_track_writing">Zapisovanje…</string>
+    <string name="replay_gain_track_written">Zapisano</string>
+    <string name="replay_gain_track_unchanged">Oznaka se že ujema</string>
+    <string name="replay_gain_track_skipped">Preskočeno</string>
+    <string name="replay_gain_track_backup">Varnostna kopija je ohranjena</string>
+    <string name="replay_gain_track_failed">Neuspešno</string>
+    <string name="replay_gain_track_local_only">Samo v shrambi aplikacije</string>
+</resources>

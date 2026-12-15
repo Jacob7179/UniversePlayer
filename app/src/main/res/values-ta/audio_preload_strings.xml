@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">ஒலி முன்பகுப்பாய்வு</string>
+    <string name="audio_preload_description">அலைவடிவங்களையும் ஒலியளவு அளவீடுகளையும் சாதனத்தில் தற்காலிகமாகச் சேமி</string>
+    <string name="audio_preload_automatic">ஸ்கேன் செய்த பிறகு ஒலியைப் பகுப்பாய்வு செய்</string>
+    <string name="audio_preload_idle">பகுப்பாய்வுக்குத் தயார்</string>
+    <string name="audio_preload_running">சேகரிப்பு பகுப்பாய்வு செய்யப்படுகிறது</string>
+    <string name="audio_preload_complete">பகுப்பாய்வு முடிந்தது</string>
+    <string name="audio_preload_cancelled">பகுப்பாய்வு நிறுத்தப்பட்டது</string>
+    <string name="audio_preload_stopping">பகுப்பாய்வு நிறுத்தப்படுகிறது…</string>
+    <string name="audio_preload_failed">சேகரிப்பைப் படிக்க முடியவில்லை</string>
+    <string name="audio_preload_result">பகுப்பாய்வு: %1$d, தற்காலிகச் சேமிப்பு: %2$d, தோல்வி: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">பகுப்பாய்வை நிறுத்து</string>
+    <string name="audio_preload_continue">பகுப்பாய்வைத் தொடர்</string>
+    <string name="audio_preload_start">முழுச் சேகரிப்பையும் பகுப்பாய்வு செய்</string>
+</resources>

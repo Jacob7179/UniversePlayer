@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ಧ್ವನಿ ಫೈಲ್ ತೆರೆಯಿರಿ</string>
+    <string name="no_audio_selected">ಪ್ಲೇ ಮಾಡಲು ಧ್ವನಿ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="play">ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="pause">ವಿರಾಮಗೊಳಿಸಿ</string>
+    <string name="playback_failed">ಈ ಫೈಲ್ ಅನ್ನು ಪ್ಲೇ ಮಾಡಲಾಗಲಿಲ್ಲ</string>
+    <string name="dsd_output">DSD ಔಟ್‌ಪುಟ್</string>
+    <string name="output_pcm_float">32-ಬಿಟ್ ಫ್ಲೋಟಿಂಗ್ ಪಾಯಿಂಟ್ PCM</string>
+    <string name="output_d2p">DSD ಯಿಂದ PCM ಗೆ (D2P)</string>
+    <string name="output_native_dsd">ನೇಟಿವ್ DSD</string>
+    <string name="playback_dsd_bit_rate">ಪ್ರತಿ ಚಾನಲ್‌ಗೆ %1$,d bit/s</string>
+    <string name="playback_channels">%1$d ಚಾನಲ್‌ಗಳು</string>
+    <string name="playback_output_details">ಪ್ಲೇಬ್ಯಾಕ್ ಔಟ್‌ಪುಟ್ ವಿವರಗಳು</string>
+    <string name="playback_output_route">ಔಟ್‌ಪುಟ್ ಮಾರ್ಗ</string>
+    <string name="playback_output_encoding">ಸ್ವರೂಪ</string>
+    <string name="playback_output_sample_rate">ಸ್ಯಾಂಪಲ್ ದರ</string>
+    <string name="playback_output_carrier_rate">DoP ಕ್ಯಾರಿಯರ್ ದರ</string>
+    <string name="playback_output_bit_rate">DSD ಬಿಟ್ ದರ</string>
+    <string name="playback_output_channels">ಚಾನಲ್‌ಗಳು</string>
+    <string name="playback_output_unknown">ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="system_output_failed">Android ಧ್ವನಿ ಔಟ್‌ಪುಟ್ ಮೂಲಕ ಪ್ಲೇ ಮಾಡಲಾಗಲಿಲ್ಲ</string>
+    <string name="audio_focus_failed">ಬೇರೊಂದು ಆ್ಯಪ್ ಧ್ವನಿ ಔಟ್‌ಪುಟ್ ಬಳಸುತ್ತಿದೆ</string>
+    <string name="waiting_for_audio_focus">ಇತರ ಧ್ವನಿ ಮುಗಿಯಲು ಕಾಯುತ್ತಿದೆ</string>
+    <string name="usb_dac_missing">ಈ DSD ಔಟ್‌ಪುಟ್‌ಗಾಗಿ USB DAC ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="usb_dac_multiple">ಒಂದೇ USB DAC ಸಂಪರ್ಕದಲ್ಲಿರಲಿ</string>
+    <string name="usb_dac_permission_denied">USB DAC ಗೆ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ</string>
+    <string name="usb_dac_format_failed">ಆಯ್ದ DSD ಸ್ವರೂಪದಲ್ಲಿ USB DAC ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ</string>
+    <string name="usb_dac_stream_failed">USB DAC ಮೂಲಕ ಪ್ಲೇಬ್ಯಾಕ್ ಅನಿರೀಕ್ಷಿತವಾಗಿ ನಿಂತಿದೆ</string>
+    <string name="usb_dac_disconnected">USB DAC ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ</string>
+    <string name="recent_audio_unavailable">ಕೊನೆಯ ಫೈಲ್ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="recent_audio_save_failed">ಈ ಫೈಲ್ ಅನ್ನು ಇತ್ತೀಚಿನ ಪ್ಲೇಬ್ಯಾಕ್ ಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಸಲಾಗಲಿಲ್ಲ</string>
+</resources>

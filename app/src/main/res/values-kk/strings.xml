@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Аудиофайлды ашу</string>
+    <string name="no_audio_selected">Ойнатылатын аудиофайлды таңдаңыз</string>
+    <string name="play">Ойнату</string>
+    <string name="pause">Кідірту</string>
+    <string name="playback_failed">Бұл файлды ойнату мүмкін болмады</string>
+    <string name="dsd_output">DSD шығысы</string>
+    <string name="output_pcm_float">32 биттік қалқымалы үтірлі PCM</string>
+    <string name="output_d2p">DSD пішімін PCM пішіміне түрлендіру (D2P)</string>
+    <string name="output_native_dsd">Түпнұсқа DSD</string>
+    <string name="playback_dsd_bit_rate">Арнаға %1$,d бит/с</string>
+    <string name="playback_channels">Арналар: %1$d</string>
+    <string name="playback_output_details">Дыбыс шығысының мәліметтері</string>
+    <string name="playback_output_route">Шығыс жолы</string>
+    <string name="playback_output_encoding">Пішім</string>
+    <string name="playback_output_sample_rate">Дискреттеу жиілігі</string>
+    <string name="playback_output_carrier_rate">DoP тасымалдаушы жиілігі</string>
+    <string name="playback_output_bit_rate">DSD бит жылдамдығы</string>
+    <string name="playback_output_channels">Арналар</string>
+    <string name="playback_output_unknown">Қолжетімсіз</string>
+    <string name="system_output_failed">Android дыбыс шығысы арқылы ойнату мүмкін болмады</string>
+    <string name="audio_focus_failed">Дыбыс шығысын басқа қолданба пайдаланып жатыр</string>
+    <string name="waiting_for_audio_focus">Басқа дыбыстың аяқталуы күтілуде</string>
+    <string name="usb_dac_missing">Бұл DSD шығысы үшін USB DAC жалғаңыз</string>
+    <string name="usb_dac_multiple">Тек бір USB DAC жалғаулы қалсын</string>
+    <string name="usb_dac_permission_denied">USB DAC құрылғысына кіруге рұқсат берілмеді</string>
+    <string name="usb_dac_format_failed">USB DAC таңдалған DSD пішімінде іске қосылмады</string>
+    <string name="usb_dac_stream_failed">USB DAC арқылы ойнату күтпеген жерден тоқтады</string>
+    <string name="usb_dac_disconnected">USB DAC ажыратылды</string>
+    <string name="recent_audio_unavailable">Соңғы файл қолжетімсіз</string>
+    <string name="recent_audio_save_failed">Бұл файлды жақында ойнатылғандар тізіміне сақтау мүмкін болмады</string>
+</resources>

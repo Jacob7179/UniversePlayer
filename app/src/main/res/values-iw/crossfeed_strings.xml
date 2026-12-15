@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">הזנה צולבת באוזניות</string>
+    <string name="crossfeed_off">כבוי</string>
+    <string name="crossfeed_gentle">עדין</string>
+    <string name="crossfeed_default">ברירת מחדל</string>
+    <string name="crossfeed_strong">חזק</string>
+    <string name="crossfeed_mix">יחס ערבוב</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">חל על השמעת PCM בסטריאו ב-Android</string>
+</resources>

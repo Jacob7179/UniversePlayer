@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Ava helifail</string>
+    <string name="no_audio_selected">Vali esitatav helifail</string>
+    <string name="play">Esita</string>
+    <string name="pause">Paus</string>
+    <string name="playback_failed">Faili esitamine nurjus</string>
+    <string name="dsd_output">DSD-väljund</string>
+    <string name="output_pcm_float">32-bitine ujukomaga PCM</string>
+    <string name="output_d2p">DSD–PCM (D2P)</string>
+    <string name="output_native_dsd">Algupärane DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s kanali kohta</string>
+    <string name="playback_channels">%1$d kanalit</string>
+    <string name="playback_output_details">Heliväljundi andmed</string>
+    <string name="playback_output_route">Väljunditee</string>
+    <string name="playback_output_encoding">Vorming</string>
+    <string name="playback_output_sample_rate">Diskreetimissagedus</string>
+    <string name="playback_output_carrier_rate">DoP kandesagedus</string>
+    <string name="playback_output_bit_rate">DSD bitikiirus</string>
+    <string name="playback_output_channels">Kanalid</string>
+    <string name="playback_output_unknown">Kättesaamatu</string>
+    <string name="system_output_failed">Esitamine Androidi heliväljundi kaudu nurjus</string>
+    <string name="audio_focus_failed">Heliväljundit kasutab teine rakendus</string>
+    <string name="waiting_for_audio_focus">Oodatakse teise heli lõppemist</string>
+    <string name="usb_dac_missing">Ühenda selle DSD-väljundi kasutamiseks USB-DAC</string>
+    <string name="usb_dac_multiple">Jäta ühendatuks ainult üks USB-DAC</string>
+    <string name="usb_dac_permission_denied">USB-DACi kasutusluba ei antud</string>
+    <string name="usb_dac_format_failed">USB-DAC ei käivitunud valitud DSD-vormingus</string>
+    <string name="usb_dac_stream_failed">Esitamine USB-DACi kaudu peatus ootamatult</string>
+    <string name="usb_dac_disconnected">USB-DAC on lahti ühendatud</string>
+    <string name="recent_audio_unavailable">Viimati avatud fail pole saadaval</string>
+    <string name="recent_audio_save_failed">Faili lisamine esitusajalukku nurjus</string>
+</resources>

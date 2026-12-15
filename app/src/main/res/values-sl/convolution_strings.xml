@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Konvolucijski odmev</string>
+    <string name="impulse_response">Impulzni odziv</string>
+    <string name="impulse_response_select">Izberi lokalno zvočno datoteko, dolgo največ 6 sekund</string>
+    <string name="impulse_response_loading">Branje impulznega odziva…</string>
+    <string name="impulse_response_clear">Odstrani impulzni odziv</string>
+    <string name="impulse_response_failed">Impulznega odziva ni bilo mogoče posodobiti. Izberi berljivo zvočno datoteko, dolgo največ 6 sekund</string>
+    <string name="convolution_mix">Delež obdelanega signala</string>
+    <string name="convolution_pcm_only">Konvolucijski odmev je na voljo pri izhodu PCM v sistemu Android</string>
+</resources>

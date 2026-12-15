@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dinamika</string>
+    <string name="eq_dynamics_pcm_only">Dinamiką galima apdoroti naudojant PCM išvestį</string>
+    <string name="eq_compressor">Kompresorius</string>
+    <string name="eq_compressor_threshold">Slenkstis</string>
+    <string name="eq_compressor_ratio">Glaudinimo santykis</string>
+    <string name="eq_compressor_knee">Perėjimo ties slenksčiu plotis</string>
+    <string name="eq_compressor_attack">Suveikimo laikas</string>
+    <string name="eq_dynamics_release">Atleidimo laikas</string>
+    <string name="eq_compressor_makeup">Kompensacinis stiprinimas</string>
+    <string name="eq_limiter_input_gain">Įvesties stiprinimas</string>
+    <string name="eq_limiter_ceiling">Viršutinė išvesties lygio riba</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">အသံအတိုးအကျယ် ကွာခြားမှု</string>
+    <string name="eq_dynamics_pcm_only">အသံအတိုးအကျယ် ပြုပြင်မှုကို PCM အသံထုတ်စနစ်တွင် သုံးနိုင်သည်</string>
+    <string name="eq_compressor">အသံအတိုးအကျယ် ချုံ့ကိရိယာ</string>
+    <string name="eq_compressor_threshold">သတ်မှတ်အဆင့်</string>
+    <string name="eq_compressor_ratio">ချုံ့နှုန်း</string>
+    <string name="eq_compressor_knee">အကူးအပြောင်း အကျယ်</string>
+    <string name="eq_compressor_attack">စတင်သက်ရောက်ချိန်</string>
+    <string name="eq_dynamics_release">သက်ရောက်မှု လျော့ချိန်</string>
+    <string name="eq_compressor_makeup">အစားထိုး အသံချဲ့နှုန်း</string>
+    <string name="eq_limiter_input_gain">အဝင် အသံချဲ့နှုန်း</string>
+    <string name="eq_limiter_ceiling">အထွက် အသံအမြင့်ဆုံး</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">פתיחת קובץ שמע</string>
+    <string name="no_audio_selected">בחירת קובץ שמע להשמעה</string>
+    <string name="play">השמעה</string>
+    <string name="pause">השהיה</string>
+    <string name="playback_failed">לא ניתן להשמיע את הקובץ</string>
+    <string name="dsd_output">יציאת DSD</string>
+    <string name="output_pcm_float">PCM בנקודה צפה, 32 סיביות</string>
+    <string name="output_d2p">המרת DSD ל-PCM‏ (D2P)</string>
+    <string name="output_native_dsd">DSD מקורי</string>
+    <string name="playback_dsd_bit_rate">%1$,d סיביות לשנייה בכל ערוץ</string>
+    <string name="playback_channels">%1$d ערוצים</string>
+    <string name="playback_output_details">פרטי יציאת ההשמעה</string>
+    <string name="playback_output_route">נתיב יציאה</string>
+    <string name="playback_output_encoding">פורמט</string>
+    <string name="playback_output_sample_rate">קצב דגימה</string>
+    <string name="playback_output_carrier_rate">קצב נשא DoP</string>
+    <string name="playback_output_bit_rate">קצב סיביות DSD</string>
+    <string name="playback_output_channels">ערוצים</string>
+    <string name="playback_output_unknown">לא זמין</string>
+    <string name="system_output_failed">לא ניתן להשמיע דרך יציאת השמע של Android</string>
+    <string name="audio_focus_failed">אפליקציה אחרת משתמשת ביציאת השמע</string>
+    <string name="waiting_for_audio_focus">ממתין לסיום השמע האחר</string>
+    <string name="usb_dac_missing">יש לחבר USB DAC כדי להשתמש ביציאת DSD זו</string>
+    <string name="usb_dac_multiple">יש להשאיר רק USB DAC אחד מחובר</string>
+    <string name="usb_dac_permission_denied">לא ניתנה הרשאת גישה ל-USB DAC</string>
+    <string name="usb_dac_format_failed">לא ניתן להפעיל את ה-USB DAC בפורמט DSD שנבחר</string>
+    <string name="usb_dac_stream_failed">ההשמעה דרך USB DAC נפסקה באופן בלתי צפוי</string>
+    <string name="usb_dac_disconnected">ה-USB DAC נותק</string>
+    <string name="recent_audio_unavailable">הקובץ האחרון אינו זמין</string>
+    <string name="recent_audio_save_failed">לא ניתן לשמור את הקובץ ברשימת ההשמעות האחרונות</string>
+</resources>

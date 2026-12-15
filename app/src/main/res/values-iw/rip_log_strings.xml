@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">יומני חילוץ</string>
+    <string name="rip_log_attach">צירוף יומן חילוץ</string>
+    <string name="rip_log_empty">אפשר לייבא יומן עם האלבום או לצרף אותו כאן</string>
+    <string name="rip_log_importing">מייבא יומן חילוץ…</string>
+    <string name="rip_log_invalid">יש לבחור יומן חילוץ של Exact Audio Copy או XLD</string>
+    <string name="rip_log_read_failed">לא ניתן לקרוא את יומן החילוץ</string>
+    <string name="rip_log_show_report">הצגת דוח החילוץ</string>
+    <string name="rip_log_show_raw">הצגת היומן המקורי</string>
+    <string name="rip_log_copy">העתקת היומן המקורי</string>
+    <string name="rip_log_extraction">תוצאת החילוץ לפי היומן</string>
+    <string name="rip_log_errors">ביומן דווח על שגיאות</string>
+    <string name="rip_log_no_errors">ביומן לא דווח על שגיאות</string>
+    <string name="rip_log_no_status">לא נרשמה תוצאה</string>
+    <string name="rip_log_accurate_rip">תוצאת AccurateRip לפי היומן</string>
+    <string name="rip_log_accuracy_match">דווח על התאמה</string>
+    <string name="rip_log_accuracy_mismatch">לא נמצאה התאמה</string>
+    <string name="rip_log_drive_settings">הגדרות הכונן</string>
+    <string name="rip_log_version">גרסת הכלי</string>
+    <string name="rip_log_drive">כונן</string>
+    <string name="rip_log_read_mode">מצב קריאה</string>
+    <string name="rip_log_read_offset">תיקון היסט הקריאה</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">עקיפת מטמון השמע</string>
+    <string name="rip_log_c2">מצביעי שגיאה C2</string>
+    <string name="rip_log_range">הטווח שנבחר</string>
+    <string name="rip_log_track">רצועה %1$d</string>
+    <string name="rip_log_file">שם הקובץ</string>
+    <string name="rip_log_track_quality">איכות הרצועה</string>
+    <string name="rip_log_test_crc">CRC של הבדיקה</string>
+    <string name="rip_log_copy_crc">CRC של ההעתקה</string>
+    <string name="rip_log_crc_comparison">השוואת CRC ביומן</string>
+    <string name="rip_log_crc_agrees">ערכי CRC של הבדיקה וההעתקה תואמים</string>
+    <string name="rip_log_crc_differs">ערכי CRC של הבדיקה וההעתקה שונים</string>
+    <string name="rip_log_confidence">רמת הביטחון לפי היומן</string>
+</resources>

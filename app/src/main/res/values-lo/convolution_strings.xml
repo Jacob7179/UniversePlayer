@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">ສຽງກ້ອງແບບຄອນໂວລູຊັນ</string>
+    <string name="impulse_response">ການຕອບສະໜອງອິມພັລສ໌</string>
+    <string name="impulse_response_select">ເລືອກໄຟລ໌ສຽງໃນອຸປະກອນທີ່ຍາວບໍ່ເກີນ 6 ວິນາທີ</string>
+    <string name="impulse_response_loading">ກຳລັງອ່ານການຕອບສະໜອງອິມພັລສ໌…</string>
+    <string name="impulse_response_clear">ລຶບການຕອບສະໜອງອິມພັລສ໌</string>
+    <string name="impulse_response_failed">ອັບເດດການຕອບສະໜອງອິມພັລສ໌ບໍ່ໄດ້. ເລືອກໄຟລ໌ສຽງທີ່ອ່ານໄດ້ ແລະຍາວບໍ່ເກີນ 6 ວິນາທີ.</string>
+    <string name="convolution_mix">ສັດສ່ວນສຽງກ້ອງ</string>
+    <string name="convolution_pcm_only">ສຽງກ້ອງແບບຄອນໂວລູຊັນໃຊ້ໄດ້ກັບສຽງອອກ PCM ຂອງ Android</string>
+</resources>

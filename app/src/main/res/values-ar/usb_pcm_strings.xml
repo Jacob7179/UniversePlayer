@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">تفضيل USB PCM الحصري</string>
+    <string name="usb_pcm_output_route">وضع USB DAC الحصري</string>
+    <string name="usb_pcm_output_encoding">‏PCM صحيح بدقة %1$d بت</string>
+    <string name="usb_pcm_source_bits">عمق البت في المصدر</string>
+    <string name="usb_pcm_verification">التحقق من التطابق البِتّي</string>
+    <string name="usb_pcm_verified">تم التحقق</string>
+    <string name="usb_pcm_unverified">لم يتم التحقق</string>
+</resources>

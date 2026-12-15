@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">آڈیو کا پیشگی تجزیہ</string>
+    <string name="audio_preload_description">ویوفارم اور آواز کی بلندی کی پیمائشیں آلے پر کیش کریں</string>
+    <string name="audio_preload_automatic">اسکین کے بعد آڈیو کا تجزیہ کریں</string>
+    <string name="audio_preload_idle">تجزیے کے لیے تیار</string>
+    <string name="audio_preload_running">لائبریری کا تجزیہ ہو رہا ہے</string>
+    <string name="audio_preload_complete">تجزیہ مکمل</string>
+    <string name="audio_preload_cancelled">تجزیہ رک گیا</string>
+    <string name="audio_preload_stopping">تجزیہ روکا جا رہا ہے…</string>
+    <string name="audio_preload_failed">لائبریری نہیں پڑھی جا سکی</string>
+    <string name="audio_preload_result">تجزیہ شدہ %1$d · کیش شدہ %2$d · ناکام %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">تجزیہ روکیں</string>
+    <string name="audio_preload_continue">تجزیہ جاری رکھیں</string>
+    <string name="audio_preload_start">پوری لائبریری کا تجزیہ کریں</string>
+</resources>

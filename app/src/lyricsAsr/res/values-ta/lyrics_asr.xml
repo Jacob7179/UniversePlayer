@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">சாதன ஒலியை உரையாக்கு (அதிகபட்சம் 12 நிமிடம்)</string>
+    <string name="lyrics_audio_model_bad">மாற்றப்படாத சிறிய Vosk மாதிரி ZIP ஐத் தேர்ந்தெடு: en-us-0.15 அல்லது cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ஒலியுடன் vosk-model-small-cn-0.22.zip அல்லது vosk-model-small-en-us-0.15.zip கோப்பையும் தேர்ந்தெடு.</string>
+</resources>

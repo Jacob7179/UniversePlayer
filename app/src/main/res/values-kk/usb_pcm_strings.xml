@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">USB PCM айрықша шығысына басымдық беру</string>
+    <string name="usb_pcm_output_route">USB DAC айрықша шығысы</string>
+    <string name="usb_pcm_output_encoding">%1$d биттік бүтін санды PCM</string>
+    <string name="usb_pcm_source_bits">Дереккөздің бит тереңдігі</string>
+    <string name="usb_pcm_verification">Биттік дәлдікті тексеру</string>
+    <string name="usb_pcm_verified">Тексерілді</string>
+    <string name="usb_pcm_unverified">Тексерілмеген</string>
+</resources>

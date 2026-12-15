@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transkribēt vietējo audio (līdz 12 min)</string>
+    <string name="lyrics_audio_model_bad">Izvēlieties nemainītu ZIP failu ar mazo Vosk modeli: en-us-0.15 vai cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Izvēlieties audio kopā ar vosk-model-small-cn-0.22.zip vai vosk-model-small-en-us-0.15.zip.</string>
+</resources>

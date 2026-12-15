@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">ເລືອກ PCM ຜ່ານ USB ແບບສະເພາະກ່ອນ</string>
+    <string name="usb_pcm_output_route">USB DAC ແບບສະເພາະ</string>
+    <string name="usb_pcm_output_encoding">PCM ແບບຈຳນວນເຕັມ %1$d ບິດ</string>
+    <string name="usb_pcm_source_bits">ຄວາມເລິກບິດຂອງຕົ້ນສະບັບ</string>
+    <string name="usb_pcm_verification">ກວດສອບຄວາມກົງກັນທຸກບິດ</string>
+    <string name="usb_pcm_verified">ກວດສອບແລ້ວ</string>
+    <string name="usb_pcm_unverified">ຍັງບໍ່ກວດສອບ</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Qulaqlıq kanallarının qarışdırılması</string>
+    <string name="crossfeed_off">Söndürülüb</string>
+    <string name="crossfeed_gentle">Yüngül</string>
+    <string name="crossfeed_default">Standart</string>
+    <string name="crossfeed_strong">Güclü</string>
+    <string name="crossfeed_mix">Qarışdırma</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android PCM stereo səsləndirməsinə tətbiq edilir</string>
+</resources>

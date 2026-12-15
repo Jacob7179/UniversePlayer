@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Garso išankstinė analizė</string>
+    <string name="audio_preload_description">Vietinėje podėlio atmintyje išsaugoti bangų formas ir garsumo matavimus</string>
+    <string name="audio_preload_automatic">Analizuoti garso įrašą po skenavimo</string>
+    <string name="audio_preload_idle">Paruošta analizuoti</string>
+    <string name="audio_preload_running">Analizuojama biblioteka</string>
+    <string name="audio_preload_complete">Analizė baigta</string>
+    <string name="audio_preload_cancelled">Analizė nutraukta</string>
+    <string name="audio_preload_stopping">Stabdoma analizė…</string>
+    <string name="audio_preload_failed">Nepavyko perskaityti bibliotekos</string>
+    <string name="audio_preload_result">%1$d išanalizuota, %2$d iš podėlio, %3$d nepavyko</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Stabdyti analizę</string>
+    <string name="audio_preload_continue">Tęsti analizę</string>
+    <string name="audio_preload_start">Analizuoti visą biblioteką</string>
+</resources>

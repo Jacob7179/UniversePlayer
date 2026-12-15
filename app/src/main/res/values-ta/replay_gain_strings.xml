@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">ReplayGain க்காகச் சேகரிப்பை ஸ்கேன் செய்</string>
+    <string name="replay_gain_scan_local">பாடல் மற்றும் ஆல்பப் பெருக்கத்தைச் செயலியில் சேமி</string>
+    <string name="replay_gain_scan_result">%1$d பாடல்கள், %2$d ஆல்பங்கள், %3$d பாடல்கள் தவிர்க்கப்பட்டன</string>
+    <string name="replay_gain_scan_stop">ReplayGain ஸ்கேனை நிறுத்து</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain ஸ்கேன் நிறுத்தப்பட்டது</string>
+    <string name="replay_gain_scan_failed">ReplayGain முடிவுகளைச் சேமிக்க முடியவில்லை</string>
+    <string name="replay_gain_preamp">ReplayGain முன்பெருக்கி</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain ஒலிச் சிதைவைத் தடு</string>
+    <string name="replay_gain_tags_title">ReplayGain குறிச்சொற்களை எழுது</string>
+    <string name="replay_gain_tags_description">அளந்த பெருக்க மதிப்புகளை ஒலிக் கோப்புகளில் சேமி</string>
+    <string name="replay_gain_tags_preparing">ஸ்கேன் செய்த கோப்புகள் சரிபார்க்கப்படுகின்றன</string>
+    <string name="replay_gain_tags_confirm">அளந்த ReplayGain மதிப்புகளை %1$d ஒலிக் கோப்புகளில் எழுதவா? இந்தப் பாடல்கள் அல்லது ஆல்பங்களின் பழைய பெருக்கக் குறிச்சொற்கள் மாற்றப்படும். %2$d கோப்புகளில் எழுத முடியாது.</string>
+    <string name="replay_gain_tags_write">குறிச்சொற்களை எழுது</string>
+    <string name="replay_gain_tags_stop">ReplayGain குறிச்சொற்களை எழுதுவதை நிறுத்து</string>
+    <string name="replay_gain_tags_stopped">%1$d கோப்புகளில் எழுதிய பின் நிறுத்தப்பட்டது</string>
+    <string name="replay_gain_tags_empty">முதலில் ReplayGain க்காகச் சேகரிப்பை ஸ்கேன் செய்</string>
+    <string name="replay_gain_tags_result">எழுதியவை: %1$d, மாறாதவை: %2$d, தவிர்த்தவை: %3$d, தோல்வி: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">எழுதியவை: %1$d, மாறாதவை: %2$d, தவிர்த்தவை: %3$d, தோல்வி: %4$d, சேகரிப்பில் புதுப்பிக்க வேண்டியவை: %5$d</string>
+    <string name="replay_gain_track_suggestion">பரிந்துரைத்த பாடல் பெருக்கம் (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">கோப்பிலுள்ள பாடல் பெருக்கம்</string>
+    <string name="replay_gain_album_embedded">கோப்பிலுள்ள ஆல்பப் பெருக்கம்</string>
+    <string name="replay_gain_track_save">பாடல் பெருக்கத்தைச் செயலியில் சேமி</string>
+    <string name="replay_gain_track_write">பாடல் பெருக்கக் குறிச்சொல்லை எழுது</string>
+    <string name="replay_gain_track_confirm">இந்த ஒலிக் கோப்பின் பாடல் பெருக்கக் குறிச்சொல்லை அளந்த மதிப்பால் மாற்றவா?</string>
+    <string name="replay_gain_track_saving">சேமிக்கப்படுகிறது…</string>
+    <string name="replay_gain_track_saved">சேமிக்கப்பட்டது</string>
+    <string name="replay_gain_track_source_changed">சேகரிப்பைப் புதுப்பி</string>
+    <string name="replay_gain_track_preparing">சரிபார்க்கப்படுகிறது…</string>
+    <string name="replay_gain_track_permission">அணுகல் அனுமதிக்காகக் காத்திருக்கிறது</string>
+    <string name="replay_gain_track_writing">எழுதப்படுகிறது…</string>
+    <string name="replay_gain_track_written">எழுதப்பட்டது</string>
+    <string name="replay_gain_track_unchanged">குறிச்சொல் ஏற்கனவே பொருந்துகிறது</string>
+    <string name="replay_gain_track_skipped">தவிர்க்கப்பட்டது</string>
+    <string name="replay_gain_track_backup">காப்புப்பிரதி வைக்கப்பட்டுள்ளது</string>
+    <string name="replay_gain_track_failed">தோல்வி</string>
+    <string name="replay_gain_track_local_only">செயலியின் சேமிப்பகத்தில் மட்டும்</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">கன்வல்யூஷன் எதிரொலி</string>
+    <string name="impulse_response">உந்துவிசை மறுமொழி</string>
+    <string name="impulse_response_select">6 வினாடிக்கு மிகாத சாதன ஒலிக் கோப்பைத் தேர்ந்தெடு</string>
+    <string name="impulse_response_loading">உந்துவிசை மறுமொழி படிக்கப்படுகிறது…</string>
+    <string name="impulse_response_clear">உந்துவிசை மறுமொழியை அகற்று</string>
+    <string name="impulse_response_failed">உந்துவிசை மறுமொழியைப் புதுப்பிக்க முடியவில்லை. படிக்கக்கூடிய 6 வினாடிக்கு மிகாத ஒலிக் கோப்பைத் தேர்ந்தெடு</string>
+    <string name="convolution_mix">ஒலி விளைவின் அளவு</string>
+    <string name="convolution_pcm_only">Android PCM வெளியீட்டில் கன்வல்யூஷன் எதிரொலி கிடைக்கும்</string>
+</resources>

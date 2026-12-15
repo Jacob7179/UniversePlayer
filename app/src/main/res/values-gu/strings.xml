@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ઑડિયો ફાઇલ ખોલો</string>
+    <string name="no_audio_selected">વગાડવા માટે ઑડિયો ફાઇલ પસંદ કરો</string>
+    <string name="play">વગાડો</string>
+    <string name="pause">થોભાવો</string>
+    <string name="playback_failed">આ ફાઇલ વગાડી શકાતી નથી</string>
+    <string name="dsd_output">DSD આઉટપુટ</string>
+    <string name="output_pcm_float">32-બિટ ફ્લોટિંગ-પૉઇન્ટ PCM</string>
+    <string name="output_d2p">DSD થી PCM (D2P)</string>
+    <string name="output_native_dsd">નેટિવ DSD</string>
+    <string name="playback_dsd_bit_rate">ચૅનલ દીઠ %1$,d bit/s</string>
+    <string name="playback_channels">%1$d ચૅનલ</string>
+    <string name="playback_output_details">પ્લેબૅક આઉટપુટની વિગતો</string>
+    <string name="playback_output_route">આઉટપુટનો માર્ગ</string>
+    <string name="playback_output_encoding">ફૉર્મેટ</string>
+    <string name="playback_output_sample_rate">સૅમ્પલ દર</string>
+    <string name="playback_output_carrier_rate">DoP વાહકનો દર</string>
+    <string name="playback_output_bit_rate">DSD બિટ દર</string>
+    <string name="playback_output_channels">ચૅનલ</string>
+    <string name="playback_output_unknown">ઉપલબ્ધ નથી</string>
+    <string name="system_output_failed">Android ઑડિયો આઉટપુટ મારફતે વગાડી શકાતું નથી</string>
+    <string name="audio_focus_failed">બીજી ઍપ ઑડિયો આઉટપુટ વાપરી રહી છે</string>
+    <string name="waiting_for_audio_focus">બીજો અવાજ પૂરો થવાની રાહ જોઈ રહ્યા છીએ</string>
+    <string name="usb_dac_missing">આ DSD આઉટપુટ માટે USB DAC જોડો</string>
+    <string name="usb_dac_multiple">માત્ર એક USB DAC જોડેલું રાખો</string>
+    <string name="usb_dac_permission_denied">USB DACની પરવાનગી નકારી</string>
+    <string name="usb_dac_format_failed">પસંદ કરેલા DSD ફૉર્મેટમાં USB DAC શરૂ થઈ શક્યું નથી</string>
+    <string name="usb_dac_stream_failed">USB DACનું પ્લેબૅક અચાનક અટકી ગયું</string>
+    <string name="usb_dac_disconnected">USB DAC ડિસ્કનેક્ટ થયું</string>
+    <string name="recent_audio_unavailable">છેલ્લી ફાઇલ ઉપલબ્ધ નથી</string>
+    <string name="recent_audio_save_failed">તાજેતરમાં વગાડેલી ફાઇલોમાં આ ફાઇલ સાચવી શકાઈ નથી</string>
+</resources>

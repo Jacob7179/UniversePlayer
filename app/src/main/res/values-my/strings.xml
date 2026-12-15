@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">အသံဖိုင် ဖွင့်ရန်</string>
+    <string name="no_audio_selected">ဖွင့်မည့် အသံဖိုင်ကို ရွေးပါ</string>
+    <string name="play">ဖွင့်ရန်</string>
+    <string name="pause">ခေတ္တရပ်ရန်</string>
+    <string name="playback_failed">ဤဖိုင်ကို ဖွင့်၍မရပါ</string>
+    <string name="dsd_output">DSD အသံထွက်</string>
+    <string name="output_pcm_float">32-ဘစ် ဒဿမကိန်း PCM</string>
+    <string name="output_d2p">DSD မှ PCM သို့ (D2P)</string>
+    <string name="output_native_dsd">မူရင်း DSD</string>
+    <string name="playback_dsd_bit_rate">အသံလိုင်းတစ်ခုလျှင် %1$,d bit/s</string>
+    <string name="playback_channels">အသံလိုင်း %1$d ခု</string>
+    <string name="playback_output_details">ဖွင့်နေသည့် အသံထွက်အသေးစိတ်</string>
+    <string name="playback_output_route">အသံထွက်လမ်းကြောင်း</string>
+    <string name="playback_output_encoding">ဖော်မတ်</string>
+    <string name="playback_output_sample_rate">နမူနာယူနှုန်း</string>
+    <string name="playback_output_carrier_rate">DoP အသံသယ်နှုန်း</string>
+    <string name="playback_output_bit_rate">DSD ဘစ်နှုန်း</string>
+    <string name="playback_output_channels">အသံလိုင်းများ</string>
+    <string name="playback_output_unknown">မရနိုင်ပါ</string>
+    <string name="system_output_failed">Android အသံထွက်ဖြင့် ဖွင့်၍မရပါ</string>
+    <string name="audio_focus_failed">အခြားအက်ပ်တစ်ခုက အသံထွက်ကို သုံးနေသည်</string>
+    <string name="waiting_for_audio_focus">အခြားအသံများ ပြီးသည်အထိ စောင့်နေသည်</string>
+    <string name="usb_dac_missing">ဤ DSD အသံထွက်အတွက် USB DAC ချိတ်ဆက်ပါ</string>
+    <string name="usb_dac_multiple">USB DAC တစ်ခုတည်း ချိတ်ထားပါ</string>
+    <string name="usb_dac_permission_denied">USB DAC အသုံးပြုခွင့် မရပါ</string>
+    <string name="usb_dac_format_failed">ရွေးထားသော DSD ဖော်မတ်ဖြင့် USB DAC စတင်၍မရပါ</string>
+    <string name="usb_dac_stream_failed">USB DAC ဖြင့် ဖွင့်နေရာမှ မမျှော်လင့်ဘဲ ရပ်သွားသည်</string>
+    <string name="usb_dac_disconnected">USB DAC ချိတ်ဆက်မှု ပြတ်သွားသည်</string>
+    <string name="recent_audio_unavailable">နောက်ဆုံးဖိုင်ကို မရနိုင်ပါ</string>
+    <string name="recent_audio_save_failed">ဤဖိုင်ကို မကြာသေးမီက ဖွင့်ခဲ့သည်များထဲတွင် သိမ်း၍မရပါ</string>
+</resources>

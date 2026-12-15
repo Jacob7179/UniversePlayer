@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">បើកឯកសារអូឌីយ៉ូ</string>
+    <string name="no_audio_selected">ជ្រើសឯកសារអូឌីយ៉ូសម្រាប់ចាក់</string>
+    <string name="play">ចាក់</string>
+    <string name="pause">ផ្អាក</string>
+    <string name="playback_failed">មិនអាចចាក់ឯកសារនេះបានទេ</string>
+    <string name="dsd_output">ទិន្នផល DSD</string>
+    <string name="output_pcm_float">PCM ទសភាគ ៣២ ប៊ីត</string>
+    <string name="output_d2p">DSD ទៅ PCM (D2P)</string>
+    <string name="output_native_dsd">DSD ដើម</string>
+    <string name="playback_dsd_bit_rate">%1$,d ប៊ីត/វិនាទីក្នុងមួយឆានែល</string>
+    <string name="playback_channels">%1$d ឆានែល</string>
+    <string name="playback_output_details">ព័ត៌មានលម្អិតទិន្នផលចាក់</string>
+    <string name="playback_output_route">ផ្លូវទិន្នផល</string>
+    <string name="playback_output_encoding">ទម្រង់</string>
+    <string name="playback_output_sample_rate">អត្រាគំរូ</string>
+    <string name="playback_output_carrier_rate">អត្រាសញ្ញានាំ DoP</string>
+    <string name="playback_output_bit_rate">អត្រាប៊ីត DSD</string>
+    <string name="playback_output_channels">ឆានែល</string>
+    <string name="playback_output_unknown">មិនអាចប្រើបាន</string>
+    <string name="system_output_failed">មិនអាចចាក់តាមទិន្នផលអូឌីយ៉ូរបស់ Android បានទេ</string>
+    <string name="audio_focus_failed">កម្មវិធីផ្សេងកំពុងប្រើទិន្នផលអូឌីយ៉ូ</string>
+    <string name="waiting_for_audio_focus">កំពុងរង់ចាំឱ្យអូឌីយ៉ូផ្សេងចប់</string>
+    <string name="usb_dac_missing">ភ្ជាប់ USB DAC សម្រាប់ទិន្នផល DSD នេះ</string>
+    <string name="usb_dac_multiple">ភ្ជាប់ USB DAC តែមួយគត់</string>
+    <string name="usb_dac_permission_denied">មិនបានទទួលការអនុញ្ញាតឱ្យប្រើ USB DAC</string>
+    <string name="usb_dac_format_failed">USB DAC មិនអាចចាប់ផ្ដើមក្នុងទម្រង់ DSD ដែលបានជ្រើសទេ</string>
+    <string name="usb_dac_stream_failed">ការចាក់តាម USB DAC បានឈប់ដោយមិនរំពឹងទុក</string>
+    <string name="usb_dac_disconnected">បានផ្ដាច់ USB DAC</string>
+    <string name="recent_audio_unavailable">ឯកសារចុងក្រោយមិនអាចប្រើបានទេ</string>
+    <string name="recent_audio_save_failed">មិនអាចរក្សាទុកឯកសារនេះក្នុងប្រវត្តិចាក់ថ្មីៗបានទេ</string>
+</resources>

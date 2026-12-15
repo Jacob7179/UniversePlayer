@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Yerli səsi mətnə çevir (ən çox 12 dəq)</string>
+    <string name="lyrics_audio_model_bad">Dəyişdirilməmiş kiçik Vosk modelinin ZIP faylını seçin: en-us-0.15 və ya cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Səs faylı ilə birlikdə vosk-model-small-cn-0.22.zip və ya vosk-model-small-en-us-0.15.zip seçin.</string>
+</resources>

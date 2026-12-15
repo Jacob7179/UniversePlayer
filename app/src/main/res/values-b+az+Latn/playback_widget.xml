@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Səsləndirmə idarəetməsi</string>
+    <string name="playback_widget_description">Ana ekrandan musiqini davam etdirin və idarə edin</string>
+    <string name="widget_choose_music">Musiqi seç</string>
+</resources>

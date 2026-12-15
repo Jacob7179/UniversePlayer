@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">अडियोको पूर्वविश्लेषण</string>
+    <string name="audio_preload_description">तरङ्गरूप र ध्वनिको प्रबलताका मापन डिभाइसमा भण्डारण गर्नुहोस्</string>
+    <string name="audio_preload_automatic">स्क्यानपछि अडियोको विश्लेषण गर्नुहोस्</string>
+    <string name="audio_preload_idle">विश्लेषणका लागि तयार</string>
+    <string name="audio_preload_running">सङ्ग्रहको विश्लेषण हुँदै छ</string>
+    <string name="audio_preload_complete">विश्लेषण पूरा भयो</string>
+    <string name="audio_preload_cancelled">विश्लेषण रोकियो</string>
+    <string name="audio_preload_stopping">विश्लेषण रोकिँदै छ…</string>
+    <string name="audio_preload_failed">सङ्ग्रह पढ्न सकिएन</string>
+    <string name="audio_preload_result">विश्लेषण गरिएका: %1$d · क्यासबाट: %2$d · असफल: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">विश्लेषण रोक्नुहोस्</string>
+    <string name="audio_preload_continue">विश्लेषण जारी राख्नुहोस्</string>
+    <string name="audio_preload_start">पूरै सङ्ग्रहको विश्लेषण गर्नुहोस्</string>
+</resources>

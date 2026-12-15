@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">ស្កេនបណ្ណាល័យរក ReplayGain</string>
+    <string name="replay_gain_scan_local">រក្សាទុកកម្រិតបង្កើនសំឡេងបទ និងអាល់ប៊ុមក្នុងកម្មវិធី</string>
+    <string name="replay_gain_scan_result">បទ %1$d អាល់ប៊ុម %2$d រំលងបទ %3$d</string>
+    <string name="replay_gain_scan_stop">បញ្ឈប់ការស្កេន ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">បានបញ្ឈប់ការស្កេន ReplayGain</string>
+    <string name="replay_gain_scan_failed">មិនអាចរក្សាទុកលទ្ធផល ReplayGain បានទេ</string>
+    <string name="replay_gain_preamp">កម្រិតបំពងមុន ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ទប់សំឡេងដាច់កំពូលក្នុង ReplayGain</string>
+    <string name="replay_gain_tags_title">សរសេរស្លាក ReplayGain</string>
+    <string name="replay_gain_tags_description">រក្សាទុកកម្រិតបង្កើនសំឡេងដែលបានវាស់ក្នុងឯកសារអូឌីយ៉ូ</string>
+    <string name="replay_gain_tags_preparing">កំពុងពិនិត្យឯកសារដែលបានស្កេន</string>
+    <string name="replay_gain_tags_confirm">សរសេរតម្លៃ ReplayGain ដែលបានស្កេនទៅក្នុងឯកសារអូឌីយ៉ូ %1$d? ស្លាកកម្រិតបង្កើនសំឡេងបទ ឬអាល់ប៊ុមដែលមានស្រាប់នឹងត្រូវជំនួស។ មិនអាចសរសេរឯកសារ %2$d បានទេ។</string>
+    <string name="replay_gain_tags_write">សរសេរស្លាក</string>
+    <string name="replay_gain_tags_stop">បញ្ឈប់ការសរសេរស្លាក ReplayGain</string>
+    <string name="replay_gain_tags_stopped">បានបញ្ឈប់ក្រោយសរសេរឯកសារ %1$d</string>
+    <string name="replay_gain_tags_empty">ស្កេនបណ្ណាល័យរក ReplayGain សិន</string>
+    <string name="replay_gain_tags_result">សរសេរ %1$d មិនផ្លាស់ប្ដូរ %2$d រំលង %3$d បរាជ័យ %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">សរសេរ %1$d មិនផ្លាស់ប្ដូរ %2$d រំលង %3$d បរាជ័យ %4$d ត្រូវផ្ទុកបណ្ណាល័យឡើងវិញ %5$d</string>
+    <string name="replay_gain_track_suggestion">កម្រិតបង្កើនសំឡេងបទដែលបានណែនាំ (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">កម្រិតបង្កើនសំឡេងបទក្នុងឯកសារ</string>
+    <string name="replay_gain_album_embedded">កម្រិតបង្កើនសំឡេងអាល់ប៊ុមក្នុងឯកសារ</string>
+    <string name="replay_gain_track_save">រក្សាទុកកម្រិតបង្កើនសំឡេងបទក្នុងកម្មវិធី</string>
+    <string name="replay_gain_track_write">សរសេរស្លាកកម្រិតបង្កើនសំឡេងបទ</string>
+    <string name="replay_gain_track_confirm">ជំនួសស្លាកកម្រិតបង្កើនសំឡេងបទរបស់ឯកសារនេះដោយតម្លៃដែលបានវាស់?</string>
+    <string name="replay_gain_track_saving">កំពុងរក្សាទុក…</string>
+    <string name="replay_gain_track_saved">បានរក្សាទុក</string>
+    <string name="replay_gain_track_source_changed">ផ្ទុកបណ្ណាល័យឡើងវិញ</string>
+    <string name="replay_gain_track_preparing">កំពុងពិនិត្យ…</string>
+    <string name="replay_gain_track_permission">កំពុងរង់ចាំការអនុញ្ញាត</string>
+    <string name="replay_gain_track_writing">កំពុងសរសេរ…</string>
+    <string name="replay_gain_track_written">បានសរសេរ</string>
+    <string name="replay_gain_track_unchanged">ស្លាកត្រូវគ្នារួចហើយ</string>
+    <string name="replay_gain_track_skipped">បានរំលង</string>
+    <string name="replay_gain_track_backup">បានទុកច្បាប់ចម្លងបម្រុង</string>
+    <string name="replay_gain_track_failed">បរាជ័យ</string>
+    <string name="replay_gain_track_local_only">ក្នុងទំហំផ្ទុកកម្មវិធីប៉ុណ្ណោះ</string>
+</resources>

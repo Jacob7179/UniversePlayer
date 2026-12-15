@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Eksklüziv USB PCM çıxışına üstünlük ver</string>
+    <string name="usb_pcm_output_route">Eksklüziv USB DAC çıxışı</string>
+    <string name="usb_pcm_output_encoding">%1$d bitlik tam ədədli PCM</string>
+    <string name="usb_pcm_source_bits">Mənbənin bit dərinliyi</string>
+    <string name="usb_pcm_verification">Bit dəqiqliyinin yoxlanması</string>
+    <string name="usb_pcm_verified">Təsdiqlənib</string>
+    <string name="usb_pcm_unverified">Təsdiqlənməyib</string>
+</resources>

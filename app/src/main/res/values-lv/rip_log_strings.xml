@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">CD kopēšanas žurnāli</string>
+    <string name="rip_log_attach">Pievienot kopēšanas žurnālu</string>
+    <string name="rip_log_empty">Importēt žurnālu ar albumu vai pievienot to šeit</string>
+    <string name="rip_log_importing">Importē kopēšanas žurnālu…</string>
+    <string name="rip_log_invalid">Izvēlieties Exact Audio Copy vai XLD kopēšanas žurnālu</string>
+    <string name="rip_log_read_failed">Neizdevās nolasīt kopēšanas žurnālu</string>
+    <string name="rip_log_show_report">Rādīt kopēšanas pārskatu</string>
+    <string name="rip_log_show_raw">Rādīt oriģinālo žurnālu</string>
+    <string name="rip_log_copy">Kopēt oriģinālo žurnālu</string>
+    <string name="rip_log_extraction">Kopēšanas rezultāts saskaņā ar žurnālu</string>
+    <string name="rip_log_errors">Žurnālā ziņotās kļūdas</string>
+    <string name="rip_log_no_errors">Žurnālā nav ziņots par kļūdām</string>
+    <string name="rip_log_no_status">Rezultāts nav reģistrēts</string>
+    <string name="rip_log_accurate_rip">Žurnālā reģistrētais AccurateRip rezultāts</string>
+    <string name="rip_log_accuracy_match">Atrasta atbilstība</string>
+    <string name="rip_log_accuracy_mismatch">Atbilstība nav atrasta</string>
+    <string name="rip_log_drive_settings">Diskdziņa iestatījumi</string>
+    <string name="rip_log_version">Rīku versija</string>
+    <string name="rip_log_drive">Diskdzinis</string>
+    <string name="rip_log_read_mode">Lasīšanas režīms</string>
+    <string name="rip_log_read_offset">Lasīšanas nobīdes korekcija</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Apiet audio kešatmiņu</string>
+    <string name="rip_log_c2">C2 kļūdu norādes</string>
+    <string name="rip_log_range">Izvēlētais diapazons</string>
+    <string name="rip_log_track">Ieraksts %1$d</string>
+    <string name="rip_log_file">Faila nosaukums</string>
+    <string name="rip_log_track_quality">Ieraksta kvalitāte</string>
+    <string name="rip_log_test_crc">Pārbaudes CRC</string>
+    <string name="rip_log_copy_crc">Kopijas CRC</string>
+    <string name="rip_log_crc_comparison">CRC salīdzinājums žurnālā</string>
+    <string name="rip_log_crc_agrees">Pārbaudes un kopijas CRC sakrīt</string>
+    <string name="rip_log_crc_differs">Pārbaudes un kopijas CRC atšķiras</string>
+    <string name="rip_log_confidence">Reģistrētais ticamības rādītājs</string>
+</resources>

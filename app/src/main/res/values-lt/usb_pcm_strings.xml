@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Teikti pirmenybę išskirtinei PCM išvesčiai per USB</string>
+    <string name="usb_pcm_output_route">USB DAC išskirtiniu režimu</string>
+    <string name="usb_pcm_output_encoding">Sveikųjų skaičių %1$d bitų PCM</string>
+    <string name="usb_pcm_source_bits">Šaltinio bitų gylis</string>
+    <string name="usb_pcm_verification">Bitų tikslumo patikra</string>
+    <string name="usb_pcm_verified">Patikrinta</string>
+    <string name="usb_pcm_unverified">Nepatikrinta</string>
+</resources>

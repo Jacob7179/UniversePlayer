@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">ReplayGain માટે સંગ્રહ સ્કૅન કરો</string>
+    <string name="replay_gain_scan_local">ગીત અને આલ્બમના ગેઇન ઍપમાં સાચવો</string>
+    <string name="replay_gain_scan_result">ગીતો: %1$d · આલ્બમ: %2$d · છોડેલાં ગીતો: %3$d</string>
+    <string name="replay_gain_scan_stop">ReplayGain સ્કૅન અટકાવો</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain સ્કૅન અટક્યું</string>
+    <string name="replay_gain_scan_failed">ReplayGainનાં પરિણામો સાચવી શકાયાં નથી</string>
+    <string name="replay_gain_preamp">ReplayGain પ્રી-ઍમ્પ</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain ક્લિપિંગ અટકાવો</string>
+    <string name="replay_gain_tags_title">ReplayGain ટૅગ્સ લખો</string>
+    <string name="replay_gain_tags_description">માપેલો ગેઇન ઑડિયો ફાઇલોમાં સાચવો</string>
+    <string name="replay_gain_tags_preparing">સ્કૅન કરેલી ફાઇલો ચકાસી રહ્યા છીએ</string>
+    <string name="replay_gain_tags_confirm">સ્કૅન કરેલાં ReplayGain મૂલ્યો %1$d ઑડિયો ફાઇલોમાં લખવાં છે? આ ગીતો અથવા આલ્બમના હાલના ગેઇન ટૅગ્સ બદલાશે. %2$d ફાઇલોમાં લખી શકાશે નહીં.</string>
+    <string name="replay_gain_tags_write">ટૅગ્સ લખો</string>
+    <string name="replay_gain_tags_stop">ReplayGain ટૅગ્સ લખવાનું અટકાવો</string>
+    <string name="replay_gain_tags_stopped">%1$d ફાઇલોમાં લખ્યા પછી અટકાવ્યું</string>
+    <string name="replay_gain_tags_empty">પહેલાં ReplayGain માટે સંગ્રહ સ્કૅન કરો</string>
+    <string name="replay_gain_tags_result">લખ્યાં: %1$d · બદલાયાં નહીં: %2$d · છોડ્યાં: %3$d · નિષ્ફળ: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">લખ્યાં: %1$d · બદલાયાં નહીં: %2$d · છોડ્યાં: %3$d · નિષ્ફળ: %4$d · સંગ્રહ અપડેટ કરવો જરૂરી: %5$d</string>
+    <string name="replay_gain_track_suggestion">ગીત માટે સૂચવેલો ગેઇન (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">ફાઇલમાં ગીતનો ગેઇન</string>
+    <string name="replay_gain_album_embedded">ફાઇલમાં આલ્બમનો ગેઇન</string>
+    <string name="replay_gain_track_save">ગીતનો ગેઇન ઍપમાં સાચવો</string>
+    <string name="replay_gain_track_write">ગીતનો ગેઇન ટૅગ લખો</string>
+    <string name="replay_gain_track_confirm">આ ઑડિયો ફાઇલમાં ગીતનો ગેઇન ટૅગ માપેલા ગેઇનથી બદલવો છે?</string>
+    <string name="replay_gain_track_saving">સાચવી રહ્યા છીએ…</string>
+    <string name="replay_gain_track_saved">સાચવ્યું</string>
+    <string name="replay_gain_track_source_changed">સંગ્રહ અપડેટ કરો</string>
+    <string name="replay_gain_track_preparing">ચકાસી રહ્યા છીએ…</string>
+    <string name="replay_gain_track_permission">ઍક્સેસની રાહ જોઈ રહ્યા છીએ</string>
+    <string name="replay_gain_track_writing">લખી રહ્યા છીએ…</string>
+    <string name="replay_gain_track_written">લખ્યું</string>
+    <string name="replay_gain_track_unchanged">ટૅગ પહેલેથી જ મેળ ખાય છે</string>
+    <string name="replay_gain_track_skipped">છોડ્યું</string>
+    <string name="replay_gain_track_backup">બૅકઅપ રાખ્યો</string>
+    <string name="replay_gain_track_failed">નિષ્ફળ</string>
+    <string name="replay_gain_track_local_only">માત્ર ઍપના સ્ટોરેજમાં</string>
+</resources>

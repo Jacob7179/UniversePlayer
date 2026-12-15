@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">प्लेबॅक नियंत्रणे</string>
+    <string name="playback_widget_description">मुख्य स्क्रीनवरून गाणी पुन्हा वाजवा आणि नियंत्रित करा</string>
+    <string name="widget_choose_music">संगीत निवडा</string>
+</resources>

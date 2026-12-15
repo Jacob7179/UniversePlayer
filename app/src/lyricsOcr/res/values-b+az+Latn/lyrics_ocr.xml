@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Şəkilləri, PDF fayllarını və ya rastr subtitrlərini oflayn tanı</string>
+    <string name="lyrics_ocr_model">Mənbə ilə birlikdə bir və ya iki tessdata_fast 4.1.0 faylı seçin: eng, chi_sim, chi_tra, jpn və ya kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Dəyişdirilməmiş tessdata_fast 4.1.0 dil modelini seçin.</string>
+</resources>

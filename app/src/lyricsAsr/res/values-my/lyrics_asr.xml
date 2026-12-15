@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">စက်တွင်းအသံကို စာသားအဖြစ် ပြောင်းရန် (အများဆုံး ၁၂ မိနစ်)</string>
+    <string name="lyrics_audio_model_bad">မပြောင်းလဲထားသော Vosk မော်ဒယ်အသေး ZIP ကို ရွေးပါ။ en-us-0.15 သို့မဟုတ် cn-0.22 ဖြစ်ရပါမည်။</string>
+    <string name="lyrics_audio_model_needed">အသံဖိုင်နှင့်အတူ vosk-model-small-cn-0.22.zip သို့မဟုတ် vosk-model-small-en-us-0.15.zip ကို ရွေးပါ။</string>
+</resources>

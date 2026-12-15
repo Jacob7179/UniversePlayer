@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">تصاویر، PDF یا بِٹ میپ سب ٹائٹل آف لائن پڑھیں</string>
+    <string name="lyrics_ocr_model">ماخذ کے ساتھ tessdata_fast 4.1.0 کی ایک یا دو فائلیں منتخب کریں: eng، chi_sim، chi_tra، jpn یا kor (.traineddata)۔</string>
+    <string name="lyrics_ocr_rejected">بغیر تبدیلی والا tessdata_fast 4.1.0 زبان کا ماڈل منتخب کریں۔</string>
+</resources>

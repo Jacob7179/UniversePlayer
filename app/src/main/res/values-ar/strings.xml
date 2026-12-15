@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">فتح ملف صوتي</string>
+    <string name="no_audio_selected">اختيار ملف صوتي لتشغيله</string>
+    <string name="play">تشغيل</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="playback_failed">تعذّر تشغيل هذا الملف</string>
+    <string name="dsd_output">مخرج DSD</string>
+    <string name="output_pcm_float">‏PCM عائم 32 بت</string>
+    <string name="output_d2p">تحويل DSD إلى PCM ‏(D2P)</string>
+    <string name="output_native_dsd">‏DSD أصلي</string>
+    <string name="playback_dsd_bit_rate">%1$,d بت/ث لكل قناة</string>
+    <string name="playback_channels">القنوات: %1$d</string>
+    <string name="playback_output_details">تفاصيل مخرج التشغيل</string>
+    <string name="playback_output_route">مسار الإخراج</string>
+    <string name="playback_output_encoding">التنسيق</string>
+    <string name="playback_output_sample_rate">معدل أخذ العينات</string>
+    <string name="playback_output_carrier_rate">معدل الحامل في DoP</string>
+    <string name="playback_output_bit_rate">معدل البت في DSD</string>
+    <string name="playback_output_channels">القنوات</string>
+    <string name="playback_output_unknown">غير متاح</string>
+    <string name="system_output_failed">تعذّر التشغيل عبر مخرج صوت Android</string>
+    <string name="audio_focus_failed">يستخدم تطبيق آخر مخرج الصوت</string>
+    <string name="waiting_for_audio_focus">بانتظار انتهاء الصوت الآخر</string>
+    <string name="usb_dac_missing">صِل محوّل USB DAC لاستخدام مخرج DSD هذا</string>
+    <string name="usb_dac_multiple">أبقِ محوّل USB DAC واحدًا متصلًا</string>
+    <string name="usb_dac_permission_denied">رُفض إذن الوصول إلى USB DAC</string>
+    <string name="usb_dac_format_failed">تعذّر بدء تشغيل USB DAC بتنسيق DSD المحدّد</string>
+    <string name="usb_dac_stream_failed">توقف التشغيل عبر USB DAC بشكل غير متوقع</string>
+    <string name="usb_dac_disconnected">فُصل USB DAC</string>
+    <string name="recent_audio_unavailable">الملف الأخير غير متاح</string>
+    <string name="recent_audio_save_failed">تعذّرت إضافة هذا الملف إلى قائمة التشغيل الأخيرة</string>
+</resources>

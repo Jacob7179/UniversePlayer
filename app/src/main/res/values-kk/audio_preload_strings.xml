@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Дыбысты алдын ала талдау</string>
+    <string name="audio_preload_description">Толқын пішіндері мен дыбыс қаттылығы өлшемдерін құрылғыда кэштеу</string>
+    <string name="audio_preload_automatic">Іздеуден кейін дыбысты талдау</string>
+    <string name="audio_preload_idle">Талдауға дайын</string>
+    <string name="audio_preload_running">Кітапхана талданып жатыр</string>
+    <string name="audio_preload_complete">Талдау аяқталды</string>
+    <string name="audio_preload_cancelled">Талдау тоқтатылды</string>
+    <string name="audio_preload_stopping">Талдау тоқтатылып жатыр…</string>
+    <string name="audio_preload_failed">Кітапхананы оқу мүмкін болмады</string>
+    <string name="audio_preload_result">Талданды: %1$d · Кэште: %2$d · Сәтсіз: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Талдауды тоқтату</string>
+    <string name="audio_preload_continue">Талдауды жалғастыру</string>
+    <string name="audio_preload_start">Бүкіл кітапхананы талдау</string>
+</resources>

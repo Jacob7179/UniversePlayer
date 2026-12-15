@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Kõrvaklappide kanalite risttoide</string>
+    <string name="crossfeed_off">Väljas</string>
+    <string name="crossfeed_gentle">Nõrk</string>
+    <string name="crossfeed_default">Vaikimisi</string>
+    <string name="crossfeed_strong">Tugev</string>
+    <string name="crossfeed_mix">Segamise määr</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Rakendub Androidi stereo-PCM-esitusele</string>
+</resources>

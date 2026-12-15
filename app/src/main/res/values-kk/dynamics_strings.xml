@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Динамика</string>
+    <string name="eq_dynamics_pcm_only">Динамиканы өңдеу PCM шығысында қолжетімді</string>
+    <string name="eq_compressor">Компрессор</string>
+    <string name="eq_compressor_threshold">Шек</string>
+    <string name="eq_compressor_ratio">Сығу коэффициенті</string>
+    <string name="eq_compressor_knee">Өтпелі аймақ ені</string>
+    <string name="eq_compressor_attack">Іске қосылу уақыты</string>
+    <string name="eq_dynamics_release">Босаңсу уақыты</string>
+    <string name="eq_compressor_makeup">Өтемдік күшейту</string>
+    <string name="eq_limiter_input_gain">Кірісті күшейту</string>
+    <string name="eq_limiter_ceiling">Шығыс деңгейінің шегі</string>
+    <string name="eq_dynamics_db">%1$.1f дБ</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f мс</string>
+</resources>

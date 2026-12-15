@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Atpazīt tekstu attēlos, PDF failos vai bitkartes subtitros bezsaistē</string>
+    <string name="lyrics_ocr_model">Izvēlieties avota failu un vienu vai divus tessdata_fast 4.1.0 failus: eng, chi_sim, chi_tra, jpn vai kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Izvēlieties nepārveidotu tessdata_fast 4.1.0 valodas modeli.</string>
+</resources>

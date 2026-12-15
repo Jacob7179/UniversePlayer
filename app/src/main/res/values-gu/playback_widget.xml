@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">પ્લેબૅક નિયંત્રણો</string>
+    <string name="playback_widget_description">હોમ સ્ક્રીન પરથી સંગીત ફરી ચાલુ કરો અને નિયંત્રિત કરો</string>
+    <string name="widget_choose_music">સંગીત પસંદ કરો</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">ஒலி இயக்கவியல்</string>
+    <string name="eq_dynamics_pcm_only">PCM வெளியீட்டில் ஒலி இயக்கவியல் செயலாக்கம் கிடைக்கும்</string>
+    <string name="eq_compressor">ஒலிச் சுருக்கி</string>
+    <string name="eq_compressor_threshold">வரம்பு</string>
+    <string name="eq_compressor_ratio">விகிதம்</string>
+    <string name="eq_compressor_knee">வளைவின் அகலம்</string>
+    <string name="eq_compressor_attack">சுருக்கத் தொடக்க நேரம்</string>
+    <string name="eq_dynamics_release">சுருக்கம் விடுபடும் நேரம்</string>
+    <string name="eq_compressor_makeup">ஈடுசெய் பெருக்கம்</string>
+    <string name="eq_limiter_input_gain">உள்ளீட்டுப் பெருக்கம்</string>
+    <string name="eq_limiter_ceiling">வெளியீட்டு உச்சவரம்பு</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

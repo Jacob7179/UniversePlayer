@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Audiofaylı aç</string>
+    <string name="no_audio_selected">Səsləndirmək üçün audiofayl seçin</string>
+    <string name="play">Səsləndir</string>
+    <string name="pause">Fasilə ver</string>
+    <string name="playback_failed">Bu faylı səsləndirmək mümkün olmadı</string>
+    <string name="dsd_output">DSD çıxışı</string>
+    <string name="output_pcm_float">32 bitlik üzən nöqtəli PCM</string>
+    <string name="output_d2p">DSD-ni PCM-ə çevirmə (D2P)</string>
+    <string name="output_native_dsd">Orijinal DSD</string>
+    <string name="playback_dsd_bit_rate">Kanal başına %1$,d bit/s</string>
+    <string name="playback_channels">Kanallar: %1$d</string>
+    <string name="playback_output_details">Səs çıxışının təfərrüatları</string>
+    <string name="playback_output_route">Çıxış yolu</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Nümunələmə tezliyi</string>
+    <string name="playback_output_carrier_rate">DoP daşıyıcı tezliyi</string>
+    <string name="playback_output_bit_rate">DSD bit sürəti</string>
+    <string name="playback_output_channels">Kanallar</string>
+    <string name="playback_output_unknown">Əlçatan deyil</string>
+    <string name="system_output_failed">Android səs çıxışı ilə səsləndirmək mümkün olmadı</string>
+    <string name="audio_focus_failed">Səs çıxışından başqa tətbiq istifadə edir</string>
+    <string name="waiting_for_audio_focus">Digər səsin bitməsi gözlənilir</string>
+    <string name="usb_dac_missing">Bu DSD çıxışı üçün USB DAC qoşun</string>
+    <string name="usb_dac_multiple">Yalnız bir USB DAC qoşulu qalsın</string>
+    <string name="usb_dac_permission_denied">USB DAC-a giriş icazəsi verilmədi</string>
+    <string name="usb_dac_format_failed">USB DAC seçilmiş DSD formatında işə düşə bilmədi</string>
+    <string name="usb_dac_stream_failed">USB DAC vasitəsilə səsləndirmə gözlənilmədən dayandı</string>
+    <string name="usb_dac_disconnected">USB DAC ayrıldı</string>
+    <string name="recent_audio_unavailable">Sonuncu fayl əlçatan deyil</string>
+    <string name="recent_audio_save_failed">Bu faylı son səsləndirilənlərə əlavə etmək mümkün olmadı</string>
+</resources>

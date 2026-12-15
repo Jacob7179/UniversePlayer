@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">हेडफोन चॅनल मिश्रण</string>
+    <string name="crossfeed_off">बंद</string>
+    <string name="crossfeed_gentle">सौम्य</string>
+    <string name="crossfeed_default">डीफॉल्ट</string>
+    <string name="crossfeed_strong">तीव्र</string>
+    <string name="crossfeed_mix">मिश्रणाचे प्रमाण</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android वरील स्टिरिओ PCM प्लेबॅकला लागू</string>
+</resources>

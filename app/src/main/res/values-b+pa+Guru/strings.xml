@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ਆਡੀਓ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
+    <string name="no_audio_selected">ਚਲਾਉਣ ਲਈ ਆਡੀਓ ਫ਼ਾਈਲ ਚੁਣੋ</string>
+    <string name="play">ਚਲਾਓ</string>
+    <string name="pause">ਰੋਕੋ</string>
+    <string name="playback_failed">ਇਹ ਫ਼ਾਈਲ ਨਹੀਂ ਚਲਾਈ ਜਾ ਸਕਦੀ</string>
+    <string name="dsd_output">DSD ਆਉਟਪੁੱਟ</string>
+    <string name="output_pcm_float">32-ਬਿੱਟ ਫ਼ਲੋਟਿੰਗ-ਪੁਆਇੰਟ PCM</string>
+    <string name="output_d2p">DSD ਤੋਂ PCM (D2P)</string>
+    <string name="output_native_dsd">ਨੇਟਿਵ DSD</string>
+    <string name="playback_dsd_bit_rate">ਹਰ ਚੈਨਲ ਲਈ %1$,d bit/s</string>
+    <string name="playback_channels">%1$d ਚੈਨਲ</string>
+    <string name="playback_output_details">ਪਲੇਬੈਕ ਆਉਟਪੁੱਟ ਦੇ ਵੇਰਵੇ</string>
+    <string name="playback_output_route">ਆਉਟਪੁੱਟ ਦਾ ਰਸਤਾ</string>
+    <string name="playback_output_encoding">ਫਾਰਮੈਟ</string>
+    <string name="playback_output_sample_rate">ਸੈਂਪਲ ਦਰ</string>
+    <string name="playback_output_carrier_rate">DoP ਕੈਰੀਅਰ ਦਰ</string>
+    <string name="playback_output_bit_rate">DSD ਬਿੱਟ ਦਰ</string>
+    <string name="playback_output_channels">ਚੈਨਲ</string>
+    <string name="playback_output_unknown">ਅਣਉਪਲਬਧ</string>
+    <string name="system_output_failed">Android ਆਡੀਓ ਆਉਟਪੁੱਟ ਰਾਹੀਂ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="audio_focus_failed">ਕੋਈ ਹੋਰ ਐਪ ਆਡੀਓ ਆਉਟਪੁੱਟ ਵਰਤ ਰਹੀ ਹੈ</string>
+    <string name="waiting_for_audio_focus">ਹੋਰ ਆਡੀਓ ਮੁੱਕਣ ਦੀ ਉਡੀਕ</string>
+    <string name="usb_dac_missing">ਇਸ DSD ਆਉਟਪੁੱਟ ਲਈ USB DAC ਜੋੜੋ</string>
+    <string name="usb_dac_multiple">ਸਿਰਫ਼ ਇੱਕ USB DAC ਜੁੜਿਆ ਰੱਖੋ</string>
+    <string name="usb_dac_permission_denied">USB DAC ਲਈ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ</string>
+    <string name="usb_dac_format_failed">ਚੁਣੇ DSD ਫਾਰਮੈਟ ਵਿੱਚ USB DAC ਚਾਲੂ ਨਹੀਂ ਹੋ ਸਕਿਆ</string>
+    <string name="usb_dac_stream_failed">USB DAC ਪਲੇਬੈਕ ਅਚਾਨਕ ਰੁਕ ਗਿਆ</string>
+    <string name="usb_dac_disconnected">USB DAC ਡਿਸਕਨੈਕਟ ਹੋ ਗਿਆ</string>
+    <string name="recent_audio_unavailable">ਆਖ਼ਰੀ ਫ਼ਾਈਲ ਉਪਲਬਧ ਨਹੀਂ</string>
+    <string name="recent_audio_save_failed">ਇਹ ਫ਼ਾਈਲ ਹਾਲ ਹੀ ਵਿੱਚ ਵਜਾਈਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ</string>
+</resources>

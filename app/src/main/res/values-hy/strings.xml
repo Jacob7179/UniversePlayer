@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Բացել ձայնային ֆայլը</string>
+    <string name="no_audio_selected">Ընտրեք ձայնային ֆայլ՝ նվագարկելու համար</string>
+    <string name="play">Նվագարկել</string>
+    <string name="pause">Դադար</string>
+    <string name="playback_failed">Չհաջողվեց նվագարկել այս ֆայլը</string>
+    <string name="dsd_output">DSD ելք</string>
+    <string name="output_pcm_float">32-բիթանոց լողացող ստորակետով PCM</string>
+    <string name="output_d2p">DSD-ից PCM (D2P)</string>
+    <string name="output_native_dsd">Բնօրինակ DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d բիթ/վրկ յուրաքանչյուր ալիքի համար</string>
+    <string name="playback_channels">%1$d ալիք</string>
+    <string name="playback_output_details">Նվագարկման ելքի մանրամասներ</string>
+    <string name="playback_output_route">Ելքի ուղի</string>
+    <string name="playback_output_encoding">Ձևաչափ</string>
+    <string name="playback_output_sample_rate">Դիսկրետացման հաճախականություն</string>
+    <string name="playback_output_carrier_rate">DoP կրող հաճախականություն</string>
+    <string name="playback_output_bit_rate">DSD բիթային արագություն</string>
+    <string name="playback_output_channels">Ալիքներ</string>
+    <string name="playback_output_unknown">Անհասանելի</string>
+    <string name="system_output_failed">Չհաջողվեց նվագարկել Android-ի ձայնային ելքով</string>
+    <string name="audio_focus_failed">Ձայնային ելքն օգտագործում է մեկ այլ հավելված</string>
+    <string name="waiting_for_audio_focus">Սպասում է մյուս ձայնի ավարտին</string>
+    <string name="usb_dac_missing">Միացրեք USB DAC այս DSD ելքի համար</string>
+    <string name="usb_dac_multiple">Միայն մեկ USB DAC թողեք միացված</string>
+    <string name="usb_dac_permission_denied">USB DAC-ի հասանելիության թույլտվությունը մերժվել է</string>
+    <string name="usb_dac_format_failed">USB DAC-ը չկարողացավ գործարկվել ընտրված DSD ձևաչափով</string>
+    <string name="usb_dac_stream_failed">USB DAC-ով նվագարկումն անսպասելիորեն կանգնել է</string>
+    <string name="usb_dac_disconnected">USB DAC-ն անջատվել է</string>
+    <string name="recent_audio_unavailable">Վերջին ֆայլն անհասանելի է</string>
+    <string name="recent_audio_save_failed">Չհաջողվեց այս ֆայլը պահել վերջին նվագարկումների ցանկում</string>
+</resources>

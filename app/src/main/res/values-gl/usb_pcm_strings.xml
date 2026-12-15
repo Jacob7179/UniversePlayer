@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Preferir a saída PCM USB exclusiva</string>
+    <string name="usb_pcm_output_route">DAC USB exclusivo</string>
+    <string name="usb_pcm_output_encoding">PCM de %1$d bits enteiros</string>
+    <string name="usb_pcm_source_bits">Profundidade de bits de orixe</string>
+    <string name="usb_pcm_verification">Verificación bit a bit</string>
+    <string name="usb_pcm_verified">Verificado</string>
+    <string name="usb_pcm_unverified">Sen verificar</string>
+</resources>

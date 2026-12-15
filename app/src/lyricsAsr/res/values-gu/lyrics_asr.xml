@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">સ્થાનિક ઑડિયોનું લિપ્યંતરણ કરો (વધુમાં વધુ 12 મિનિટ)</string>
+    <string name="lyrics_audio_model_bad">Voskના નાના મૉડેલની ફેરફાર ન કરેલી ZIP પસંદ કરો: en-us-0.15 અથવા cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ઑડિયો સાથે vosk-model-small-cn-0.22.zip અથવા vosk-model-small-en-us-0.15.zip પસંદ કરો.</string>
+</resources>

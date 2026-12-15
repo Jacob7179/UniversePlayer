@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Ականջակալների ալիքների խաչաձև խառնում</string>
+    <string name="crossfeed_off">Անջատված</string>
+    <string name="crossfeed_gentle">Թույլ</string>
+    <string name="crossfeed_default">Լռելյայն</string>
+    <string name="crossfeed_strong">Ուժեղ</string>
+    <string name="crossfeed_mix">Խառնում</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Կիրառվում է Android-ի PCM ելքով ստերեո նվագարկմանը</string>
+</resources>

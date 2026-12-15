@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ပုံများ၊ PDF သို့မဟုတ် ပုံအခြေခံစာတန်းထိုးများကို အင်တာနက်မလိုဘဲ ဖတ်ရန်</string>
+    <string name="lyrics_ocr_model">မူရင်းဖိုင်နှင့်အတူ tessdata_fast 4.1.0 ဖိုင် တစ်ခု သို့မဟုတ် နှစ်ခု ရွေးပါ။ eng၊ chi_sim၊ chi_tra၊ jpn သို့မဟုတ် kor (.traineddata) ဖြစ်ရပါမည်။</string>
+    <string name="lyrics_ocr_rejected">မပြောင်းလဲထားသော tessdata_fast 4.1.0 ဘာသာစကားမော်ဒယ်ကို ရွေးပါ။</string>
+</resources>

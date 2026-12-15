@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">ປະສົມສຽງຊ້າຍຂວາໃນຫູຟັງ</string>
+    <string name="crossfeed_off">ປິດ</string>
+    <string name="crossfeed_gentle">ເບົາ</string>
+    <string name="crossfeed_default">ຄ່າເລີ່ມຕົ້ນ</string>
+    <string name="crossfeed_strong">ແຮງ</string>
+    <string name="crossfeed_mix">ສັດສ່ວນການປະສົມ</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">ໃຊ້ກັບການຫຼິ້ນ PCM ສະເຕີຣິໂອໃນ Android</string>
+</resources>

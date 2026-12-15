@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">קריאת תמונות, PDF או כתוביות מבוססות תמונה ללא חיבור לאינטרנט</string>
+    <string name="lyrics_ocr_model">יש לבחור את המקור יחד עם קובץ אחד או שניים של tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn או kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">יש לבחור מודל שפה של tessdata_fast 4.1.0 שלא שונה.</string>
+</resources>

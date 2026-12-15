@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">აუდიოფაილის გახსნა</string>
+    <string name="no_audio_selected">აირჩიეთ დასაკრავი აუდიოფაილი</string>
+    <string name="play">დაკვრა</string>
+    <string name="pause">პაუზა</string>
+    <string name="playback_failed">ამ ფაილის დაკვრა ვერ მოხერხდა</string>
+    <string name="dsd_output">DSD გამოსავალი</string>
+    <string name="output_pcm_float">32-ბიტიანი მცურავმძიმიანი PCM</string>
+    <string name="output_d2p">DSD-დან PCM-ში გადაყვანა (D2P)</string>
+    <string name="output_native_dsd">DSD თავდაპირველ ფორმატში</string>
+    <string name="playback_dsd_bit_rate">%1$,d ბიტი/წმ თითო არხზე</string>
+    <string name="playback_channels">%1$d არხი</string>
+    <string name="playback_output_details">აუდიოს გამოსავლის დეტალები</string>
+    <string name="playback_output_route">გამოსავლის მარშრუტი</string>
+    <string name="playback_output_encoding">ფორმატი</string>
+    <string name="playback_output_sample_rate">დისკრეტიზაციის სიხშირე</string>
+    <string name="playback_output_carrier_rate">DoP მატარებელი სიხშირე</string>
+    <string name="playback_output_bit_rate">DSD ბიტების სიჩქარე</string>
+    <string name="playback_output_channels">არხები</string>
+    <string name="playback_output_unknown">არ არის ხელმისაწვდომი</string>
+    <string name="system_output_failed">Android-ის აუდიოგამოსავალზე დაკვრა ვერ მოხერხდა</string>
+    <string name="audio_focus_failed">აუდიოს გამოსავალს სხვა აპი იყენებს</string>
+    <string name="waiting_for_audio_focus">სხვა აუდიოს დასრულების მოლოდინი</string>
+    <string name="usb_dac_missing">ამ DSD გამოსავლისთვის მიაერთეთ USB DAC</string>
+    <string name="usb_dac_multiple">დატოვეთ მიერთებული მხოლოდ ერთი USB DAC</string>
+    <string name="usb_dac_permission_denied">USB DAC-ზე წვდომა არ არის დაშვებული</string>
+    <string name="usb_dac_format_failed">USB DAC ვერ ჩაირთო არჩეულ DSD ფორმატში</string>
+    <string name="usb_dac_stream_failed">USB DAC-ით დაკვრა მოულოდნელად შეჩერდა</string>
+    <string name="usb_dac_disconnected">USB DAC გათიშულია</string>
+    <string name="recent_audio_unavailable">ბოლო გახსნილი ფაილი მიუწვდომელია</string>
+    <string name="recent_audio_save_failed">ფაილის დაკვრის ისტორიაში დამატება ვერ მოხერხდა</string>
+</resources>

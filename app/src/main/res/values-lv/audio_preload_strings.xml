@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Audio priekšanalīze</string>
+    <string name="audio_preload_description">Lokāli saglabāt viļņu formas un skaļuma mērījumus</string>
+    <string name="audio_preload_automatic">Analizēt audio pēc skenēšanas</string>
+    <string name="audio_preload_idle">Gatavs analīzei</string>
+    <string name="audio_preload_running">Analizē bibliotēku</string>
+    <string name="audio_preload_complete">Analīze pabeigta</string>
+    <string name="audio_preload_cancelled">Analīze apturēta</string>
+    <string name="audio_preload_stopping">Aptur analīzi…</string>
+    <string name="audio_preload_failed">Neizdevās nolasīt bibliotēku</string>
+    <string name="audio_preload_result">%1$d analizēti, %2$d no kešatmiņas, %3$d neizdevās</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Apturēt analīzi</string>
+    <string name="audio_preload_continue">Turpināt analīzi</string>
+    <string name="audio_preload_start">Analizēt visu bibliotēku</string>
+</resources>

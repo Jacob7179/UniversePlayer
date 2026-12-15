@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Ireki audio-fitxategia</string>
+    <string name="no_audio_selected">Aukeratu erreproduzitzeko audio-fitxategia</string>
+    <string name="play">Erreproduzitu</string>
+    <string name="pause">Pausatu</string>
+    <string name="playback_failed">Ezin izan da fitxategi hau erreproduzitu</string>
+    <string name="dsd_output">DSD irteera</string>
+    <string name="output_pcm_float">32 biteko koma mugikorreko PCM</string>
+    <string name="output_d2p">DSDtik PCMra (D2P)</string>
+    <string name="output_native_dsd">Jatorrizko DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s kanal bakoitzeko</string>
+    <string name="playback_channels">%1$d kanal</string>
+    <string name="playback_output_details">Erreprodukzio-irteeraren xehetasunak</string>
+    <string name="playback_output_route">Irteerako bidea</string>
+    <string name="playback_output_encoding">Formatua</string>
+    <string name="playback_output_sample_rate">Laginketa-maiztasuna</string>
+    <string name="playback_output_carrier_rate">DoP eramailearen maiztasuna</string>
+    <string name="playback_output_bit_rate">DSD bit-tasa</string>
+    <string name="playback_output_channels">Kanalak</string>
+    <string name="playback_output_unknown">Ez dago erabilgarri</string>
+    <string name="system_output_failed">Ezin izan da Androiden audio-irteeratik erreproduzitu</string>
+    <string name="audio_focus_failed">Beste aplikazio bat audio-irteera erabiltzen ari da</string>
+    <string name="waiting_for_audio_focus">Beste audioa amaitu zain</string>
+    <string name="usb_dac_missing">Konektatu USB DAC bat DSD irteera hau erabiltzeko</string>
+    <string name="usb_dac_multiple">Utzi USB DAC bakarra konektatuta</string>
+    <string name="usb_dac_permission_denied">USB DACa erabiltzeko baimena ukatu da</string>
+    <string name="usb_dac_format_failed">USB DACa ezin izan da hautatutako DSD formatuan abiarazi</string>
+    <string name="usb_dac_stream_failed">USB DACaren erreprodukzioa ustekabean gelditu da</string>
+    <string name="usb_dac_disconnected">USB DACa deskonektatu da</string>
+    <string name="recent_audio_unavailable">Azken fitxategia ez dago erabilgarri</string>
+    <string name="recent_audio_save_failed">Ezin izan da fitxategi hau azken erreprodukzioen artean gorde</string>
+</resources>

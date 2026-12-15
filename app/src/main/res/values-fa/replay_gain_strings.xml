@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">اسکن کتابخانه برای ReplayGain</string>
+    <string name="replay_gain_scan_local">ذخیرهٔ بهرهٔ قطعه و آلبوم در برنامه</string>
+    <string name="replay_gain_scan_result">قطعه‌ها: %1$d · آلبوم‌ها: %2$d · قطعه‌های ردشده: %3$d</string>
+    <string name="replay_gain_scan_stop">توقف اسکن ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">اسکن ReplayGain متوقف شد</string>
+    <string name="replay_gain_scan_failed">ذخیرهٔ نتیجه‌های ReplayGain ممکن نشد</string>
+    <string name="replay_gain_preamp">پیش‌تقویت ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">جلوگیری از برش سیگنال هنگام استفاده از ReplayGain</string>
+    <string name="replay_gain_tags_title">نوشتن برچسب‌های ReplayGain</string>
+    <string name="replay_gain_tags_description">ذخیرهٔ بهرهٔ اندازه‌گیری‌شده در فایل‌های صوتی</string>
+    <string name="replay_gain_tags_preparing">در حال بررسی فایل‌های اسکن‌شده</string>
+    <string name="replay_gain_tags_confirm">مقادیر اندازه‌گیری‌شدهٔ ReplayGain در %1$d فایل صوتی نوشته شوند؟ برچسب‌های فعلی بهرهٔ این قطعه‌ها یا آلبوم‌ها جایگزین می‌شوند. امکان نوشتن در %2$d فایل وجود ندارد.</string>
+    <string name="replay_gain_tags_write">نوشتن برچسب‌ها</string>
+    <string name="replay_gain_tags_stop">توقف نوشتن برچسب‌های ReplayGain</string>
+    <string name="replay_gain_tags_stopped">نوشتن متوقف شد. تعداد فایل‌های نوشته‌شده: %1$d</string>
+    <string name="replay_gain_tags_empty">ابتدا کتابخانه را برای ReplayGain اسکن کنید</string>
+    <string name="replay_gain_tags_result">نوشته شد: %1$d · بدون تغییر: %2$d · رد شد: %3$d · ناموفق: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">نوشته شد: %1$d · بدون تغییر: %2$d · رد شد: %3$d · ناموفق: %4$d · نیازمند تازه‌سازی کتابخانه: %5$d</string>
+    <string name="replay_gain_track_suggestion">بهرهٔ پیشنهادی قطعه (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">بهرهٔ قطعه در فایل</string>
+    <string name="replay_gain_album_embedded">بهرهٔ آلبوم در فایل</string>
+    <string name="replay_gain_track_save">ذخیرهٔ بهرهٔ قطعه در برنامه</string>
+    <string name="replay_gain_track_write">نوشتن برچسب بهرهٔ قطعه</string>
+    <string name="replay_gain_track_confirm">برچسب بهرهٔ قطعه در این فایل صوتی با بهرهٔ اندازه‌گیری‌شده جایگزین شود؟</string>
+    <string name="replay_gain_track_saving">در حال ذخیره…</string>
+    <string name="replay_gain_track_saved">ذخیره شد</string>
+    <string name="replay_gain_track_source_changed">تازه‌سازی کتابخانه</string>
+    <string name="replay_gain_track_preparing">در حال بررسی…</string>
+    <string name="replay_gain_track_permission">در انتظار مجوز دسترسی</string>
+    <string name="replay_gain_track_writing">در حال نوشتن…</string>
+    <string name="replay_gain_track_written">نوشته شد</string>
+    <string name="replay_gain_track_unchanged">برچسب از قبل مطابقت دارد</string>
+    <string name="replay_gain_track_skipped">رد شد</string>
+    <string name="replay_gain_track_backup">نسخهٔ پشتیبان نگه داشته شد</string>
+    <string name="replay_gain_track_failed">ناموفق</string>
+    <string name="replay_gain_track_local_only">فقط در حافظهٔ برنامه</string>
+</resources>

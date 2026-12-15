@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dinámica</string>
+    <string name="eq_dynamics_pcm_only">O procesamento da dinámica está dispoñible coa saída PCM</string>
+    <string name="eq_compressor">Compresor</string>
+    <string name="eq_compressor_threshold">Limiar</string>
+    <string name="eq_compressor_ratio">Relación</string>
+    <string name="eq_compressor_knee">Largura do xeonllo</string>
+    <string name="eq_compressor_attack">Ataque</string>
+    <string name="eq_dynamics_release">Relaxación</string>
+    <string name="eq_compressor_makeup">Ganancia de compensación</string>
+    <string name="eq_limiter_input_gain">Ganancia de entrada</string>
+    <string name="eq_limiter_ceiling">Límite de saída</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

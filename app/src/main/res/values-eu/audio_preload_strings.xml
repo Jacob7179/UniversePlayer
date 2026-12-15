@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Audioaren aurre-analisia</string>
+    <string name="audio_preload_description">Gorde uhin-formak eta ozentasun-neurketak cache lokalean</string>
+    <string name="audio_preload_automatic">Aztertu audioa eskaneatu ondoren</string>
+    <string name="audio_preload_idle">Aztertzeko prest</string>
+    <string name="audio_preload_running">Liburutegia aztertzen</string>
+    <string name="audio_preload_complete">Analisia amaitu da</string>
+    <string name="audio_preload_cancelled">Analisia gelditu da</string>
+    <string name="audio_preload_stopping">Analisia gelditzen…</string>
+    <string name="audio_preload_failed">Ezin izan da liburutegia irakurri</string>
+    <string name="audio_preload_result">%1$d aztertuta, %2$d cachean, %3$d huts eginda</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Gelditu analisia</string>
+    <string name="audio_preload_continue">Jarraitu analisiarekin</string>
+    <string name="audio_preload_start">Aztertu liburutegi osoa</string>
+</resources>

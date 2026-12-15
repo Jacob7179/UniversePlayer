@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Atvērt audio failu</string>
+    <string name="no_audio_selected">Izvēlieties atskaņojamo audio failu</string>
+    <string name="play">Atskaņot</string>
+    <string name="pause">Pauze</string>
+    <string name="playback_failed">Neizdevās atskaņot šo failu</string>
+    <string name="dsd_output">DSD izvade</string>
+    <string name="output_pcm_float">32 bitu peldošā komata PCM</string>
+    <string name="output_d2p">DSD pārveide par PCM (D2P)</string>
+    <string name="output_native_dsd">DSD sākotnējā formātā</string>
+    <string name="playback_dsd_bit_rate">%1$,d biti/s uz kanālu</string>
+    <string name="playback_channels">%1$d kanāli</string>
+    <string name="playback_output_details">Informācija par audio izvadi</string>
+    <string name="playback_output_route">Izvades ceļš</string>
+    <string name="playback_output_encoding">Formāts</string>
+    <string name="playback_output_sample_rate">Diskretizācijas frekvence</string>
+    <string name="playback_output_carrier_rate">DoP nesējfrekvence</string>
+    <string name="playback_output_bit_rate">DSD bitu pārraides ātrums</string>
+    <string name="playback_output_channels">Kanāli</string>
+    <string name="playback_output_unknown">Nav pieejams</string>
+    <string name="system_output_failed">Neizdevās atskaņot caur Android audio izvadi</string>
+    <string name="audio_focus_failed">Audio izvadi izmanto cita lietotne</string>
+    <string name="waiting_for_audio_focus">Gaida, līdz beigsies cita atskaņošana</string>
+    <string name="usb_dac_missing">Pievienojiet USB DAC, lai izmantotu šo DSD izvadi</string>
+    <string name="usb_dac_multiple">Atstājiet pievienotu tikai vienu USB DAC</string>
+    <string name="usb_dac_permission_denied">Piekļuve USB DAC tika liegta</string>
+    <string name="usb_dac_format_failed">USB DAC nevarēja sākt atskaņošanu izvēlētajā DSD formātā</string>
+    <string name="usb_dac_stream_failed">USB DAC atskaņošana negaidīti apstājās</string>
+    <string name="usb_dac_disconnected">USB DAC atvienots</string>
+    <string name="recent_audio_unavailable">Pēdējais atvērtais fails nav pieejams</string>
+    <string name="recent_audio_save_failed">Neizdevās šo failu pievienot atskaņošanas vēsturei</string>
+</resources>

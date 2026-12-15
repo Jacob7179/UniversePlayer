@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Análise previa do audio</string>
+    <string name="audio_preload_description">Gardar na caché local as formas de onda e as medicións de sonoridade</string>
+    <string name="audio_preload_automatic">Analizar o audio despois da exploración</string>
+    <string name="audio_preload_idle">Listo para a análise</string>
+    <string name="audio_preload_running">Analizando a biblioteca</string>
+    <string name="audio_preload_complete">Análise completada</string>
+    <string name="audio_preload_cancelled">Análise detida</string>
+    <string name="audio_preload_stopping">Detendo a análise…</string>
+    <string name="audio_preload_failed">Non se puido ler a biblioteca</string>
+    <string name="audio_preload_result">%1$d analizadas, %2$d na caché, %3$d con erros</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Deter a análise</string>
+    <string name="audio_preload_continue">Continuar a análise</string>
+    <string name="audio_preload_start">Analizar toda a biblioteca</string>
+</resources>

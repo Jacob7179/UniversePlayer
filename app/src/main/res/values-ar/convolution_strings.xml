@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">الصدى الالتفافي</string>
+    <string name="impulse_response">استجابة النبضة</string>
+    <string name="impulse_response_select">اختر ملفًا صوتيًا محليًا لا يتجاوز 6 ثوانٍ</string>
+    <string name="impulse_response_loading">جارٍ قراءة استجابة النبضة…</string>
+    <string name="impulse_response_clear">إزالة استجابة النبضة</string>
+    <string name="impulse_response_failed">تعذّر تحديث استجابة النبضة. اختر ملفًا صوتيًا قابلًا للقراءة لا يتجاوز 6 ثوانٍ</string>
+    <string name="convolution_mix">نسبة مزج التأثير</string>
+    <string name="convolution_pcm_only">الصدى الالتفافي متاح عند استخدام مخرج Android PCM</string>
+</resources>

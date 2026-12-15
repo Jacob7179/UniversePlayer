@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">باز کردن فایل صوتی</string>
+    <string name="no_audio_selected">یک فایل صوتی برای پخش انتخاب کنید</string>
+    <string name="play">پخش</string>
+    <string name="pause">مکث</string>
+    <string name="playback_failed">پخش این فایل ممکن نشد</string>
+    <string name="dsd_output">خروجی DSD</string>
+    <string name="output_pcm_float">PCM ممیز شناور ۳۲ بیتی</string>
+    <string name="output_d2p">تبدیل DSD به PCM (D2P)</string>
+    <string name="output_native_dsd">DSD بومی</string>
+    <string name="playback_dsd_bit_rate">%1$,d بیت‌برثانیه در هر کانال</string>
+    <string name="playback_channels">%1$d کانال</string>
+    <string name="playback_output_details">جزئیات خروجی صدا</string>
+    <string name="playback_output_route">مسیر خروجی</string>
+    <string name="playback_output_encoding">قالب</string>
+    <string name="playback_output_sample_rate">نرخ نمونه‌برداری</string>
+    <string name="playback_output_carrier_rate">نرخ حامل DoP</string>
+    <string name="playback_output_bit_rate">نرخ بیت DSD</string>
+    <string name="playback_output_channels">کانال‌ها</string>
+    <string name="playback_output_unknown">در دسترس نیست</string>
+    <string name="system_output_failed">پخش از طریق خروجی صدای اندروید ممکن نشد</string>
+    <string name="audio_focus_failed">برنامهٔ دیگری از خروجی صدا استفاده می‌کند</string>
+    <string name="waiting_for_audio_focus">در انتظار پایان پخش صدای دیگر</string>
+    <string name="usb_dac_missing">برای این خروجی DSD یک USB DAC وصل کنید</string>
+    <string name="usb_dac_multiple">فقط یک USB DAC را متصل نگه دارید</string>
+    <string name="usb_dac_permission_denied">مجوز دسترسی به USB DAC داده نشد</string>
+    <string name="usb_dac_format_failed">راه‌اندازی USB DAC با قالب DSD انتخاب‌شده ممکن نشد</string>
+    <string name="usb_dac_stream_failed">پخش از طریق USB DAC به‌طور غیرمنتظره متوقف شد</string>
+    <string name="usb_dac_disconnected">USB DAC قطع شد</string>
+    <string name="recent_audio_unavailable">آخرین فایل در دسترس نیست</string>
+    <string name="recent_audio_save_failed">افزودن این فایل به موارد اخیر ممکن نشد</string>
+</resources>

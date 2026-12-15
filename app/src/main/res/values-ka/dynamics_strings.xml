@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">დინამიკის დამუშავება</string>
+    <string name="eq_dynamics_pcm_only">დინამიკის დამუშავება ხელმისაწვდომია PCM გამოსავალზე</string>
+    <string name="eq_compressor">კომპრესორი</string>
+    <string name="eq_compressor_threshold">ზღურბლი</string>
+    <string name="eq_compressor_ratio">შეკუმშვის კოეფიციენტი</string>
+    <string name="eq_compressor_knee">ზღურბლთან გადასვლის სიგანე</string>
+    <string name="eq_compressor_attack">ამოქმედების დრო</string>
+    <string name="eq_dynamics_release">გათავისუფლების დრო</string>
+    <string name="eq_compressor_makeup">კომპენსაციის გაძლიერება</string>
+    <string name="eq_limiter_input_gain">შემავალი სიგნალის გაძლიერება</string>
+    <string name="eq_limiter_ceiling">გამომავალი სიგნალის ზედა ზღვარი</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">ಧ್ವನಿಯ ಪೂರ್ವ ವಿಶ್ಲೇಷಣೆ</string>
+    <string name="audio_preload_description">ತರಂಗರೂಪಗಳು ಮತ್ತು ಧ್ವನಿಗಟ್ಟಿತನದ ಅಳತೆಗಳನ್ನು ಸಾಧನದ ಕ್ಯಾಶ್‌ನಲ್ಲಿ ಉಳಿಸಿ</string>
+    <string name="audio_preload_automatic">ಸ್ಕ್ಯಾನ್ ಆದ ನಂತರ ಧ್ವನಿಯನ್ನು ವಿಶ್ಲೇಷಿಸಿ</string>
+    <string name="audio_preload_idle">ವಿಶ್ಲೇಷಣೆಗೆ ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="audio_preload_running">ಲೈಬ್ರರಿಯನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="audio_preload_complete">ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+    <string name="audio_preload_cancelled">ವಿಶ್ಲೇಷಣೆಯನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
+    <string name="audio_preload_stopping">ವಿಶ್ಲೇಷಣೆಯನ್ನು ನಿಲ್ಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="audio_preload_failed">ಲೈಬ್ರರಿಯನ್ನು ಓದಲಾಗಲಿಲ್ಲ</string>
+    <string name="audio_preload_result">ವಿಶ್ಲೇಷಿಸಿದ್ದು: %1$d, ಕ್ಯಾಶ್‌ನಲ್ಲಿರುವುದು: %2$d, ವಿಫಲವಾದವು: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">ವಿಶ್ಲೇಷಣೆ ನಿಲ್ಲಿಸಿ</string>
+    <string name="audio_preload_continue">ವಿಶ್ಲೇಷಣೆ ಮುಂದುವರಿಸಿ</string>
+    <string name="audio_preload_start">ಇಡೀ ಲೈಬ್ರರಿಯನ್ನು ವಿಶ್ಲೇಷಿಸಿ</string>
+</resources>

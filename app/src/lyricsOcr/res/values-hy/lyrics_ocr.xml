@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Առանց համացանցի կարդալ պատկերներ, PDF ֆայլեր կամ պատկերային ենթագրեր</string>
+    <string name="lyrics_ocr_model">Ընտրեք սկզբնաղբյուրը tessdata_fast 4.1.0-ի մեկ կամ երկու ֆայլի հետ՝ eng, chi_sim, chi_tra, jpn կամ kor (.traineddata)։</string>
+    <string name="lyrics_ocr_rejected">Ընտրեք tessdata_fast 4.1.0-ի չփոփոխված լեզվային մոդել։</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Жергілікті дыбысты мәтінге айналдыру (12 мин дейін)</string>
+    <string name="lyrics_audio_model_bad">Өзгертілмеген шағын Vosk моделінің ZIP файлын таңдаңыз: en-us-0.15 немесе cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Аудионы vosk-model-small-cn-0.22.zip немесе vosk-model-small-en-us-0.15.zip файлымен бірге таңдаңыз.</string>
+</resources>

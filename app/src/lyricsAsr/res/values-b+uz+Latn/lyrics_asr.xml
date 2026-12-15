@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Mahalliy audioni matnga aylantirish (12 daqiqagacha)</string>
+    <string name="lyrics_audio_model_bad">O‘zgartirilmagan kichik Vosk modelining ZIP faylini tanlang: en-us-0.15 yoki cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Audio bilan birga vosk-model-small-cn-0.22.zip yoki vosk-model-small-en-us-0.15.zip faylini tanlang.</string>
+</resources>

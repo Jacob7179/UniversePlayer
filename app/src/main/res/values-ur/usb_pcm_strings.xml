@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">خصوصی USB PCM کو ترجیح دیں</string>
+    <string name="usb_pcm_output_route">خصوصی USB DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-bit صحیح عددی PCM</string>
+    <string name="usb_pcm_source_bits">ماخذ کی بِٹ ڈیپتھ</string>
+    <string name="usb_pcm_verification">بِٹ بہ بِٹ مماثلت کی تصدیق</string>
+    <string name="usb_pcm_verified">تصدیق شدہ</string>
+    <string name="usb_pcm_unverified">غیر مصدقہ</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ఆడియో ఫైల్‌ను తెరువు</string>
+    <string name="no_audio_selected">ప్లే చేయడానికి ఆడియో ఫైల్‌ను ఎంచుకోండి</string>
+    <string name="play">ప్లే చేయి</string>
+    <string name="pause">పాజ్ చేయి</string>
+    <string name="playback_failed">ఈ ఫైల్‌ను ప్లే చేయలేకపోయింది</string>
+    <string name="dsd_output">DSD అవుట్‌పుట్</string>
+    <string name="output_pcm_float">32-బిట్ ఫ్లోటింగ్ పాయింట్ PCM</string>
+    <string name="output_d2p">DSD నుంచి PCMకు (D2P)</string>
+    <string name="output_native_dsd">నేటివ్ DSD</string>
+    <string name="playback_dsd_bit_rate">ఒక్కో ఛానల్‌కు %1$,d bit/s</string>
+    <string name="playback_channels">%1$d ఛానల్‌లు</string>
+    <string name="playback_output_details">ప్లేబ్యాక్ అవుట్‌పుట్ వివరాలు</string>
+    <string name="playback_output_route">అవుట్‌పుట్ మార్గం</string>
+    <string name="playback_output_encoding">ఫార్మాట్</string>
+    <string name="playback_output_sample_rate">శాంపిల్ రేట్</string>
+    <string name="playback_output_carrier_rate">DoP క్యారియర్ రేట్</string>
+    <string name="playback_output_bit_rate">DSD బిట్ రేట్</string>
+    <string name="playback_output_channels">ఛానల్‌లు</string>
+    <string name="playback_output_unknown">అందుబాటులో లేదు</string>
+    <string name="system_output_failed">Android ఆడియో అవుట్‌పుట్ ద్వారా ప్లే చేయలేకపోయింది</string>
+    <string name="audio_focus_failed">ఆడియో అవుట్‌పుట్‌ను మరో యాప్ ఉపయోగిస్తోంది</string>
+    <string name="waiting_for_audio_focus">ఇతర ఆడియో ముగిసే వరకు వేచి ఉంది</string>
+    <string name="usb_dac_missing">ఈ DSD అవుట్‌పుట్ కోసం USB DACను కనెక్ట్ చేయండి</string>
+    <string name="usb_dac_multiple">ఒక్క USB DAC మాత్రమే కనెక్ట్ చేసి ఉంచండి</string>
+    <string name="usb_dac_permission_denied">USB DAC అనుమతి నిరాకరించబడింది</string>
+    <string name="usb_dac_format_failed">ఎంచుకున్న DSD ఫార్మాట్‌లో USB DAC ప్రారంభం కాలేదు</string>
+    <string name="usb_dac_stream_failed">USB DAC ప్లేబ్యాక్ అనుకోకుండా ఆగింది</string>
+    <string name="usb_dac_disconnected">USB DAC డిస్‌కనెక్ట్ అయింది</string>
+    <string name="recent_audio_unavailable">చివరి ఫైల్ అందుబాటులో లేదు</string>
+    <string name="recent_audio_save_failed">ఈ ఫైల్‌ను ఇటీవలి ప్లేబ్యాక్‌లో సేవ్ చేయలేకపోయింది</string>
+</resources>

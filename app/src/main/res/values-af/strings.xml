@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Maak oudiolêer oop</string>
+    <string name="no_audio_selected">Kies ’n oudiolêer om te speel</string>
+    <string name="play">Speel</string>
+    <string name="pause">Onderbreek</string>
+    <string name="playback_failed">Kon nie hierdie lêer speel nie</string>
+    <string name="dsd_output">DSD-uitvoer</string>
+    <string name="output_pcm_float">32-bis-dryfpunt-PCM</string>
+    <string name="output_d2p">DSD na PCM (D2P)</string>
+    <string name="output_native_dsd">Inheemse DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bis/s per kanaal</string>
+    <string name="playback_channels">%1$d kanale</string>
+    <string name="playback_output_details">Afspeeluitvoerbesonderhede</string>
+    <string name="playback_output_route">Uitvoerpad</string>
+    <string name="playback_output_encoding">Formaat</string>
+    <string name="playback_output_sample_rate">Monstertempo</string>
+    <string name="playback_output_carrier_rate">DoP-draertempo</string>
+    <string name="playback_output_bit_rate">DSD-bistempo</string>
+    <string name="playback_output_channels">Kanale</string>
+    <string name="playback_output_unknown">Nie beskikbaar nie</string>
+    <string name="system_output_failed">Kon nie via Android se oudio-uitvoer speel nie</string>
+    <string name="audio_focus_failed">’n Ander app gebruik die oudio-uitvoer</string>
+    <string name="waiting_for_audio_focus">Wag dat ander oudio klaar speel</string>
+    <string name="usb_dac_missing">Koppel ’n USB-DAC vir hierdie DSD-uitvoer</string>
+    <string name="usb_dac_multiple">Laat net een USB-DAC gekoppel</string>
+    <string name="usb_dac_permission_denied">Toegang tot die USB-DAC is geweier</string>
+    <string name="usb_dac_format_failed">Die USB-DAC kon nie in die gekose DSD-formaat begin nie</string>
+    <string name="usb_dac_stream_failed">Afspeel via die USB-DAC het onverwags gestop</string>
+    <string name="usb_dac_disconnected">USB-DAC ontkoppel</string>
+    <string name="recent_audio_unavailable">Die laaste lêer is nie beskikbaar nie</string>
+    <string name="recent_audio_save_failed">Kon nie hierdie lêer onder onlangs gespeelde lêers stoor nie</string>
+</resources>

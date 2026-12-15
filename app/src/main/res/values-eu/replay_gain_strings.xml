@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Aztertu liburutegia ReplayGain-ekin</string>
+    <string name="replay_gain_scan_local">Gorde pisten eta albumen irabaziak aplikazioan</string>
+    <string name="replay_gain_scan_result">%1$d pista, %2$d album, %3$d pista saltatuta</string>
+    <string name="replay_gain_scan_stop">Gelditu ReplayGain analisia</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain analisia gelditu da</string>
+    <string name="replay_gain_scan_failed">Ezin izan dira ReplayGain emaitzak gorde</string>
+    <string name="replay_gain_preamp">ReplayGain aurreanplifikazioa</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Saihestu seinalea moztea ReplayGain erabilita</string>
+    <string name="replay_gain_tags_title">Idatzi ReplayGain etiketak</string>
+    <string name="replay_gain_tags_description">Gorde neurtutako irabaziak audio-fitxategietan</string>
+    <string name="replay_gain_tags_preparing">Aztertutako fitxategiak egiaztatzen</string>
+    <string name="replay_gain_tags_confirm">Neurtutako ReplayGain balioak %1$d audio-fitxategitan idatzi? Pista edo album horien egungo irabazi-etiketak ordeztuko dira. Ezin da %2$d fitxategitan idatzi.</string>
+    <string name="replay_gain_tags_write">Idatzi etiketak</string>
+    <string name="replay_gain_tags_stop">Gelditu ReplayGain etiketen idazketa</string>
+    <string name="replay_gain_tags_stopped">%1$d fitxategitan idatzi ondoren gelditu da</string>
+    <string name="replay_gain_tags_empty">Aztertu liburutegia lehenik ReplayGain-ekin</string>
+    <string name="replay_gain_tags_result">%1$d idatzita, %2$d aldatu gabe, %3$d saltatuta, %4$d huts eginda</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d idatzita, %2$d aldatu gabe, %3$d saltatuta, %4$d huts eginda, %5$d fitxategirako liburutegia freskatu beharra</string>
+    <string name="replay_gain_track_suggestion">Pistarako iradokitako irabazia (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Pistaren irabazia fitxategian</string>
+    <string name="replay_gain_album_embedded">Albumaren irabazia fitxategian</string>
+    <string name="replay_gain_track_save">Gorde pistaren irabazia aplikazioan</string>
+    <string name="replay_gain_track_write">Idatzi pistaren irabazi-etiketa</string>
+    <string name="replay_gain_track_confirm">Ordeztu audio-fitxategi honetako pistaren irabazi-etiketa neurtutako irabaziarekin?</string>
+    <string name="replay_gain_track_saving">Gordetzen…</string>
+    <string name="replay_gain_track_saved">Gordeta</string>
+    <string name="replay_gain_track_source_changed">Freskatu liburutegia</string>
+    <string name="replay_gain_track_preparing">Egiaztatzen…</string>
+    <string name="replay_gain_track_permission">Sarbidearen zain</string>
+    <string name="replay_gain_track_writing">Idazten…</string>
+    <string name="replay_gain_track_written">Idatzita</string>
+    <string name="replay_gain_track_unchanged">Etiketa bat dator jada</string>
+    <string name="replay_gain_track_skipped">Saltatuta</string>
+    <string name="replay_gain_track_backup">Babeskopia gordeta</string>
+    <string name="replay_gain_track_failed">Huts egin du</string>
+    <string name="replay_gain_track_local_only">Aplikazioaren biltegian soilik</string>
+</resources>

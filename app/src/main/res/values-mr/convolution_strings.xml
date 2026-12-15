@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">कन्व्होल्यूशन रिव्हर्ब</string>
+    <string name="impulse_response">आवेग प्रतिसाद</string>
+    <string name="impulse_response_select">जास्तीत जास्त 6 सेकंदांची स्थानिक ऑडिओ फाइल निवडा</string>
+    <string name="impulse_response_loading">आवेग प्रतिसाद वाचत आहे…</string>
+    <string name="impulse_response_clear">आवेग प्रतिसाद काढा</string>
+    <string name="impulse_response_failed">आवेग प्रतिसाद अपडेट करता आला नाही. वाचता येईल अशी जास्तीत जास्त 6 सेकंदांची ऑडिओ फाइल निवडा</string>
+    <string name="convolution_mix">प्रक्रिया केलेल्या ध्वनीचे प्रमाण</string>
+    <string name="convolution_pcm_only">कन्व्होल्यूशन रिव्हर्ब Android PCM आउटपुटवर उपलब्ध आहे</string>
+</resources>

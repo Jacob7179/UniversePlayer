@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">ਹੈੱਡਫ਼ੋਨ ਚੈਨਲਾਂ ਦਾ ਕ੍ਰਾਸਫ਼ੀਡ</string>
+    <string name="crossfeed_off">ਬੰਦ</string>
+    <string name="crossfeed_gentle">ਹਲਕਾ</string>
+    <string name="crossfeed_default">ਮੂਲ</string>
+    <string name="crossfeed_strong">ਤੇਜ਼</string>
+    <string name="crossfeed_mix">ਮਿਸ਼ਰਣ ਦਾ ਅਨੁਪਾਤ</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android ਉੱਤੇ ਸਟੀਰੀਓ PCM ਪਲੇਬੈਕ ’ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ</string>
+</resources>

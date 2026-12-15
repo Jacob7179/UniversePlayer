@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">ReplayGain-നായി ലൈബ്രറി സ്കാൻ ചെയ്യുക</string>
+    <string name="replay_gain_scan_local">പാട്ടിന്റെയും ആൽബത്തിന്റെയും ഗെയിൻ ആപ്പിൽ സേവ് ചെയ്യുക</string>
+    <string name="replay_gain_scan_result">%1$d പാട്ടുകൾ, %2$d ആൽബങ്ങൾ, %3$d പാട്ടുകൾ ഒഴിവാക്കി</string>
+    <string name="replay_gain_scan_stop">ReplayGain സ്കാൻ നിർത്തുക</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain സ്കാൻ നിർത്തി</string>
+    <string name="replay_gain_scan_failed">ReplayGain ഫലങ്ങൾ സേവ് ചെയ്യാനായില്ല</string>
+    <string name="replay_gain_preamp">ReplayGain പ്രീആംപ്</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain ക്ലിപ്പിങ് തടയുക</string>
+    <string name="replay_gain_tags_title">ReplayGain ടാഗുകൾ എഴുതുക</string>
+    <string name="replay_gain_tags_description">അളന്ന ഗെയിൻ മൂല്യങ്ങൾ ഓഡിയോ ഫയലുകളിൽ സേവ് ചെയ്യുക</string>
+    <string name="replay_gain_tags_preparing">സ്കാൻ ചെയ്ത ഫയലുകൾ പരിശോധിക്കുന്നു</string>
+    <string name="replay_gain_tags_confirm">സ്കാൻ ചെയ്ത ReplayGain മൂല്യങ്ങൾ %1$d ഓഡിയോ ഫയലുകളിലേക്ക് എഴുതണോ? പാട്ടുകളുടെയും ആൽബങ്ങളുടെയും നിലവിലുള്ള ഗെയിൻ ടാഗുകൾ മാറ്റും. %2$d ഫയലുകളിലേക്ക് എഴുതാനാവില്ല.</string>
+    <string name="replay_gain_tags_write">ടാഗുകൾ എഴുതുക</string>
+    <string name="replay_gain_tags_stop">ReplayGain ടാഗുകൾ എഴുതുന്നത് നിർത്തുക</string>
+    <string name="replay_gain_tags_stopped">%1$d ഫയലുകളിലേക്ക് എഴുതിയ ശേഷം നിർത്തി</string>
+    <string name="replay_gain_tags_empty">ആദ്യം ReplayGain-നായി ലൈബ്രറി സ്കാൻ ചെയ്യുക</string>
+    <string name="replay_gain_tags_result">എഴുതിയത്: %1$d, മാറാത്തത്: %2$d, ഒഴിവാക്കിയത്: %3$d, പരാജയപ്പെട്ടത്: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">എഴുതിയത്: %1$d, മാറാത്തത്: %2$d, ഒഴിവാക്കിയത്: %3$d, പരാജയപ്പെട്ടത്: %4$d, ലൈബ്രറി പുതുക്കേണ്ടത്: %5$d</string>
+    <string name="replay_gain_track_suggestion">ശുപാർശ ചെയ്ത പാട്ടിന്റെ ഗെയിൻ (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">ഫയലിലെ പാട്ടിന്റെ ഗെയിൻ</string>
+    <string name="replay_gain_album_embedded">ഫയലിലെ ആൽബത്തിന്റെ ഗെയിൻ</string>
+    <string name="replay_gain_track_save">പാട്ടിന്റെ ഗെയിൻ ആപ്പിൽ സേവ് ചെയ്യുക</string>
+    <string name="replay_gain_track_write">പാട്ടിന്റെ ഗെയിൻ ടാഗ് എഴുതുക</string>
+    <string name="replay_gain_track_confirm">ഈ ഓഡിയോ ഫയലിലെ പാട്ടിന്റെ ഗെയിൻ ടാഗ് അളന്ന ഗെയിനാക്കി മാറ്റണോ?</string>
+    <string name="replay_gain_track_saving">സേവ് ചെയ്യുന്നു…</string>
+    <string name="replay_gain_track_saved">സേവ് ചെയ്തു</string>
+    <string name="replay_gain_track_source_changed">ലൈബ്രറി പുതുക്കുക</string>
+    <string name="replay_gain_track_preparing">പരിശോധിക്കുന്നു…</string>
+    <string name="replay_gain_track_permission">ആക്സസിനായി കാത്തിരിക്കുന്നു</string>
+    <string name="replay_gain_track_writing">എഴുതുന്നു…</string>
+    <string name="replay_gain_track_written">എഴുതി</string>
+    <string name="replay_gain_track_unchanged">ടാഗ് ഇതിനകം പൊരുത്തപ്പെടുന്നു</string>
+    <string name="replay_gain_track_skipped">ഒഴിവാക്കി</string>
+    <string name="replay_gain_track_backup">ബാക്കപ്പ് സൂക്ഷിച്ചു</string>
+    <string name="replay_gain_track_failed">പരാജയപ്പെട്ടു</string>
+    <string name="replay_gain_track_local_only">ആപ്പിന്റെ സംഭരണത്തിൽ മാത്രം</string>
+</resources>

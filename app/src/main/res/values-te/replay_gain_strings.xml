@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">ReplayGain కోసం లైబ్రరీని స్కాన్ చేయి</string>
+    <string name="replay_gain_scan_local">పాట, ఆల్బమ్ గెయిన్‌లను యాప్‌లో సేవ్ చేయి</string>
+    <string name="replay_gain_scan_result">%1$d పాటలు, %2$d ఆల్బమ్‌లు, %3$d పాటలు దాటవేయబడ్డాయి</string>
+    <string name="replay_gain_scan_stop">ReplayGain స్కాన్‌ను ఆపు</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain స్కాన్ ఆగింది</string>
+    <string name="replay_gain_scan_failed">ReplayGain ఫలితాలను సేవ్ చేయలేకపోయింది</string>
+    <string name="replay_gain_preamp">ReplayGain ప్రీయాంప్</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain క్లిప్పింగ్‌ను నివారించు</string>
+    <string name="replay_gain_tags_title">ReplayGain ట్యాగ్‌లను రాయి</string>
+    <string name="replay_gain_tags_description">కొలిచిన గెయిన్‌లను ఆడియో ఫైళ్లలో సేవ్ చేయి</string>
+    <string name="replay_gain_tags_preparing">స్కాన్ చేసిన ఫైళ్లను తనిఖీ చేస్తోంది</string>
+    <string name="replay_gain_tags_confirm">స్కాన్ చేసిన ReplayGain విలువలను %1$d ఆడియో ఫైళ్లలో రాయాలా? ఈ పాటలు లేదా ఆల్బమ్‌ల ప్రస్తుత గెయిన్ ట్యాగ్‌లు మారతాయి. %2$d ఫైళ్లలో రాయడం సాధ్యం కాదు.</string>
+    <string name="replay_gain_tags_write">ట్యాగ్‌లను రాయి</string>
+    <string name="replay_gain_tags_stop">ReplayGain ట్యాగ్‌లు రాయడం ఆపు</string>
+    <string name="replay_gain_tags_stopped">%1$d ఫైళ్లలో రాసిన తర్వాత ఆగింది</string>
+    <string name="replay_gain_tags_empty">ముందుగా ReplayGain కోసం లైబ్రరీని స్కాన్ చేయండి</string>
+    <string name="replay_gain_tags_result">రాసినవి: %1$d, మారనివి: %2$d, దాటవేసినవి: %3$d, విఫలమైనవి: %4$d</string>
+    <string name="replay_gain_tags_refresh_failed">రాసినవి: %1$d, మారనివి: %2$d, దాటవేసినవి: %3$d, విఫలమైనవి: %4$d, లైబ్రరీ రిఫ్రెష్ అవసరమైనవి: %5$d</string>
+    <string name="replay_gain_track_suggestion">సూచించిన పాట గెయిన్ (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">ఫైల్‌లోని పాట గెయిన్</string>
+    <string name="replay_gain_album_embedded">ఫైల్‌లోని ఆల్బమ్ గెయిన్</string>
+    <string name="replay_gain_track_save">పాట గెయిన్‌ను యాప్‌లో సేవ్ చేయి</string>
+    <string name="replay_gain_track_write">పాట గెయిన్ ట్యాగ్‌ను రాయి</string>
+    <string name="replay_gain_track_confirm">ఈ ఆడియో ఫైల్‌లోని పాట గెయిన్ ట్యాగ్‌ను కొలిచిన గెయిన్‌తో మార్చాలా?</string>
+    <string name="replay_gain_track_saving">సేవ్ అవుతోంది…</string>
+    <string name="replay_gain_track_saved">సేవ్ అయింది</string>
+    <string name="replay_gain_track_source_changed">లైబ్రరీని రిఫ్రెష్ చేయి</string>
+    <string name="replay_gain_track_preparing">తనిఖీ చేస్తోంది…</string>
+    <string name="replay_gain_track_permission">యాక్సెస్ అనుమతి కోసం వేచి ఉంది</string>
+    <string name="replay_gain_track_writing">రాస్తోంది…</string>
+    <string name="replay_gain_track_written">రాయబడింది</string>
+    <string name="replay_gain_track_unchanged">ట్యాగ్ ఇప్పటికే సరిపోతోంది</string>
+    <string name="replay_gain_track_skipped">దాటవేయబడింది</string>
+    <string name="replay_gain_track_backup">బ్యాకప్ ఉంచబడింది</string>
+    <string name="replay_gain_track_failed">విఫలమైంది</string>
+    <string name="replay_gain_track_local_only">యాప్ నిల్వలో మాత్రమే</string>
+</resources>

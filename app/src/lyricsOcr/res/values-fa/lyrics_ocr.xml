@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">تشخیص آفلاین متن تصاویر، PDF یا زیرنویس‌های تصویری</string>
+    <string name="lyrics_ocr_model">منبع را همراه یک یا دو فایل tessdata_fast 4.1.0 انتخاب کنید: eng، chi_sim، chi_tra، jpn یا kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">مدل زبانی دست‌نخوردهٔ tessdata_fast 4.1.0 را انتخاب کنید.</string>
+</resources>

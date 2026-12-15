@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">ಪ್ಲೇಬ್ಯಾಕ್ ನಿಯಂತ್ರಣಗಳು</string>
+    <string name="playback_widget_description">ಹೋಮ್ ಪರದೆಯಿಂದ ಸಂಗೀತವನ್ನು ಮುಂದುವರಿಸಿ ಮತ್ತು ನಿಯಂತ್ರಿಸಿ</string>
+    <string name="widget_choose_music">ಸಂಗೀತ ಆಯ್ಕೆಮಾಡಿ</string>
+</resources>

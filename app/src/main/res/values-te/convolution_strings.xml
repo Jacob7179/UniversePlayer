@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">కన్వల్యూషన్ ప్రతిధ్వని</string>
+    <string name="impulse_response">ఇంపల్స్ ప్రతిస్పందన</string>
+    <string name="impulse_response_select">6 సెకన్లకు మించని స్థానిక ఆడియో ఫైల్‌ను ఎంచుకోండి</string>
+    <string name="impulse_response_loading">ఇంపల్స్ ప్రతిస్పందనను చదువుతోంది…</string>
+    <string name="impulse_response_clear">ఇంపల్స్ ప్రతిస్పందనను తీసివేయి</string>
+    <string name="impulse_response_failed">ఇంపల్స్ ప్రతిస్పందనను నవీకరించలేకపోయింది. చదవగలిగే, 6 సెకన్లకు మించని ఆడియో ఫైల్‌ను ఎంచుకోండి</string>
+    <string name="convolution_mix">ఎఫెక్ట్ మిక్స్</string>
+    <string name="convolution_pcm_only">Android PCM అవుట్‌పుట్‌లో కన్వల్యూషన్ ప్రతిధ్వని అందుబాటులో ఉంటుంది</string>
+</resources>

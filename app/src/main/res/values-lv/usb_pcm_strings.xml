@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Dot priekšroku ekskluzīvai PCM izvadei pa USB</string>
+    <string name="usb_pcm_output_route">USB DAC ekskluzīvajā režīmā</string>
+    <string name="usb_pcm_output_encoding">%1$d bitu veselu skaitļu PCM</string>
+    <string name="usb_pcm_source_bits">Sākotnējā faila bitu dziļums</string>
+    <string name="usb_pcm_verification">Bitu precizitātes pārbaude</string>
+    <string name="usb_pcm_verified">Pārbaudīts</string>
+    <string name="usb_pcm_unverified">Nepārbaudīts</string>
+</resources>

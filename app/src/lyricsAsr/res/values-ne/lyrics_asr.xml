@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">स्थानीय अडियोलाई पाठमा उतार्नुहोस् (बढीमा 12 मिनेट)</string>
+    <string name="lyrics_audio_model_bad">नबदलिएको सानो Vosk मोडेलको ZIP छान्नुहोस्: en-us-0.15 वा cn-0.22।</string>
+    <string name="lyrics_audio_model_needed">अडियोसँगै vosk-model-small-cn-0.22.zip वा vosk-model-small-en-us-0.15.zip छान्नुहोस्।</string>
+</resources>

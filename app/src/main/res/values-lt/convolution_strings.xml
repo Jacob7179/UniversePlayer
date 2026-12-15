@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Konvoliucinis aidėjimas</string>
+    <string name="impulse_response">Impulsinė charakteristika</string>
+    <string name="impulse_response_select">Pasirinkite ne ilgesnį kaip 6 sekundžių vietinį garso failą</string>
+    <string name="impulse_response_loading">Skaitoma impulsinė charakteristika…</string>
+    <string name="impulse_response_clear">Pašalinti impulsinę charakteristiką</string>
+    <string name="impulse_response_failed">Nepavyko atnaujinti impulsinės charakteristikos. Pasirinkite nuskaitomą, ne ilgesnį kaip 6 sekundžių garso failą</string>
+    <string name="convolution_mix">Apdoroto signalo dalis</string>
+    <string name="convolution_pcm_only">Konvoliucinis aidėjimas galimas naudojant Android PCM išvestį</string>
+</resources>

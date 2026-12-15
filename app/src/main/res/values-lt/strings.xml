@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Atverti garso failą</string>
+    <string name="no_audio_selected">Pasirinkite garso failą, kurį norite atkurti</string>
+    <string name="play">Atkurti</string>
+    <string name="pause">Pauzė</string>
+    <string name="playback_failed">Nepavyko groti šio failo</string>
+    <string name="dsd_output">DSD išvestis</string>
+    <string name="output_pcm_float">32 bitų slankiojo kablelio PCM</string>
+    <string name="output_d2p">Konvertuoti iš DSD į PCM (D2P)</string>
+    <string name="output_native_dsd">Originalus DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s kanalui</string>
+    <string name="playback_channels">%1$d kanalai</string>
+    <string name="playback_output_details">Garso išvesties informacija</string>
+    <string name="playback_output_route">Išvesties kelias</string>
+    <string name="playback_output_encoding">Formatas</string>
+    <string name="playback_output_sample_rate">Diskretizavimo dažnis</string>
+    <string name="playback_output_carrier_rate">DoP nešlio dažnis</string>
+    <string name="playback_output_bit_rate">DSD bitų sparta</string>
+    <string name="playback_output_channels">Kanalai</string>
+    <string name="playback_output_unknown">Neprieinama</string>
+    <string name="system_output_failed">Nepavyko atkurti per Android garso išvestį</string>
+    <string name="audio_focus_failed">Garso išvestį naudoja kita programėlė</string>
+    <string name="waiting_for_audio_focus">Laukiama, kol baigsis kita garso atkurtis</string>
+    <string name="usb_dac_missing">Prijunkite USB DAC šiai DSD išvesčiai naudoti</string>
+    <string name="usb_dac_multiple">Palikite prijungtą tik vieną USB DAC</string>
+    <string name="usb_dac_permission_denied">Prieiga prie USB DAC nesuteikta</string>
+    <string name="usb_dac_format_failed">USB DAC nepavyko pradėti atkūrimo pasirinktu DSD formatu</string>
+    <string name="usb_dac_stream_failed">Atkūrimas per USB DAC netikėtai sustojo</string>
+    <string name="usb_dac_disconnected">USB DAC atjungtas</string>
+    <string name="recent_audio_unavailable">Paskutinis atvertas failas nepasiekiamas</string>
+    <string name="recent_audio_save_failed">Nepavyko pridėti failo prie atkūrimo istorijos</string>
+</resources>

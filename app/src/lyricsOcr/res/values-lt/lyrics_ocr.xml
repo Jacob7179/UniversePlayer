@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Atpažinti tekstą vaizduose, PDF failuose ar rastriniuose subtitruose neprisijungus</string>
+    <string name="lyrics_ocr_model">Pasirinkite šaltinį ir vieną arba du tessdata_fast 4.1.0 failus: eng, chi_sim, chi_tra, jpn arba kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Pasirinkite nepakeistą tessdata_fast 4.1.0 kalbos modelį.</string>
+</resources>

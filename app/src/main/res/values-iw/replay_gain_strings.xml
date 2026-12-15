@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">סריקת הספרייה למדידת ReplayGain</string>
+    <string name="replay_gain_scan_local">שמירת הגבר של רצועות ואלבומים באפליקציה</string>
+    <string name="replay_gain_scan_result">%1$d רצועות, %2$d אלבומים, %3$d רצועות דולגו</string>
+    <string name="replay_gain_scan_stop">הפסקת סריקת ReplayGain</string>
+    <string name="replay_gain_scan_cancelled">סריקת ReplayGain הופסקה</string>
+    <string name="replay_gain_scan_failed">לא ניתן לשמור את תוצאות ReplayGain</string>
+    <string name="replay_gain_preamp">קדם-מגבר של ReplayGain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">מניעת קיטום של ReplayGain</string>
+    <string name="replay_gain_tags_title">כתיבת תגיות ReplayGain</string>
+    <string name="replay_gain_tags_description">שמירת ערכי ההגבר שנמדדו בתוך קובצי השמע</string>
+    <string name="replay_gain_tags_preparing">בודק את הקבצים שנסרקו</string>
+    <string name="replay_gain_tags_confirm">לכתוב את ערכי ReplayGain שנמדדו ב-%1$d קובצי שמע? תגיות ההגבר הקיימות לרצועות או לאלבומים האלה יוחלפו. לא ניתן לכתוב ל-%2$d קבצים.</string>
+    <string name="replay_gain_tags_write">כתיבת תגיות</string>
+    <string name="replay_gain_tags_stop">הפסקת כתיבת תגיות ReplayGain</string>
+    <string name="replay_gain_tags_stopped">נעצר לאחר כתיבה ל-%1$d קבצים</string>
+    <string name="replay_gain_tags_empty">יש לסרוק את הספרייה למדידת ReplayGain תחילה</string>
+    <string name="replay_gain_tags_result">%1$d נכתבו, %2$d ללא שינוי, %3$d דולגו, %4$d נכשלו</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d נכתבו, %2$d ללא שינוי, %3$d דולגו, %4$d נכשלו, ל-%5$d נדרש רענון הספרייה</string>
+    <string name="replay_gain_track_suggestion">הגבר מומלץ לרצועה (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">הגבר הרצועה בקובץ</string>
+    <string name="replay_gain_album_embedded">הגבר האלבום בקובץ</string>
+    <string name="replay_gain_track_save">שמירת הגבר הרצועה באפליקציה</string>
+    <string name="replay_gain_track_write">כתיבת תגית הגבר לרצועה</string>
+    <string name="replay_gain_track_confirm">להחליף את תגית הגבר הרצועה בקובץ שמע זה בערך שנמדד?</string>
+    <string name="replay_gain_track_saving">שומר…</string>
+    <string name="replay_gain_track_saved">נשמר</string>
+    <string name="replay_gain_track_source_changed">רענון הספרייה</string>
+    <string name="replay_gain_track_preparing">בודק…</string>
+    <string name="replay_gain_track_permission">ממתין להרשאת גישה</string>
+    <string name="replay_gain_track_writing">כותב…</string>
+    <string name="replay_gain_track_written">נכתב</string>
+    <string name="replay_gain_track_unchanged">התגית כבר תואמת</string>
+    <string name="replay_gain_track_skipped">דולג</string>
+    <string name="replay_gain_track_backup">הגיבוי נשמר</string>
+    <string name="replay_gain_track_failed">נכשל</string>
+    <string name="replay_gain_track_local_only">באחסון האפליקציה בלבד</string>
+</resources>

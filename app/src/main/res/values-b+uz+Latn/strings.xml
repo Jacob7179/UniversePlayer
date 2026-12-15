@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Audiofaylni ochish</string>
+    <string name="no_audio_selected">Ijro etish uchun audiofayl tanlang</string>
+    <string name="play">Ijro etish</string>
+    <string name="pause">Pauza</string>
+    <string name="playback_failed">Bu faylni ijro etib bo‘lmadi</string>
+    <string name="dsd_output">DSD chiqishi</string>
+    <string name="output_pcm_float">32 bitli suzuvchi nuqtali PCM</string>
+    <string name="output_d2p">DSD formatini PCM formatiga o‘tkazish (D2P)</string>
+    <string name="output_native_dsd">Asl DSD</string>
+    <string name="playback_dsd_bit_rate">Har bir kanalga %1$,d bit/s</string>
+    <string name="playback_channels">Kanallar: %1$d</string>
+    <string name="playback_output_details">Audio chiqishi tafsilotlari</string>
+    <string name="playback_output_route">Chiqish yo‘li</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Namunalash chastotasi</string>
+    <string name="playback_output_carrier_rate">DoP tashuvchi chastotasi</string>
+    <string name="playback_output_bit_rate">DSD bit tezligi</string>
+    <string name="playback_output_channels">Kanallar</string>
+    <string name="playback_output_unknown">Mavjud emas</string>
+    <string name="system_output_failed">Android audio chiqishi orqali ijro etib bo‘lmadi</string>
+    <string name="audio_focus_failed">Audio chiqishidan boshqa ilova foydalanmoqda</string>
+    <string name="waiting_for_audio_focus">Boshqa audio tugashi kutilmoqda</string>
+    <string name="usb_dac_missing">Bu DSD chiqishi uchun USB DAC ulang</string>
+    <string name="usb_dac_multiple">Faqat bitta USB DAC ulangan bo‘lsin</string>
+    <string name="usb_dac_permission_denied">USB DAC qurilmasiga kirishga ruxsat berilmadi</string>
+    <string name="usb_dac_format_failed">USB DAC tanlangan DSD formatida ishga tushmadi</string>
+    <string name="usb_dac_stream_failed">USB DAC orqali ijro kutilmaganda to‘xtadi</string>
+    <string name="usb_dac_disconnected">USB DAC uzildi</string>
+    <string name="recent_audio_unavailable">Oxirgi fayl mavjud emas</string>
+    <string name="recent_audio_save_failed">Bu faylni yaqinda ijro etilganlar ro‘yxatiga saqlab bo‘lmadi</string>
+</resources>

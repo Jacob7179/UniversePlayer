@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">තනි යෙදුමකට වෙන් කළ USB PCM වෙත මනාපය</string>
+    <string name="usb_pcm_output_route">තනි යෙදුමකට වෙන් කළ USB DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-බිට් පූර්ණ සංඛ්‍යා PCM</string>
+    <string name="usb_pcm_source_bits">මූලාශ්‍රයේ බිට් ගැඹුර</string>
+    <string name="usb_pcm_verification">බිට් මට්ටමේ නිරවද්‍යතාව සත්‍යාපනය</string>
+    <string name="usb_pcm_verified">සත්‍යාපිතයි</string>
+    <string name="usb_pcm_unverified">සත්‍යාපනය කර නැත</string>
+</resources>

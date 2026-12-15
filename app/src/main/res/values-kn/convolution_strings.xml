@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">ಕನ್ವಲ್ಯೂಶನ್ ಪ್ರತಿಧ್ವನಿ</string>
+    <string name="impulse_response">ಇಂಪಲ್ಸ್ ಪ್ರತಿಕ್ರಿಯೆ</string>
+    <string name="impulse_response_select">6 ಸೆಕೆಂಡು ಮೀರದ ಸ್ಥಳೀಯ ಧ್ವನಿ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="impulse_response_loading">ಇಂಪಲ್ಸ್ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಓದಲಾಗುತ್ತಿದೆ…</string>
+    <string name="impulse_response_clear">ಇಂಪಲ್ಸ್ ಪ್ರತಿಕ್ರಿಯೆ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="impulse_response_failed">ಇಂಪಲ್ಸ್ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ನವೀಕರಿಸಲಾಗಲಿಲ್ಲ. ಓದಲು ಸಾಧ್ಯವಿರುವ 6 ಸೆಕೆಂಡು ಮೀರದ ಧ್ವನಿ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="convolution_mix">ಎಫೆಕ್ಟ್ ಮಿಶ್ರಣದ ಪ್ರಮಾಣ</string>
+    <string name="convolution_pcm_only">Android PCM ಔಟ್‌ಪುಟ್‌ನಲ್ಲಿ ಕನ್ವಲ್ಯೂಶನ್ ಪ್ರತಿಧ್ವನಿ ಲಭ್ಯವಿದೆ</string>
+</resources>

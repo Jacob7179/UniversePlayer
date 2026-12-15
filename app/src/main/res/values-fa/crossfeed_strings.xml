@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">ترکیب کانال‌های هدفون</string>
+    <string name="crossfeed_off">خاموش</string>
+    <string name="crossfeed_gentle">ملایم</string>
+    <string name="crossfeed_default">پیش‌فرض</string>
+    <string name="crossfeed_strong">قوی</string>
+    <string name="crossfeed_mix">ترکیب</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">برای پخش استریوی PCM اندروید اعمال می‌شود</string>
+</resources>

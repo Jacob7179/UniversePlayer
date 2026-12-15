@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Səsin ilkin təhlili</string>
+    <string name="audio_preload_description">Dalğa formalarını və səs ucalığı ölçülərini cihazın keşində saxlamaq</string>
+    <string name="audio_preload_automatic">Axtarışdan sonra səsi təhlil etmək</string>
+    <string name="audio_preload_idle">Təhlilə hazırdır</string>
+    <string name="audio_preload_running">Kitabxana təhlil edilir</string>
+    <string name="audio_preload_complete">Təhlil tamamlandı</string>
+    <string name="audio_preload_cancelled">Təhlil dayandırıldı</string>
+    <string name="audio_preload_stopping">Təhlil dayandırılır…</string>
+    <string name="audio_preload_failed">Kitabxananı oxumaq mümkün olmadı</string>
+    <string name="audio_preload_result">Təhlil edildi: %1$d · Keşdə: %2$d · Uğursuz: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Təhlili dayandır</string>
+    <string name="audio_preload_continue">Təhlilə davam et</string>
+    <string name="audio_preload_start">Bütün kitabxananı təhlil et</string>
+</resources>

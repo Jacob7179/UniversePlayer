@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">ឧបករណ៍បញ្ជាការចាក់</string>
+    <string name="playback_widget_description">បន្តចាក់ និងបញ្ជាតន្ត្រីពីអេក្រង់ដើម</string>
+    <string name="widget_choose_music">ជ្រើសតន្ត្រី</string>
+</resources>

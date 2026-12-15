@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">المزج المتقاطع لسماعات الرأس</string>
+    <string name="crossfeed_off">إيقاف</string>
+    <string name="crossfeed_gentle">خفيف</string>
+    <string name="crossfeed_default">افتراضي</string>
+    <string name="crossfeed_strong">قوي</string>
+    <string name="crossfeed_mix">نسبة المزج</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">ينطبق على تشغيل الستيريو عبر Android PCM</string>
+</resources>

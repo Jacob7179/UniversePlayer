@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transkribuoti vietinį garso įrašą (iki 12 min)</string>
+    <string name="lyrics_audio_model_bad">Pasirinkite nepakeistą ZIP failą su mažu Vosk modeliu: en-us-0.15 arba cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Pasirinkite garso failą kartu su vosk-model-small-cn-0.22.zip arba vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">კონვოლუციური რევერბერაცია</string>
+    <string name="impulse_response">იმპულსური მახასიათებელი</string>
+    <string name="impulse_response_select">აირჩიეთ არაუმეტეს 6 წამის ხანგრძლივობის ადგილობრივი აუდიოფაილი</string>
+    <string name="impulse_response_loading">იკითხება იმპულსური მახასიათებელი…</string>
+    <string name="impulse_response_clear">იმპულსური მახასიათებლის ამოშლა</string>
+    <string name="impulse_response_failed">იმპულსური მახასიათებლის განახლება ვერ მოხერხდა. აირჩიეთ წაკითხვადი აუდიოფაილი, რომლის ხანგრძლივობა 6 წამს არ აღემატება</string>
+    <string name="convolution_mix">დამუშავებული სიგნალის წილი</string>
+    <string name="convolution_pcm_only">კონვოლუციური რევერბერაცია ხელმისაწვდომია Android-ის PCM გამოსავალზე</string>
+</resources>

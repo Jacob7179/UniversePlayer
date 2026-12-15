@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">డైనమిక్స్</string>
+    <string name="eq_dynamics_pcm_only">PCM అవుట్‌పుట్‌లో డైనమిక్స్ ప్రాసెసింగ్ అందుబాటులో ఉంటుంది</string>
+    <string name="eq_compressor">కంప్రెసర్</string>
+    <string name="eq_compressor_threshold">ప్రారంభ పరిమితి</string>
+    <string name="eq_compressor_ratio">నిష్పత్తి</string>
+    <string name="eq_compressor_knee">మార్పు వంపు వెడల్పు</string>
+    <string name="eq_compressor_attack">ప్రారంభ సమయం</string>
+    <string name="eq_dynamics_release">విడుదల సమయం</string>
+    <string name="eq_compressor_makeup">పరిహార గెయిన్</string>
+    <string name="eq_limiter_input_gain">ఇన్‌పుట్ గెయిన్</string>
+    <string name="eq_limiter_ceiling">అవుట్‌పుట్ గరిష్ఠ పరిమితి</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">ວິເຄາະສຽງລ່ວງໜ້າ</string>
+    <string name="audio_preload_description">ເກັບຮູບຄື້ນ ແລະຜົນວັດຄວາມດັງໄວ້ໃນອຸປະກອນ</string>
+    <string name="audio_preload_automatic">ວິເຄາະສຽງຫຼັງຈາກສະແກນ</string>
+    <string name="audio_preload_idle">ພ້ອມວິເຄາະ</string>
+    <string name="audio_preload_running">ກຳລັງວິເຄາະຄັງເພງ</string>
+    <string name="audio_preload_complete">ວິເຄາະສຳເລັດແລ້ວ</string>
+    <string name="audio_preload_cancelled">ຢຸດການວິເຄາະແລ້ວ</string>
+    <string name="audio_preload_stopping">ກຳລັງຢຸດການວິເຄາະ…</string>
+    <string name="audio_preload_failed">ອ່ານຄັງເພງບໍ່ໄດ້</string>
+    <string name="audio_preload_result">ວິເຄາະ %1$d ເພງ, ໃຊ້ແຄຊ %2$d ເພງ, ລົ້ມເຫຼວ %3$d ເພງ</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">ຢຸດການວິເຄາະ</string>
+    <string name="audio_preload_continue">ວິເຄາະຕໍ່</string>
+    <string name="audio_preload_start">ວິເຄາະຄັງເພງທັງໝົດ</string>
+</resources>

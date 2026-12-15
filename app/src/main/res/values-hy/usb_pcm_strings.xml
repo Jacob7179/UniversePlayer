@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Գերադասել USB PCM-ի բացառիկ ռեժիմը</string>
+    <string name="usb_pcm_output_route">USB DAC բացառիկ ռեժիմով</string>
+    <string name="usb_pcm_output_encoding">%1$d բիթանոց ամբողջ թվով PCM</string>
+    <string name="usb_pcm_source_bits">Սկզբնաղբյուրի բիթային խորություն</string>
+    <string name="usb_pcm_verification">Բիթ առ բիթ նույնության ստուգում</string>
+    <string name="usb_pcm_verified">Ստուգված է</string>
+    <string name="usb_pcm_unverified">Ստուգված չէ</string>
+</resources>

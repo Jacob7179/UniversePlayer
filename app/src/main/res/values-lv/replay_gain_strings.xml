@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Analizēt bibliotēku ar ReplayGain</string>
+    <string name="replay_gain_scan_local">Saglabāt lietotnē ierakstu un albumu pastiprinājuma vērtības</string>
+    <string name="replay_gain_scan_result">%1$d ieraksti, %2$d albumi, %3$d ieraksti izlaisti</string>
+    <string name="replay_gain_scan_stop">Apturēt ReplayGain analīzi</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain analīze apturēta</string>
+    <string name="replay_gain_scan_failed">Nevarēja saglabāt ReplayGain rezultātus</string>
+    <string name="replay_gain_preamp">ReplayGain priekšpastiprinājums</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Izvairīties no signāla apcirpšanas ar ReplayGain</string>
+    <string name="replay_gain_tags_title">Ierakstīt ReplayGain birkas</string>
+    <string name="replay_gain_tags_description">Saglabāt izmērīto pastiprinājumu audiofailos</string>
+    <string name="replay_gain_tags_preparing">Pārbauda analizētos failus</string>
+    <string name="replay_gain_tags_confirm">Ierakstīt izmērītās ReplayGain vērtības %1$d audiofailos? Esošās ierakstu vai albumu pastiprinājuma birkas tiks aizstātas. %2$d failus nevar mainīt.</string>
+    <string name="replay_gain_tags_write">Ierakstīt birkas</string>
+    <string name="replay_gain_tags_stop">Apturēt ReplayGain birku ierakstīšanu</string>
+    <string name="replay_gain_tags_stopped">Apturēts pēc ierakstīšanas %1$d failos</string>
+    <string name="replay_gain_tags_empty">Vispirms analizējiet bibliotēku ar ReplayGain</string>
+    <string name="replay_gain_tags_result">%1$d ierakstīti, %2$d nemainīti, %3$d izlaisti, %4$d neizdevās</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d ierakstīti, %2$d nemainīti, %3$d izlaisti, %4$d neizdevās, %5$d jāatsvaidzina bibliotēka</string>
+    <string name="replay_gain_track_suggestion">Ieteicamais ieraksta pastiprinājums (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Ieraksta pastiprinājums failā</string>
+    <string name="replay_gain_album_embedded">Albuma pastiprinājums failā</string>
+    <string name="replay_gain_track_save">Saglabāt ieraksta pastiprinājumu lietotnē</string>
+    <string name="replay_gain_track_write">Ierakstīt ieraksta pastiprinājuma birku</string>
+    <string name="replay_gain_track_confirm">Aizstāt šī audiofaila ieraksta pastiprinājuma birku ar izmērīto vērtību?</string>
+    <string name="replay_gain_track_saving">Saglabā…</string>
+    <string name="replay_gain_track_saved">Saglabāts</string>
+    <string name="replay_gain_track_source_changed">Atsvaidzināt bibliotēku</string>
+    <string name="replay_gain_track_preparing">Pārbaude…</string>
+    <string name="replay_gain_track_permission">Gaida piekļuvi</string>
+    <string name="replay_gain_track_writing">Raksta…</string>
+    <string name="replay_gain_track_written">Ierakstīts</string>
+    <string name="replay_gain_track_unchanged">Birka jau atbilst</string>
+    <string name="replay_gain_track_skipped">Izlaists</string>
+    <string name="replay_gain_track_backup">Saglabāta rezerves kopija</string>
+    <string name="replay_gain_track_failed">Neizdevās</string>
+    <string name="replay_gain_track_local_only">Tikai lietotnes krātuvē</string>
+</resources>

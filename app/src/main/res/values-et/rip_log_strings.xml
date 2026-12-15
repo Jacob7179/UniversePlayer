@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">CD kopeerimise logid</string>
+    <string name="rip_log_attach">Lisa kopeerimislogi</string>
+    <string name="rip_log_empty">Impordi logi koos albumiga või lisa see siia</string>
+    <string name="rip_log_importing">Kopeerimislogi importimine…</string>
+    <string name="rip_log_invalid">Vali Exact Audio Copy või XLD kopeerimislogi</string>
+    <string name="rip_log_read_failed">Kopeerimislogi lugemine nurjus</string>
+    <string name="rip_log_show_report">Kuva kopeerimisaruanne</string>
+    <string name="rip_log_show_raw">Kuva algne logi</string>
+    <string name="rip_log_copy">Kopeeri algne logi</string>
+    <string name="rip_log_extraction">Kopeerimise tulemus logi järgi</string>
+    <string name="rip_log_errors">Logis on veateateid</string>
+    <string name="rip_log_no_errors">Logis pole veateateid</string>
+    <string name="rip_log_no_status">Tulemust ei registreeritud</string>
+    <string name="rip_log_accurate_rip">AccurateRip tulemus logi järgi</string>
+    <string name="rip_log_accuracy_match">Leiti vaste</string>
+    <string name="rip_log_accuracy_mismatch">Vastet ei leitud</string>
+    <string name="rip_log_drive_settings">Kettaseadme seaded</string>
+    <string name="rip_log_version">Tööriistaversioon</string>
+    <string name="rip_log_drive">Kettaseade</string>
+    <string name="rip_log_read_mode">Lugemisrežiim</string>
+    <string name="rip_log_read_offset">Lugemisnihke parandamine</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Eira heli vahemälu</string>
+    <string name="rip_log_c2">C2-veaosutid</string>
+    <string name="rip_log_range">Valitud vahemik</string>
+    <string name="rip_log_track">Lugu %1$d</string>
+    <string name="rip_log_file">Faili nimi</string>
+    <string name="rip_log_track_quality">Loo kvaliteet</string>
+    <string name="rip_log_test_crc">Katse CRC</string>
+    <string name="rip_log_copy_crc">Koopia CRC</string>
+    <string name="rip_log_crc_comparison">CRC võrdlus logis</string>
+    <string name="rip_log_crc_agrees">Katse ja koopia CRC-väärtused ühtivad</string>
+    <string name="rip_log_crc_differs">Katse ja koopia CRC-väärtused erinevad</string>
+    <string name="rip_log_confidence">Logitud usaldusväärtus</string>
+</resources>

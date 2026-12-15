@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">ಡಿಸ್ಕ್ ರಿಪ್ ಲಾಗ್‌ಗಳು</string>
+    <string name="rip_log_attach">ಡಿಸ್ಕ್ ರಿಪ್ ಲಾಗ್ ಲಗತ್ತಿಸಿ</string>
+    <string name="rip_log_empty">ಆಲ್ಬಮ್ ಜೊತೆಗೆ ಲಾಗ್ ಆಮದು ಮಾಡಿ ಅಥವಾ ಇಲ್ಲಿ ಲಗತ್ತಿಸಿ</string>
+    <string name="rip_log_importing">ಡಿಸ್ಕ್ ರಿಪ್ ಲಾಗ್ ಆಮದು ಆಗುತ್ತಿದೆ…</string>
+    <string name="rip_log_invalid">Exact Audio Copy ಅಥವಾ XLD ಎಕ್ಸ್‌ಟ್ರಾಕ್ಷನ್ ಲಾಗ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="rip_log_read_failed">ಡಿಸ್ಕ್ ರಿಪ್ ಲಾಗ್ ಓದಲಾಗಲಿಲ್ಲ</string>
+    <string name="rip_log_show_report">ಎಕ್ಸ್‌ಟ್ರಾಕ್ಷನ್ ವರದಿ ತೋರಿಸಿ</string>
+    <string name="rip_log_show_raw">ಮೂಲ ಲಾಗ್ ತೋರಿಸಿ</string>
+    <string name="rip_log_copy">ಮೂಲ ಲಾಗ್ ನಕಲಿಸಿ</string>
+    <string name="rip_log_extraction">ವರದಿಯಾದ ಎಕ್ಸ್‌ಟ್ರಾಕ್ಷನ್ ಫಲಿತಾಂಶ</string>
+    <string name="rip_log_errors">ಲಾಗ್‌ನಲ್ಲಿ ವರದಿಯಾದ ದೋಷಗಳು</string>
+    <string name="rip_log_no_errors">ಲಾಗ್‌ನಲ್ಲಿ ದೋಷಗಳು ವರದಿಯಾಗಿಲ್ಲ</string>
+    <string name="rip_log_no_status">ಯಾವುದೇ ಫಲಿತಾಂಶ ದಾಖಲಾಗಿಲ್ಲ</string>
+    <string name="rip_log_accurate_rip">ದಾಖಲಾದ AccurateRip ಫಲಿತಾಂಶ</string>
+    <string name="rip_log_accuracy_match">ಹೊಂದಿಕೆಯಾಗಿರುವುದಾಗಿ ದಾಖಲಾಗಿದೆ</string>
+    <string name="rip_log_accuracy_mismatch">ಹೊಂದಿಕೆಯಾಗಿಲ್ಲ</string>
+    <string name="rip_log_drive_settings">ಡ್ರೈವ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="rip_log_version">ಉಪಕರಣದ ಆವೃತ್ತಿ</string>
+    <string name="rip_log_drive">ಡ್ರೈವ್</string>
+    <string name="rip_log_read_mode">ಓದುವ ಮೋಡ್</string>
+    <string name="rip_log_read_offset">ರೀಡ್ ಆಫ್‌ಸೆಟ್ ತಿದ್ದುಪಡಿ</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">ಧ್ವನಿ ಕ್ಯಾಶ್ ಬಳಸಬೇಡಿ</string>
+    <string name="rip_log_c2">C2 ಪಾಯಿಂಟರ್‌ಗಳು</string>
+    <string name="rip_log_range">ಆಯ್ಕೆಮಾಡಿದ ವ್ಯಾಪ್ತಿ</string>
+    <string name="rip_log_track">ಹಾಡು %1$d</string>
+    <string name="rip_log_file">ಫೈಲ್ ಹೆಸರು</string>
+    <string name="rip_log_track_quality">ಹಾಡಿನ ಗುಣಮಟ್ಟ</string>
+    <string name="rip_log_test_crc">ಪರೀಕ್ಷೆಯ CRC</string>
+    <string name="rip_log_copy_crc">ನಕಲಿನ CRC</string>
+    <string name="rip_log_crc_comparison">ಲಾಗ್‌ನಲ್ಲಿರುವ CRC ಹೋಲಿಕೆ</string>
+    <string name="rip_log_crc_agrees">ಪರೀಕ್ಷೆ ಮತ್ತು ನಕಲಿನ CRC ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ</string>
+    <string name="rip_log_crc_differs">ಪರೀಕ್ಷೆ ಮತ್ತು ನಕಲಿನ CRC ಬೇರೆಬೇರೆಯಾಗಿವೆ</string>
+    <string name="rip_log_confidence">ದಾಖಲಾದ ವಿಶ್ವಾಸಾರ್ಹತೆ</string>
+</resources>

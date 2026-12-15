@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Odpri zvočno datoteko</string>
+    <string name="no_audio_selected">Izberi zvočno datoteko za predvajanje</string>
+    <string name="play">Predvajaj</string>
+    <string name="pause">Premor</string>
+    <string name="playback_failed">Ni moč predvajati te datoteke</string>
+    <string name="dsd_output">Izhod DSD</string>
+    <string name="output_pcm_float">32-bitni PCM s plavajočo vejico</string>
+    <string name="output_d2p">Pretvorba DSD v PCM (D2P)</string>
+    <string name="output_native_dsd">Izvorni DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bitov/s na kanal</string>
+    <string name="playback_channels">%1$d kanalov</string>
+    <string name="playback_output_details">Podrobnosti o zvočnem izhodu</string>
+    <string name="playback_output_route">Izhodna pot</string>
+    <string name="playback_output_encoding">Oblika</string>
+    <string name="playback_output_sample_rate">Frekvenca vzorčenja</string>
+    <string name="playback_output_carrier_rate">Nosilna frekvenca DoP</string>
+    <string name="playback_output_bit_rate">Bitna hitrost DSD</string>
+    <string name="playback_output_channels">Kanali</string>
+    <string name="playback_output_unknown">Ni na voljo</string>
+    <string name="system_output_failed">Predvajanje prek zvočnega izhoda Android ni mogoče</string>
+    <string name="audio_focus_failed">Zvočni izhod uporablja druga aplikacija</string>
+    <string name="waiting_for_audio_focus">Čakanje, da se drugi zvok konča</string>
+    <string name="usb_dac_missing">Priklopi USB DAC za uporabo izhoda DSD</string>
+    <string name="usb_dac_multiple">Pusti priklopljen samo en USB DAC</string>
+    <string name="usb_dac_permission_denied">Dostop do USB DAC ni dovoljen</string>
+    <string name="usb_dac_format_failed">USB DAC ni mogel začeti predvajanja v izbrani obliki DSD</string>
+    <string name="usb_dac_stream_failed">Predvajanje prek USB DAC se je nepričakovano ustavilo</string>
+    <string name="usb_dac_disconnected">USB DAC odklopljen</string>
+    <string name="recent_audio_unavailable">Nazadnje odprta datoteka ni na voljo</string>
+    <string name="recent_audio_save_failed">Datoteke ni bilo mogoče dodati v zgodovino predvajanja</string>
+</resources>

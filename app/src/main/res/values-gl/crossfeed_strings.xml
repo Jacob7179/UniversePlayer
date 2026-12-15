@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Mestura cruzada para auriculares</string>
+    <string name="crossfeed_off">Desactivada</string>
+    <string name="crossfeed_gentle">Suave</string>
+    <string name="crossfeed_default">Predeterminada</string>
+    <string name="crossfeed_strong">Intensa</string>
+    <string name="crossfeed_mix">Mestura</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Aplícase á reprodución en estéreo mediante PCM de Android</string>
+</resources>

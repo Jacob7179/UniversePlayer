@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">گزارش‌های استخراج سی‌دی</string>
+    <string name="rip_log_attach">پیوست کردن گزارش استخراج سی‌دی</string>
+    <string name="rip_log_empty">گزارش را همراه آلبوم درون‌ریزی کنید یا همین‌جا پیوست کنید</string>
+    <string name="rip_log_importing">در حال درون‌ریزی گزارش استخراج سی‌دی…</string>
+    <string name="rip_log_invalid">گزارش استخراج Exact Audio Copy یا XLD را انتخاب کنید</string>
+    <string name="rip_log_read_failed">خواندن گزارش استخراج سی‌دی ممکن نشد</string>
+    <string name="rip_log_show_report">نمایش گزارش استخراج</string>
+    <string name="rip_log_show_raw">نمایش گزارش اصلی</string>
+    <string name="rip_log_copy">کپی گزارش اصلی</string>
+    <string name="rip_log_extraction">نتیجهٔ استخراج در گزارش</string>
+    <string name="rip_log_errors">خطاهایی در گزارش ثبت شده است</string>
+    <string name="rip_log_no_errors">خطایی در گزارش ثبت نشده است</string>
+    <string name="rip_log_no_status">نتیجه‌ای ثبت نشده است</string>
+    <string name="rip_log_accurate_rip">نتیجهٔ AccurateRip در گزارش</string>
+    <string name="rip_log_accuracy_match">مطابقت دارد</string>
+    <string name="rip_log_accuracy_mismatch">مطابقت ندارد</string>
+    <string name="rip_log_drive_settings">تنظیمات درایو</string>
+    <string name="rip_log_version">نسخهٔ ابزار</string>
+    <string name="rip_log_drive">درایو</string>
+    <string name="rip_log_read_mode">حالت خواندن</string>
+    <string name="rip_log_read_offset">تصحیح جابه‌جایی خواندن</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">دور زدن حافظهٔ نهان صدا</string>
+    <string name="rip_log_c2">نشانگرهای خطای C2</string>
+    <string name="rip_log_range">بازهٔ انتخاب‌شده</string>
+    <string name="rip_log_track">قطعهٔ %1$d</string>
+    <string name="rip_log_file">نام فایل</string>
+    <string name="rip_log_track_quality">کیفیت قطعه</string>
+    <string name="rip_log_test_crc">CRC آزمایش</string>
+    <string name="rip_log_copy_crc">CRC کپی</string>
+    <string name="rip_log_crc_comparison">مقایسهٔ CRC در گزارش</string>
+    <string name="rip_log_crc_agrees">مقادیر CRC آزمایش و کپی یکسان‌اند</string>
+    <string name="rip_log_crc_differs">مقادیر CRC آزمایش و کپی متفاوت‌اند</string>
+    <string name="rip_log_confidence">میزان اطمینان ثبت‌شده</string>
+</resources>

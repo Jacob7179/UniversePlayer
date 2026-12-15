@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">रिप लॉग</string>
+    <string name="rip_log_attach">रिप लॉग जोडा</string>
+    <string name="rip_log_empty">अल्बमसह लॉग आयात करा किंवा इथे जोडा</string>
+    <string name="rip_log_importing">रिप लॉग आयात करत आहे…</string>
+    <string name="rip_log_invalid">Exact Audio Copy किंवा XLD चा एक्स्ट्रॅक्शन लॉग निवडा</string>
+    <string name="rip_log_read_failed">रिप लॉग वाचता आला नाही</string>
+    <string name="rip_log_show_report">एक्स्ट्रॅक्शन अहवाल दाखवा</string>
+    <string name="rip_log_show_raw">मूळ लॉग दाखवा</string>
+    <string name="rip_log_copy">मूळ लॉग कॉपी करा</string>
+    <string name="rip_log_extraction">नोंदवलेला एक्स्ट्रॅक्शन निकाल</string>
+    <string name="rip_log_errors">लॉगमध्ये त्रुटी नोंदवल्या आहेत</string>
+    <string name="rip_log_no_errors">लॉगमध्ये त्रुटींची नोंद नाही</string>
+    <string name="rip_log_no_status">कोणताही निकाल नोंदवला नाही</string>
+    <string name="rip_log_accurate_rip">लॉगमधील AccurateRip निकाल</string>
+    <string name="rip_log_accuracy_match">जुळणी नोंदवली</string>
+    <string name="rip_log_accuracy_mismatch">जुळणी अयशस्वी</string>
+    <string name="rip_log_drive_settings">डिस्क ड्राइव्हची सेटिंग्ज</string>
+    <string name="rip_log_version">साधनाची आवृत्ती</string>
+    <string name="rip_log_drive">डिस्क ड्राइव्ह</string>
+    <string name="rip_log_read_mode">वाचन मोड</string>
+    <string name="rip_log_read_offset">वाचन ऑफसेट दुरुस्ती</string>
+    <string name="rip_log_accurate_stream">अचूक स्ट्रीम</string>
+    <string name="rip_log_cache">ऑडिओ कॅश टाळा</string>
+    <string name="rip_log_c2">C2 पॉइंटर</string>
+    <string name="rip_log_range">निवडलेली श्रेणी</string>
+    <string name="rip_log_track">ट्रॅक %1$d</string>
+    <string name="rip_log_file">फाइलचे नाव</string>
+    <string name="rip_log_track_quality">ट्रॅकची गुणवत्ता</string>
+    <string name="rip_log_test_crc">चाचणी CRC</string>
+    <string name="rip_log_copy_crc">प्रतीचा CRC</string>
+    <string name="rip_log_crc_comparison">लॉगमधील CRC तुलना</string>
+    <string name="rip_log_crc_agrees">चाचणी आणि प्रतीचे CRC जुळतात</string>
+    <string name="rip_log_crc_differs">चाचणी आणि प्रतीचे CRC वेगळे आहेत</string>
+    <string name="rip_log_confidence">नोंदवलेला विश्वास गुणांक</string>
+</resources>

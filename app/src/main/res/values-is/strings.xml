@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Opna hljóðskrá</string>
+    <string name="no_audio_selected">Veldu hljóðskrá til að spila</string>
+    <string name="play">Spila</string>
+    <string name="pause">Gera hlé</string>
+    <string name="playback_failed">Ekki tókst að spila skrána</string>
+    <string name="dsd_output">DSD-úttak</string>
+    <string name="output_pcm_float">32 bita PCM á fleytitölusniði</string>
+    <string name="output_d2p">DSD í PCM (D2P)</string>
+    <string name="output_native_dsd">Beint DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bitar/s á rás</string>
+    <string name="playback_channels">%1$d rásir</string>
+    <string name="playback_output_details">Upplýsingar um spilunarúttak</string>
+    <string name="playback_output_route">Úttaksleið</string>
+    <string name="playback_output_encoding">Snið</string>
+    <string name="playback_output_sample_rate">Sýnatökutíðni</string>
+    <string name="playback_output_carrier_rate">Burðartíðni DoP</string>
+    <string name="playback_output_bit_rate">Bitahraði DSD</string>
+    <string name="playback_output_channels">Rásir</string>
+    <string name="playback_output_unknown">Ótiltækt</string>
+    <string name="system_output_failed">Ekki tókst að spila um hljóðúttak Android</string>
+    <string name="audio_focus_failed">Annað forrit notar hljóðúttakið</string>
+    <string name="waiting_for_audio_focus">Bíð eftir að öðru hljóði ljúki</string>
+    <string name="usb_dac_missing">Tengdu USB-DAC fyrir þetta DSD-úttak</string>
+    <string name="usb_dac_multiple">Hafðu aðeins einn USB-DAC tengdan</string>
+    <string name="usb_dac_permission_denied">Aðgangi að USB-DAC var hafnað</string>
+    <string name="usb_dac_format_failed">USB-DAC gat ekki ræst í völdu DSD-sniði</string>
+    <string name="usb_dac_stream_failed">Spilun um USB-DAC stöðvaðist óvænt</string>
+    <string name="usb_dac_disconnected">USB-DAC aftengdur</string>
+    <string name="recent_audio_unavailable">Síðasta skrá er ótiltæk</string>
+    <string name="recent_audio_save_failed">Ekki tókst að vista þessa skrá í nýafspiluðum skrám</string>
+</resources>

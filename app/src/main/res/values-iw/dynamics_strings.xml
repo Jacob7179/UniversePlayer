@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">דינמיקה</string>
+    <string name="eq_dynamics_pcm_only">עיבוד דינמי זמין ביציאת PCM</string>
+    <string name="eq_compressor">מדחס</string>
+    <string name="eq_compressor_threshold">סף</string>
+    <string name="eq_compressor_ratio">יחס דחיסה</string>
+    <string name="eq_compressor_knee">רוחב הברך</string>
+    <string name="eq_compressor_attack">זמן כניסה</string>
+    <string name="eq_dynamics_release">זמן שחרור</string>
+    <string name="eq_compressor_makeup">הגבר פיצוי</string>
+    <string name="eq_limiter_input_gain">הגבר כניסה</string>
+    <string name="eq_limiter_ceiling">תקרת יציאה</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

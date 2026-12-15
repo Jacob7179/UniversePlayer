@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Արտահանման մատյաններ</string>
+    <string name="rip_log_attach">Կցել արտահանման մատյան</string>
+    <string name="rip_log_empty">Ներմուծեք մատյանը ալբոմի հետ կամ կցեք այն այստեղ</string>
+    <string name="rip_log_importing">Արտահանման մատյանը ներմուծվում է…</string>
+    <string name="rip_log_invalid">Ընտրեք Exact Audio Copy-ի կամ XLD-ի արտահանման մատյան</string>
+    <string name="rip_log_read_failed">Չհաջողվեց կարդալ արտահանման մատյանը</string>
+    <string name="rip_log_show_report">Ցուցադրել արտահանման հաշվետվությունը</string>
+    <string name="rip_log_show_raw">Ցուցադրել բնօրինակ մատյանը</string>
+    <string name="rip_log_copy">Պատճենել բնօրինակ մատյանը</string>
+    <string name="rip_log_extraction">Արտահանման գրանցված արդյունք</string>
+    <string name="rip_log_errors">Մատյանում գրանցված սխալներ</string>
+    <string name="rip_log_no_errors">Մատյանում սխալներ չեն գրանցվել</string>
+    <string name="rip_log_no_status">Արդյունք չի գրանցվել</string>
+    <string name="rip_log_accurate_rip">Մատյանում գրանցված AccurateRip արդյունք</string>
+    <string name="rip_log_accuracy_match">Համընկնում է գրանցվել</string>
+    <string name="rip_log_accuracy_mismatch">Չի համընկել</string>
+    <string name="rip_log_drive_settings">Սկավառակասարքի կարգավորումներ</string>
+    <string name="rip_log_version">Գործիքի տարբերակ</string>
+    <string name="rip_log_drive">Սկավառակասարք</string>
+    <string name="rip_log_read_mode">Ընթերցման ռեժիմ</string>
+    <string name="rip_log_read_offset">Ընթերցման շեղման շտկում</string>
+    <string name="rip_log_accurate_stream">Ճշգրիտ հոսք (Accurate Stream)</string>
+    <string name="rip_log_cache">Շրջանցել ձայնի քեշը</string>
+    <string name="rip_log_c2">C2 ցուցիչներ</string>
+    <string name="rip_log_range">Ընտրված միջակայք</string>
+    <string name="rip_log_track">Երգ %1$d</string>
+    <string name="rip_log_file">Ֆայլի անուն</string>
+    <string name="rip_log_track_quality">Երգի որակ</string>
+    <string name="rip_log_test_crc">Ստուգման CRC</string>
+    <string name="rip_log_copy_crc">Պատճենի CRC</string>
+    <string name="rip_log_crc_comparison">Մատյանում գրանցված CRC-ների համեմատություն</string>
+    <string name="rip_log_crc_agrees">Ստուգման և պատճենի CRC-ները համընկնում են</string>
+    <string name="rip_log_crc_differs">Ստուգման և պատճենի CRC-ները տարբերվում են</string>
+    <string name="rip_log_confidence">Գրանցված վստահության մակարդակ</string>
+</resources>

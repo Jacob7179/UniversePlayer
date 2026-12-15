@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">CD köçürmə jurnalları</string>
+    <string name="rip_log_attach">CD köçürmə jurnalını əlavə et</string>
+    <string name="rip_log_empty">Jurnalı albomla birlikdə idxal edin və ya burada əlavə edin</string>
+    <string name="rip_log_importing">CD köçürmə jurnalı idxal edilir…</string>
+    <string name="rip_log_invalid">Exact Audio Copy və ya XLD köçürmə jurnalını seçin</string>
+    <string name="rip_log_read_failed">Köçürmə jurnalını oxumaq mümkün olmadı</string>
+    <string name="rip_log_show_report">Köçürmə hesabatını göstər</string>
+    <string name="rip_log_show_raw">Orijinal jurnalı göstər</string>
+    <string name="rip_log_copy">Orijinal jurnalı kopyala</string>
+    <string name="rip_log_extraction">Jurnalda qeyd olunan köçürmə nəticəsi</string>
+    <string name="rip_log_errors">Jurnalda xətalar qeyd olunub</string>
+    <string name="rip_log_no_errors">Jurnalda xəta qeyd olunmayıb</string>
+    <string name="rip_log_no_status">Nəticə qeyd olunmayıb</string>
+    <string name="rip_log_accurate_rip">Jurnaldakı AccurateRip nəticəsi</string>
+    <string name="rip_log_accuracy_match">Uyğundur</string>
+    <string name="rip_log_accuracy_mismatch">Uyğun deyil</string>
+    <string name="rip_log_drive_settings">Disk qurğusunun ayarları</string>
+    <string name="rip_log_version">Alətin versiyası</string>
+    <string name="rip_log_drive">Disk qurğusu</string>
+    <string name="rip_log_read_mode">Oxuma rejimi</string>
+    <string name="rip_log_read_offset">Oxuma sürüşməsinin düzəldilməsi</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Səs keşini ötür</string>
+    <string name="rip_log_c2">C2 xəta göstəriciləri</string>
+    <string name="rip_log_range">Seçilmiş aralıq</string>
+    <string name="rip_log_track">%1$d-ci trek</string>
+    <string name="rip_log_file">Fayl adı</string>
+    <string name="rip_log_track_quality">Trekin keyfiyyəti</string>
+    <string name="rip_log_test_crc">Sınaq CRC-si</string>
+    <string name="rip_log_copy_crc">Nüsxə CRC-si</string>
+    <string name="rip_log_crc_comparison">Jurnaldakı CRC müqayisəsi</string>
+    <string name="rip_log_crc_agrees">Sınaq və nüsxənin CRC-ləri eynidir</string>
+    <string name="rip_log_crc_differs">Sınaq və nüsxənin CRC-ləri fərqlidir</string>
+    <string name="rip_log_confidence">Qeyd edilmiş etibarlılıq</string>
+</resources>

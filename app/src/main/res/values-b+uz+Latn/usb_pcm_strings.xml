@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">USB orqali alohida PCM chiqishiga ustunlik berish</string>
+    <string name="usb_pcm_output_route">USB DAC orqali alohida chiqish</string>
+    <string name="usb_pcm_output_encoding">%1$d bitli butun sonli PCM</string>
+    <string name="usb_pcm_source_bits">Manbaning bit chuqurligi</string>
+    <string name="usb_pcm_verification">Bit aniqligini tekshirish</string>
+    <string name="usb_pcm_verified">Tekshirildi</string>
+    <string name="usb_pcm_unverified">Tekshirilmagan</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">عناصر التحكم في التشغيل</string>
+    <string name="playback_widget_description">استأنف الموسيقى وتحكّم فيها من الشاشة الرئيسية</string>
+    <string name="widget_choose_music">اختيار الموسيقى</string>
+</resources>

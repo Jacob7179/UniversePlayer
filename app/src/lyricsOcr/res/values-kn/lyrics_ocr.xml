@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ಚಿತ್ರಗಳು, PDF ಅಥವಾ ಬಿಟ್‌ಮ್ಯಾಪ್ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಓದಿ</string>
+    <string name="lyrics_ocr_model">ಮೂಲದೊಂದಿಗೆ ಒಂದು ಅಥವಾ ಎರಡು tessdata_fast 4.1.0 ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ: eng, chi_sim, chi_tra, jpn ಅಥವಾ kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">ಬದಲಾಯಿಸದ tessdata_fast 4.1.0 ಭಾಷಾ ಮಾಡೆಲ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+</resources>

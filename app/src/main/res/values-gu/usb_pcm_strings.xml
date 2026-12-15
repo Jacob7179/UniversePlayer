@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">એક્સક્લુસિવ USB PCMને પ્રાધાન્ય આપો</string>
+    <string name="usb_pcm_output_route">એક્સક્લુસિવ USB DAC</string>
+    <string name="usb_pcm_output_encoding">%1$d-બિટ પૂર્ણાંક PCM</string>
+    <string name="usb_pcm_source_bits">સ્રોતની બિટ ઊંડાઈ</string>
+    <string name="usb_pcm_verification">બિટ-સ્તરની ચોકસાઈની ચકાસણી</string>
+    <string name="usb_pcm_verified">ચકાસેલું</string>
+    <string name="usb_pcm_unverified">ચકાસેલું નથી</string>
+</resources>

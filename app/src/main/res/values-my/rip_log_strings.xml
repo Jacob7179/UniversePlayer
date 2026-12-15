@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">ဓာတ်ပြားမှ ကူးယူမှုမှတ်တမ်းများ</string>
+    <string name="rip_log_attach">ကူးယူမှုမှတ်တမ်း ပူးတွဲရန်</string>
+    <string name="rip_log_empty">အယ်လ်ဘမ်နှင့်အတူ မှတ်တမ်းတင်သွင်းပါ သို့မဟုတ် ဤနေရာတွင် ပူးတွဲပါ</string>
+    <string name="rip_log_importing">ကူးယူမှုမှတ်တမ်း တင်သွင်းနေသည်…</string>
+    <string name="rip_log_invalid">Exact Audio Copy သို့မဟုတ် XLD ကူးယူမှုမှတ်တမ်းကို ရွေးပါ</string>
+    <string name="rip_log_read_failed">ကူးယူမှုမှတ်တမ်း ဖတ်၍မရပါ</string>
+    <string name="rip_log_show_report">ဓာတ်ပြားမှ ကူးယူမှုအစီရင်ခံစာ ပြရန်</string>
+    <string name="rip_log_show_raw">မူရင်းမှတ်တမ်း ပြရန်</string>
+    <string name="rip_log_copy">မူရင်းမှတ်တမ်း ကူးရန်</string>
+    <string name="rip_log_extraction">မှတ်တမ်းပါ ကူးယူမှုရလဒ်</string>
+    <string name="rip_log_errors">မှတ်တမ်းပါ အမှားများ</string>
+    <string name="rip_log_no_errors">မှတ်တမ်းထဲ အမှားမတွေ့ပါ</string>
+    <string name="rip_log_no_status">ရလဒ် မှတ်တမ်းတင်ထားခြင်းမရှိပါ</string>
+    <string name="rip_log_accurate_rip">မှတ်တမ်းပါ AccurateRip ရလဒ်</string>
+    <string name="rip_log_accuracy_match">ကိုက်ညီကြောင်း မှတ်တမ်းတင်ထားသည်</string>
+    <string name="rip_log_accuracy_mismatch">မကိုက်ညီပါ</string>
+    <string name="rip_log_drive_settings">ဒရိုက်ဗ် ဆက်တင်များ</string>
+    <string name="rip_log_version">ကိရိယာဗားရှင်း</string>
+    <string name="rip_log_drive">ဒရိုက်ဗ်</string>
+    <string name="rip_log_read_mode">ဖတ်ရှုမည့်ပုံစံ</string>
+    <string name="rip_log_read_offset">ဖတ်ရှုရာနေရာ အလွဲကို ပြင်ဆင်ခြင်း</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">အသံယာယီသိုလှောင်မှုကို မသုံးရန်</string>
+    <string name="rip_log_c2">C2 အမှားညွှန်းများ</string>
+    <string name="rip_log_range">ရွေးထားသည့် အပိုင်း</string>
+    <string name="rip_log_track">သီချင်း %1$d</string>
+    <string name="rip_log_file">ဖိုင်အမည်</string>
+    <string name="rip_log_track_quality">သီချင်းအရည်အသွေး</string>
+    <string name="rip_log_test_crc">စမ်းသပ်မှု CRC</string>
+    <string name="rip_log_copy_crc">မိတ္တူ CRC</string>
+    <string name="rip_log_crc_comparison">မှတ်တမ်းပါ CRC နှိုင်းယှဉ်ချက်</string>
+    <string name="rip_log_crc_agrees">စမ်းသပ်မှု CRC နှင့် မိတ္တူ CRC တူသည်</string>
+    <string name="rip_log_crc_differs">စမ်းသပ်မှု CRC နှင့် မိတ္တူ CRC မတူပါ</string>
+    <string name="rip_log_confidence">မှတ်တမ်းပါ ယုံကြည်ရမှုအဆင့်</string>
+</resources>

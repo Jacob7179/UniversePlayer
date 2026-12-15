@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Lehenetsi USB PCM modu esklusiboan</string>
+    <string name="usb_pcm_output_route">USB DAC esklusiboa</string>
+    <string name="usb_pcm_output_encoding">%1$d biteko zenbaki osoko PCM</string>
+    <string name="usb_pcm_source_bits">Iturburuko bit-sakonera</string>
+    <string name="usb_pcm_verification">Bitez biteko egiaztapena</string>
+    <string name="usb_pcm_verified">Egiaztatuta</string>
+    <string name="usb_pcm_unverified">Egiaztatu gabe</string>
+</resources>

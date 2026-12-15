@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">കൺവല്യൂഷൻ പ്രതിധ്വനി</string>
+    <string name="impulse_response">ഇംപൾസ് പ്രതികരണം</string>
+    <string name="impulse_response_select">6 സെക്കൻഡ് വരെയുള്ള ഒരു ലോക്കൽ ഓഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="impulse_response_loading">ഇംപൾസ് പ്രതികരണം വായിക്കുന്നു…</string>
+    <string name="impulse_response_clear">ഇംപൾസ് പ്രതികരണം നീക്കുക</string>
+    <string name="impulse_response_failed">ഇംപൾസ് പ്രതികരണം പുതുക്കാനായില്ല. വായിക്കാനാകുന്ന 6 സെക്കൻഡ് വരെയുള്ള ഓഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="convolution_mix">ഇഫക്റ്റ് മിശ്രണത്തിന്റെ അളവ്</string>
+    <string name="convolution_pcm_only">Android PCM ഔട്ട്പുട്ടിൽ കൺവല്യൂഷൻ പ്രതിധ്വനി ലഭ്യമാണ്</string>
+</resources>

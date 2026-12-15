@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Voorafontleding van oudio</string>
+    <string name="audio_preload_description">Berg golfvorms en luidheidsmetings plaaslik in die kas</string>
+    <string name="audio_preload_automatic">Ontleed oudio ná skandering</string>
+    <string name="audio_preload_idle">Gereed vir ontleding</string>
+    <string name="audio_preload_running">Ontleed biblioteek</string>
+    <string name="audio_preload_complete">Ontleding voltooi</string>
+    <string name="audio_preload_cancelled">Ontleding gestaak</string>
+    <string name="audio_preload_stopping">Staak tans ontleding…</string>
+    <string name="audio_preload_failed">Kon nie die biblioteek lees nie</string>
+    <string name="audio_preload_result">%1$d ontleed, %2$d in kas, %3$d het misluk</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Staak ontleding</string>
+    <string name="audio_preload_continue">Hervat ontleding</string>
+    <string name="audio_preload_start">Ontleed hele biblioteek</string>
+</resources>

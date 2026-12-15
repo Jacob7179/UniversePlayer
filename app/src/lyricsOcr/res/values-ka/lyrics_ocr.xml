@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">სურათების, PDF ფაილების ან რასტრული სუბტიტრების ტექსტის ამოცნობა ინტერნეტის გარეშე</string>
+    <string name="lyrics_ocr_model">აირჩიეთ საწყისი ფაილი და tessdata_fast 4.1.0-ის ერთი ან ორი ფაილი: eng, chi_sim, chi_tra, jpn ან kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">აირჩიეთ tessdata_fast 4.1.0-ის შეუცვლელი ენობრივი მოდელი.</string>
+</resources>

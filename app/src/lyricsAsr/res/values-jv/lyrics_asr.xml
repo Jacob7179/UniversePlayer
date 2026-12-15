@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Tulis audio lokal dadi tèks (nganti 12 menit)</string>
+    <string name="lyrics_audio_model_bad">Pilih ZIP model cilik Vosk sing durung diowahi: en-us-0.15 utawa cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Pilih audio bebarengan karo vosk-model-small-cn-0.22.zip utawa vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">ऑडिओ फाइल उघडा</string>
+    <string name="no_audio_selected">वाजवण्यासाठी ऑडिओ फाइल निवडा</string>
+    <string name="play">वाजवा</string>
+    <string name="pause">विराम द्या</string>
+    <string name="playback_failed">ही फाइल वाजवता येत नाही</string>
+    <string name="dsd_output">DSD आउटपुट</string>
+    <string name="output_pcm_float">32-बिट फ्लोटिंग-पॉइंट PCM</string>
+    <string name="output_d2p">DSD ते PCM (D2P)</string>
+    <string name="output_native_dsd">नेटिव्ह DSD</string>
+    <string name="playback_dsd_bit_rate">प्रति चॅनल %1$,d bit/s</string>
+    <string name="playback_channels">%1$d चॅनल</string>
+    <string name="playback_output_details">प्लेबॅक आउटपुटचे तपशील</string>
+    <string name="playback_output_route">आउटपुट मार्ग</string>
+    <string name="playback_output_encoding">स्वरूप</string>
+    <string name="playback_output_sample_rate">नमुना दर</string>
+    <string name="playback_output_carrier_rate">DoP वाहकाचा दर</string>
+    <string name="playback_output_bit_rate">DSD बिट दर</string>
+    <string name="playback_output_channels">चॅनल</string>
+    <string name="playback_output_unknown">उपलब्ध नाही</string>
+    <string name="system_output_failed">Android ऑडिओ आउटपुटमधून वाजवता येत नाही</string>
+    <string name="audio_focus_failed">ऑडिओ आउटपुट दुसरे अ‍ॅप वापरत आहे</string>
+    <string name="waiting_for_audio_focus">इतर ऑडिओ संपण्याची प्रतीक्षा</string>
+    <string name="usb_dac_missing">या DSD आउटपुटसाठी USB DAC जोडा</string>
+    <string name="usb_dac_multiple">फक्त एक USB DAC जोडलेला ठेवा</string>
+    <string name="usb_dac_permission_denied">USB DAC साठी परवानगी नाकारली</string>
+    <string name="usb_dac_format_failed">निवडलेल्या DSD स्वरूपात USB DAC सुरू झाला नाही</string>
+    <string name="usb_dac_stream_failed">USB DAC प्लेबॅक अचानक थांबला</string>
+    <string name="usb_dac_disconnected">USB DAC डिस्कनेक्ट झाला</string>
+    <string name="recent_audio_unavailable">शेवटची फाइल उपलब्ध नाही</string>
+    <string name="recent_audio_save_failed">अलीकडे वाजवलेल्या फाइलमध्ये ही फाइल जतन करता आली नाही</string>
+</resources>

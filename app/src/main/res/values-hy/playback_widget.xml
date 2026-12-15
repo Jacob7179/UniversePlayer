@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Նվագարկման կառավարիչներ</string>
+    <string name="playback_widget_description">Վերսկսեք և կառավարեք երաժշտությունը հիմնական էկրանից</string>
+    <string name="widget_choose_music">Ընտրել երաժշտություն</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Analisis audio luwih dhisik</string>
+    <string name="audio_preload_description">Simpen wangun gelombang lan pangukuran suwara ing cache piranti</string>
+    <string name="audio_preload_automatic">Analisis audio sawisé pindai</string>
+    <string name="audio_preload_idle">Siap dianalisis</string>
+    <string name="audio_preload_running">Nganalisis pustaka</string>
+    <string name="audio_preload_complete">Analisis rampung</string>
+    <string name="audio_preload_cancelled">Analisis diendhegaké</string>
+    <string name="audio_preload_stopping">Ngendhegaké analisis…</string>
+    <string name="audio_preload_failed">Pustaka ora bisa diwaca</string>
+    <string name="audio_preload_result">Dianalisis: %1$d · Ing cache: %2$d · Gagal: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Endhegaké analisis</string>
+    <string name="audio_preload_continue">Terusaké analisis</string>
+    <string name="audio_preload_start">Analisis kabèh pustaka</string>
+</resources>

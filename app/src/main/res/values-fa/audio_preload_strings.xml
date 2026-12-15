@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">تحلیل پیشاپیش صدا</string>
+    <string name="audio_preload_description">ذخیرهٔ محلی شکل موج و اندازه‌گیری بلندی صدا در حافظهٔ نهان</string>
+    <string name="audio_preload_automatic">تحلیل صدا پس از اسکن</string>
+    <string name="audio_preload_idle">آمادهٔ تحلیل</string>
+    <string name="audio_preload_running">در حال تحلیل کتابخانه</string>
+    <string name="audio_preload_complete">تحلیل کامل شد</string>
+    <string name="audio_preload_cancelled">تحلیل متوقف شد</string>
+    <string name="audio_preload_stopping">در حال توقف تحلیل…</string>
+    <string name="audio_preload_failed">خواندن کتابخانه ممکن نشد</string>
+    <string name="audio_preload_result">تحلیل‌شده: %1$d · در حافظهٔ نهان: %2$d · ناموفق: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">توقف تحلیل</string>
+    <string name="audio_preload_continue">ادامهٔ تحلیل</string>
+    <string name="audio_preload_start">تحلیل کل کتابخانه</string>
+</resources>

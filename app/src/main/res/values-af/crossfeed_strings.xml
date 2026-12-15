@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Kruisvermenging vir oorfone</string>
+    <string name="crossfeed_off">Af</string>
+    <string name="crossfeed_gentle">Lig</string>
+    <string name="crossfeed_default">Verstek</string>
+    <string name="crossfeed_strong">Sterk</string>
+    <string name="crossfeed_mix">Mengvlak</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Geld vir stereo-terugspeel via Android se PCM-uitvoer</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lesa myndir, PDF eða myndatexta án nets</string>
+    <string name="lyrics_ocr_model">Veldu frumskrána ásamt einni eða tveimur skrám úr tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn eða kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Veldu óbreytt tungumálalíkan úr tessdata_fast 4.1.0.</string>
+</resources>

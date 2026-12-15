@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Dnevniki zajema s CD-ja</string>
+    <string name="rip_log_attach">Priloži dnevnik zajema</string>
+    <string name="rip_log_empty">Uvozi dnevnik z albumom ali ga pripni sem</string>
+    <string name="rip_log_importing">Uvažanje dnevnika zajema…</string>
+    <string name="rip_log_invalid">Izberi dnevnik zajema iz programa Exact Audio Copy ali XLD</string>
+    <string name="rip_log_read_failed">Dnevnika zajema ni bilo mogoče prebrati</string>
+    <string name="rip_log_show_report">Prikaži poročilo o zajemu</string>
+    <string name="rip_log_show_raw">Prikaži izvirni dnevnik</string>
+    <string name="rip_log_copy">Kopiraj izvirni dnevnik</string>
+    <string name="rip_log_extraction">Rezultat zajema po dnevniku</string>
+    <string name="rip_log_errors">Napake, sporočene v dnevniku</string>
+    <string name="rip_log_no_errors">V dnevniku ni prijavljenih napak</string>
+    <string name="rip_log_no_status">Ni zabeleženih rezultatov</string>
+    <string name="rip_log_accurate_rip">Zabeleženi rezultat AccurateRip</string>
+    <string name="rip_log_accuracy_match">Ujemanje najdeno</string>
+    <string name="rip_log_accuracy_mismatch">Ni ujemanja</string>
+    <string name="rip_log_drive_settings">Nastavitve pogona</string>
+    <string name="rip_log_version">Različica orodja</string>
+    <string name="rip_log_drive">Pogon</string>
+    <string name="rip_log_read_mode">Način branja</string>
+    <string name="rip_log_read_offset">Popravek za zamik branja</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Obidi zvočni predpomnilnik</string>
+    <string name="rip_log_c2">Kazalci napak C2</string>
+    <string name="rip_log_range">Izbrano območje</string>
+    <string name="rip_log_track">Skladba %1$d</string>
+    <string name="rip_log_file">Ime datoteke</string>
+    <string name="rip_log_track_quality">Kakovost skladbe</string>
+    <string name="rip_log_test_crc">CRC preskusa</string>
+    <string name="rip_log_copy_crc">CRC kopije</string>
+    <string name="rip_log_crc_comparison">Primerjava CRC v dnevniku</string>
+    <string name="rip_log_crc_agrees">CRC preskusa in kopije se ujemata</string>
+    <string name="rip_log_crc_differs">CRC preskusa in kopije se razlikujeta</string>
+    <string name="rip_log_confidence">Zabeležena stopnja zaupanja</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Austiņu kanālu savstarpēja piejaukšana</string>
+    <string name="crossfeed_off">Izslēgts</string>
+    <string name="crossfeed_gentle">Maigs</string>
+    <string name="crossfeed_default">Noklusētais</string>
+    <string name="crossfeed_strong">Spēcīgs</string>
+    <string name="crossfeed_mix">Piejaukums</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Attiecas uz Android stereo PCM atskaņošanu</string>
+</resources>

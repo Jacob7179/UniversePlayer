@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">کنولوشن ریورب</string>
+    <string name="impulse_response">امپلس ریسپانس</string>
+    <string name="impulse_response_select">زیادہ سے زیادہ 6 سیکنڈ کی مقامی آڈیو فائل منتخب کریں</string>
+    <string name="impulse_response_loading">امپلس ریسپانس پڑھا جا رہا ہے…</string>
+    <string name="impulse_response_clear">امپلس ریسپانس ہٹائیں</string>
+    <string name="impulse_response_failed">امپلس ریسپانس اپ ڈیٹ نہیں ہوا۔ زیادہ سے زیادہ 6 سیکنڈ کی قابلِ مطالعہ آڈیو فائل منتخب کریں</string>
+    <string name="convolution_mix">اثر کی آمیزش</string>
+    <string name="convolution_pcm_only">کنولوشن ریورب Android PCM آؤٹ پٹ پر دستیاب ہے</string>
+</resources>
