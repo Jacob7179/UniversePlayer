@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Buka file audio</string>
+    <string name="no_audio_selected">Pilih file audio untuk diputar</string>
+    <string name="play">Putar</string>
+    <string name="pause">Jeda</string>
+    <string name="playback_failed">File ini tidak dapat diputar</string>
+    <string name="dsd_output">Keluaran DSD</string>
+    <string name="output_pcm_float">PCM floating-point 32 bit</string>
+    <string name="output_d2p">DSD ke PCM (D2P)</string>
+    <string name="output_native_dsd">DSD asli</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/dtk per kanal</string>
+    <string name="playback_channels">%1$d kanal</string>
+    <string name="playback_output_details">Detail keluaran pemutaran</string>
+    <string name="playback_output_route">Jalur keluaran</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Laju sampel</string>
+    <string name="playback_output_carrier_rate">Laju pembawa DoP</string>
+    <string name="playback_output_bit_rate">Laju bit DSD</string>
+    <string name="playback_output_channels">Kanal</string>
+    <string name="playback_output_unknown">Tidak tersedia</string>
+    <string name="system_output_failed">Tidak dapat memutar melalui keluaran audio Android</string>
+    <string name="audio_focus_failed">Keluaran audio sedang digunakan aplikasi lain</string>
+    <string name="waiting_for_audio_focus">Menunggu audio lain selesai</string>
+    <string name="usb_dac_missing">Sambungkan USB DAC untuk keluaran DSD ini</string>
+    <string name="usb_dac_multiple">Sambungkan hanya satu USB DAC</string>
+    <string name="usb_dac_permission_denied">Izin akses USB DAC ditolak</string>
+    <string name="usb_dac_format_failed">USB DAC tidak dapat memulai pemutaran dalam format DSD yang dipilih</string>
+    <string name="usb_dac_stream_failed">Pemutaran USB DAC berhenti tiba-tiba</string>
+    <string name="usb_dac_disconnected">USB DAC terputus</string>
+    <string name="recent_audio_unavailable">File terakhir tidak tersedia</string>
+    <string name="recent_audio_save_failed">File ini tidak dapat ditambahkan ke riwayat pemutaran</string>
+</resources>

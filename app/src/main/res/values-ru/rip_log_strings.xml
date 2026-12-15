@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Журналы риппинга</string>
+    <string name="rip_log_attach">Прикрепить журнал риппинга</string>
+    <string name="rip_log_empty">Импортируйте журнал вместе с альбомом или прикрепите его здесь</string>
+    <string name="rip_log_importing">Импорт журнала риппинга…</string>
+    <string name="rip_log_invalid">Выберите журнал извлечения Exact Audio Copy или XLD</string>
+    <string name="rip_log_read_failed">Не удалось прочитать журнал риппинга</string>
+    <string name="rip_log_show_report">Показать отчёт об извлечении</string>
+    <string name="rip_log_show_raw">Показать исходный журнал</string>
+    <string name="rip_log_copy">Копировать исходный журнал</string>
+    <string name="rip_log_extraction">Результат извлечения по журналу</string>
+    <string name="rip_log_errors">В журнале есть ошибки</string>
+    <string name="rip_log_no_errors">В журнале нет ошибок</string>
+    <string name="rip_log_no_status">Результат не записан</string>
+    <string name="rip_log_accurate_rip">Результат AccurateRip по журналу</string>
+    <string name="rip_log_accuracy_match">Совпадение</string>
+    <string name="rip_log_accuracy_mismatch">Нет совпадения</string>
+    <string name="rip_log_drive_settings">Настройки привода</string>
+    <string name="rip_log_version">Версия программы</string>
+    <string name="rip_log_drive">Привод</string>
+    <string name="rip_log_read_mode">Режим чтения</string>
+    <string name="rip_log_read_offset">Коррекция смещения чтения</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Обход аудиокэша</string>
+    <string name="rip_log_c2">Указатели ошибок C2</string>
+    <string name="rip_log_range">Выбранный диапазон</string>
+    <string name="rip_log_track">Трек %1$d</string>
+    <string name="rip_log_file">Имя файла</string>
+    <string name="rip_log_track_quality">Качество трека</string>
+    <string name="rip_log_test_crc">CRC теста</string>
+    <string name="rip_log_copy_crc">CRC копии</string>
+    <string name="rip_log_crc_comparison">Сравнение CRC по журналу</string>
+    <string name="rip_log_crc_agrees">CRC теста и копии совпадают</string>
+    <string name="rip_log_crc_differs">CRC теста и копии не совпадают</string>
+    <string name="rip_log_confidence">Уровень достоверности по журналу</string>
+</resources>

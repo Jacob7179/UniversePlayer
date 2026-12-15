@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Wstępna analiza dźwięku</string>
+    <string name="audio_preload_description">Zapisuj lokalnie przebiegi i pomiary głośności</string>
+    <string name="audio_preload_automatic">Analizuj dźwięk po skanowaniu</string>
+    <string name="audio_preload_idle">Gotowe do analizy</string>
+    <string name="audio_preload_running">Analizowanie biblioteki</string>
+    <string name="audio_preload_complete">Analiza zakończona</string>
+    <string name="audio_preload_cancelled">Analiza zatrzymana</string>
+    <string name="audio_preload_stopping">Zatrzymywanie analizy…</string>
+    <string name="audio_preload_failed">Nie udało się odczytać biblioteki</string>
+    <string name="audio_preload_result">Przeanalizowano: %1$d · W pamięci podręcznej: %2$d · Błędy: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Zatrzymaj analizę</string>
+    <string name="audio_preload_continue">Wznów analizę</string>
+    <string name="audio_preload_start">Przeanalizuj całą bibliotekę</string>
+</resources>

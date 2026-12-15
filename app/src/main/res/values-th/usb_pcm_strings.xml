@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">เลือกใช้ USB PCM แบบเอกสิทธิ์ก่อน</string>
+    <string name="usb_pcm_output_route">USB DAC แบบเอกสิทธิ์</string>
+    <string name="usb_pcm_output_encoding">PCM จำนวนเต็ม %1$d บิต</string>
+    <string name="usb_pcm_source_bits">ความลึกบิตของต้นฉบับ</string>
+    <string name="usb_pcm_verification">ตรวจสอบความตรงกันทุกบิต (bit-perfect)</string>
+    <string name="usb_pcm_verified">ตรวจสอบแล้ว</string>
+    <string name="usb_pcm_unverified">ยังไม่ได้ตรวจสอบ</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Trộn chéo kênh tai nghe</string>
+    <string name="crossfeed_off">Tắt</string>
+    <string name="crossfeed_gentle">Nhẹ</string>
+    <string name="crossfeed_default">Mặc định</string>
+    <string name="crossfeed_strong">Mạnh</string>
+    <string name="crossfeed_mix">Tỷ lệ trộn</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Áp dụng cho âm thanh PCM stereo trên Android</string>
+</resources>

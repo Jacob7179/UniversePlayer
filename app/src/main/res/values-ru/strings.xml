@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Открыть аудиофайл</string>
+    <string name="no_audio_selected">Выберите аудиофайл для воспроизведения</string>
+    <string name="play">Воспроизвести</string>
+    <string name="pause">Пауза</string>
+    <string name="playback_failed">Не удалось воспроизвести файл</string>
+    <string name="dsd_output">Вывод DSD</string>
+    <string name="output_pcm_float">32-битный PCM с плавающей точкой</string>
+    <string name="output_d2p">Преобразование DSD в PCM (D2P)</string>
+    <string name="output_native_dsd">Нативный DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d бит/с на канал</string>
+    <string name="playback_channels">Каналов: %1$d</string>
+    <string name="playback_output_details">Параметры аудиовыхода</string>
+    <string name="playback_output_route">Путь аудиовывода</string>
+    <string name="playback_output_encoding">Формат</string>
+    <string name="playback_output_sample_rate">Частота дискретизации</string>
+    <string name="playback_output_carrier_rate">Частота несущей DoP</string>
+    <string name="playback_output_bit_rate">Битрейт DSD</string>
+    <string name="playback_output_channels">Каналы</string>
+    <string name="playback_output_unknown">Недоступно</string>
+    <string name="system_output_failed">Не удалось воспроизвести через аудиовыход Android</string>
+    <string name="audio_focus_failed">Аудиовыход занят другим приложением</string>
+    <string name="waiting_for_audio_focus">Ожидание окончания другого звука</string>
+    <string name="usb_dac_missing">Подключите USB DAC для вывода DSD</string>
+    <string name="usb_dac_multiple">Оставьте подключённым только один USB DAC</string>
+    <string name="usb_dac_permission_denied">Доступ к USB DAC не разрешён</string>
+    <string name="usb_dac_format_failed">Не удалось запустить USB DAC в выбранном формате DSD</string>
+    <string name="usb_dac_stream_failed">Воспроизведение через USB DAC неожиданно прервалось</string>
+    <string name="usb_dac_disconnected">USB DAC отключён</string>
+    <string name="recent_audio_unavailable">Последний файл недоступен</string>
+    <string name="recent_audio_save_failed">Не удалось сохранить файл в истории воспроизведения</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Evrişimli yankı</string>
+    <string name="impulse_response">Dürtü yanıtı</string>
+    <string name="impulse_response_select">En fazla 6 saniyelik yerel bir ses dosyası seçin</string>
+    <string name="impulse_response_loading">Dürtü yanıtı okunuyor…</string>
+    <string name="impulse_response_clear">Dürtü yanıtını kaldır</string>
+    <string name="impulse_response_failed">Dürtü yanıtı güncellenemedi. En fazla 6 saniyelik, okunabilir bir ses dosyası seçin</string>
+    <string name="convolution_mix">Efekt karışımı</string>
+    <string name="convolution_pcm_only">Evrişimli yankı Android PCM çıkışında kullanılabilir</string>
+</resources>

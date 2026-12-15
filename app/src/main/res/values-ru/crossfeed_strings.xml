@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Перекрёстная подача в наушниках</string>
+    <string name="crossfeed_off">Выкл.</string>
+    <string name="crossfeed_gentle">Слабая</string>
+    <string name="crossfeed_default">По умолчанию</string>
+    <string name="crossfeed_strong">Сильная</string>
+    <string name="crossfeed_mix">Смешивание</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Применяется при воспроизведении стерео PCM через Android</string>
+</resources>

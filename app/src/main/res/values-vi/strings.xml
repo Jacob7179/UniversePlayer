@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Mở tệp âm thanh</string>
+    <string name="no_audio_selected">Chọn tệp âm thanh để phát</string>
+    <string name="play">Phát</string>
+    <string name="pause">Tạm dừng</string>
+    <string name="playback_failed">Không phát được tệp này</string>
+    <string name="dsd_output">Đầu ra DSD</string>
+    <string name="output_pcm_float">PCM dấu phẩy động 32 bit</string>
+    <string name="output_d2p">Chuyển DSD sang PCM (D2P)</string>
+    <string name="output_native_dsd">DSD nguyên bản</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s mỗi kênh</string>
+    <string name="playback_channels">%1$d kênh</string>
+    <string name="playback_output_details">Chi tiết đầu ra âm thanh</string>
+    <string name="playback_output_route">Đường dẫn đầu ra</string>
+    <string name="playback_output_encoding">Định dạng</string>
+    <string name="playback_output_sample_rate">Tần số lấy mẫu</string>
+    <string name="playback_output_carrier_rate">Tần số sóng mang DoP</string>
+    <string name="playback_output_bit_rate">Tốc độ bit DSD</string>
+    <string name="playback_output_channels">Kênh</string>
+    <string name="playback_output_unknown">Không khả dụng</string>
+    <string name="system_output_failed">Không phát được qua đầu ra âm thanh Android</string>
+    <string name="audio_focus_failed">Một ứng dụng khác đang dùng đầu ra âm thanh</string>
+    <string name="waiting_for_audio_focus">Đang chờ âm thanh khác phát xong</string>
+    <string name="usb_dac_missing">Kết nối USB DAC để dùng đầu ra DSD này</string>
+    <string name="usb_dac_multiple">Chỉ để một USB DAC được kết nối</string>
+    <string name="usb_dac_permission_denied">Quyền truy cập USB DAC bị từ chối</string>
+    <string name="usb_dac_format_failed">USB DAC không khởi động được với định dạng DSD đã chọn</string>
+    <string name="usb_dac_stream_failed">USB DAC đột ngột ngừng phát</string>
+    <string name="usb_dac_disconnected">USB DAC đã ngắt kết nối</string>
+    <string name="recent_audio_unavailable">Tệp phát gần nhất không khả dụng</string>
+    <string name="recent_audio_save_failed">Không lưu được tệp này vào mục phát gần đây</string>
+</resources>

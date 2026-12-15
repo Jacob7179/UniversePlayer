@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Chép lời từ tệp âm thanh trên thiết bị (tối đa 12 phút)</string>
+    <string name="lyrics_audio_model_bad">Chọn ZIP mô hình Vosk small chưa chỉnh sửa: en-us-0.15 hoặc cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Chọn tệp âm thanh cùng với vosk-model-small-cn-0.22.zip hoặc vosk-model-small-en-us-0.15.zip.</string>
+</resources>

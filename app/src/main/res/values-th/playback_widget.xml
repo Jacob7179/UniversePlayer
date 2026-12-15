@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">ตัวควบคุมการเล่น</string>
+    <string name="playback_widget_description">เล่นเพลงต่อและควบคุมการเล่นจากหน้าจอหลัก</string>
+    <string name="widget_choose_music">เลือกเพลง</string>
+</resources>

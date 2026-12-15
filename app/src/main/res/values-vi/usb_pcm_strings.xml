@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Ưu tiên PCM độc quyền qua USB</string>
+    <string name="usb_pcm_output_route">USB DAC độc quyền</string>
+    <string name="usb_pcm_output_encoding">PCM số nguyên %1$d bit</string>
+    <string name="usb_pcm_source_bits">Độ sâu bit của nguồn</string>
+    <string name="usb_pcm_verification">Xác minh bit-perfect</string>
+    <string name="usb_pcm_verified">Đã xác minh</string>
+    <string name="usb_pcm_unverified">Chưa xác minh</string>
+</resources>

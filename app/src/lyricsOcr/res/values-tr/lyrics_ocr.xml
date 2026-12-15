@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Görselleri, PDF dosyalarını veya bitmap altyazıları çevrimdışı oku</string>
+    <string name="lyrics_ocr_model">Kaynakla birlikte bir veya iki tessdata_fast 4.1.0 dil dosyası seçin: eng, chi_sim, chi_tra, jpn veya kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Değiştirilmemiş bir tessdata_fast 4.1.0 dil modeli seçin.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">เปิดไฟล์เสียง</string>
+    <string name="no_audio_selected">เลือกไฟล์เสียงที่จะเล่น</string>
+    <string name="play">เล่น</string>
+    <string name="pause">หยุดชั่วคราว</string>
+    <string name="playback_failed">เล่นไฟล์นี้ไม่ได้</string>
+    <string name="dsd_output">เอาต์พุต DSD</string>
+    <string name="output_pcm_float">PCM จุดลอยตัว 32 บิต</string>
+    <string name="output_d2p">แปลง DSD เป็น PCM (D2P)</string>
+    <string name="output_native_dsd">DSD แบบเนทีฟ</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s ต่อช่อง</string>
+    <string name="playback_channels">%1$d ช่อง</string>
+    <string name="playback_output_details">รายละเอียดเอาต์พุตการเล่น</string>
+    <string name="playback_output_route">เส้นทางเอาต์พุต</string>
+    <string name="playback_output_encoding">รูปแบบ</string>
+    <string name="playback_output_sample_rate">อัตราการสุ่มตัวอย่าง</string>
+    <string name="playback_output_carrier_rate">อัตราการสุ่มตัวอย่างของสัญญาณพาหะ DoP</string>
+    <string name="playback_output_bit_rate">อัตราบิต DSD</string>
+    <string name="playback_output_channels">จำนวนช่องสัญญาณ</string>
+    <string name="playback_output_unknown">ไม่พร้อมใช้งาน</string>
+    <string name="system_output_failed">เล่นผ่านเอาต์พุตเสียงของ Android ไม่ได้</string>
+    <string name="audio_focus_failed">แอปอื่นกำลังใช้เอาต์พุตเสียง</string>
+    <string name="waiting_for_audio_focus">กำลังรอให้เสียงอื่นเล่นจบ</string>
+    <string name="usb_dac_missing">เชื่อมต่อ USB DAC เพื่อใช้เอาต์พุต DSD นี้</string>
+    <string name="usb_dac_multiple">เชื่อมต่อ USB DAC ไว้เพียงเครื่องเดียว</string>
+    <string name="usb_dac_permission_denied">ไม่ได้รับสิทธิ์เข้าถึง USB DAC</string>
+    <string name="usb_dac_format_failed">USB DAC เริ่มทำงานในรูปแบบ DSD ที่เลือกไม่ได้</string>
+    <string name="usb_dac_stream_failed">การเล่นผ่าน USB DAC หยุดโดยไม่คาดคิด</string>
+    <string name="usb_dac_disconnected">USB DAC ถูกตัดการเชื่อมต่อ</string>
+    <string name="recent_audio_unavailable">ไฟล์ที่เปิดล่าสุดไม่พร้อมใช้งาน</string>
+    <string name="recent_audio_save_failed">บันทึกไฟล์นี้ในรายการเล่นล่าสุดไม่ได้</string>
+</resources>

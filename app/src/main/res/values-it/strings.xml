@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Apri file audio</string>
+    <string name="no_audio_selected">Scegli un file audio da riprodurre</string>
+    <string name="play">Riproduci</string>
+    <string name="pause">Pausa</string>
+    <string name="playback_failed">Impossibile riprodurre questo file</string>
+    <string name="dsd_output">Uscita DSD</string>
+    <string name="output_pcm_float">PCM a 32 bit in virgola mobile</string>
+    <string name="output_d2p">Da DSD a PCM (D2P)</string>
+    <string name="output_native_dsd">DSD nativo</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s per canale</string>
+    <string name="playback_channels">%1$d canali</string>
+    <string name="playback_output_details">Dettagli dell’uscita audio</string>
+    <string name="playback_output_route">Percorso di uscita</string>
+    <string name="playback_output_encoding">Formato</string>
+    <string name="playback_output_sample_rate">Frequenza di campionamento</string>
+    <string name="playback_output_carrier_rate">Frequenza della portante DoP</string>
+    <string name="playback_output_bit_rate">Bitrate DSD</string>
+    <string name="playback_output_channels">Canali</string>
+    <string name="playback_output_unknown">Non disponibile</string>
+    <string name="system_output_failed">Impossibile riprodurre tramite l’uscita audio di Android</string>
+    <string name="audio_focus_failed">L’uscita audio è in uso da un’altra app</string>
+    <string name="waiting_for_audio_focus">In attesa che termini l’altro audio</string>
+    <string name="usb_dac_missing">Collega un DAC USB per questa uscita DSD</string>
+    <string name="usb_dac_multiple">Lascia collegato un solo DAC USB</string>
+    <string name="usb_dac_permission_denied">Accesso al DAC USB negato</string>
+    <string name="usb_dac_format_failed">Impossibile avviare il DAC USB nel formato DSD selezionato</string>
+    <string name="usb_dac_stream_failed">La riproduzione tramite DAC USB si è interrotta inaspettatamente</string>
+    <string name="usb_dac_disconnected">DAC USB scollegato</string>
+    <string name="recent_audio_unavailable">L’ultimo file non è disponibile</string>
+    <string name="recent_audio_save_failed">Impossibile salvare questo file nella cronologia recente</string>
+</resources>

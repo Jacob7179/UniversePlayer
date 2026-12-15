@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">Dải động</string>
+    <string name="eq_dynamics_pcm_only">Xử lý dải động dùng được với đầu ra PCM</string>
+    <string name="eq_compressor">Bộ nén</string>
+    <string name="eq_compressor_threshold">Ngưỡng</string>
+    <string name="eq_compressor_ratio">Tỷ lệ nén</string>
+    <string name="eq_compressor_knee">Độ rộng vùng chuyển tiếp</string>
+    <string name="eq_compressor_attack">Thời gian tác động</string>
+    <string name="eq_dynamics_release">Thời gian nhả</string>
+    <string name="eq_compressor_makeup">Mức bù khuếch đại</string>
+    <string name="eq_limiter_input_gain">Mức khuếch đại đầu vào</string>
+    <string name="eq_limiter_ceiling">Giới hạn đầu ra</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

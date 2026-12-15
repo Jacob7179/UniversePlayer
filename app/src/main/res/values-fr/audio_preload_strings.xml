@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Préanalyse audio</string>
+    <string name="audio_preload_description">Mettre en cache les formes d’onde et les mesures de sonie sur l’appareil</string>
+    <string name="audio_preload_automatic">Analyser l’audio après l’indexation</string>
+    <string name="audio_preload_idle">Prêt à analyser</string>
+    <string name="audio_preload_running">Analyse de la bibliothèque en cours</string>
+    <string name="audio_preload_complete">Analyse terminée</string>
+    <string name="audio_preload_cancelled">Analyse arrêtée</string>
+    <string name="audio_preload_stopping">Arrêt de l’analyse…</string>
+    <string name="audio_preload_failed">Impossible de lire la bibliothèque</string>
+    <string name="audio_preload_result">%1$d analysés, %2$d déjà en cache, %3$d en échec</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Arrêter l\'analyse</string>
+    <string name="audio_preload_continue">Continuer l\'analyse</string>
+    <string name="audio_preload_start">Analyser la bibliothèque entière</string>
+</resources>

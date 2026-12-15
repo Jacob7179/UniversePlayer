@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Ler imagens, PDF ou legendas em bitmap sem internet</string>
+    <string name="lyrics_ocr_model">Selecione a origem junto com um ou dois arquivos do tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ou kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Selecione um modelo de idioma do tessdata_fast 4.1.0 sem modificações.</string>
+</resources>

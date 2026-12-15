@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">Bibliothek mit ReplayGain analysieren</string>
+    <string name="replay_gain_scan_local">Verstärkungswerte für Titel und Alben in der App speichern</string>
+    <string name="replay_gain_scan_result">%1$d Titel, %2$d Alben, %3$d Titel übersprungen</string>
+    <string name="replay_gain_scan_stop">ReplayGain-Analyse anhalten</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain-Analyse angehalten</string>
+    <string name="replay_gain_scan_failed">ReplayGain-Ergebnisse konnten nicht gespeichert werden</string>
+    <string name="replay_gain_preamp">ReplayGain-Vorverstärkung</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">Übersteuerung durch ReplayGain verhindern</string>
+    <string name="replay_gain_tags_title">ReplayGain-Tags schreiben</string>
+    <string name="replay_gain_tags_description">Gemessene Verstärkungswerte in den Audiodateien speichern</string>
+    <string name="replay_gain_tags_preparing">Analysierte Dateien werden geprüft</string>
+    <string name="replay_gain_tags_confirm">Die ermittelten ReplayGain-Werte in %1$d Audiodateien schreiben? Vorhandene Verstärkungs-Tags für diese Titel oder Alben werden ersetzt. %2$d Dateien können nicht geändert werden.</string>
+    <string name="replay_gain_tags_write">Tags schreiben</string>
+    <string name="replay_gain_tags_stop">Schreiben von ReplayGain-Tags anhalten</string>
+    <string name="replay_gain_tags_stopped">Nach dem Schreiben von %1$d Dateien angehalten</string>
+    <string name="replay_gain_tags_empty">Analysiere zuerst die Bibliothek mit ReplayGain</string>
+    <string name="replay_gain_tags_result">%1$d geschrieben, %2$d unverändert, %3$d übersprungen, %4$d fehlgeschlagen</string>
+    <string name="replay_gain_tags_refresh_failed">%1$d geschrieben, %2$d unverändert, %3$d übersprungen, %4$d fehlgeschlagen, %5$d benötigen eine Bibliotheksaktualisierung</string>
+    <string name="replay_gain_track_suggestion">Empfohlene Titelverstärkung (−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">Titelverstärkung in der Datei</string>
+    <string name="replay_gain_album_embedded">Albumverstärkung in der Datei</string>
+    <string name="replay_gain_track_save">Titelverstärkung in der App speichern</string>
+    <string name="replay_gain_track_write">Tag für die Titelverstärkung schreiben</string>
+    <string name="replay_gain_track_confirm">Den Tag für die Titelverstärkung dieser Audiodatei durch den gemessenen Wert ersetzen?</string>
+    <string name="replay_gain_track_saving">Wird gespeichert…</string>
+    <string name="replay_gain_track_saved">Gespeichert</string>
+    <string name="replay_gain_track_source_changed">Bibliothek aktualisieren</string>
+    <string name="replay_gain_track_preparing">Wird geprüft…</string>
+    <string name="replay_gain_track_permission">Warte auf Zugriff</string>
+    <string name="replay_gain_track_writing">Wird geschrieben…</string>
+    <string name="replay_gain_track_written">Geschrieben</string>
+    <string name="replay_gain_track_unchanged">Der Tag stimmt bereits überein</string>
+    <string name="replay_gain_track_skipped">Übersprungen</string>
+    <string name="replay_gain_track_backup">Sicherungskopie behalten</string>
+    <string name="replay_gain_track_failed">Fehlgeschlagen</string>
+    <string name="replay_gain_track_local_only">Nur im App-Speicher</string>
+</resources>

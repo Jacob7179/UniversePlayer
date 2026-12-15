@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">รีเวิร์บแบบคอนโวลูชัน</string>
+    <string name="impulse_response">การตอบสนองต่ออิมพัลส์</string>
+    <string name="impulse_response_select">เลือกไฟล์เสียงในเครื่องที่ยาวไม่เกิน 6 วินาที</string>
+    <string name="impulse_response_loading">กำลังอ่านการตอบสนองต่ออิมพัลส์…</string>
+    <string name="impulse_response_clear">นำการตอบสนองต่ออิมพัลส์ออก</string>
+    <string name="impulse_response_failed">อัปเดตการตอบสนองต่ออิมพัลส์ไม่ได้ เลือกไฟล์เสียงที่อ่านได้และยาวไม่เกิน 6 วินาที</string>
+    <string name="convolution_mix">สัดส่วนเสียงเอฟเฟกต์</string>
+    <string name="convolution_pcm_only">รีเวิร์บแบบคอนโวลูชันใช้ได้กับเอาต์พุต Android PCM</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">ครอสฟีดสำหรับหูฟัง</string>
+    <string name="crossfeed_off">ปิด</string>
+    <string name="crossfeed_gentle">เบา</string>
+    <string name="crossfeed_default">ค่าเริ่มต้น</string>
+    <string name="crossfeed_strong">แรง</string>
+    <string name="crossfeed_mix">สัดส่วนการผสม</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">ใช้กับการเล่นเสียงสเตอริโอผ่าน Android PCM</string>
+</resources>

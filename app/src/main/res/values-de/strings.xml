@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Audiodatei öffnen</string>
+    <string name="no_audio_selected">Wähle eine Audiodatei zur Wiedergabe</string>
+    <string name="play">Abspielen</string>
+    <string name="pause">Pause</string>
+    <string name="playback_failed">Diese Datei kann nicht abgespielt werden</string>
+    <string name="dsd_output">DSD-Ausgang</string>
+    <string name="output_pcm_float">PCM mit 32-Bit-Gleitkommawerten</string>
+    <string name="output_d2p">DSD zu PCM (D2P)</string>
+    <string name="output_native_dsd">Natives DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d Bit/s pro Kanal</string>
+    <string name="playback_channels">%1$d Kanäle</string>
+    <string name="playback_output_details">Details zur Audioausgabe</string>
+    <string name="playback_output_route">Ausgabepfad</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Abtastrate</string>
+    <string name="playback_output_carrier_rate">DoP-Trägerfrequenz</string>
+    <string name="playback_output_bit_rate">DSD-Bitrate</string>
+    <string name="playback_output_channels">Kanäle</string>
+    <string name="playback_output_unknown">Nicht verfügbar</string>
+    <string name="system_output_failed">Wiedergabe über die Android-Audioausgabe nicht möglich</string>
+    <string name="audio_focus_failed">Audioausgabe wird von einer anderen App verwendet</string>
+    <string name="waiting_for_audio_focus">Warte, bis die andere Audiowiedergabe endet</string>
+    <string name="usb_dac_missing">Schließe für diese DSD-Ausgabe einen USB-DAC an</string>
+    <string name="usb_dac_multiple">Lass nur einen USB-DAC angeschlossen</string>
+    <string name="usb_dac_permission_denied">Zugriff auf den USB-DAC verweigert</string>
+    <string name="usb_dac_format_failed">Der USB-DAC konnte nicht im ausgewählten DSD-Format starten</string>
+    <string name="usb_dac_stream_failed">Die Wiedergabe über den USB-DAC wurde unerwartet beendet</string>
+    <string name="usb_dac_disconnected">USB-DAC getrennt</string>
+    <string name="recent_audio_unavailable">Die zuletzt geöffnete Datei ist nicht verfügbar</string>
+    <string name="recent_audio_save_failed">Diese Datei konnte nicht im Wiedergabeverlauf gespeichert werden</string>
+</resources>

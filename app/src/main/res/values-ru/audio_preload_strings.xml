@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Предварительный анализ аудио</string>
+    <string name="audio_preload_description">Сохранять осциллограммы и данные о громкости на устройстве</string>
+    <string name="audio_preload_automatic">Анализировать аудио после сканирования</string>
+    <string name="audio_preload_idle">Готово к анализу</string>
+    <string name="audio_preload_running">Анализ библиотеки</string>
+    <string name="audio_preload_complete">Анализ завершён</string>
+    <string name="audio_preload_cancelled">Анализ остановлен</string>
+    <string name="audio_preload_stopping">Остановка анализа…</string>
+    <string name="audio_preload_failed">Не удалось прочитать библиотеку</string>
+    <string name="audio_preload_result">Проанализировано: %1$d · В кэше: %2$d · Ошибок: %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Остановить анализ</string>
+    <string name="audio_preload_continue">Продолжить анализ</string>
+    <string name="audio_preload_start">Проанализировать всю библиотеку</string>
+</resources>

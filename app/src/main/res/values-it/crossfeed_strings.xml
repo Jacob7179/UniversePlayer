@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Miscelazione incrociata per cuffie</string>
+    <string name="crossfeed_off">Disattivata</string>
+    <string name="crossfeed_gentle">Leggera</string>
+    <string name="crossfeed_default">Predefinita</string>
+    <string name="crossfeed_strong">Intensa</string>
+    <string name="crossfeed_mix">Miscelazione</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Si applica alla riproduzione stereo tramite PCM di Android</string>
+</resources>

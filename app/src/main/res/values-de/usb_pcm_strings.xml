@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">Exklusive USB-PCM-Ausgabe bevorzugen</string>
+    <string name="usb_pcm_output_route">USB-DAC im Exklusivmodus</string>
+    <string name="usb_pcm_output_encoding">PCM mit %1$d-Bit-Ganzzahlwerten</string>
+    <string name="usb_pcm_source_bits">Bittiefe der Quelle</string>
+    <string name="usb_pcm_verification">Bitgenauigkeit</string>
+    <string name="usb_pcm_verified">Verifiziert</string>
+    <string name="usb_pcm_unverified">Nicht verifiziert</string>
+</resources>

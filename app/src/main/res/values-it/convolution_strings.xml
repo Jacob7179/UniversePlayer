@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Riverbero a convoluzione</string>
+    <string name="impulse_response">Risposta all’impulso</string>
+    <string name="impulse_response_select">Scegli un file audio locale di massimo 6 secondi</string>
+    <string name="impulse_response_loading">Lettura della risposta all’impulso…</string>
+    <string name="impulse_response_clear">Rimuovi risposta all’impulso</string>
+    <string name="impulse_response_failed">Impossibile aggiornare la risposta all’impulso. Scegli un file audio leggibile di massimo 6 secondi</string>
+    <string name="convolution_mix">Livello di riverbero</string>
+    <string name="convolution_pcm_only">Il riverbero a convoluzione è disponibile con l’uscita PCM di Android</string>
+</resources>

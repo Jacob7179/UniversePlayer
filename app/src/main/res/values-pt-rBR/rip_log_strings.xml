@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Registros de extração</string>
+    <string name="rip_log_attach">Anexar registro de extração</string>
+    <string name="rip_log_empty">Importe um registro com o álbum ou anexe um aqui</string>
+    <string name="rip_log_importing">Importando registro de extração…</string>
+    <string name="rip_log_invalid">Escolha um registro de extração do Exact Audio Copy ou XLD</string>
+    <string name="rip_log_read_failed">Não foi possível ler o registro de extração</string>
+    <string name="rip_log_show_report">Mostrar relatório de extração</string>
+    <string name="rip_log_show_raw">Mostrar registro original</string>
+    <string name="rip_log_copy">Copiar registro original</string>
+    <string name="rip_log_extraction">Resultado informado da extração</string>
+    <string name="rip_log_errors">Erros apontados no registro</string>
+    <string name="rip_log_no_errors">Nenhum erro apontado no registro</string>
+    <string name="rip_log_no_status">Nenhum resultado registrado</string>
+    <string name="rip_log_accurate_rip">Resultado do AccurateRip no registro</string>
+    <string name="rip_log_accuracy_match">Correspondência confirmada</string>
+    <string name="rip_log_accuracy_mismatch">Sem correspondência</string>
+    <string name="rip_log_drive_settings">Configurações da unidade</string>
+    <string name="rip_log_version">Versão da ferramenta</string>
+    <string name="rip_log_drive">Unidade</string>
+    <string name="rip_log_read_mode">Modo de leitura</string>
+    <string name="rip_log_read_offset">Correção do deslocamento de leitura</string>
+    <string name="rip_log_accurate_stream">Leitura precisa (Accurate Stream)</string>
+    <string name="rip_log_cache">Ignorar cache de áudio</string>
+    <string name="rip_log_c2">Indicadores C2</string>
+    <string name="rip_log_range">Intervalo selecionado</string>
+    <string name="rip_log_track">Faixa %1$d</string>
+    <string name="rip_log_file">Nome do arquivo</string>
+    <string name="rip_log_track_quality">Qualidade da faixa</string>
+    <string name="rip_log_test_crc">CRC do teste</string>
+    <string name="rip_log_copy_crc">CRC da cópia</string>
+    <string name="rip_log_crc_comparison">Comparação de CRCs no registro</string>
+    <string name="rip_log_crc_agrees">Os CRCs do teste e da cópia coincidem</string>
+    <string name="rip_log_crc_differs">Os CRCs do teste e da cópia são diferentes</string>
+    <string name="rip_log_confidence">Confiança registrada</string>
+</resources>

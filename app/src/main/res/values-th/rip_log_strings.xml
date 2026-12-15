@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">บันทึกการริป</string>
+    <string name="rip_log_attach">แนบบันทึกการริป</string>
+    <string name="rip_log_empty">นำเข้าบันทึกพร้อมกับอัลบั้ม หรือแนบที่นี่</string>
+    <string name="rip_log_importing">กำลังนำเข้าบันทึกการริป…</string>
+    <string name="rip_log_invalid">เลือกบันทึกการริปจาก Exact Audio Copy หรือ XLD</string>
+    <string name="rip_log_read_failed">อ่านบันทึกการริปไม่ได้</string>
+    <string name="rip_log_show_report">แสดงรายงานการริป</string>
+    <string name="rip_log_show_raw">แสดงบันทึกต้นฉบับ</string>
+    <string name="rip_log_copy">คัดลอกบันทึกต้นฉบับ</string>
+    <string name="rip_log_extraction">ผลการริปที่รายงาน</string>
+    <string name="rip_log_errors">ข้อผิดพลาดที่รายงานในบันทึก</string>
+    <string name="rip_log_no_errors">ไม่มีข้อผิดพลาดในบันทึก</string>
+    <string name="rip_log_no_status">ไม่มีการบันทึกผล</string>
+    <string name="rip_log_accurate_rip">ผล AccurateRip ในบันทึก</string>
+    <string name="rip_log_accuracy_match">รายงานว่าตรงกัน</string>
+    <string name="rip_log_accuracy_mismatch">ไม่ตรงกัน</string>
+    <string name="rip_log_drive_settings">การตั้งค่าไดรฟ์</string>
+    <string name="rip_log_version">เวอร์ชันเครื่องมือ</string>
+    <string name="rip_log_drive">ไดรฟ์</string>
+    <string name="rip_log_read_mode">โหมดการอ่าน</string>
+    <string name="rip_log_read_offset">การชดเชยออฟเซ็ตการอ่าน</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">ข้ามแคชเสียง</string>
+    <string name="rip_log_c2">ตัวชี้ข้อผิดพลาด C2</string>
+    <string name="rip_log_range">ช่วงที่เลือก</string>
+    <string name="rip_log_track">แทร็ก %1$d</string>
+    <string name="rip_log_file">ชื่อไฟล์</string>
+    <string name="rip_log_track_quality">คุณภาพแทร็ก</string>
+    <string name="rip_log_test_crc">CRC การทดสอบ</string>
+    <string name="rip_log_copy_crc">CRC การคัดลอก</string>
+    <string name="rip_log_crc_comparison">การเปรียบเทียบ CRC ในบันทึก</string>
+    <string name="rip_log_crc_agrees">CRC การทดสอบและการคัดลอกตรงกัน</string>
+    <string name="rip_log_crc_differs">CRC การทดสอบและการคัดลอกไม่ตรงกัน</string>
+    <string name="rip_log_confidence">ค่าความเชื่อมั่นในบันทึก</string>
+</resources>

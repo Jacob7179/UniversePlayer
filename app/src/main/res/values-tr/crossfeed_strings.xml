@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Kulaklıkta çapraz besleme</string>
+    <string name="crossfeed_off">Kapalı</string>
+    <string name="crossfeed_gentle">Hafif</string>
+    <string name="crossfeed_default">Varsayılan</string>
+    <string name="crossfeed_strong">Güçlü</string>
+    <string name="crossfeed_mix">Karışım</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">Android PCM stereo oynatımına uygulanır</string>
+</resources>

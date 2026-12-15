@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Phân tích trước âm thanh</string>
+    <string name="audio_preload_description">Lưu dạng sóng và kết quả đo độ lớn âm thanh trên thiết bị</string>
+    <string name="audio_preload_automatic">Phân tích âm thanh sau khi quét</string>
+    <string name="audio_preload_idle">Sẵn sàng phân tích</string>
+    <string name="audio_preload_running">Đang phân tích thư viện</string>
+    <string name="audio_preload_complete">Đã phân tích xong</string>
+    <string name="audio_preload_cancelled">Đã dừng phân tích</string>
+    <string name="audio_preload_stopping">Đang dừng phân tích…</string>
+    <string name="audio_preload_failed">Không đọc được thư viện</string>
+    <string name="audio_preload_result">Đã phân tích %1$d, dùng lại %2$d, thất bại %3$d</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Dừng phân tích</string>
+    <string name="audio_preload_continue">Tiếp tục phân tích</string>
+    <string name="audio_preload_start">Phân tích toàn bộ thư viện</string>
+</resources>

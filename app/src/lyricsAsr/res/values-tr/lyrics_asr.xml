@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Yerel sesi yazıya dök (en çok 12 dk.)</string>
+    <string name="lyrics_audio_model_bad">Değiştirilmemiş bir Vosk küçük model ZIP\'i seçin: en-us-0.15 veya cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Ses dosyasıyla birlikte vosk-model-small-cn-0.22.zip veya vosk-model-small-en-us-0.15.zip dosyasını seçin.</string>
+</resources>

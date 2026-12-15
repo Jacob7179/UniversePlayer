@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Nhật ký trích xuất</string>
+    <string name="rip_log_attach">Đính kèm nhật ký trích xuất</string>
+    <string name="rip_log_empty">Nhập nhật ký cùng album hoặc đính kèm tại đây</string>
+    <string name="rip_log_importing">Đang nhập nhật ký trích xuất…</string>
+    <string name="rip_log_invalid">Chọn nhật ký trích xuất của Exact Audio Copy hoặc XLD</string>
+    <string name="rip_log_read_failed">Không đọc được nhật ký trích xuất</string>
+    <string name="rip_log_show_report">Hiện báo cáo trích xuất</string>
+    <string name="rip_log_show_raw">Hiện nhật ký gốc</string>
+    <string name="rip_log_copy">Sao chép nhật ký gốc</string>
+    <string name="rip_log_extraction">Kết quả trích xuất theo báo cáo</string>
+    <string name="rip_log_errors">Có lỗi trong nhật ký</string>
+    <string name="rip_log_no_errors">Không có lỗi trong nhật ký</string>
+    <string name="rip_log_no_status">Không ghi nhận kết quả</string>
+    <string name="rip_log_accurate_rip">Kết quả AccurateRip trong nhật ký</string>
+    <string name="rip_log_accuracy_match">Báo cáo khớp</string>
+    <string name="rip_log_accuracy_mismatch">Không khớp</string>
+    <string name="rip_log_drive_settings">Cài đặt ổ đĩa</string>
+    <string name="rip_log_version">Phiên bản công cụ</string>
+    <string name="rip_log_drive">Ổ đĩa</string>
+    <string name="rip_log_read_mode">Chế độ đọc</string>
+    <string name="rip_log_read_offset">Hiệu chỉnh độ lệch đọc</string>
+    <string name="rip_log_accurate_stream">Luồng đọc chính xác</string>
+    <string name="rip_log_cache">Bỏ qua bộ nhớ đệm âm thanh</string>
+    <string name="rip_log_c2">Con trỏ C2</string>
+    <string name="rip_log_range">Phạm vi đã chọn</string>
+    <string name="rip_log_track">Bài %1$d</string>
+    <string name="rip_log_file">Tên tệp</string>
+    <string name="rip_log_track_quality">Chất lượng bài hát</string>
+    <string name="rip_log_test_crc">CRC kiểm tra</string>
+    <string name="rip_log_copy_crc">CRC bản sao</string>
+    <string name="rip_log_crc_comparison">So sánh CRC trong nhật ký</string>
+    <string name="rip_log_crc_agrees">CRC kiểm tra và bản sao trùng khớp</string>
+    <string name="rip_log_crc_differs">CRC kiểm tra và bản sao khác nhau</string>
+    <string name="rip_log_confidence">Độ tin cậy ghi trong nhật ký</string>
+</resources>

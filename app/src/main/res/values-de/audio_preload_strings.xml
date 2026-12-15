@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">Audio-Voranalyse</string>
+    <string name="audio_preload_description">Wellenformen und Lautheitswerte lokal zwischenspeichern</string>
+    <string name="audio_preload_automatic">Audio nach dem Einlesen analysieren</string>
+    <string name="audio_preload_idle">Bereit zur Analyse</string>
+    <string name="audio_preload_running">Bibliothek analysieren</string>
+    <string name="audio_preload_complete">Analyse abgeschlossen</string>
+    <string name="audio_preload_cancelled">Analyse abgebrochen</string>
+    <string name="audio_preload_stopping">Analyse wird angehalten…</string>
+    <string name="audio_preload_failed">Die Bibliothek konnte nicht gelesen werden</string>
+    <string name="audio_preload_result">%1$d analysiert, %2$d aus dem Cache, %3$d fehlgeschlagen</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">Analyse anhalten</string>
+    <string name="audio_preload_continue">Analyse fortsetzen</string>
+    <string name="audio_preload_start">Gesamte Bibliothek analysieren</string>
+</resources>

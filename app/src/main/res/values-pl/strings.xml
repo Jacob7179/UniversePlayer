@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Otwórz plik audio</string>
+    <string name="no_audio_selected">Wybierz plik audio do odtworzenia</string>
+    <string name="play">Odtwórz</string>
+    <string name="pause">Wstrzymaj</string>
+    <string name="playback_failed">Nie udało się odtworzyć tego pliku</string>
+    <string name="dsd_output">Wyjście DSD</string>
+    <string name="output_pcm_float">32-bitowy zmiennoprzecinkowy PCM</string>
+    <string name="output_d2p">Konwersja DSD na PCM (D2P)</string>
+    <string name="output_native_dsd">Natywne DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s na kanał</string>
+    <string name="playback_channels">Kanały: %1$d</string>
+    <string name="playback_output_details">Szczegóły wyjścia audio</string>
+    <string name="playback_output_route">Ścieżka wyjścia</string>
+    <string name="playback_output_encoding">Format</string>
+    <string name="playback_output_sample_rate">Częstotliwość próbkowania</string>
+    <string name="playback_output_carrier_rate">Częstotliwość nośna DoP</string>
+    <string name="playback_output_bit_rate">Przepływność DSD</string>
+    <string name="playback_output_channels">Kanały</string>
+    <string name="playback_output_unknown">Niedostępne</string>
+    <string name="system_output_failed">Nie udało się rozpocząć odtwarzania przez wyjście audio Androida</string>
+    <string name="audio_focus_failed">Inna aplikacja korzysta z wyjścia audio</string>
+    <string name="waiting_for_audio_focus">Oczekiwanie na zakończenie innego odtwarzania</string>
+    <string name="usb_dac_missing">Podłącz USB DAC, aby użyć tego wyjścia DSD</string>
+    <string name="usb_dac_multiple">Pozostaw podłączony tylko jeden USB DAC</string>
+    <string name="usb_dac_permission_denied">Nie przyznano dostępu do USB DAC</string>
+    <string name="usb_dac_format_failed">USB DAC nie mógł uruchomić się w wybranym formacie DSD</string>
+    <string name="usb_dac_stream_failed">Odtwarzanie przez USB DAC niespodziewanie się zatrzymało</string>
+    <string name="usb_dac_disconnected">Odłączono USB DAC</string>
+    <string name="recent_audio_unavailable">Ostatni plik jest niedostępny</string>
+    <string name="recent_audio_save_failed">Nie udało się dodać pliku do ostatnio odtwarzanych</string>
+</resources>

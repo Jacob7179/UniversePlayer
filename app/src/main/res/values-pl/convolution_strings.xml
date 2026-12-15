@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Pogłos splotowy</string>
+    <string name="impulse_response">Odpowiedź impulsowa</string>
+    <string name="impulse_response_select">Wybierz lokalny plik audio o długości do 6 sekund</string>
+    <string name="impulse_response_loading">Odczytywanie odpowiedzi impulsowej…</string>
+    <string name="impulse_response_clear">Usuń odpowiedź impulsową</string>
+    <string name="impulse_response_failed">Nie udało się zmienić odpowiedzi impulsowej. Wybierz plik audio o długości do 6 sekund, który można odczytać</string>
+    <string name="convolution_mix">Udział sygnału z efektem</string>
+    <string name="convolution_pcm_only">Pogłos splotowy jest dostępny przy wyjściu PCM w Androidzie</string>
+</resources>

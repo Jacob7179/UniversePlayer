@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">Ses dosyası aç</string>
+    <string name="no_audio_selected">Çalmak için bir ses dosyası seçin</string>
+    <string name="play">Çal</string>
+    <string name="pause">Duraklat</string>
+    <string name="playback_failed">Bu dosya çalınamıyor</string>
+    <string name="dsd_output">DSD çıkışı</string>
+    <string name="output_pcm_float">32 bit kayan noktalı PCM</string>
+    <string name="output_d2p">DSD\'den PCM\'e (D2P)</string>
+    <string name="output_native_dsd">Doğal DSD</string>
+    <string name="playback_dsd_bit_rate">Kanal başına %1$,d bit/sn</string>
+    <string name="playback_channels">%1$d kanal</string>
+    <string name="playback_output_details">Çalma çıkışı ayrıntıları</string>
+    <string name="playback_output_route">Çıkış yolu</string>
+    <string name="playback_output_encoding">Biçim</string>
+    <string name="playback_output_sample_rate">Örnekleme hızı</string>
+    <string name="playback_output_carrier_rate">DoP taşıyıcı hızı</string>
+    <string name="playback_output_bit_rate">DSD bit hızı</string>
+    <string name="playback_output_channels">Kanallar</string>
+    <string name="playback_output_unknown">Kullanılamıyor</string>
+    <string name="system_output_failed">Android ses çıkışından çalınamadı</string>
+    <string name="audio_focus_failed">Ses çıkışı başka bir uygulama tarafından kullanılıyor</string>
+    <string name="waiting_for_audio_focus">Diğer sesin bitmesi bekleniyor</string>
+    <string name="usb_dac_missing">Bu DSD çıkışını kullanmak için bir USB DAC bağlayın</string>
+    <string name="usb_dac_multiple">Yalnızca bir USB DAC bağlı kalsın</string>
+    <string name="usb_dac_permission_denied">USB DAC erişim izni reddedildi</string>
+    <string name="usb_dac_format_failed">USB DAC seçilen DSD biçimini başlatamadı</string>
+    <string name="usb_dac_stream_failed">USB DAC üzerinden çalma beklenmedik şekilde durdu</string>
+    <string name="usb_dac_disconnected">USB DAC bağlantısı kesildi</string>
+    <string name="recent_audio_unavailable">Son dosya kullanılamıyor</string>
+    <string name="recent_audio_save_failed">Bu dosya son çalınanlara kaydedilemedi</string>
+</resources>

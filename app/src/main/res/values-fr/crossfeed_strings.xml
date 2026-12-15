@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crossfeed">Fondu croisé des canaux au casque</string>
+    <string name="crossfeed_off">Désactivé</string>
+    <string name="crossfeed_gentle">Léger</string>
+    <string name="crossfeed_default">Par défaut</string>
+    <string name="crossfeed_strong">Fort</string>
+    <string name="crossfeed_mix">Intensité du mélange</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">S\'applique à la lecture PCM stéréo Android</string>
+</resources>
