@@ -16,6 +16,9 @@ internal object AppLocales {
     private const val Override = "override"
     private const val AndroidNamespace = "http://schemas.android.com/apk/res/android"
 
+    // AAPT drops the Valencia variant. Keep its public language tag and use a private resource code.
+    private val valencianResources = Locale.forLanguageTag("qcd")
+
     fun supported(context: Context): List<Locale> = buildList<Locale> {
         context.resources.getXml(R.xml.locales_config).use { parser ->
             while (parser.next() != XmlPullParser.END_DOCUMENT) {
@@ -49,10 +52,18 @@ internal object AppLocales {
     fun matchesResources(context: Context): Boolean =
         context.resources.configuration.locales[0] == effective(context)[0]
 
-    private fun effective(context: Context): LocaleList {
-        val device = systemLocales(context)
-        val requested = requested(context)
-        if (requested == null || requested.isEmpty) return device
+    private fun effective(context: Context): LocaleList =
+        resourceLocales(requested(context), systemLocales(context))
+
+    internal fun resourceLocales(requested: LocaleList?, device: LocaleList): LocaleList {
+        val first = requested?.get(0) ?: return device
+        // Android may promote a device language ahead of Tagalog when both are present.
+        if (first.language == "tl") return LocaleList(first)
+        // The English option is US English. A bare en can resolve to the British translations.
+        if (first == Locale.ENGLISH) return LocaleList(Locale.US)
+        if (first.language == "ca" && first.variant.equals("valencia", ignoreCase = true)) {
+            return LocaleList(valencianResources)
+        }
         val ordered = LinkedHashSet<Locale>()
         for (index in 0 until requested.size()) requested[index]?.let(ordered::add)
         for (index in 0 until device.size()) device[index]?.let(ordered::add)
