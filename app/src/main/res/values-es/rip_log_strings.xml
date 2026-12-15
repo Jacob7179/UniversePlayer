@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">Registros de extracción</string>
+    <string name="rip_log_attach">Adjuntar registro de extracción</string>
+    <string name="rip_log_empty">Importa un registro con el álbum o adjúntalo aquí</string>
+    <string name="rip_log_importing">Importando registro de extracción…</string>
+    <string name="rip_log_invalid">Elige un registro de extracción de Exact Audio Copy o XLD</string>
+    <string name="rip_log_read_failed">No se ha podido leer el registro de extracción</string>
+    <string name="rip_log_show_report">Ver informe de extracción</string>
+    <string name="rip_log_show_raw">Ver registro original</string>
+    <string name="rip_log_copy">Copiar registro original</string>
+    <string name="rip_log_extraction">Resultado de extracción según el registro</string>
+    <string name="rip_log_errors">El registro indica que hubo errores</string>
+    <string name="rip_log_no_errors">El registro no indica errores</string>
+    <string name="rip_log_no_status">No hay resultados en el registro</string>
+    <string name="rip_log_accurate_rip">Resultado de AccurateRip según el registro</string>
+    <string name="rip_log_accuracy_match">El registro indica una coincidencia</string>
+    <string name="rip_log_accuracy_mismatch">Sin coincidencia</string>
+    <string name="rip_log_drive_settings">Ajustes de la unidad de disco</string>
+    <string name="rip_log_version">Versión de la herramienta</string>
+    <string name="rip_log_drive">Unidad de disco</string>
+    <string name="rip_log_read_mode">Modo de lectura</string>
+    <string name="rip_log_read_offset">Corrección del desfase de lectura</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">Evitar la caché de audio</string>
+    <string name="rip_log_c2">Punteros de error C2</string>
+    <string name="rip_log_range">Intervalo seleccionado</string>
+    <string name="rip_log_track">Pista %1$d</string>
+    <string name="rip_log_file">Nombre del archivo</string>
+    <string name="rip_log_track_quality">Calidad de la pista</string>
+    <string name="rip_log_test_crc">CRC de prueba</string>
+    <string name="rip_log_copy_crc">CRC de copia</string>
+    <string name="rip_log_crc_comparison">Comparación de CRC según el registro</string>
+    <string name="rip_log_crc_agrees">Los CRC de prueba y de copia coinciden</string>
+    <string name="rip_log_crc_differs">Los CRC de prueba y de copia no coinciden</string>
+    <string name="rip_log_confidence">Nivel de confianza según el registro</string>
+</resources>

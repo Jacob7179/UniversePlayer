@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">開啟音訊檔案</string>
+    <string name="no_audio_selected">選擇要播放的音訊檔案</string>
+    <string name="play">播放</string>
+    <string name="pause">暫停</string>
+    <string name="playback_failed">無法播放此檔案</string>
+    <string name="dsd_output">DSD 輸出</string>
+    <string name="output_pcm_float">32 位浮點 PCM</string>
+    <string name="output_d2p">DSD 轉 PCM（D2P）</string>
+    <string name="output_native_dsd">原生 DSD</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s／聲道</string>
+    <string name="playback_channels">%1$d 聲道</string>
+    <string name="playback_output_details">播放輸出詳情</string>
+    <string name="playback_output_route">輸出路徑</string>
+    <string name="playback_output_encoding">格式</string>
+    <string name="playback_output_sample_rate">取樣率</string>
+    <string name="playback_output_carrier_rate">DoP 載波取樣率</string>
+    <string name="playback_output_bit_rate">DSD 位元速率</string>
+    <string name="playback_output_channels">聲道數</string>
+    <string name="playback_output_unknown">暫不可用</string>
+    <string name="system_output_failed">無法透過 Android 系統輸出播放</string>
+    <string name="audio_focus_failed">音訊輸出正被其他應用佔用</string>
+    <string name="waiting_for_audio_focus">正在等待其他音訊結束</string>
+    <string name="usb_dac_missing">此 DSD 輸出需要連線 USB DAC</string>
+    <string name="usb_dac_multiple">請只連線一臺 USB DAC</string>
+    <string name="usb_dac_permission_denied">未獲得 USB DAC 訪問許可權</string>
+    <string name="usb_dac_format_failed">USB DAC 無法按所選 DSD 格式啟動</string>
+    <string name="usb_dac_stream_failed">USB DAC 播放意外停止</string>
+    <string name="usb_dac_disconnected">USB DAC 已斷開</string>
+    <string name="recent_audio_unavailable">上次開啟的檔案已不可用</string>
+    <string name="recent_audio_save_failed">無法儲存最近播放檔案</string>
+</resources>

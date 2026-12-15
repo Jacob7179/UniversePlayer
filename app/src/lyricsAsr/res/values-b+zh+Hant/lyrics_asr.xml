@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">離線轉寫音訊（最長 12 分鐘）</string>
+    <string name="lyrics_audio_model_bad">請選擇未修改的 Vosk 小模型 ZIP：en-us-0.15 或 cn-0.22。</string>
+    <string name="lyrics_audio_model_needed">請同時選擇音訊和 vosk-model-small-cn-0.22.zip 或 vosk-model-small-en-us-0.15.zip。</string>
+</resources>

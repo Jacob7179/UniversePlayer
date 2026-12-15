@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">画像、PDF、ビットマップ字幕から文字を読み取る（オフライン）</string>
+    <string name="lyrics_ocr_model">対象ファイルと一緒に、tessdata_fast 4.1.0 の言語ファイル（eng、chi_sim、chi_tra、jpn、kor の .traineddata）を 1～2 個選択してください。</string>
+    <string name="lyrics_ocr_rejected">未改変の tessdata_fast 4.1.0 言語モデルを選択してください。</string>
+</resources>

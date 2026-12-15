@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_preload_title">오디오 사전 분석</string>
+    <string name="audio_preload_description">파형과 음량 측정 결과를 기기에 저장합니다</string>
+    <string name="audio_preload_automatic">검색 후 오디오 자동 분석</string>
+    <string name="audio_preload_idle">분석 대기 중</string>
+    <string name="audio_preload_running">라이브러리 분석 중</string>
+    <string name="audio_preload_complete">분석 완료</string>
+    <string name="audio_preload_cancelled">분석 중지됨</string>
+    <string name="audio_preload_stopping">분석을 중지하는 중…</string>
+    <string name="audio_preload_failed">라이브러리를 읽을 수 없습니다</string>
+    <string name="audio_preload_result">%1$d곡 분석 완료, %2$d곡 캐시 사용, %3$d곡 실패</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">분석 중지</string>
+    <string name="audio_preload_continue">분석 계속</string>
+    <string name="audio_preload_start">전체 라이브러리 분석</string>
+</resources>

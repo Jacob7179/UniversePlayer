@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">로컬 오디오를 텍스트로 변환(최대 12분)</string>
+    <string name="lyrics_audio_model_bad">수정하지 않은 Vosk 소형 모델 ZIP을 선택하세요: en-us-0.15 또는 cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">오디오와 함께 vosk-model-small-cn-0.22.zip 또는 vosk-model-small-en-us-0.15.zip을 선택하세요.</string>
+</resources>

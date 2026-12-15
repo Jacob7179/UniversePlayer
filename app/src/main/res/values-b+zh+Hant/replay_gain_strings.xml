@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">掃描資料庫的重放增益</string>
+    <string name="replay_gain_scan_local">將單曲和專輯增益儲存在應用內</string>
+    <string name="replay_gain_scan_result">已儲存 %1$d 首歌曲和 %2$d 張專輯，跳過 %3$d 首</string>
+    <string name="replay_gain_scan_stop">停止掃描重放增益</string>
+    <string name="replay_gain_scan_cancelled">已停止掃描重放增益</string>
+    <string name="replay_gain_scan_failed">無法儲存重放增益結果</string>
+    <string name="replay_gain_preamp">重放前置增益</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">防止重放增益削波</string>
+    <string name="replay_gain_tags_title">寫入重放增益標籤</string>
+    <string name="replay_gain_tags_description">將已測量的增益儲存到音訊檔案</string>
+    <string name="replay_gain_tags_preparing">正在檢查已掃描的檔案</string>
+    <string name="replay_gain_tags_confirm">將已掃描的重放增益寫入 %1$d 個音訊檔案？已有的對應單曲或專輯增益標籤會被替換。有 %2$d 項無法寫入</string>
+    <string name="replay_gain_tags_write">寫入標籤</string>
+    <string name="replay_gain_tags_stop">停止寫入重放增益標籤</string>
+    <string name="replay_gain_tags_stopped">已停止，寫入了 %1$d 個檔案</string>
+    <string name="replay_gain_tags_empty">請先掃描資料庫的重放增益</string>
+    <string name="replay_gain_tags_result">已寫入 %1$d 個，未改動 %2$d 個，跳過 %3$d 個，失敗 %4$d 個</string>
+    <string name="replay_gain_tags_refresh_failed">已寫入 %1$d 個，未改動 %2$d 個，跳過 %3$d 個，失敗 %4$d 個，%5$d 個需要重新整理資料庫</string>
+    <string name="replay_gain_track_suggestion">建議單曲增益（−18 LUFS）</string>
+    <string name="replay_gain_track_embedded">檔案單曲增益</string>
+    <string name="replay_gain_album_embedded">檔案專輯增益</string>
+    <string name="replay_gain_track_save">在應用內儲存單曲增益</string>
+    <string name="replay_gain_track_write">寫入單曲增益標籤</string>
+    <string name="replay_gain_track_confirm">將測得的單曲增益寫到此音訊檔案，並替換原有的單曲增益標籤？</string>
+    <string name="replay_gain_track_saving">儲存中</string>
+    <string name="replay_gain_track_saved">已儲存</string>
+    <string name="replay_gain_track_source_changed">請重新整理資料庫</string>
+    <string name="replay_gain_track_preparing">檢查中</string>
+    <string name="replay_gain_track_permission">等待授權</string>
+    <string name="replay_gain_track_writing">寫入中</string>
+    <string name="replay_gain_track_written">已寫入</string>
+    <string name="replay_gain_track_unchanged">標籤一致</string>
+    <string name="replay_gain_track_skipped">已跳過</string>
+    <string name="replay_gain_track_backup">已保留備份</string>
+    <string name="replay_gain_track_failed">失敗</string>
+    <string name="replay_gain_track_local_only">僅限應用內</string>
+</resources>

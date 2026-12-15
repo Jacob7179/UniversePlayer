@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">Reverberación por convolución</string>
+    <string name="impulse_response">Respuesta al impulso</string>
+    <string name="impulse_response_select">Elige un archivo de audio local de hasta 6 segundos</string>
+    <string name="impulse_response_loading">Leyendo la respuesta al impulso…</string>
+    <string name="impulse_response_clear">Quitar respuesta al impulso</string>
+    <string name="impulse_response_failed">No se pudo actualizar la respuesta al impulso. Elige un archivo de audio legible de hasta 6 segundos</string>
+    <string name="convolution_mix">Nivel de reverberación</string>
+    <string name="convolution_pcm_only">La reverberación por convolución está disponible con la salida PCM de Android</string>
+</resources>

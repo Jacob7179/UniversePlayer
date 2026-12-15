@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">リッピングログ</string>
+    <string name="rip_log_attach">リッピングログを添付</string>
+    <string name="rip_log_empty">アルバムと一緒にログをインポートするか、ここで添付してください</string>
+    <string name="rip_log_importing">リッピングログをインポート中…</string>
+    <string name="rip_log_invalid">Exact Audio Copy または XLD の抽出ログを選択してください</string>
+    <string name="rip_log_read_failed">リッピングログを読み込めませんでした</string>
+    <string name="rip_log_show_report">抽出レポートを表示</string>
+    <string name="rip_log_show_raw">元のログを表示</string>
+    <string name="rip_log_copy">元のログをコピー</string>
+    <string name="rip_log_extraction">ログに記録された抽出結果</string>
+    <string name="rip_log_errors">ログに記録されたエラー</string>
+    <string name="rip_log_no_errors">ログにエラーの記録はありません</string>
+    <string name="rip_log_no_status">結果の記録なし</string>
+    <string name="rip_log_accurate_rip">ログに記録された AccurateRip の結果</string>
+    <string name="rip_log_accuracy_match">一致</string>
+    <string name="rip_log_accuracy_mismatch">不一致</string>
+    <string name="rip_log_drive_settings">ドライブ設定</string>
+    <string name="rip_log_version">ツールのバージョン</string>
+    <string name="rip_log_drive">ドライブ</string>
+    <string name="rip_log_read_mode">読み取りモード</string>
+    <string name="rip_log_read_offset">読み取りオフセット補正</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">オーディオキャッシュを無効化</string>
+    <string name="rip_log_c2">C2 エラーポインター</string>
+    <string name="rip_log_range">選択範囲</string>
+    <string name="rip_log_track">トラック %1$d</string>
+    <string name="rip_log_file">ファイル名</string>
+    <string name="rip_log_track_quality">トラック品質</string>
+    <string name="rip_log_test_crc">テスト CRC</string>
+    <string name="rip_log_copy_crc">コピー CRC</string>
+    <string name="rip_log_crc_comparison">ログに記録された CRC の比較</string>
+    <string name="rip_log_crc_agrees">テスト CRC とコピー CRC が一致しました</string>
+    <string name="rip_log_crc_differs">テスト CRC とコピー CRC が一致しません</string>
+    <string name="rip_log_confidence">ログに記録された信頼度</string>
+</resources>

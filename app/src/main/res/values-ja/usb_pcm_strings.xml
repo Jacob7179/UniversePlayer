@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prefer_usb_pcm">USB PCM の排他出力を優先</string>
+    <string name="usb_pcm_output_route">USB DAC への排他出力</string>
+    <string name="usb_pcm_output_encoding">%1$d ビット整数 PCM</string>
+    <string name="usb_pcm_source_bits">元のビット深度</string>
+    <string name="usb_pcm_verification">ビットパーフェクトの検証</string>
+    <string name="usb_pcm_verified">検証済み</string>
+    <string name="usb_pcm_unverified">未検証</string>
+</resources>

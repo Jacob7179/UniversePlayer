@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eq_dynamics">다이내믹스</string>
+    <string name="eq_dynamics_pcm_only">다이내믹스 처리는 PCM 출력에서 사용할 수 있습니다</string>
+    <string name="eq_compressor">컴프레서</string>
+    <string name="eq_compressor_threshold">임계값</string>
+    <string name="eq_compressor_ratio">압축비</string>
+    <string name="eq_compressor_knee">니 폭</string>
+    <string name="eq_compressor_attack">어택 시간</string>
+    <string name="eq_dynamics_release">릴리스 시간</string>
+    <string name="eq_compressor_makeup">메이크업 게인</string>
+    <string name="eq_limiter_input_gain">입력 게인</string>
+    <string name="eq_limiter_ceiling">출력 상한</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+</resources>

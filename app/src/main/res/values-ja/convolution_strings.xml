@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convolution_reverb">コンボリューションリバーブ</string>
+    <string name="impulse_response">インパルス応答</string>
+    <string name="impulse_response_select">6 秒以内の音声ファイルを端末から選択</string>
+    <string name="impulse_response_loading">インパルス応答を読み込んでいます…</string>
+    <string name="impulse_response_clear">インパルス応答を削除</string>
+    <string name="impulse_response_failed">インパルス応答を更新できませんでした。読み取り可能な 6 秒以内の音声ファイルを選択してください</string>
+    <string name="convolution_mix">エフェクト音の割合</string>
+    <string name="convolution_pcm_only">コンボリューションリバーブは Android の PCM 出力で利用できます</string>
+</resources>

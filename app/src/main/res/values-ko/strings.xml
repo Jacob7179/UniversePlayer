@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_audio">오디오 파일 열기</string>
+    <string name="no_audio_selected">재생할 오디오 파일을 선택하세요</string>
+    <string name="play">재생</string>
+    <string name="pause">일시 중지</string>
+    <string name="playback_failed">이 파일을 재생할 수 없습니다</string>
+    <string name="dsd_output">DSD 출력</string>
+    <string name="output_pcm_float">32비트 부동 소수점 PCM</string>
+    <string name="output_d2p">DSD를 PCM으로 변환(D2P)</string>
+    <string name="output_native_dsd">네이티브 DSD</string>
+    <string name="playback_dsd_bit_rate">채널당 %1$,d bit/s</string>
+    <string name="playback_channels">%1$d채널</string>
+    <string name="playback_output_details">재생 출력 세부정보</string>
+    <string name="playback_output_route">출력 경로</string>
+    <string name="playback_output_encoding">형식</string>
+    <string name="playback_output_sample_rate">샘플링 레이트</string>
+    <string name="playback_output_carrier_rate">DoP 반송파 샘플링 레이트</string>
+    <string name="playback_output_bit_rate">DSD 비트 전송률</string>
+    <string name="playback_output_channels">채널 수</string>
+    <string name="playback_output_unknown">사용할 수 없음</string>
+    <string name="system_output_failed">Android 오디오 출력으로 재생할 수 없습니다</string>
+    <string name="audio_focus_failed">다른 앱에서 오디오 출력을 사용 중입니다</string>
+    <string name="waiting_for_audio_focus">다른 오디오가 끝나기를 기다리는 중</string>
+    <string name="usb_dac_missing">이 DSD 출력에는 USB DAC를 연결해야 합니다</string>
+    <string name="usb_dac_multiple">USB DAC 한 대만 연결하세요</string>
+    <string name="usb_dac_permission_denied">USB DAC 접근 권한이 거부되었습니다</string>
+    <string name="usb_dac_format_failed">선택한 DSD 형식으로 USB DAC를 시작할 수 없습니다</string>
+    <string name="usb_dac_stream_failed">USB DAC 재생이 예기치 않게 중단되었습니다</string>
+    <string name="usb_dac_disconnected">USB DAC 연결이 끊겼습니다</string>
+    <string name="recent_audio_unavailable">마지막으로 연 파일을 사용할 수 없습니다</string>
+    <string name="recent_audio_save_failed">이 파일을 최근 재생 목록에 저장할 수 없습니다</string>
+</resources>

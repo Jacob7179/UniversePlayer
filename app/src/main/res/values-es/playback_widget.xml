@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">Controles de reproducción</string>
+    <string name="playback_widget_description">Reanuda y controla la música desde la pantalla de inicio</string>
+    <string name="widget_choose_music">Elegir música</string>
+</resources>

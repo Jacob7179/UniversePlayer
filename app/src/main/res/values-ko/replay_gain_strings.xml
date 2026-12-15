@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="replay_gain_scan">라이브러리 ReplayGain 스캔</string>
+    <string name="replay_gain_scan_local">트랙 및 앨범 게인을 앱에 저장</string>
+    <string name="replay_gain_scan_result">트랙 %1$d개, 앨범 %2$d개 저장, 트랙 %3$d개 건너뜀</string>
+    <string name="replay_gain_scan_stop">ReplayGain 스캔 중지</string>
+    <string name="replay_gain_scan_cancelled">ReplayGain 스캔을 중지했습니다</string>
+    <string name="replay_gain_scan_failed">ReplayGain 결과를 저장할 수 없습니다</string>
+    <string name="replay_gain_preamp">ReplayGain 프리앰프</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">ReplayGain 클리핑 방지</string>
+    <string name="replay_gain_tags_title">ReplayGain 태그 쓰기</string>
+    <string name="replay_gain_tags_description">측정한 게인을 오디오 파일에 저장</string>
+    <string name="replay_gain_tags_preparing">스캔한 파일 확인 중</string>
+    <string name="replay_gain_tags_confirm">스캔한 ReplayGain 값을 오디오 파일 %1$d개에 쓸까요? 해당 트랙 또는 앨범의 기존 게인 태그는 교체됩니다. 파일 %2$d개에는 쓸 수 없습니다.</string>
+    <string name="replay_gain_tags_write">태그 쓰기</string>
+    <string name="replay_gain_tags_stop">ReplayGain 태그 쓰기 중지</string>
+    <string name="replay_gain_tags_stopped">파일 %1$d개에 쓴 후 중지했습니다</string>
+    <string name="replay_gain_tags_empty">먼저 라이브러리의 ReplayGain을 스캔하세요</string>
+    <string name="replay_gain_tags_result">쓰기 %1$d개, 변경 없음 %2$d개, 건너뜀 %3$d개, 실패 %4$d개</string>
+    <string name="replay_gain_tags_refresh_failed">쓰기 %1$d개, 변경 없음 %2$d개, 건너뜀 %3$d개, 실패 %4$d개, 라이브러리 새로고침 필요 %5$d개</string>
+    <string name="replay_gain_track_suggestion">권장 트랙 게인(−18 LUFS)</string>
+    <string name="replay_gain_track_embedded">파일에 저장된 트랙 게인</string>
+    <string name="replay_gain_album_embedded">파일에 저장된 앨범 게인</string>
+    <string name="replay_gain_track_save">앱에 트랙 게인 저장</string>
+    <string name="replay_gain_track_write">트랙 게인 태그 쓰기</string>
+    <string name="replay_gain_track_confirm">이 오디오 파일의 기존 트랙 게인 태그를 측정값으로 바꿀까요?</string>
+    <string name="replay_gain_track_saving">저장 중…</string>
+    <string name="replay_gain_track_saved">저장됨</string>
+    <string name="replay_gain_track_source_changed">라이브러리 새로고침</string>
+    <string name="replay_gain_track_preparing">확인 중…</string>
+    <string name="replay_gain_track_permission">접근 권한 대기 중</string>
+    <string name="replay_gain_track_writing">쓰는 중…</string>
+    <string name="replay_gain_track_written">쓰기 완료</string>
+    <string name="replay_gain_track_unchanged">기존 태그와 일치</string>
+    <string name="replay_gain_track_skipped">건너뜀</string>
+    <string name="replay_gain_track_backup">백업 보관됨</string>
+    <string name="replay_gain_track_failed">실패</string>
+    <string name="replay_gain_track_local_only">앱 저장공간에만 저장</string>
+</resources>

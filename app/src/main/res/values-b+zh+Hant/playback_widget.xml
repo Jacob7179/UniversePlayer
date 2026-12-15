@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_widget">播放控制</string>
+    <string name="playback_widget_description">在桌面恢復播放和控制音樂</string>
+    <string name="widget_choose_music">選擇音樂</string>
+</resources>

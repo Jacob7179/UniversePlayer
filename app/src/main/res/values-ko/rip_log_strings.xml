@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rip_logs">리핑 로그</string>
+    <string name="rip_log_attach">리핑 로그 첨부</string>
+    <string name="rip_log_empty">앨범을 가져올 때 로그를 함께 가져오거나 여기에서 첨부하세요</string>
+    <string name="rip_log_importing">리핑 로그를 가져오는 중…</string>
+    <string name="rip_log_invalid">Exact Audio Copy 또는 XLD 리핑 로그를 선택하세요</string>
+    <string name="rip_log_read_failed">리핑 로그를 읽을 수 없습니다</string>
+    <string name="rip_log_show_report">리핑 보고서 보기</string>
+    <string name="rip_log_show_raw">원본 로그 보기</string>
+    <string name="rip_log_copy">원본 로그 복사</string>
+    <string name="rip_log_extraction">로그에 기록된 리핑 결과</string>
+    <string name="rip_log_errors">로그에 오류가 기록됨</string>
+    <string name="rip_log_no_errors">로그에 기록된 오류 없음</string>
+    <string name="rip_log_no_status">기록된 결과 없음</string>
+    <string name="rip_log_accurate_rip">로그에 기록된 AccurateRip 결과</string>
+    <string name="rip_log_accuracy_match">일치</string>
+    <string name="rip_log_accuracy_mismatch">불일치</string>
+    <string name="rip_log_drive_settings">드라이브 설정</string>
+    <string name="rip_log_version">도구 버전</string>
+    <string name="rip_log_drive">드라이브</string>
+    <string name="rip_log_read_mode">읽기 모드</string>
+    <string name="rip_log_read_offset">읽기 오프셋 보정</string>
+    <string name="rip_log_accurate_stream">Accurate Stream</string>
+    <string name="rip_log_cache">오디오 캐시 우회</string>
+    <string name="rip_log_c2">C2 오류 포인터</string>
+    <string name="rip_log_range">선택한 범위</string>
+    <string name="rip_log_track">트랙 %1$d</string>
+    <string name="rip_log_file">파일 이름</string>
+    <string name="rip_log_track_quality">트랙 품질</string>
+    <string name="rip_log_test_crc">테스트 CRC</string>
+    <string name="rip_log_copy_crc">복사 CRC</string>
+    <string name="rip_log_crc_comparison">로그에 기록된 CRC 비교</string>
+    <string name="rip_log_crc_agrees">테스트 CRC와 복사 CRC가 일치합니다</string>
+    <string name="rip_log_crc_differs">테스트 CRC와 복사 CRC가 다릅니다</string>
+    <string name="rip_log_confidence">기록된 신뢰도</string>
+</resources>
