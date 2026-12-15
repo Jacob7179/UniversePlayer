@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Điều khiển phát</string>
-    <string name="playback_widget_description">Tiếp tục phát và điều khiển nhạc từ màn hình chính</string>
-    <string name="widget_choose_music">Chọn nhạc</string>
-</resources>

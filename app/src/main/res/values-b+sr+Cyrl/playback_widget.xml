@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Контроле репродукције</string>
-    <string name="playback_widget_description">Настави репродукцију и управљај музиком са почетног екрана</string>
-    <string name="widget_choose_music">Изабери музику</string>
-</resources>

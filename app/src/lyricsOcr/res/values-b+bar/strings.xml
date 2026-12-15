@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Buida, PDF oder Bitmap-Untertitel ohne Internet lesn</string>
+    <string name="lyrics_ocr_model">Suach zur Quell oa oder zwoa tessdata_fast 4.1.0-Dateien aus: eng, chi_sim, chi_tra, jpn oder kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Suach a unveränderts Sprachmodell vo tessdata_fast 4.1.0 aus.</string>
+</resources>

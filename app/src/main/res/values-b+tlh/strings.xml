@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Hol</string>
+    <string name="listening_today">DaHjaj</string>
+    <string name="search">yInej</string>
+    <string name="playback_settings">bom muchlu\'meH mIw</string>
+    <string name="now_playing">DaH bom muchlu\'</string>
+    <string name="songs">bommey</string>
+    <string name="artists">muchwI\'pu\'</string>
+    <string name="playlists">bom tetlhmey</string>
+    <string name="favorites">bommey DamaSbogh</string>
+    <string name="unknown_artist">muchwI\' ngu\'lu\'be\'bogh</string>
+    <string name="empty_collection">wej bom tu\'lu\'</string>
+    <string name="all_songs">bommey Hoch</string>
+    <string name="previous">bom vorgh</string>
+    <string name="next">bom veb</string>
+    <string name="back">yIchegh</string>
+    <string name="close">yISoQmoH</string>
+    <string name="repeat_all">bommey Hoch tImuchqa\'</string>
+    <string name="repeat_one">wa\' bom yImuchqa\'</string>
+    <string name="up_next">bom yImuchtaH</string>
+    <string name="play_next">bom veb yImuch</string>
+    <string name="new_playlist">bom tetlh chu\'</string>
+    <string name="name">pong</string>
+    <string name="save">yIpol</string>
+    <string name="cancel">yIqIl</string>
+    <string name="rename">pong yIchoH</string>
+    <string name="lyrics">bom mu\'mey</string>
+    <string name="spectrum_color_white">chIS</string>
+    <string name="theme_light">wov</string>
+    <string name="theme_dark">Hurgh</string>
+    <string name="sort_title">bom pong</string>
+    <string name="sort_artist">muchwI\'</string>
+    <plurals name="song_count">
+        <item quantity="other">%1$d bom</item>
+    </plurals>
+    <string name="lyric_tap_sync_play">wa\'DIch bomvam yImuch</string>
+    <string name="play">yImuch</string>
+    <string name="pause">yIyev</string>
+    <string name="analysis_spectrum_time">poH</string>
+</resources>

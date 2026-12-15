@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Çalma denetimleri</string>
-    <string name="playback_widget_description">Ana ekrandan müziği sürdürün ve denetleyin</string>
-    <string name="widget_choose_music">Müzik seç</string>
-</resources>

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">ປຸ່ມຄວບຄຸມການຫຼິ້ນ</string>
-    <string name="playback_widget_description">ຫຼິ້ນຕໍ່ ແລະຄວບຄຸມເພງຈາກໜ້າຈໍຫຼັກ</string>
-    <string name="widget_choose_music">ເລືອກເພງ</string>
-</resources>

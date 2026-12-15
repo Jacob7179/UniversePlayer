@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Kākau i ka leo ma ka hāmeʻa i kikokikona (a hiki i 12 minuke)</string>
+    <string name="lyrics_audio_model_bad">Koho i waihona ZIP o kekahi kumu hoʻohālike Vosk liʻiliʻi i hoʻololi ʻole ʻia: en-us-0.15 a i ʻole cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Koho i ka leo me vosk-model-small-cn-0.22.zip a i ʻole vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Распознать речь въ локальномъ аудіо (до 12 минъ)</string>
+    <string name="lyrics_audio_model_bad">Выберите ZIP съ неизменённой малой моделью Vosk: en-us-0.15 или cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Вместе съ аудіо выберите vosk-model-small-cn-0.22.zip или vosk-model-small-en-us-0.15.zip.</string>
+</resources>

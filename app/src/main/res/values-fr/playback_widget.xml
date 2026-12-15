@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Commandes de lecture</string>
-    <string name="playback_widget_description">Reprendre et contrôler la lecture depuis l’écran d’accueil</string>
-    <string name="widget_choose_music">Choisir la musique</string>
-</resources>

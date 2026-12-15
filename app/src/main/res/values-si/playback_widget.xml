@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">ධාවන පාලක</string>
-    <string name="playback_widget_description">මුල් තිරයෙන් සංගීතය යළි අරඹා පාලනය කරන්න</string>
-    <string name="widget_choose_music">සංගීතය තෝරන්න</string>
-</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">ترانسکريڤسي اءوديو ستمڤت (سهيڠݢ 12 مينيت)</string>
+    <string name="lyrics_audio_model_bad">ڤيليه زيڤ موديل کچيل Vosk يڠ بلوم ديموديفيکاسي: ين-وس-0.15 اتاو چن-0.22.</string>
+    <string name="lyrics_audio_model_needed">ڤيليه فاءيل اءوديو بيسيرتا vosk-model-small-cn-0.22.zip اتاو vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Biller, PDF oder Bildünnertitels ahn Nett lesen</string>
+    <string name="lyrics_ocr_model">Söök tosamen mit den Born een oder twee Dateien vun tessdata_fast 4.1.0 ut: eng, chi_sim, chi_tra, jpn oder kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Söök en unännert Spraakmodell vun tessdata_fast 4.1.0 ut.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Рәсемдәрҙәге, PDF йәки растр субтитрҙарындағы тексты интернетһыҙ таныу</string>
+    <string name="lyrics_ocr_model">Сығанаҡ менән бергә бер йәки ике tessdata_fast 4.1.0 файлын һайлағыҙ: eng, chi_sim, chi_tra, jpn йәки kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Үҙгәртелмәгән tessdata_fast 4.1.0 тел моделен һайлағыҙ.</string>
+</resources>

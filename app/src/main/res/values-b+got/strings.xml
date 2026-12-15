@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">𐍂𐌰𐌶𐌳𐌰</string>
+    <string name="listening_today">𐌷𐌹𐌼𐌼𐌰 𐌳𐌰𐌲𐌰</string>
+    <string name="search">𐍃𐍉𐌺𐌴𐌹</string>
+    <string name="songs">𐍃𐌰𐌲𐌲𐍅𐌴𐌹𐍃</string>
+    <string name="all_songs">𐌰𐌻𐌻𐌰𐌹 𐍃𐌰𐌲𐌲𐍅𐌴𐌹𐍃</string>
+    <string name="previous">𐍆𐌰𐌿𐍂𐌰</string>
+    <string name="next">𐌰𐍆𐌰𐍂</string>
+    <string name="back">𐌰𐍆𐍄𐍂𐌰</string>
+    <string name="close">𐌲𐌰𐌻𐌿𐌺</string>
+    <string name="name">𐌽𐌰𐌼𐍉</string>
+    <string name="save">𐍆𐌰𐍃𐍄𐌰𐌹</string>
+    <string name="lyrics">𐍅𐌰𐌿𐍂𐌳𐌰 𐌸𐌹𐍃 𐍃𐌰𐌲𐌲𐍅𐌹𐍃</string>
+    <string name="spectrum_color_white">𐍈𐌴𐌹𐍄𐍃</string>
+    <string name="theme_light">𐌻𐌹𐌿𐌷𐌰𐌸</string>
+    <string name="theme_dark">𐍂𐌹𐌵𐌹𐍃</string>
+    <string name="sort_title">𐌽𐌰𐌼𐍉</string>
+    <string name="lyric_earlier">𐍆𐌰𐌿𐍂𐌰</string>
+    <string name="lyric_later">𐌰𐍆𐌰𐍂</string>
+    <string name="smart_rule_number">𐍂𐌰𐌸𐌾𐍉</string>
+    <string name="play">𐌷𐌰𐌿𐍃𐌴𐌹</string>
+    <string name="analysis_spectrum_time">𐌼𐌴𐌻</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lei imagjins, PDF o sottitui in bitmap fûr rêt</string>
+    <string name="lyrics_ocr_model">Selezione la sorzint insiemi cun un o doi files di tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Selezione un model di lenghe di tessdata_fast 4.1.0 no modificât.</string>
+</resources>

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">প্লেব্যাক নিয়ন্ত্রণ</string>
-    <string name="playback_widget_description">হোম স্ক্রিন থেকে গান আবার চালু ও নিয়ন্ত্রণ করুন</string>
-    <string name="widget_choose_music">গান বেছে নিন</string>
-</resources>

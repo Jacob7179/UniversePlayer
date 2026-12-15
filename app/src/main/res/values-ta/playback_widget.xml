@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">இயக்கக் கட்டுப்பாடுகள்</string>
-    <string name="playback_widget_description">முகப்புத் திரையிலிருந்து இசையைத் தொடர்ந்து இயக்கு, கட்டுப்படுத்து</string>
-    <string name="widget_choose_music">இசையைத் தேர்ந்தெடு</string>
-</resources>

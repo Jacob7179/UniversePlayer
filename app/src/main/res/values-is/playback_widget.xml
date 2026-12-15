@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Spilunarstýringar</string>
-    <string name="playback_widget_description">Haltu áfram að spila og stjórnaðu tónlist á heimaskjánum</string>
-    <string name="widget_choose_music">Velja tónlist</string>
-</resources>

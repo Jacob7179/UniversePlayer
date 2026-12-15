@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Ngiiwà</string>
+    <string name="listening_today">Jai</string>
+    <string name="search">Thjee</string>
+    <string name="now_playing">Soon jai</string>
+    <string name="songs">Soon</string>
+    <string name="all_songs">Kain soon</string>
+    <string name="back">Thingaxinto</string>
+    <string name="close">Thjejee</string>
+    <string name="remove">Nchegantsje</string>
+    <string name="name">Keꞌe diꞌin</string>
+    <string name="save">Thenchjiꞌan</string>
+    <string name="waveform_height_short">Chjan</string>
+    <string name="spectrum_color_white">Rua</string>
+    <string name="theme_dark">Naxin xeꞌe</string>
+    <string name="sort_title">Keꞌe diꞌin</string>
+    <string name="widget_choose_music">Thinchieꞌe soon</string>
+    <string name="play">Thiꞌin</string>
+    <string name="pause">Nchengathjen</string>
+</resources>

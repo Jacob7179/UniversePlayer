@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transcriu l’àudio local (fins a 12 min)</string>
+    <string name="lyrics_audio_model_bad">Tria un ZIP d’un model petit de Vosk sense modificar: en-us-0.15 o cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Tria el fitxer d’àudio i també vosk-model-small-cn-0.22.zip o vosk-model-small-en-us-0.15.zip.</string>
+</resources>

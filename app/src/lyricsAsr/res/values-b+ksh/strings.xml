@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Lokale Klang en Text ömwandele (bes 12 Min.)</string>
+    <string name="lyrics_audio_model_bad">Sök en onjeänderte ZIP-Datei met enem kleine Vosk-Modell us: en-us-0.15 udder cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Sök zor Klangdatei vosk-model-small-cn-0.22.zip udder vosk-model-small-en-us-0.15.zip us.</string>
+</resources>

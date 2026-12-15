@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Gụọ onyonyo, PDF ma ọ bụ ndepụta okwu bitmap na-enweghị ịntanetị</string>
+    <string name="lyrics_ocr_model">Họrọ isi mmalite yana otu faịlụ ma ọ bụ abụọ nke tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ma ọ bụ kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Họrọ ụdị asụsụ tessdata_fast 4.1.0 a na-agbanweghị.</string>
+</resources>

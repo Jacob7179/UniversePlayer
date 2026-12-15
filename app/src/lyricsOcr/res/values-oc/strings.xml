@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Legir d’imatges, de PDF o de sostítols en bitmap fòra linha</string>
+    <string name="lyrics_ocr_model">Seleccionatz la font amb un o dos fichièrs tessdata_fast 4.1.0 : eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Seleccionatz un modèl de lenga tessdata_fast 4.1.0 non modificat.</string>
+</resources>

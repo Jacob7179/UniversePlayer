@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Kʼop</string>
+    <string name="listening_today">Tana</string>
+    <string name="search">Sa\'el</string>
+    <string name="songs">K\'ejimoletik</string>
+    <string name="all_songs">Spisil li k\'ejimoletike</string>
+    <string name="previous">Vo\'ne</string>
+    <string name="next">Ts\'akal</string>
+    <string name="back">Sutan</string>
+    <string name="close">Mako</string>
+    <string name="name">Biil</string>
+    <string name="save">K\'ejo</string>
+    <string name="lyrics">Sk\'oplal li k\'ejimole</string>
+    <string name="spectrum_color_white">Sak</string>
+    <string name="theme_dark">Ik\'</string>
+    <string name="sort_artist">Jk\'ejimol</string>
+    <string name="lyric_earlier">Vo\'ne</string>
+    <string name="lyric_later">Ts\'akal</string>
+    <string name="tag_choose_cover">T\'ujo li lok\'ombae</string>
+    <string name="smart_rule_number">Lumero</string>
+    <string name="lyrics_text">Sts\'ib li k\'ejimole</string>
+    <string name="play">A\'iyo</string>
+</resources>

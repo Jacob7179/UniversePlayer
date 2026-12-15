@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Ittraskrivi awdjo mill-apparat (sa 12-il minuta)</string>
+    <string name="lyrics_audio_model_bad">Agħżel arkivju ZIP mhux modifikat bil-mudell żgħir Vosk: en-us-0.15 jew cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Agħżel l-awdjo flimkien ma’ vosk-model-small-cn-0.22.zip jew vosk-model-small-en-us-0.15.zip.</string>
+</resources>

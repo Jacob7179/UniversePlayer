@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Controlli di riproduzione</string>
-    <string name="playback_widget_description">Riprendi e controlla la musica dalla schermata Home</string>
-    <string name="widget_choose_music">Scegli musica</string>
-</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Lokaal Klang in Text ümwanneln (bet 12 Min.)</string>
+    <string name="lyrics_audio_model_bad">Söök en unännert ZIP vun’n lütten Vosk-Modell ut: en-us-0.15 oder cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Söök tosamen mit de Klangdatei vosk-model-small-cn-0.22.zip oder vosk-model-small-en-us-0.15.zip ut.</string>
+</resources>

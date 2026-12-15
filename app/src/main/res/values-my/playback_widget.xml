@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">ဖွင့်ခြင်း ထိန်းချုပ်ခလုတ်များ</string>
-    <string name="playback_widget_description">ပင်မမျက်နှာပြင်မှ သီချင်းဆက်ဖွင့်ပြီး ထိန်းချုပ်နိုင်သည်</string>
-    <string name="widget_choose_music">တေးဂီတ ရွေးရန်</string>
-</resources>

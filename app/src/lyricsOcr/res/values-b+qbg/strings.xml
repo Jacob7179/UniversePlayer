@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Reconoçêh imáhenê, PDF o çûttítulô de mapa de bits çin conêççión</string>
+    <string name="lyrics_ocr_model">Çelêççiona el arxibo de orihen hunto con uno o dôh arxibô de tessdata_fast 4.1.0: eng, xi_çim, xi_tra, jpn o kôh (.trainêddata).</string>
+    <string name="lyrics_ocr_rejected">Çelêççiona un modelo de idioma tessdata_fast 4.1.0 çin modificâh.</string>
+</resources>

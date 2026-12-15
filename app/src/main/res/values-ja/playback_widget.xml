@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">再生コントロール</string>
-    <string name="playback_widget_description">ホーム画面から音楽の再生や操作ができます</string>
-    <string name="widget_choose_music">再生する音楽を選択</string>
-</resources>

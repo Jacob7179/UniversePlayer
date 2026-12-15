@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Kenn aftur tekst á myndum, í PDF ella í bitmap-undirteksti uttan netsamband</string>
+    <string name="lyrics_ocr_model">Vel kelduna og eina ella tvær tessdata_fast 4.1.0 fílur: eng, chi_sim, chi_tra, jpn ella kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Vel eitt óbroytt tessdata_fast 4.1.0 málmodell.</string>
+</resources>

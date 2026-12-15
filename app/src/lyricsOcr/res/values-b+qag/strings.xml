@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Read images, PDF or bitmap subtitles offline</string>
+    <string name="lyrics_ocr_model">Select da source together with one or two tessdata_fast 4.1.0 files: eng, chi_sim, chi_tra, jpn or kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Select an unmodified tessdata_fast 4.1.0 meow lang model.</string>
+</resources>

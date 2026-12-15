@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Lambë</string>
+    <string name="listening_today">Síra</string>
+    <string name="search">Á cesë</string>
+    <string name="songs">Líri</string>
+    <string name="all_songs">Ilyë líri</string>
+    <string name="back">Á nanwenë</string>
+    <string name="close">Á auta</string>
+    <string name="name">Essë</string>
+    <string name="favorite">Melda</string>
+    <string name="spectrum_color_white">Ninquë</string>
+    <string name="theme_light">Fána</string>
+    <string name="theme_dark">Morna</string>
+    <plurals name="song_count">
+        <item quantity="other">%1$d líri</item>
+    </plurals>
+    <string name="play">Á lasta</string>
+    <string name="pause">Á hauta</string>
+    <string name="analysis_spectrum_time">Lúmë</string>
+</resources>

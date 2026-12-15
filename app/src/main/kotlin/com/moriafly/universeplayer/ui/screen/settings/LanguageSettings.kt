@@ -39,10 +39,42 @@ internal fun LanguageSettings() {
     )
 }
 
-private fun Locale.languageLabel(): String = when (language) {
+private fun Locale.languageLabel(): String = when (toLanguageTag()) {
     "lzh" -> "文言"
     "zxx" -> "😀"
     "qaa" -> "滚木语"
     "cbk" -> "Chavacano de Zamboanga"
+    "qba" -> "Braobans"
+    "qbe" -> "Galo"
+    "qal" -> "Галицка"
+    "qam" -> "Høgnorsk"
+    "qbd" -> "Cántabru/Montañés"
+    "qcc" -> "Viossa"
+    "qbg" -> "Andalûh"
+    "qbj" -> "Bhs. Indonesia edjaän lama"
+    "qbk" -> "Русскій дореформенный"
+    "gsw-CH" -> "Schwiizerdütsch"
+    "zlm-Arab" -> "بهاس ملايو"
+    "ca-ES-valencia" -> "Català (Valencià)"
+    "qac" -> "Pirate Speak"
+    "qad" -> "ɥsᴉꞁᵷuƎ"
+    "qae" -> "Shakespearean English"
+    "qaf" -> "Anglish"
+    "qag" -> "LOLCAT"
+    "be-Latn" -> "Biełaruskaja"
+    "tl" -> "Tagalog"
+    "qya" -> "Quenya"
+    "tlh" -> "tlhIngan Hol"
+    "isv" -> "Medžuslovjansky"
+    "tok" -> "toki pona"
+    "pls" -> "Ngiiwà"
+    "tzo" -> "Bats’i k’op"
+    "got" -> "𐌲𐌿𐍄𐍂𐌰𐌶𐌳𐌰"
+    "en" -> "English (US)"
+    "fr" -> "Français (France)"
+    "de" -> "Deutsch (Deutschland)"
+    "es" -> "Español (España)"
+    "nl" -> "Nederlands (Nederland)"
+    "zh-Hant" -> "繁體中文（台灣）"
     else -> getDisplayName(this)
 }

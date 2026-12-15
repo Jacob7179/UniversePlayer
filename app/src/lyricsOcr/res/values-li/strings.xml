@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Aafbiljinge, PDF of bitmap-óngertiteling offline laeze</string>
+    <string name="lyrics_ocr_model">Kees bie de brón ein of twieë tessdata_fast 4.1.0-bestande: eng, chi_sim, chi_tra, jpn of kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Kees e ónverangerd taolmodel van tessdata_fast 4.1.0.</string>
+</resources>

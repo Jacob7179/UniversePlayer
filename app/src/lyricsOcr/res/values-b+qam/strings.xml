@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Les bilete, PDF eller punktgrafiske undertekstar utan nett</string>
+    <string name="lyrics_ocr_model">Vel kjelda saman med éi eller to filer frå tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn eller kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Vel ein umodifisert språkmodell frå tessdata_fast 4.1.0.</string>
+</resources>

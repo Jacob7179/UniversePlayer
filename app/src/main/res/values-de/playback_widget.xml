@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Wiedergabesteuerung</string>
-    <string name="playback_widget_description">Musik auf dem Startbildschirm fortsetzen und steuern</string>
-    <string name="widget_choose_music">Musik auswählen</string>
-</resources>

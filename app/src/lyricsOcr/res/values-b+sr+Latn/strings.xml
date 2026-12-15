@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Čitaj slike, PDF ili slikovne titlove van mreže</string>
+    <string name="lyrics_ocr_model">Uz izvor izaberi jednu ili dve datoteke tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ili kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Izaberi neizmenjeni jezički model tessdata_fast 4.1.0.</string>
+</resources>

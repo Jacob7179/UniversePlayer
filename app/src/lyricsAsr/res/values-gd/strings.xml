@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Tar-sgrìobh fuaim ionadail (suas ri 12 mionaid)</string>
+    <string name="lyrics_audio_model_bad">Tagh faidhle ZIP gun atharrachadh le modail beag Vosk: en-us-0.15 no cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Tagh an fhuaim còmhla ri vosk-model-small-cn-0.22.zip no vosk-model-small-en-us-0.15.zip.</string>
+</resources>

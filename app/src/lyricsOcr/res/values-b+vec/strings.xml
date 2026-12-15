@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lèxi imàjini, PDF o sototìtołi bitmap fora rete</string>
+    <string name="lyrics_ocr_model">Sełesiona la sorjente co un o do file de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Sełesiona un modeło de łéngua de tessdata_fast 4.1.0 mia modificà.</string>
+</resources>

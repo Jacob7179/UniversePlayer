@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Llegeix imatges, PDF o subtítols de mapa de bits sense connexió</string>
+    <string name="lyrics_ocr_model">Tria el fitxer original i un o dos fitxers de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Tria un model lingüístic de tessdata_fast 4.1.0 sense modificar.</string>
+</resources>

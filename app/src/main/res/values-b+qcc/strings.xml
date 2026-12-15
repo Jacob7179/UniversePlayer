@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Viossa</string>
+    <string name="search">Suha</string>
+    <string name="now_playing">Lid imma</string>
+    <string name="songs">Lid</string>
+    <string name="all_songs">Al lid</string>
+    <string name="name">Namae</string>
+    <string name="lyrics">Kotoba fu lid</string>
+    <string name="sort_title">Namae fu lid</string>
+    <string name="lyrics_text">Kotoba fu lid</string>
+    <string name="play">Høøre</string>
+    <string name="analysis_spectrum_time">Tid</string>
+</resources>

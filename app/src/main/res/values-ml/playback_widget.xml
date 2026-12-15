@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">പ്ലേബാക്ക് നിയന്ത്രണങ്ങൾ</string>
-    <string name="playback_widget_description">ഹോം സ്ക്രീനിൽ നിന്ന് സംഗീതം തുടരുകയും നിയന്ത്രിക്കുകയും ചെയ്യുക</string>
-    <string name="widget_choose_music">സംഗീതം തിരഞ്ഞെടുക്കുക</string>
-</resources>

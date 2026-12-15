@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="playback_widget">Controls de reproducció</string>
-    <string name="playback_widget_description">Reprèn i controla la música des de la pantalla d’inici</string>
-    <string name="widget_choose_music">Tria música</string>
-</resources>

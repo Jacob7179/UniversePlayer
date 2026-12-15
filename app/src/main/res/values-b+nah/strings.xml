@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Tlahtōlli</string>
+    <string name="listening_today">Axcan</string>
+    <string name="listening_month">Inin metztli</string>
+    <string name="listening_year">Inin xihuitl</string>
+    <string name="listening_time">Tlacaquilizcahuitl</string>
+    <string name="listening_top_tracks">In cuicameh ocachi tla caquilo</string>
+    <string name="search">Tlatemoliztli</string>
+    <string name="songs">Cuicameh</string>
+    <string name="artists">Cuicanimeh</string>
+    <string name="playlists">Cuicapantli</string>
+    <string name="history">Yancuican cacoya</string>
+    <string name="all_songs">Mochi cuicatl</string>
+    <string name="previous">In achto</string>
+    <string name="next">In teipan</string>
+    <string name="back">Ximocuepa</string>
+    <string name="close">Xictlatzacua</string>
+    <string name="play_next">Xiccaqui in teipan</string>
+    <string name="name">Tocaitl</string>
+    <string name="save">Xicpiya</string>
+    <string name="rename">Xicpatla itoca</string>
+    <string name="lyrics">Cuicatlahtolli</string>
+    <string name="spectrum_color_white">Iztac</string>
+    <string name="theme_light">Tlanextli</string>
+    <string name="theme_dark">Tlayohualli</string>
+    <string name="sort">Cuicapantli</string>
+    <string name="sort_title">Itoca</string>
+    <string name="sort_artist">Cuicani</string>
+    <string name="lyric_earlier">Achto</string>
+    <string name="lyric_later">Teipan</string>
+    <string name="lyric_tap_sync_play">Xiccaqui inin cuicatl achto</string>
+    <string name="tag_choose_cover">Xicpehpena ixiptla</string>
+    <string name="lyrics_translations">Xiquitta tlahtolpatlaliztli</string>
+    <string name="smart_rule_number">Tlapohualli</string>
+    <string name="lyrics_text">Cuicatlahtolli</string>
+    <string name="play">Xiccaqui</string>
+    <string name="pause">Xiccehui</string>
+    <string name="analysis_spectrum_time">Cahuitl</string>
+</resources>
