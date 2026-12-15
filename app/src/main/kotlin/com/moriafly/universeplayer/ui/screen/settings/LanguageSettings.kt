@@ -19,7 +19,7 @@ internal fun LanguageSettings() {
     }
     SettingChoices(
         options = options,
-        current = AppLocales.selected(context),
+        current = activity.selectedLanguage,
         label = { locale -> locale?.languageLabel() ?: stringResource(R.string.theme_system) },
         onSelect = activity::setAppLanguage,
     )

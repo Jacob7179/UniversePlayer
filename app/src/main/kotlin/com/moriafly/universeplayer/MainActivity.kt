@@ -1,14 +1,24 @@
 package com.moriafly.universeplayer
 
-import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.media.AudioManager
 import android.os.Bundle
+import android.os.LocaleList
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -41,25 +51,22 @@ class MainActivity : ComponentActivity() {
     }
     private lateinit var documents: PlayerDocuments
 
-    private val confirmAppLanguage = Runnable {
-        if (!isFinishing && !isDestroyed && !AppLocales.matchesResources(this)) recreate()
-    }
-
-    override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLocales.localized(newBase))
-    }
+    private var requestedLocales by mutableStateOf(LocaleList.getEmptyLocaleList())
+    internal val selectedLanguage: Locale? get() = requestedLocales[0]
 
     internal fun setAppLanguage(language: Locale?) {
-        if (AppLocales.selected(this) == language) return
-        val decor = window.decorView
-        decor.removeCallbacks(confirmAppLanguage)
-        if (AppLocales.select(this, language)) {
-            // Normally Android relaunches the activity; recover if the ROM accepts
-            // the locale but never delivers the resource configuration change.
-            decor.postDelayed(confirmAppLanguage, 500L)
-        } else {
-            recreate()
-        }
+        if (selectedLanguage != language) requestedLocales = AppLocales.select(this, language)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        requestedLocales = AppLocales.requested(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // An explicit language and "follow system" can have identical resource configurations.
+        requestedLocales = AppLocales.requested(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -93,7 +100,17 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            CompositionLocalProvider(LocalPlayerDocuments provides documents) {
+            val context = remember(requestedLocales, LocalConfiguration.current) {
+                AppLocales.localized(this, requestedLocales)
+            }
+            val configuration = Configuration(context.resources.configuration)
+            val rtl = configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides configuration,
+                LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                LocalPlayerDocuments provides documents,
+            ) {
                 UniversePlayerApp(
                     viewModel = playerViewModel,
                     equalizerViewModel = equalizerViewModel,

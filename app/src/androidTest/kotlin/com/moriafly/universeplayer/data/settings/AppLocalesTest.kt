@@ -1,6 +1,9 @@
 package com.moriafly.universeplayer.data.settings
 
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.LocaleList
 import androidx.test.platform.app.InstrumentationRegistry
 import com.moriafly.universeplayer.R
@@ -10,12 +13,49 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppLocalesTest {
-    private val device = LocaleList(Locale.SIMPLIFIED_CHINESE)
+    private val device = LocaleList(Locale.SIMPLIFIED_CHINESE, Locale.UK)
 
     @Test
     fun systemSelectionKeepsDeviceLanguages() {
         assertEquals(device, AppLocales.resourceLocales(null, device))
         assertEquals(device, AppLocales.resourceLocales(LocaleList.getEmptyLocaleList(), device))
+    }
+
+    @Test
+    fun localSelectionDistinguishesTheDeviceLanguageFromFollowingSystem() {
+        val context = object : ContextWrapper(InstrumentationRegistry.getInstrumentation().targetContext) {
+            override fun getSystemService(name: String): Any? =
+                if (name == Context.LOCALE_SERVICE) null else super.getSystemService(name)
+
+            override fun getSharedPreferences(name: String, mode: Int) =
+                super.getSharedPreferences("test_$name", mode)
+        }
+        val language = Resources.getSystem().configuration.locales[0]
+        try {
+            assertEquals(LocaleList(language), AppLocales.select(context, language))
+            assertEquals(language, AppLocales.requested(context)[0])
+            assertTrue(AppLocales.select(context, null).isEmpty)
+            assertTrue(AppLocales.requested(context).isEmpty)
+        } finally {
+            context.deleteSharedPreferences("test_app_locales")
+        }
+    }
+
+    @Test
+    fun explicitSelectionsKeepTheirResourceLocaleRegardlessOfDeviceLanguages() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        for (locale in AppLocales.supported(context)) {
+            val tag = locale.toLanguageTag()
+            val expected = when (tag) {
+                "en" -> Locale.US
+                "ca-ES-valencia" -> Locale.forLanguageTag("qcd")
+                else -> locale
+            }
+            val requested = LocaleList(locale)
+            assertEquals(tag, LocaleList(expected), AppLocales.resourceLocales(requested, device))
+            val localized = AppLocales.localized(context, requested)
+            assertEquals(tag, expected, localized.resources.configuration.locales[0])
+        }
     }
 
     @Test

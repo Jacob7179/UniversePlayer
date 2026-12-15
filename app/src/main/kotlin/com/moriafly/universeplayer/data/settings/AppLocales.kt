@@ -1,11 +1,13 @@
 package com.moriafly.universeplayer.data.settings
 
+import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
+import android.view.ContextThemeWrapper
 import androidx.annotation.RequiresApi
 import com.moriafly.universeplayer.R
 import org.xmlpull.v1.XmlPullParser
@@ -29,50 +31,43 @@ internal object AppLocales {
         }
     }.distinct()
 
-    fun selected(context: Context): Locale? = requested(context)?.get(0)
+    fun requested(context: Context): LocaleList =
+        preferences(context).getString(Override, null)?.let(LocaleList::forLanguageTags)
+            ?: platformLocales(context) ?: LocaleList.getEmptyLocaleList()
 
-    /** Returns true when Android will normally deliver the change itself. */
-    fun select(context: Context, language: Locale?): Boolean {
+    fun select(context: Context, language: Locale?): LocaleList {
         val next = if (language == null) LocaleList.getEmptyLocaleList() else LocaleList(language)
-        val previous = platformLocales(context)
-        val written = if (previous == next) true else setPlatformLocales(context, next)
+        val written = platformLocales(context) == next || setPlatformLocales(context, next)
         val edit = preferences(context).edit()
         // Empty means an explicit “follow system”, distinct from no override.
         if (written) edit.remove(Override) else edit.putString(Override, next.toLanguageTags())
         edit.apply()
-        return written && previous != next
+        return next
     }
 
-    fun localized(context: Context): Context {
-        val target = effective(context)
+    fun localized(context: Context, requested: LocaleList = requested(context)): Context {
+        val target = resourceLocales(requested, systemLocales(context))
         if (context.resources.configuration.locales == target) return context
-        return context.createConfigurationContext(Configuration().apply { setLocales(target) })
+        val override = Configuration().apply { setLocales(target) }
+        // Compose still needs the Activity for window services and launching other activities.
+        if (context is Activity) {
+            return ContextThemeWrapper(context, R.style.Theme_UniversePlayer).apply {
+                applyOverrideConfiguration(override)
+            }
+        }
+        return context.createConfigurationContext(override)
     }
-
-    fun matchesResources(context: Context): Boolean =
-        context.resources.configuration.locales[0] == effective(context)[0]
-
-    private fun effective(context: Context): LocaleList =
-        resourceLocales(requested(context), systemLocales(context))
 
     internal fun resourceLocales(requested: LocaleList?, device: LocaleList): LocaleList {
         val first = requested?.get(0) ?: return device
-        // Android may promote a device language ahead of Tagalog when both are present.
-        if (first.language == "tl") return LocaleList(first)
         // The English option is US English. A bare en can resolve to the British translations.
         if (first == Locale.ENGLISH) return LocaleList(Locale.US)
         if (first.language == "ca" && first.variant.equals("valencia", ignoreCase = true)) {
             return LocaleList(valencianResources)
         }
-        val ordered = LinkedHashSet<Locale>()
-        for (index in 0 until requested.size()) requested[index]?.let(ordered::add)
-        for (index in 0 until device.size()) device[index]?.let(ordered::add)
-        return LocaleList(*ordered.toTypedArray())
+        // Mixing in device languages can make Android promote one ahead of an explicit choice (e.g. tl).
+        return requested
     }
-
-    private fun requested(context: Context): LocaleList? =
-        preferences(context).getString(Override, null)?.let(LocaleList::forLanguageTags)
-            ?: platformLocales(context)
 
     private fun preferences(context: Context) = context.getSharedPreferences(Preferences, Context.MODE_PRIVATE)
 

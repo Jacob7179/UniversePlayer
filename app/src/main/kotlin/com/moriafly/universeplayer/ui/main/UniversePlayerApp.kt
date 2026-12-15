@@ -1,6 +1,7 @@
 package com.moriafly.universeplayer.ui.main
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -200,7 +201,7 @@ internal fun UniversePlayerApp(
     }
     val accent = if (dark) Color(0xFFFF4245) else Color(0xFFFF3B30)
     GlasmioTheme(isDark = dark, colorScheme = glasmioColorScheme(dark, accent)) {
-        val window = (context as? androidx.activity.ComponentActivity)?.window
+        val window = LocalActivity.current?.window
         SideEffect {
             if (window != null) {
                 val controller = WindowCompat.getInsetsController(window, window.decorView)

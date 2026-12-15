@@ -24,6 +24,7 @@ import com.moriafly.universeplayer.data.library.CoverEdit
 import com.moriafly.universeplayer.data.library.playlistFilename
 import com.moriafly.universeplayer.data.lyrics.LyricsRecognizer
 import com.moriafly.universeplayer.data.lyrics.lyricsRecognizers
+import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.ui.screen.equalizer.EqualizerViewModel
 import com.moriafly.universeplayer.ui.screen.lyricseditor.LyricsViewModel
 import com.moriafly.universeplayer.ui.screen.settings.ReplayGainTagAccess
@@ -293,7 +294,8 @@ internal class PlayerDocuments(
 
     fun exportPlaylist(playlist: Playlist) {
         playlistExport = playlist
-        savePlaylistLauncher.launch(playlistFilename(playlist.name, activity.getString(R.string.playlists)))
+        val defaultName = AppLocales.localized(activity).getString(R.string.playlists)
+        savePlaylistLauncher.launch(playlistFilename(playlist.name, defaultName))
     }
 
     fun choosePlaylistSyncFolder() {
