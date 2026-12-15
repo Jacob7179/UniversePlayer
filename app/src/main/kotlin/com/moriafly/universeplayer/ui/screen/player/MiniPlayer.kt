@@ -72,6 +72,11 @@ internal val MiniPlayerHeight = 44.dp
 internal const val MiniTitleFontSizeSp = 13f
 internal const val MiniArtistFontSizeSp = 11f
 
+private class MiniCapture {
+    var shellKey: List<Any>? = null
+    var rowKey: Any? = null
+}
+
 internal enum class MiniSwipeDirection {
     NEXT,
     PREVIOUS,
@@ -177,6 +182,10 @@ internal fun MiniPlayer(
     }
     val row = rememberGraphicsLayer()
     val shell = rememberGraphicsLayer()
+    // The captured layers only feed the expansion morph. Recording them on every draw
+    // re-rasterized the glass shell and the row each frame while scrolling Home, so
+    // capture once when expansion starts and draw the live content while resting.
+    val capture = remember { MiniCapture() }
     val expanding = transition.visible
     SideEffect {
         // Only rasterize shell offscreen during the 9-patch transition; keep Auto while scrolling Home.
@@ -204,19 +213,26 @@ internal fun MiniPlayer(
         Box(
             Modifier.matchParentSize().drawWithContent {
                 if (!expanding) {
-                    val w = size.width.roundToInt().coerceAtLeast(1)
-                    val h = size.height.roundToInt().coerceAtLeast(1)
-                    transition.miniShellSize = size
-                    transition.miniShellPadding = shellPadPx.toFloat()
-                    transition.miniShellIsDark = colors.isDark
-                    shell.record(size = IntSize(w + shellPadPx * 2, h + shellPadPx * 2)) {
-                        translate(shellPadPx.toFloat(), shellPadPx.toFloat()) {
-                            this@drawWithContent.drawContent()
+                    capture.shellKey = null
+                    drawContent()
+                } else {
+                    val key = listOf(size.width, size.height, colors.isDark)
+                    if (capture.shellKey != key) {
+                        capture.shellKey = key
+                        val w = size.width.roundToInt().coerceAtLeast(1)
+                        val h = size.height.roundToInt().coerceAtLeast(1)
+                        transition.miniShellSize = size
+                        transition.miniShellPadding = shellPadPx.toFloat()
+                        transition.miniShellIsDark = colors.isDark
+                        shell.record(size = IntSize(w + shellPadPx * 2, h + shellPadPx * 2)) {
+                            translate(shellPadPx.toFloat(), shellPadPx.toFloat()) {
+                                this@drawWithContent.drawContent()
+                            }
                         }
                     }
-                }
-                translate(-shellPadPx.toFloat(), -shellPadPx.toFloat()) {
-                    drawLayer(shell)
+                    translate(-shellPadPx.toFloat(), -shellPadPx.toFloat()) {
+                        drawLayer(shell)
+                    }
                 }
             },
         ) {
@@ -224,8 +240,16 @@ internal fun MiniPlayer(
         }
         Row(
             Modifier.fillMaxSize().drawWithContent {
-                row.record { this@drawWithContent.drawContent() }
-                drawLayer(row)
+                if (!expanding) {
+                    capture.rowKey = null
+                    drawContent()
+                } else {
+                    if (capture.rowKey != currentKey) {
+                        capture.rowKey = currentKey
+                        row.record { this@drawWithContent.drawContent() }
+                    }
+                    drawLayer(row)
+                }
             }.padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
