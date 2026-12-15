@@ -42,5 +42,6 @@ internal fun LanguageSettings() {
 private fun Locale.languageLabel(): String = when (language) {
     "lzh" -> "文言"
     "zxx" -> "😀"
+    "qaa" -> "滚木语"
     else -> getDisplayName(this)
 }

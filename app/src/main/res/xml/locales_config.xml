@@ -68,4 +68,5 @@
     <locale android:name="he" />
     <locale android:name="lzh" />
     <locale android:name="zxx" />
+    <locale android:name="qaa" />
 </locale-config>
