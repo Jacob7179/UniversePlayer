@@ -38,6 +38,7 @@ import kotlinx.coroutines.withContext
 import java.io.Closeable
 import java.io.IOException
 import java.nio.ByteBuffer
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Call the playback controls from the main thread. Closing cancels playback and releases its output.
@@ -669,6 +670,14 @@ class AudioPlayer(
         var endOfInput = false
         var renderedMillis = state.value.renderedAudioMillis.toDouble()
         var lastOutputPosition = 0L
+        val pendingPosition = AtomicReference<(() -> Unit)?>(null)
+        fun postPositionUpdate(update: () -> Unit) {
+            // Never stall output waiting for a UI frame. One main-thread callback
+            // publishes the latest sample even if several arrive while it waits.
+            if (pendingPosition.getAndSet(update) == null) {
+                scope.launch { pendingPosition.getAndSet(null)?.invoke() }
+            }
+        }
         fun sampleOutput(): Long {
             val position = output.positionMillis
             renderedMillis += (position - lastOutputPosition).coerceAtLeast(0L) / active.outputSpeed.toDouble()
@@ -745,8 +754,9 @@ class AudioPlayer(
                 val mix = if (transitions != null && pcmOutput != null) transitions.mixAt(pcmOutput.positionFrames) else null
                 val speed = if (transitions != null && pcmOutput != null) transitions.speedAt(pcmOutput.positionFrames) else 1f
                 val rendered = sampleOutput()
+                val usbPcmVerified = directPcmOutput?.pcmVerified == true
                 lastPositionUpdate = now
-                withContext(Dispatchers.Main.immediate) {
+                postPositionUpdate {
                     if (session === active && active.intent == intent) {
                         val current = state.value
                         val limit = current.durationMillis.takeIf { it > 0 } ?: Long.MAX_VALUE
@@ -760,7 +770,7 @@ class AudioPlayer(
                             playbackSpeed = speed * outputSpeed,
                             rateAdjustmentRejected = rateRejected,
                             renderedAudioMillis = rendered,
-                            usbPcmVerified = directPcmOutput?.pcmVerified == true,
+                            usbPcmVerified = usbPcmVerified,
                         )
                     }
                 }

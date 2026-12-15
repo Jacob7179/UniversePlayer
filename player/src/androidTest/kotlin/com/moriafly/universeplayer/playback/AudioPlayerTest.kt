@@ -31,6 +31,34 @@ import kotlin.math.sin
 @RunWith(AndroidJUnit4::class)
 class AudioPlayerTest {
     @Test
+    fun pcmKeepsRenderingWhileTheMainThreadIsBusy() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = File.createTempFile("busy-main-", ".wav", context.cacheDir)
+        file.writeBytes(pcmWav(ByteArray(4 * 48_000 * 4)))
+        val player = withContext(Dispatchers.Main) {
+            AudioPlayer(context).apply {
+                setUsesAudioFocus(false)
+                load(Uri.fromFile(file))
+                play()
+            }
+        }
+        try {
+            withTimeout(3_000) { player.state.first { it.renderedAudioMillis >= 250 } }
+            val before = withContext(Dispatchers.Main) {
+                val rendered = player.state.value.renderedAudioMillis
+                // Simulate an expensive configuration change while the output needs more PCM.
+                Thread.sleep(600)
+                rendered
+            }
+            val after = withContext(Dispatchers.Main) { player.state.value.renderedAudioMillis }
+            assertTrue("Rendered only ${after - before} ms", after - before >= 350)
+        } finally {
+            withContext(Dispatchers.Main) { player.close() }
+            file.delete()
+        }
+    }
+
+    @Test
     fun exclusivePreferenceFallsBackToAndroidWithoutAnAttachedDac() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val manager = context.getSystemService(android.hardware.usb.UsbManager::class.java)
