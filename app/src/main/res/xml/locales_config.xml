@@ -160,4 +160,5 @@
     <locale android:name="got" />
     <locale android:name="qbd" />
     <locale android:name="qah" />
+    <locale android:name="qai" />
 </locale-config>
