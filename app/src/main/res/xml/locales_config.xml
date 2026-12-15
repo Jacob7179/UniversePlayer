@@ -161,4 +161,5 @@
     <locale android:name="qbd" />
     <locale android:name="qah" />
     <locale android:name="qai" />
+    <locale android:name="qaj" />
 </locale-config>
