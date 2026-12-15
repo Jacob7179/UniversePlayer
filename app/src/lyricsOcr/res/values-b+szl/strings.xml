@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Rozpoznŏwej tekst z ôbrŏzkōw, PDF abo bitmapowych napisōw bez internetu</string>
+    <string name="lyrics_ocr_model">Ôbiyrz zdrzōdło i jedyn abo dwa zbiory tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn abo kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Ôbiyrz niyprzerobiōny model jynzykowy tessdata_fast 4.1.0.</string>
+</resources>

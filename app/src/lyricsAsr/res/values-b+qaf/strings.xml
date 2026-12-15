@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transcribe on this set sound (up to 12 min)</string>
+    <string name="lyrics_audio_model_bad">Pick an unmodified Vosk small model ZIP: en-us-0.15 or cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Pick sound together with vosk-model-small-cn-0.22.zip or vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Xicpohua ixiptlameh, PDF anozo cuicatlantlacuilolli ixiptlati, manel ahmo titlatocan</string>
+    <string name="lyrics_ocr_model">Xictlapejpeni in meyalli ihuan ce anozo ome tessdata_fast 4.1.0 tlapialmeh: eng, chi_sim, chi_tra, jpn anozo kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Xictlapejpeni ce tessdata_fast 4.1.0 tlahtolmachiyotl ahmo mopatla.</string>
+</resources>

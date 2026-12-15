@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">O lukin e sitelen e PDF e toki anpa sitelen lon nasin linja ala</string>
+    <string name="lyrics_ocr_model">O wile e lipu open e lipu wan anu tu tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn anu kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">O wile e ilo sona toki tessdata_fast 4.1.0 pi ante ala.</string>
+</resources>

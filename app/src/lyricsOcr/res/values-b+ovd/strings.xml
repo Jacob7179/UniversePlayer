@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Leså bilder, PDF eld bild-undertekster utta net</string>
+    <string name="lyrics_ocr_model">Wel in eld twer tessdata_fast 4.1.0-filer ijuop min tjeldfilem: eng, chi_sim, chi_tra, jpn eld kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Wel ien språkmodell åv tessdata_fast 4.1.0 so it ir endræð.</string>
+</resources>

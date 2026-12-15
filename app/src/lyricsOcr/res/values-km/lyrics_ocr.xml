@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">អានរូបភាព PDF ឬចំណងជើងរងជារូបភាពដោយគ្មានអ៊ីនធឺណិត</string>
+    <string name="lyrics_ocr_model">ជ្រើសប្រភពជាមួយឯកសារ tessdata_fast 4.1.0 មួយ ឬពីរ៖ eng, chi_sim, chi_tra, jpn ឬ kor (.traineddata)។</string>
+    <string name="lyrics_ocr_rejected">ជ្រើសម៉ូដែលភាសា tessdata_fast 4.1.0 ដែលមិនបានកែប្រែ។</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Read images, PDF or bitmap subtitles offline, by this measure</string>
+    <string name="lyrics_ocr_model">Select the source together with one or two tessdata_fast 4.1.0 files: eng, chi_sim, chi_tra, jpn or kor (.traineddata). It is not sound to use a statement about the current lyric text as a substitute for checking the audio itself. The evidence does not transfer with the wording.</string>
+    <string name="lyrics_ocr_rejected">Select an unmodified tessdata_fast 4.1.0 language model. This tells us how to interpret text and timing. It should not be treated as a finding about the audio itself.</string>
+</resources>

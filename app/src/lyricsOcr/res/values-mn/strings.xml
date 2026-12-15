@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Зураг, PDF эсвэл растер хадмал дахь бичвэрийг интернэтгүй таних</string>
+    <string name="lyrics_ocr_model">Эх файлтай хамт нэг эсвэл хоёр tessdata_fast 4.1.0 файл сонгоно уу: eng, chi_sim, chi_tra, jpn эсвэл kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Өөрчлөөгүй tessdata_fast 4.1.0 хэлний загвар сонгоно уу.</string>
+</resources>

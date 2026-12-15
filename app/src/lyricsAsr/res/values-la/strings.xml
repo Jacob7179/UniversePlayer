@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Sonum localem transcribe (ad 12 min)</string>
+    <string name="lyrics_audio_model_bad">ZIP immutatum parvi exemplaris Vosk elige: en-us-0.15 vel cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Sonum una cum vosk-model-small-cn-0.22.zip vel vosk-model-small-en-us-0.15.zip elige.</string>
+</resources>

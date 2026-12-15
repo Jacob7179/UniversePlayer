@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Đọc ảnh, PDF hoặc phụ đề dạng ảnh khi ngoại tuyến</string>
+    <string name="lyrics_ocr_model">Chọn nguồn cùng một hoặc hai tệp tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn hoặc kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Chọn mô hình ngôn ngữ tessdata_fast 4.1.0 chưa chỉnh sửa.</string>
+</resources>

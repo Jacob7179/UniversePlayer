@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Afbeeldingen, PDF of bitmapondertitels offline lezen</string>
+    <string name="lyrics_ocr_model">Selecteer de bron samen met een of twee tessdata_fast 4.1.0-bestanden: eng, chi_sim, chi_tra, jpn of kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Selecteer een ongewijzigd tessdata_fast 4.1.0-taalmodel.</string>
+</resources>

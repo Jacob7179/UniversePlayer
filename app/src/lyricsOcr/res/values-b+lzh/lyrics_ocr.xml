@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">不連網而辨圖、PDF 或點陣字幕</string>
+    <string name="lyrics_ocr_model">擇源檔，並取一二 tessdata_fast 4.1.0 檔：eng、chi_sim、chi_tra、jpn 或 kor（.traineddata）。</string>
+    <string name="lyrics_ocr_rejected">擇未改之 tessdata_fast 4.1.0 語言模型。</string>
+</resources>

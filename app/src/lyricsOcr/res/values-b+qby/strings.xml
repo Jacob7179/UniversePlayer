@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">目前可以列出：离线识别图片、PDF 或位图字幕</string>
+    <string name="lyrics_ocr_model">请选择源文件，另选一至两个 tessdata_fast 4.1.0 模型：eng、chi_sim、chi_tra、jpn 或 kor，后缀为 .traineddata。只核对后缀不能证明模型版本也符合条件。</string>
+    <string name="lyrics_ocr_rejected">请选未修改的 tessdata_fast 4.1.0 语言模型。能被文件选择器选中不代表模型可用；版本和内容仍是独立条件。</string>
+</resources>

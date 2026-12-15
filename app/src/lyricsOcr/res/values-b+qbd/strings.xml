@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Leer imájenis, PDF u subtítulos en mapa de bits ensin conexión</string>
+    <string name="lyrics_ocr_model">Escoji la fuenti xunto con unu u dos archivos tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn u kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Escoji un modelu d\'idioma tessdata_fast 4.1.0 ensin modificar.</string>
+</resources>

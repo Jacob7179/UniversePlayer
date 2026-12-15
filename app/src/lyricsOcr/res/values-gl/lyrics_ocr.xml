@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Ler imaxes, PDF ou subtítulos en bitmap sen conexión</string>
+    <string name="lyrics_ocr_model">Selecciona a orixe xunto cun ou dous ficheiros de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ou kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Selecciona un modelo de idioma de tessdata_fast 4.1.0 sen modificar.</string>
+</resources>

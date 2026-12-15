@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">तस्बिर, PDF वा बिटम्याप उपशीर्षक अफलाइन पढ्नुहोस्</string>
+    <string name="lyrics_ocr_model">स्रोतसँगै tessdata_fast 4.1.0 का एक वा दुई फाइल छान्नुहोस्: eng, chi_sim, chi_tra, jpn वा kor (.traineddata)।</string>
+    <string name="lyrics_ocr_rejected">नबदलिएको tessdata_fast 4.1.0 भाषा मोडेल छान्नुहोस्।</string>
+</resources>

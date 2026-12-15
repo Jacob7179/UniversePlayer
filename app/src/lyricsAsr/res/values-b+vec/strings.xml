@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Trascrivi àudio locale (fin a 12 min)</string>
+    <string name="lyrics_audio_model_bad">Sełesiona un ZIP mia modificà de un modeło picenin de Vosk: en-us-0.15 o cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Sełesiona l’àudio co vosk-model-small-cn-0.22.zip o vosk-model-small-en-us-0.15.zip.</string>
+</resources>

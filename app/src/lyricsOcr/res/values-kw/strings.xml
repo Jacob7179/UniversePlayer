@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Redya imajys, PDF po isskrifow map bit heb rosweyth</string>
+    <string name="lyrics_ocr_model">Dewis an bennfenten gans unn po dhew restren tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn po kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Dewis sampel yeth tessdata_fast 4.1.0 anjanjys.</string>
+</resources>

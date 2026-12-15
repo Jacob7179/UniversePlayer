@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lexo figura, dokumente PDF ose titra bitmap pa internet</string>
+    <string name="lyrics_ocr_model">Zgjidh burimin bashkë me një ose dy skedarë tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ose kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Zgjidh një model gjuhësor të pandryshuar tessdata_fast 4.1.0.</string>
+</resources>

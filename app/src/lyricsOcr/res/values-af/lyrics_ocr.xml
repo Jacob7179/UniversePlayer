@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lees prente, PDF-lêers of beeldgebaseerde onderskrifte vanlyn</string>
+    <string name="lyrics_ocr_model">Kies die bron saam met een of twee tessdata_fast 4.1.0-lêers: eng, chi_sim, chi_tra, jpn of kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Kies ’n ongewysigde tessdata_fast 4.1.0-taalmodel.</string>
+</resources>

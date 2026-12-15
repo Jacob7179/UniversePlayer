@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">स्थानीय ऑडियो को टेक्स्ट में बदलें (12 मिनट तक)</string>
+    <string name="lyrics_audio_model_bad">बिना संशोधन वाला Vosk छोटा मॉडल ZIP चुनें: en-us-0.15 या cn-0.22।</string>
+    <string name="lyrics_audio_model_needed">ऑडियो के साथ vosk-model-small-cn-0.22.zip या vosk-model-small-en-us-0.15.zip चुनें।</string>
+</resources>

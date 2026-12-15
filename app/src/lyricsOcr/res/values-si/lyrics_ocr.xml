@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">රූප, PDF හෝ බිට්මැප් උපසිරැසි නොබැඳිව කියවන්න</string>
+    <string name="lyrics_ocr_model">මූලාශ්‍රය සමඟ tessdata_fast 4.1.0 ගොනු එකක් හෝ දෙකක් තෝරන්න: eng, chi_sim, chi_tra, jpn හෝ kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">වෙනස් නොකළ tessdata_fast 4.1.0 භාෂා ආකෘතියක් තෝරන්න.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Codka qalabka ku jira u beddel qoraal (ugu badnaan 12 daqiiqo)</string>
+    <string name="lyrics_audio_model_bad">Dooro ZIP aan wax laga beddelin oo ah nooc yar oo Vosk ah: en-us-0.15 ama cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Dooro codka iyo vosk-model-small-cn-0.22.zip ama vosk-model-small-en-us-0.15.zip.</string>
+</resources>

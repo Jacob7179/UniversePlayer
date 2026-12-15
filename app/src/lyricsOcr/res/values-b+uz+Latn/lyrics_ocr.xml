@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Rasmlar, PDF yoki rastrli subtitrlarni oflayn tanish</string>
+    <string name="lyrics_ocr_model">Manba bilan birga bitta yoki ikkita tessdata_fast 4.1.0 faylini tanlang: eng, chi_sim, chi_tra, jpn yoki kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">O‘zgartirilmagan tessdata_fast 4.1.0 til modelini tanlang.</string>
+</resources>

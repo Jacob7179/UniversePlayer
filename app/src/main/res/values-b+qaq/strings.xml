@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">LocaleTag.JAVA</string>
+    <string name="audio_preload_title">analysis.preload()</string>
+    <string name="audio_preload_description">cache.put(waveform, loudness)</string>
+    <string name="audio_preload_automatic">scan.thenRun(analysis::preload)</string>
+    <string name="audio_preload_idle">analysis.state == READY</string>
+    <string name="audio_preload_running">library.tracks.parallelStream().map(analysis::scan)</string>
+    <string name="audio_preload_complete">analysis.state == COMPLETE</string>
+    <string name="audio_preload_cancelled">analysis.state == STOPPED</string>
+    <string name="audio_preload_stopping">analysis.state == STOPPING</string>
+    <string name="audio_preload_failed">library.read().isEmpty()</string>
+    <string name="audio_preload_result">analysis.summary(scanned, cached, failed); Render.fields(\"%1$d\", \"%2$d\", \"%3$d\")</string>
+    <string name="audio_preload_count">analysis.progress(done, total); Render.fields(\"%1$d\", \"%2$d\")</string>
+    <string name="audio_preload_stop">analysis.cancel()</string>
+    <string name="audio_preload_continue">analysis.resume()</string>
+    <string name="audio_preload_start">library.tracks.parallelStream().forEach(analysis::scan)</string>
+    <string name="convolution_reverb">signal.convolve(impulse)</string>
+    <string name="impulse_response">convolution.impulse</string>
+    <string name="impulse_response_select">picker.audio().filter(file -&gt; file.duration &lt;= seconds(6))</string>
+    <string name="impulse_response_loading">impulse.load().isPending()</string>
+    <string name="impulse_response_clear">convolution.impulse = null</string>
+    <string name="impulse_response_failed">impulse.update().orElse(picker.audio().filter(file -&gt; file.readable &amp;&amp; file.duration &lt;= seconds(6)))</string>
+    <string name="convolution_mix">convolution.wetMix</string>
+    <string name="convolution_pcm_only">output == ANDROID_PCM; Render.fields(\"Android\")</string>
+    <string name="crossfeed">stereo.crossfeed()</string>
+    <string name="crossfeed_off">crossfeed.enabled = false</string>
+    <string name="crossfeed_gentle">crossfeed.preset = GENTLE</string>
+    <string name="crossfeed_default">crossfeed.preset = DEFAULT</string>
+    <string name="crossfeed_strong">crossfeed.preset = STRONG</string>
+    <string name="crossfeed_mix">crossfeed.mix</string>
+    <string name="crossfeed_percent">percent(crossfeed.mix); Render.fields(\"%1$d%%\")</string>
+    <string name="crossfeed_stereo_pcm">output == ANDROID_PCM &amp;&amp; channels == 2; Render.fields(\"Android\")</string>
+    <string name="eq_dynamics">audio.dynamics</string>
+    <string name="eq_dynamics_pcm_only">output.isPcm(); Render.fields(\"PCM\")</string>
+    <string name="eq_compressor">new Compressor()</string>
+    <string name="eq_compressor_threshold">compressor.threshold</string>
+    <string name="eq_compressor_ratio">compressor.ratio</string>
+    <string name="eq_compressor_knee">compressor.kneeWidth</string>
+    <string name="eq_compressor_attack">compressor.attack</string>
+    <string name="eq_dynamics_release">compressor.release</string>
+    <string name="eq_compressor_makeup">compressor.makeupGain</string>
+    <string name="eq_limiter_input_gain">limiter.inputGain</string>
+    <string name="eq_limiter_ceiling">limiter.outputCeiling</string>
+    <string name="eq_dynamics_db">decibels(level); Render.fields(\"%1$.1f\", \"dB\")</string>
+    <string name="eq_dynamics_ratio">ratio(compression); Render.fields(\"%1$.1f\")</string>
+    <string name="eq_dynamics_ms">milliseconds(duration); Render.fields(\"%1$.0f\")</string>
+    <string name="backup_title">backup.local()</string>
+    <string name="backup_export">backup.export()</string>
+    <string name="backup_open">backup.open()</string>
+    <string name="backup_previous">library.restorePrevious()</string>
+    <string name="backup_reconnect">picker.musicFolder()</string>
+    <string name="backup_pending_files">backup.pendingFiles(count); Render.fields(\"%1$d\")</string>
+    <string name="backup_working">backup.prepare(library)</string>
+    <string name="backup_contents">backup.of(library, playlists, queues, lyrics, history, settings); music.copySeparately()</string>
+    <string name="backup_switch_confirmation">library.keepPrevious(); library.restore(selected); sync.pause(); app.reopen()</string>
+    <string name="backup_restore_confirm">backup.restore()</string>
+    <string name="backup_switch">library.switchTo(selected)</string>
+    <string name="backup_preview_counts">backup.preview(songs, playlists); Render.fields(\"%1$d\", \"%2$d\")</string>
+    <string name="backup_saved">backup.result == SAVED</string>
+    <string name="backup_failed">backup.result == FAILED</string>
+    <string name="listening_stats">history.stats()</string>
+    <string name="listening_history">history.entries()</string>
+    <string name="listening_daily">history.groupByDay()</string>
+    <string name="listening_period">history.dateRange</string>
+    <string name="listening_today">date.today()</string>
+    <string name="listening_week">date.today().minusDays(7)</string>
+    <string name="listening_thirty_days">date.today().minusDays(30)</string>
+    <string name="listening_month">date.currentMonth()</string>
+    <string name="listening_year">date.currentYear()</string>
+    <string name="listening_all">history.all()</string>
+    <string name="listening_custom">date.customRange()</string>
+    <string name="listening_range_label">date.range(start, end); Render.fields(\"%1$s\", \"%2$s\")</string>
+    <string name="listening_start_date">date.start</string>
+    <string name="listening_end_date">date.end</string>
+    <string name="listening_invalid_dates">date.parse(schema).filter(range -&gt; range.start.compareTo(range.end) &lt;= 0); Render.fields(\"YYYY-MM-DD\")</string>
+    <string name="listening_apply">date.apply()</string>
+    <string name="listening_current">selection.isPresent()</string>
+    <string name="listening_time">history.totalTime()</string>
+    <string name="listening_plays">history.countedPlays()</string>
+    <string name="listening_completions">history.completedTracks()</string>
+    <string name="listening_count_rule">play.countIf(elapsed &gt;= Math.min(seconds(30), track.duration / 2)); play.finishIf(fromStart &amp;&amp; toEnd &amp;&amp; !skipped)</string>
+    <string name="listening_day_counts">history.totals(counted, completed); Render.fields(\"%1$d\", \"%2$d\")</string>
+    <string name="listening_empty">history.inRange(range).isEmpty()</string>
+    <string name="listening_top_tracks">history.stream().collect(Collectors.groupingBy(Play::track))</string>
+    <string name="listening_top_artists">history.rankBy(ARTIST)</string>
+    <string name="listening_top_albums">history.rankBy(ALBUM)</string>
+    <string name="library">library</string>
+    <string name="search">library.search()</string>
+    <string name="settings">settings</string>
+    <string name="playback_settings">settings.playback</string>
+    <string name="theme_mode">theme.mode</string>
+    <string name="now_playing">player.current()</string>
+    <string name="songs">library.songs</string>
+    <string name="albums">library.albums</string>
+    <string name="artists">library.artists</string>
+    <string name="playlists">library.playlists</string>
+    <string name="favorites">library.favorites</string>
+    <string name="history">history.recent()</string>
+    <string name="recently_added">library.recentlyAdded()</string>
+    <string name="genres">library.genres</string>
+    <string name="folders">library.folders</string>
+    <string name="unknown_folder">Optional.&lt;Folder&gt;empty()</string>
+    <string name="unknown_artist">Optional.&lt;Artist&gt;empty()</string>
+    <string name="import_audio">library.importMusic()</string>
+    <string name="import_folder">picker.folder()</string>
+    <string name="scan_device">device.scan()</string>
+    <string name="refresh_library">library.refresh()</string>
+    <string name="empty_library">library.addMusic()</string>
+    <string name="empty_collection">collection.songs.isEmpty()</string>
+    <string name="loading">task.isPending()</string>
+    <string name="search_hint">search.scope(SONGS, ARTISTS, ALBUMS, PLAYLISTS)</string>
+    <string name="no_results">results.isEmpty()</string>
+    <string name="filter_songs">songs.stream().filter(predicate)</string>
+    <string name="all_songs">library.songs.stream()</string>
+    <string name="imported">scan.stats(indexed, skipped); Render.fields(\"%1$d\", \"%2$d\")</string>
+    <string name="operation_failed">operation.result == FAILED</string>
+    <string name="previous">player.previous()</string>
+    <string name="next">player.next()</string>
+    <string name="back">navigation.back()</string>
+    <string name="close">window.close()</string>
+    <string name="more">menu.more()</string>
+    <string name="shuffle">queue.shuffle()</string>
+    <string name="shuffle_on">queue.shuffleEnabled = true</string>
+    <string name="shuffle_off">queue.shuffleEnabled = false</string>
+    <string name="repeat_off">player.repeat = OFF</string>
+    <string name="repeat_all">player.repeat = ALL</string>
+    <string name="repeat_one">player.repeat = ONE</string>
+    <string name="player_audio_output">player.audioOutput</string>
+    <string name="player_audio_output_unavailable">player.audioOutput.canSelect() == false</string>
+    <string name="queue">player.queue</string>
+    <string name="up_next">player.resume()</string>
+    <string name="queue_from_local_library">queue.source == LOCAL_LIBRARY</string>
+    <string name="clear_upcoming">queue.upcoming.clear()</string>
+    <string name="clear_queue_history">queue.played.clear()</string>
+    <string name="add_songs_to_queue">queue.addAll(songs)</string>
+    <string name="queue_song_search">queue.find(TITLE, ARTIST, ALBUM)</string>
+    <plurals name="queue_song_selection">
+        <item quantity="other">songSelection.count(); Render.fields(\"%d\")</item>
+    </plurals>
+    <string name="play_next">queue.playNext(track)</string>
+    <string name="play_later">queue.add(track)</string>
+    <string name="move_up">queue.move(track, index - 1)</string>
+    <string name="move_down">queue.move(track, index + 1)</string>
+    <string name="remove">collection.remove(item)</string>
+    <string name="new_playlist">new Playlist()</string>
+    <string name="import_playlist">playlist.importFile()</string>
+    <string name="export_playlist">playlist.exportFile()</string>
+    <string name="playlist_imported">playlist.importStats(matched, unmatched); Render.fields(\"%1$d\", \"%2$d\")</string>
+    <string name="playlist_exported">playlist.exportStats(count); Render.fields(\"%1$d\")</string>
+    <string name="playlist_no_matches">playlist.localTracks.isEmpty()</string>
+    <string name="playlist_sync">playlist.sync()</string>
+    <string name="playlist_sync_choose_folder">playlist.syncFolder</string>
+    <string name="playlist_sync_now">playlist.syncNow()</string>
+    <string name="playlist_sync_running">playlist.syncState == RUNNING</string>
+    <string name="playlist_sync_automatic">app.onOpen(playlist::sync)</string>
+    <string name="playlist_sync_results">playlist.syncResults()</string>
+    <string name="playlist_sync_no_results">playlist.syncResults().isEmpty()</string>
+    <string name="playlist_sync_disconnect">playlist.syncFolder = null</string>
+    <string name="playlist_sync_summary">sync.summary(imported, exported, conflicts, issues); Render.fields(\"%1$d\", \"%2$d\", \"%3$d\", \"%4$d\")</string>
+    <string name="playlist_sync_up_to_date">sync.result == UP_TO_DATE</string>
+    <string name="playlist_sync_folder_failed">sync.folder.canRead() == false</string>
+    <string name="playlist_sync_folder_copy">sync.folderCopy(name); Render.fields(\"%1$s\")</string>
+    <string name="playlist_sync_unmatched">sync.unmatchedCount(count); Render.fields(\"%1$d\")</string>
+    <string name="playlist_sync_missing">link.file.exists() == false &amp;&amp; playlist.available()</string>
+    <string name="playlist_sync_unavailable">playlist.canRead() == false || playlist.canWrite() == false</string>
+    <string name="playlist_sync_changed">sync.markDirty(); sync.retry()</string>
+    <string name="playlist_sync_recovery_pending">sync.recoveryPending(count); Render.fields(\"%1$d\")</string>
+    <string name="name">item.name</string>
+    <string name="save">item.save()</string>
+    <string name="cancel">operation.cancel()</string>
+    <string name="rename">item.rename()</string>
+    <string name="delete_playlist">playlist.delete()</string>
+    <string name="delete_playlist_prompt">confirm(playlist.delete(name)); Render.fields(\"%1$s\")</string>
+    <string name="add_to_playlist">playlist.add(track)</string>
+    <string name="remove_from_playlist">playlist.remove(track)</string>
+    <string name="favorite">favorites.add(song)</string>
+    <string name="unfavorite">favorites.remove(song)</string>
+    <string name="rate_song">song.rate()</string>
+    <string name="song_rating">song.rating</string>
+    <string name="song_rating_none">Optional.&lt;Rating&gt;empty()</string>
+    <string name="possible_duplicates">library.possibleDuplicates()</string>
+    <string name="no_possible_duplicates">duplicates.isEmpty()</string>
+    <string name="duplicate_keep_instructions">groups.stream().allMatch(group -&gt; group.kept.size() &gt;= 1)</string>
+    <string name="duplicate_audition_hint">duplicates.onTap(player::play); duplicates.onCheck(versions::keep)</string>
+    <string name="duplicate_keep_version">versions.keep(current)</string>
+    <string name="duplicate_uncheck_version">versions.markForRemoval(current)</string>
+    <string name="duplicate_keep_recommended">versions.keepRecommended()</string>
+    <string name="duplicate_keep_all">versions.keepAll()</string>
+    <string name="duplicate_remove_selected">versions.marked().review()</string>
+    <string name="duplicate_remove">library.remove(track)</string>
+    <string name="duplicate_working">task.state == RUNNING</string>
+    <string name="duplicate_catalog_changed">library.changed(); groups.review()</string>
+    <string name="duplicate_remove_details">audioFiles.keep(); playlists.redirect(kept); favorites.redirect(kept); history.redirect(kept)</string>
+    <plurals name="duplicate_remove_title">
+        <item quantity="other">confirm(duplicates.remove(count)); Render.fields(\"%d\")</item>
+    </plurals>
+    <plurals name="duplicate_removed">
+        <item quantity="other">duplicates.removed(count); Render.fields(\"%d\")</item>
+    </plurals>
+    <plurals name="duplicate_marked">
+        <item quantity="other">duplicates.marked(count); Render.fields(\"%d\")</item>
+    </plurals>
+    <plurals name="song_rating_stars">
+        <item quantity="other">rating.stars(count); Render.fields(\"%d\")</item>
+    </plurals>
+    <string name="lyrics">track.lyrics</string>
+    <string name="no_lyrics">Optional.&lt;Lyrics&gt;empty()</string>
+    <string name="attach_lyrics">picker.lyricsFile()</string>
+    <string name="sleep_timer">new SleepTimer()</string>
+    <string name="timer_off">timer.enabled = false</string>
+    <string name="timer_minutes">timer.after(minutes); Render.fields(\"%1$d\")</string>
+    <string name="timer_remaining">timer.remaining(duration); Render.fields(\"%1$s\")</string>
+    <string name="theme">theme</string>
+    <string name="waveform_progress">progress.waveform</string>
+    <string name="waveform_height">waveform.height</string>
+    <string name="waveform_height_short">waveform.height = SHORT</string>
+    <string name="waveform_height_medium">waveform.height = MEDIUM</string>
+    <string name="waveform_height_tall">waveform.height = TALL</string>
+    <string name="spectrum_style">spectrum.live()</string>
+    <string name="spectrum_off">spectrum.enabled = false</string>
+    <string name="spectrum_bars">spectrum.style = BARS</string>
+    <string name="spectrum_line">spectrum.style = LINE</string>
+    <string name="spectrum_dots">spectrum.style = DOTS</string>
+    <string name="spectrum_color">spectrum.color</string>
+    <string name="spectrum_color_white">spectrum.color = WHITE</string>
+    <string name="spectrum_color_artwork">spectrum.color = ARTWORK</string>
+    <string name="theme_system">theme.mode = SYSTEM</string>
+    <string name="theme_light">theme.mode = LIGHT</string>
+    <string name="theme_dark">theme.mode = DARK</string>
+    <string name="sort">songs.sort()</string>
+    <string name="sort_title">Comparator.comparing(Song::title)</string>
+    <string name="sort_artist">Comparator.comparing(Song::artist)</string>
+    <string name="sort_album">Comparator.comparing(Song::album)</string>
+    <string name="sort_added">Comparator.comparing(Song::dateAdded)</string>
+    <string name="sort_duration">Comparator.comparing(Song::duration)</string>
+    <string name="sort_descending">comparator.reversed()</string>
+    <string name="sort_ascending">Comparator.naturalOrder()</string>
+    <string name="lyric_size">lyrics.fontSize</string>
+    <string name="keep_lyrics_awake">screen.keepAwakeWhile(lyrics.visible)</string>
+    <string name="details">file.details()</string>
+    <string name="importing">library.index().isPending()</string>
+    <plurals name="song_count">
+        <item quantity="other">tracks.count(); Render.fields(\"%1$d\")</item>
+    </plurals>
+    <string name="progress">player.position</string>
+    <string name="player_media_volume">player.mediaVolume</string>
+    <string name="follow_lyrics">lyrics.followPlayback()</string>
+    <string name="lyrics_focus">lyrics.focus()</string>
+    <string name="lyrics_show_controls">lyrics.showControls()</string>
+    <string name="lyric_timing">lyrics.timing</string>
+    <string name="lyric_delay_value">lyrics.delay(seconds); Render.fields(\"%1$+.1f\")</string>
+    <string name="lyric_earlier">lyrics.shiftEarlier()</string>
+    <string name="lyric_later">lyrics.shiftLater()</string>
+    <string name="lyric_tap_sync">lyrics.onTap(line -&gt; timing.sync(line))</string>
+    <string name="lyric_tap_sync_hint">lyrics.forEach(line -&gt; line.onTapAtStart(timing::sync))</string>
+    <string name="lyric_tap_sync_play">player.play(track)</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="other">timing.distance(line) &gt; seconds(limit); lyrics.selectCloserLine(); Render.fields(\"%1$d\")</item>
+    </plurals>
+    <string name="lyric_tap_synced">lyrics.syncState == COMPLETE</string>
+    <string name="lyric_reset_timing">timing.reset()</string>
+    <string name="equalizer">equalizer</string>
+    <string name="eq_enabled">equalizer.enabled = true</string>
+    <string name="eq_mode">equalizer.mode</string>
+    <string name="eq_graphic">equalizer.mode = GRAPHIC</string>
+    <string name="eq_parametric">equalizer.mode = PARAMETRIC</string>
+    <string name="eq_presets">equalizer.presets</string>
+    <string name="eq_save_preset">presets.save(current)</string>
+    <string name="eq_delete_preset">presets.delete(selected)</string>
+    <string name="eq_remove">equalizer.remove(selected)</string>
+    <string name="eq_import">presets.importFile(); Render.fields(\"EQ\")</string>
+    <string name="eq_export">presets.exportFile(); Render.fields(\"EQ\")</string>
+    <string name="eq_export_json">presets.serialize(format); Render.fields(\"UniversePlayer\", \".json\")</string>
+    <string name="eq_export_text">presets.serializeFilters(format); Render.fields(\".txt\")</string>
+    <string name="eq_imported_name">importedPreset.name</string>
+    <string name="eq_import_success">presets.importFile().ifPresent(equalizer::apply); Render.fields(\"EQ\")</string>
+    <string name="eq_export_success">presets.exportState == COMPLETE; Render.fields(\"EQ\")</string>
+    <string name="eq_preamp">equalizer.preamp</string>
+    <string name="eq_headroom">equalizer.headroom = AUTO</string>
+    <string name="eq_limiter">equalizer.enableSamplePeakLimiter()</string>
+    <string name="pause_on_usb_audio_connect">usb.onConnect(player::pause); Render.fields(\"USB\")</string>
+    <string name="pause_on_bluetooth_audio_connect">bluetooth.onConnect(player::pause); Render.fields(\"Bluetooth\")</string>
+    <string name="eq_response">equalizer.frequencyResponse</string>
+    <string name="eq_sample_rate">output.sampleRate</string>
+    <string name="eq_effective_preamp">equalizer.effectivePreamp</string>
+    <string name="eq_peak">equalizer.peakResponse</string>
+    <string name="eq_pcm_only">equalizer.output == ANDROID_PCM; Render.fields(\"Android\")</string>
+    <string name="eq_above_nyquist">frequency.aboveNyquist(value); Render.fields(\"%1$s\")</string>
+    <string name="eq_unavailable_bands">filters.aboveNyquist(count); Render.fields(\"%1$d\")</string>
+    <string name="eq_add_filter">filters.add()</string>
+    <string name="eq_edit_filter">filters.edit()</string>
+    <string name="eq_remove_filter">filters.remove()</string>
+    <string name="eq_filter_type">filter.type</string>
+    <string name="eq_frequency">filter.frequency; Render.fields(\"Hz\")</string>
+    <string name="eq_gain">filter.gain; Render.fields(\"dB\")</string>
+    <string name="eq_quality">filter.q</string>
+    <string name="eq_filter_enabled">filter.enabled = true</string>
+    <string name="eq_filter_off">filter.enabled = false</string>
+    <string name="eq_filter_ranges">filter.require(frequency.inRange(10, 40000) &amp;&amp; gain.inRange(-24, 24) &amp;&amp; q.inRange(0.1, 30)); Render.fields(\"Hz\", \"dB\")</string>
+    <string name="eq_filter_item">filter.summary(index, type); Render.fields(\"%1$d\", \"%2$s\")</string>
+    <string name="eq_filter_summary">filter.response(frequency, q); Render.fields(\"%1$s\", \"%2$.2f\")</string>
+    <string name="eq_filter_gain_summary">filter.response(frequency, gain, q); Render.fields(\"%1$s\", \"%2$s\", \"%3$.2f\")</string>
+    <string name="eq_peaking">filter.type = PEAKING</string>
+    <string name="eq_low_shelf">filter.type = LOW_SHELF</string>
+    <string name="eq_high_shelf">filter.type = HIGH_SHELF</string>
+    <string name="eq_low_pass">filter.type = LOW_PASS</string>
+    <string name="eq_high_pass">filter.type = HIGH_PASS</string>
+    <string name="eq_band_pass">filter.type = BAND_PASS</string>
+    <string name="eq_notch">filter.type = NOTCH</string>
+    <string name="eq_all_pass">filter.type = ALL_PASS</string>
+    <string name="replay_gain">replayGain</string>
+    <string name="replay_gain_off">replayGain.mode = OFF</string>
+    <string name="replay_gain_track">replayGain.mode = TRACK</string>
+    <string name="replay_gain_album">replayGain.mode = ALBUM</string>
+    <string name="equalizer_flat">equalizer.preset = FLAT</string>
+    <string name="equalizer_bass">equalizer.preset = BASS</string>
+    <string name="equalizer_vocal">equalizer.preset = VOCAL</string>
+    <string name="equalizer_bright">equalizer.preset = BRIGHT</string>
+    <string name="lyrics_overlay">lyrics.overlay</string>
+    <string name="reorder_queue">queue.reorder()</string>
+    <string name="queue_empty">queue.upcoming.isEmpty()</string>
+    <string name="edit_tags">tags.edit()</string>
+    <string name="tag_album_artist">tags.albumArtist</string>
+    <string name="tag_genre">tags.genre</string>
+    <string name="tag_date">tags.releaseDate</string>
+    <string name="tag_cover">tags.coverArt</string>
+    <string name="tag_choose_cover">picker.coverArt()</string>
+    <string name="tag_cover_selected">selection.isPresent()</string>
+    <string name="tag_remove_cover">tags.removeEmbeddedCover()</string>
+    <string name="tag_keep_cover">tags.keepOriginalCover()</string>
+    <string name="tags_saved">tags.writeState == SAVED</string>
+    <string name="tag_read_failed">tags.readState == FAILED</string>
+    <string name="tag_save_failed">tags.writeState == FAILED</string>
+    <string name="tag_write_access_required">permissions.require(EDIT_SOURCE_AUDIO)</string>
+    <string name="tag_refresh_failed">tags.writeState == SAVED; library.refresh()</string>
+    <string name="tag_backup_retained">tags.writeState == FAILED &amp;&amp; backup.audioCopy.isPresent()</string>
+    <string name="playback_behavior">player.behavior</string>
+    <string name="song_transitions">player.transitions</string>
+    <string name="playback_rate">player.rate</string>
+    <string name="playback_speed">player.speed</string>
+    <string name="playback_speed_multiplier">speed.multiplier(value); Render.fields(\"%1$s\")</string>
+    <string name="playback_pitch">player.pitch</string>
+    <string name="pitch_semitones">pitch.semitones(value); Render.fields(\"%1$+d\")</string>
+    <string name="original_pitch">pitch.original()</string>
+    <string name="reset_playback_rate">player.resetSpeedAndPitch()</string>
+    <string name="playback_rate_rejected">output.supportsRate(speed, pitch) == false</string>
+    <string name="playback_rate_dsd">output.isDirectUsb(); player.useOriginalRate(); Render.fields(\"USB\")</string>
+    <string name="transition_songs">transitions.enabled = true</string>
+    <string name="transition_style">transitions.style</string>
+    <string name="crossfade">transitions.style = CROSSFADE</string>
+    <string name="smart_mix">transitions.style = SMART_MIX</string>
+    <string name="crossfade_active">crossfade.state == ACTIVE</string>
+    <string name="smart_mix_active">smartMix.state == MIXING</string>
+    <string name="tempo_matching_active">tempo.state == MATCHING</string>
+    <string name="crossfade_duration">crossfade.duration</string>
+    <string name="crossfade_seconds">seconds(duration); Render.fields(\"%1$d\")</string>
+    <string name="gapless_playback">player.gapless = true</string>
+    <string name="skip_unavailable_tracks">queue.skipUnavailable = true</string>
+    <string name="local_autoplay">autoplay.enabled = true</string>
+    <string name="local_autoplay_suggestion">library.recommend().findFirst()</string>
+    <string name="local_autoplay_suspended">autoplay.paused = player.repeat != OFF</string>
+    <string name="restart_with_previous">previous.onClick(() -&gt; player.position &gt; seconds(3) ? player.restart() : player.previous())</string>
+    <string name="restore_playback_position">player.rememberPosition = true</string>
+    <string name="resume_playback_on_launch">app.onOpen(player::resume)</string>
+    <string name="allow_concurrent_playback">audioFocus.mode = SHARED</string>
+    <string name="lyrics_translations">lyrics.showTranslations = true</string>
+    <string name="lyrics_pronunciation">lyrics.showPronunciation = true</string>
+    <string name="lyrics_highlight_words">lyrics.highlightTimedWords = true</string>
+    <string name="lyrics_companion_size">lyrics.secondaryFontSize</string>
+    <string name="lyrics_overlay_settings">overlay.settings()</string>
+    <string name="lyrics_overlay_size">overlay.lyricsFontSize</string>
+    <string name="lyrics_overlay_translations">overlay.showTranslations = true</string>
+    <string name="lyrics_overlay_next_line">overlay.showNextLine = true</string>
+    <string name="queue_history">queue.played</string>
+    <string name="lyrics_options">lyrics.options()</string>
+    <string name="pause_following_lyrics">lyrics.followPlayback = false</string>
+    <string name="player_artwork">track.albumArtwork</string>
+    <string name="player_background">player.background</string>
+    <string name="player_background_while_playing">background.animate = player.isPlaying()</string>
+    <string name="player_background_always">background.animate = true</string>
+    <string name="player_background_still">background.useStillArtworkColors()</string>
+    <string name="player_background_theme">background.useThemeColors()</string>
+    <string name="player_background_speed">background.motionSpeed</string>
+    <string name="most_played">tracks.stream().sorted(Comparator.comparingLong(Track::playCount).reversed())</string>
+    <string name="smart_playlist">new SmartPlaylist()</string>
+    <string name="new_smart_playlist">smartPlaylist.create()</string>
+    <string name="edit_smart_playlist">smartPlaylist.edit()</string>
+    <string name="smart_playlist_empty">tracks.stream().filter(rules::match).findAny().isEmpty()</string>
+    <string name="smart_playlist_presets">picker.ruleTemplate()</string>
+    <string name="smart_match">rules.matchMode</string>
+    <string name="smart_match_all">rules.stream().allMatch(rule -&gt; rule.test(track))</string>
+    <string name="smart_match_any">rules.stream().anyMatch(rule -&gt; rule.test(track))</string>
+    <string name="smart_add_rule">rules.add()</string>
+    <string name="smart_edit_rule">rules.edit()</string>
+    <string name="smart_save_rule">rules.save()</string>
+    <string name="smart_remove_rule">rules.remove()</string>
+    <string name="smart_sort_direction">smartPlaylist.sortDirection</string>
+    <string name="smart_ascending">smartPlaylist.sortDirection = ASCENDING</string>
+    <string name="smart_track_limit">smartPlaylist.maxTracks</string>
+    <string name="smart_time_limit">smartPlaylist.maxMinutes</string>
+    <string name="smart_no_limit">smartPlaylist.limit = UNLIMITED</string>
+    <string name="smart_preview">smartPlaylist.preview()</string>
+    <string name="smart_rule_detail">rule.summary(field, condition); Render.fields(\"%1$s\", \"%2$s\")</string>
+    <string name="smart_rule_field">rule.field</string>
+    <string name="smart_rule_condition">rule.condition</string>
+    <string name="smart_rule_days">rule.days</string>
+    <string name="smart_rule_seconds">rule.seconds</string>
+    <string name="smart_rule_number">rule.number</string>
+    <string name="smart_rule_text">rule.text</string>
+    <string name="smart_rule_genre">rule.field = GENRE</string>
+    <string name="smart_rule_folder">rule.field = FOLDER</string>
+    <string name="smart_rule_play_count">rule.field = PLAY_COUNT</string>
+    <string name="smart_rule_last_played">rule.field = LAST_PLAYED</string>
+    <string name="smart_rule_is_favorite">track.isFavorite()</string>
+    <string name="smart_rule_not_favorite">!track.isFavorite()</string>
+    <string name="smart_rule_is">field.equals(value)</string>
+    <string name="smart_rule_is_not">!field.equals(value)</string>
+    <string name="smart_rule_contains">field.contains(value)</string>
+    <string name="smart_rule_excludes">!field.contains(value)</string>
+    <string name="smart_rule_at_least">field &gt;= minimum</string>
+    <string name="smart_rule_at_most">field &lt;= maximum</string>
+    <string name="smart_rule_in_last_days">timestamp &gt;= now.minusDays(days)</string>
+    <string name="smart_rule_not_in_last_days">timestamp &lt; now.minusDays(days)</string>
+    <plurals name="smart_rule_in_last_summary">
+        <item quantity="other">history.playedWithinDays(days); Render.fields(\"%1$s\")</item>
+    </plurals>
+    <plurals name="smart_rule_outside_last_summary">
+        <item quantity="other">history.playedBeforeDays(days); Render.fields(\"%1$s\")</item>
+    </plurals>
+    <string name="smart_rule_seconds_value">seconds(value); Render.fields(\"%1$s\")</string>
+    <string name="smart_invalid_limit">input.isBlank() || input.asNumber() &gt; 0</string>
+    <string name="playback_queues">player.queues</string>
+    <string name="session_queue">queue.session</string>
+    <string name="current_queue">queue.current</string>
+    <string name="queue_preview">queue.preview()</string>
+    <string name="save_current_queue">queues.save(current)</string>
+    <string name="switch_queue">queues.activate(selected)</string>
+    <string name="play_queue">player.playQueue(selected)</string>
+    <string name="delete_saved_queue">queues.delete(saved)</string>
+    <string name="delete_active_queue_prompt">confirm(queues.delete(name) &amp;&amp; queues.activate(SESSION)); Render.fields(\"%1$s\")</string>
+    <string name="delete_queue_prompt">confirm(queues.delete(name)); Render.fields(\"%1$s\")</string>
+    <string name="play_in_new_queue">player.playQueue(new Queue())</string>
+    <string name="add_to_saved_queue">queues.saved.add(track)</string>
+    <plurals name="queue_missing_tracks">
+        <item quantity="other">queue.unavailable(count); Render.fields(\"%1$d\")</item>
+    </plurals>
+    <string name="edit_lyrics">lyrics.edit()</string>
+    <string name="export_lyrics">lyrics.export()</string>
+    <string name="lyrics_exported">lyrics.exportState == COMPLETE</string>
+    <string name="lyrics_source">lyrics.textAndSource()</string>
+    <string name="synchronize_lyrics">timing.sync()</string>
+    <string name="lyrics_text">lyrics.text</string>
+    <string name="lyrics_lrc_source">lyrics.source(LRC)</string>
+    <string name="lyrics_ttml_source">lyrics.source(TTML)</string>
+    <string name="lyrics_too_long">lyrics.length() &gt; MAX_EDITABLE</string>
+    <string name="lyrics_draft_write_failed">draft.save().isEmpty()</string>
+    <string name="lyrics_invalid_source">input.hasLyricsText() || input.hasValidTimedSource()</string>
+    <string name="lyrics_draft_recovered">draft.recovered()</string>
+    <string name="discard_lyrics_draft">draft.discard()</string>
+    <string name="lyrics_discard_prompt">confirm(draft.discard() &amp;&amp; lyrics.restoreSaved())</string>
+    <string name="restore_original_lyrics">lyrics.restoreOriginal()</string>
+    <string name="lyrics_restore_prompt">confirm(lyrics.removeOverride() &amp;&amp; library.lyrics().isPresent())</string>
+    <string name="lyrics_convert_to_lrc">draft.convert(LRC)</string>
+    <string name="lyrics_convert_prompt">draft.keep(mainLyrics, translations, lineTimings); Render.fields(\"LRC\")</string>
+    <string name="lyrics_enter_text">draft.addLyrics()</string>
+    <string name="lyrics_play_edited_track">player.play(track); timing.sync(track)</string>
+    <string name="lyrics_stamp_now">timing.stamp(now); Render.fields(\"%1$s\")</string>
+    <string name="lyrics_replay_line">player.seekTo(line.start); player.play()</string>
+    <string name="lyrics_clear_timestamp">line.timestamp = null</string>
+    <string name="lyrics_stamp_outside_range">timestamp.overlaps(otherLine) || !timing.range.contains(timestamp)</string>
+    <string name="lyrics_line_selection">lyrics.lineIndex(current, total); Render.fields(\"%1$d\", \"%2$d\")</string>
+    <string name="playback_widget">widget.controls()</string>
+    <string name="playback_widget_description">home.onAction(player::resume); home.bind(player.controls)</string>
+    <string name="widget_choose_music">picker.music()</string>
+    <string name="replay_gain_scan">library.tracks.parallelStream().forEach(replayGain::scan); Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_scan_local">replayGain.saveLocal(trackGain, albumGain)</string>
+    <string name="replay_gain_scan_result">replayGain.scanStats(tracks, albums, skipped); Render.fields(\"%1$d\", \"%2$d\", \"%3$d\")</string>
+    <string name="replay_gain_scan_stop">replayGain.scan.cancel(); Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_scan_cancelled">replayGain.scan.state == STOPPED; Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_scan_failed">replayGain.scan.state == FAILED; Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_preamp">replayGain.preamp; Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_decibels">decibels(gain); Render.fields(\"%1$d\", \"dB\")</string>
+    <string name="replay_gain_prevent_clipping">replayGain.preventClipping = true; Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_title">replayGain.writeTags(); Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_description">files.writeMeasuredGain()</string>
+    <string name="replay_gain_tags_preparing">files.stream().filter(file -&gt; file.wasScanned()).forEach(FileInfo::check)</string>
+    <string name="replay_gain_tags_confirm">confirm(tags.overwriteGain(writable, unavailable)); Render.fields(\"%1$d\", \"%2$d\", \"ReplayGain\")</string>
+    <string name="replay_gain_tags_write">tags.write()</string>
+    <string name="replay_gain_tags_stop">replayGain.write.cancel(); Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_stopped">replayGain.write.stoppedAt(written); Render.fields(\"%1$d\")</string>
+    <string name="replay_gain_tags_empty">replayGain.scan.hasResults() == false; Render.fields(\"ReplayGain\")</string>
+    <string name="replay_gain_tags_result">replayGain.write.stats(written, unchanged, skipped, failed); Render.fields(\"%1$d\", \"%2$d\", \"%3$d\", \"%4$d\")</string>
+    <string name="replay_gain_tags_refresh_failed">replayGain.write.stats(written, unchanged, skipped, failed, refresh); Render.fields(\"%1$d\", \"%2$d\", \"%3$d\", \"%4$d\", \"%5$d\")</string>
+    <string name="replay_gain_track_suggestion">replayGain.suggestTrackGain(target); Render.fields(\"−18 LUFS\")</string>
+    <string name="replay_gain_track_embedded">tags.trackGain</string>
+    <string name="replay_gain_album_embedded">tags.albumGain</string>
+    <string name="replay_gain_track_save">replayGain.saveTrackGain()</string>
+    <string name="replay_gain_track_write">tags.writeTrackGain()</string>
+    <string name="replay_gain_track_confirm">confirm(tags.replaceTrackGain(measured))</string>
+    <string name="replay_gain_track_saving">trackGain.state == SAVING</string>
+    <string name="replay_gain_track_saved">trackGain.state == SAVED</string>
+    <string name="replay_gain_track_source_changed">library.refresh()</string>
+    <string name="replay_gain_track_preparing">trackGain.state == CHECKING</string>
+    <string name="replay_gain_track_permission">trackGain.state == AWAITING_PERMISSION</string>
+    <string name="replay_gain_track_writing">trackGain.state == WRITING</string>
+    <string name="replay_gain_track_written">trackGain.state == WRITTEN</string>
+    <string name="replay_gain_track_unchanged">tags.trackGain == measured</string>
+    <string name="replay_gain_track_skipped">trackGain.state == SKIPPED</string>
+    <string name="replay_gain_track_backup">backup.audioCopy.isPresent()</string>
+    <string name="replay_gain_track_failed">trackGain.state == FAILED</string>
+    <string name="replay_gain_track_local_only">trackGain.location == APP_STORAGE</string>
+    <string name="rip_logs">album.ripLogs</string>
+    <string name="rip_log_attach">album.attachRipLog()</string>
+    <string name="rip_log_empty">album.ripLog().orElse(picker.ripLog())</string>
+    <string name="rip_log_importing">ripLog.importState == LOADING</string>
+    <string name="rip_log_invalid">picker.ripLog().filter(log -&gt; log.tool == EAC || log.tool == XLD); Render.fields(\"Exact Audio Copy\")</string>
+    <string name="rip_log_read_failed">ripLog.readState == FAILED</string>
+    <string name="rip_log_show_report">ripLog.showReport()</string>
+    <string name="rip_log_show_raw">ripLog.showRaw()</string>
+    <string name="rip_log_copy">clipboard.copy(ripLog.raw())</string>
+    <string name="rip_log_extraction">ripLog.result()</string>
+    <string name="rip_log_errors">ripLog.errors().isEmpty() == false</string>
+    <string name="rip_log_no_errors">ripLog.errors().isEmpty()</string>
+    <string name="rip_log_no_status">Optional.&lt;RipResult&gt;empty()</string>
+    <string name="rip_log_accurate_rip">ripLog.accurateRip(); Render.fields(\"AccurateRip\")</string>
+    <string name="rip_log_accuracy_match">ripLog.matches() == true</string>
+    <string name="rip_log_accuracy_mismatch">ripLog.matches() == false</string>
+    <string name="rip_log_drive_settings">ripLog.drive.settings</string>
+    <string name="rip_log_version">ripLog.tool.version</string>
+    <string name="rip_log_drive">ripLog.drive</string>
+    <string name="rip_log_read_mode">ripLog.drive.readMode</string>
+    <string name="rip_log_read_offset">ripLog.drive.readOffset</string>
+    <string name="rip_log_accurate_stream">ripLog.drive.accurateStream</string>
+    <string name="rip_log_cache">ripLog.drive.bypassCache</string>
+    <string name="rip_log_c2">ripLog.drive.c2Pointers; Render.fields(\"C2\")</string>
+    <string name="rip_log_range">ripLog.range</string>
+    <string name="rip_log_track">ripLog.track(index); Render.fields(\"%1$d\")</string>
+    <string name="rip_log_file">ripLog.file.name</string>
+    <string name="rip_log_track_quality">ripLog.track.quality</string>
+    <string name="rip_log_test_crc">ripLog.testCrc; Render.fields(\"CRC\")</string>
+    <string name="rip_log_copy_crc">ripLog.copyCrc; Render.fields(\"CRC\")</string>
+    <string name="rip_log_crc_comparison">ripLog.compareCrc(); Render.fields(\"CRC\")</string>
+    <string name="rip_log_crc_agrees">ripLog.testCrc == ripLog.copyCrc</string>
+    <string name="rip_log_crc_differs">ripLog.testCrc != ripLog.copyCrc</string>
+    <string name="rip_log_confidence">ripLog.confidence</string>
+    <string name="open_audio">picker.audioFile()</string>
+    <string name="no_audio_selected">picker.audioFile().thenAccept(player::play)</string>
+    <string name="play">player.play()</string>
+    <string name="pause">player.pause()</string>
+    <string name="playback_failed">player.state == FAILED</string>
+    <string name="dsd_output">output.dsd; Render.fields(\"DSD\")</string>
+    <string name="output_pcm_float">output.format = PCM_FLOAT32</string>
+    <string name="output_d2p">output.format = DSD_TO_PCM; Render.fields(\"D2P\")</string>
+    <string name="output_native_dsd">output.format = NATIVE_DSD</string>
+    <string name="playback_dsd_bit_rate">output.dsdBitsPerChannel(rate); Render.fields(\"%1$,d\")</string>
+    <string name="playback_channels">output.channelCount(count); Render.fields(\"%1$d\")</string>
+    <string name="playback_output_details">output.details()</string>
+    <string name="playback_output_route">output.route</string>
+    <string name="playback_output_encoding">output.encoding</string>
+    <string name="playback_output_sample_rate">output.sampleRate</string>
+    <string name="playback_output_carrier_rate">output.dopCarrierRate; Render.fields(\"DoP\")</string>
+    <string name="playback_output_bit_rate">output.dsdBitRate; Render.fields(\"DSD\")</string>
+    <string name="playback_output_channels">output.channels</string>
+    <string name="playback_output_unknown">Optional.&lt;Output&gt;empty()</string>
+    <string name="system_output_failed">output.android.state == FAILED; Render.fields(\"Android\")</string>
+    <string name="audio_focus_failed">audioFocus.owner != thisApp</string>
+    <string name="waiting_for_audio_focus">audioFocus.waitUntilAvailable()</string>
+    <string name="usb_dac_missing">usb.dac().isEmpty(); Render.fields(\"USB\", \"DAC\", \"DSD\")</string>
+    <string name="usb_dac_multiple">usb.dacs().size() == 1; Render.fields(\"USB\", \"DAC\")</string>
+    <string name="usb_dac_permission_denied">permissions.canAccess(USB_DAC) == false</string>
+    <string name="usb_dac_format_failed">usb.dac().supports(dsdFormat) == false; Render.fields(\"USB\", \"DAC\", \"DSD\")</string>
+    <string name="usb_dac_stream_failed">usb.dac().stream.state == FAILED; Render.fields(\"USB\", \"DAC\")</string>
+    <string name="usb_dac_disconnected">usb.dac().connected == false; Render.fields(\"USB\", \"DAC\")</string>
+    <string name="recent_audio_unavailable">recent.lastFile().isEmpty()</string>
+    <string name="recent_audio_save_failed">recent.save(file).isEmpty()</string>
+    <string name="analyze_audio_track">analysis.scan(track)</string>
+    <string name="analysis_running">analysis.state == RUNNING</string>
+    <string name="analysis_progress">analysis.progress(percent); Render.fields(\"%1$d%%\")</string>
+    <string name="analysis_ready">analysis.sourceResult()</string>
+    <string name="analysis_dsd_pcm">analysis.measure(dsd.toPcm()); Render.fields(\"DSD\", \"PCM\")</string>
+    <string name="analysis_failed">analysis.state == FAILED</string>
+    <string name="analysis_again">analysis.rescan()</string>
+    <string name="analysis_integrated">loudness.integrated</string>
+    <string name="analysis_momentary">loudness.maxMomentary</string>
+    <string name="analysis_short_term">loudness.maxShortTerm</string>
+    <string name="analysis_range">loudness.range</string>
+    <string name="analysis_true_peak">signal.truePeak</string>
+    <string name="analysis_headroom">signal.truePeakHeadroom</string>
+    <string name="analysis_plr">signal.peakToLoudness</string>
+    <string name="analysis_clipped_samples">samples.stream().filter(Sample::isClipped).count()</string>
+    <string name="analysis_leading">signal.leadingSilence</string>
+    <string name="analysis_trailing">signal.trailingSilence</string>
+    <string name="analysis_balance">signal.leftRightBalance</string>
+    <string name="analysis_side_mid">signal.sideToMidRatio</string>
+    <string name="analysis_channel_levels">signal.channelLevels</string>
+    <string name="analysis_channel_number">signal.channel(index); Render.fields(\"%1$d\")</string>
+    <string name="analysis_sample_peak">signal.samplePeak</string>
+    <string name="analysis_rms">signal.rms; Render.fields(\"RMS\")</string>
+    <string name="analysis_bit_depth">signal.pcmBitDepth; Render.fields(\"PCM\")</string>
+    <string name="analysis_duration">analysis.duration</string>
+    <string name="analysis_lufs">lufs(level); Render.fields(\"%1$.1f\", \"LUFS\")</string>
+    <string name="analysis_lu">loudnessUnits(level); Render.fields(\"%1$.1f\")</string>
+    <string name="analysis_dbtp">dbTruePeak(level); Render.fields(\"%1$.1f\", \"dBTP\")</string>
+    <string name="analysis_dbfs">dbFullScale(level); Render.fields(\"%1$.1f\", \"dBFS\")</string>
+    <string name="analysis_db">decibels(level); Render.fields(\"%1$.1f\", \"dB\")</string>
+    <string name="analysis_seconds">seconds(duration); Render.fields(\"%1$.2f\")</string>
+    <string name="analysis_bits">bits(depth); Render.fields(\"%1$d\")</string>
+    <string name="analysis_sample_count">samples.count(); Render.fields(\"%1$,d\")</string>
+    <string name="analysis_spectrogram">analysis.spectrogram()</string>
+    <string name="analysis_channel_select">spectrogram.channel</string>
+    <string name="analysis_all_channels">spectrogram.channels = ALL</string>
+    <string name="analysis_spectrogram_accessibility">spectrogram.onTap(point -&gt; show(point.time, point.frequency, point.level))</string>
+    <string name="analysis_axis_seconds">spectrogram.timeAxis(seconds); Render.fields(\"%1$.1f\")</string>
+    <string name="analysis_axis_khz">spectrogram.frequencyAxis(kilohertz); Render.fields(\"%1$.1f\", \"kHz\")</string>
+    <string name="analysis_legend_quiet">spectrogram.floor; Render.fields(\"dBFS\")</string>
+    <string name="analysis_legend_loud">spectrogram.ceiling; Render.fields(\"dBFS\")</string>
+    <string name="analysis_spectrum_time">point.time</string>
+    <string name="analysis_spectrum_frequency">point.frequency</string>
+    <string name="analysis_spectrum_level">point.level</string>
+    <string name="analysis_estimated_dr">analysis.estimatedDynamicRange</string>
+    <string name="analysis_file_size">source.fileSize</string>
+    <string name="prefer_usb_pcm">output.preferExclusive(USB_PCM)</string>
+    <string name="usb_pcm_output_route">output.route = EXCLUSIVE_USB_DAC</string>
+    <string name="usb_pcm_output_encoding">output.integerPcm(bitDepth); Render.fields(\"%1$d\", \"PCM\")</string>
+    <string name="usb_pcm_source_bits">output.sourceBitDepth</string>
+    <string name="usb_pcm_verification">output.verifyBitPerfect()</string>
+    <string name="usb_pcm_verified">output.verification == VERIFIED</string>
+    <string name="usb_pcm_unverified">output.verification == UNVERIFIED</string>
+</resources>

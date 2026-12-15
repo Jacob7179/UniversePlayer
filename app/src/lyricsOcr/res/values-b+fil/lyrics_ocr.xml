@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Basahin ang mga larawan, PDF o bitmap na subtitle nang offline</string>
+    <string name="lyrics_ocr_model">Piliin ang source kasama ng isa o dalawang file ng tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Pumili ng hindi binagong model ng wika na tessdata_fast 4.1.0.</string>
+</resources>

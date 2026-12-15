@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Skriva lokalt ljóð til tekst (upp til 12 minuttir)</string>
+    <string name="lyrics_audio_model_bad">Vel eina óbroytta ZIP-fílu við einum lítlum Vosk-modelli: en-us-0.15 ella cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Vel ljóðfíluna saman við vosk-model-small-cn-0.22.zip ella vosk-model-small-en-us-0.15.zip.</string>
+</resources>

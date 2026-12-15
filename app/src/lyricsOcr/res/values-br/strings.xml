@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Dinoiñ testenn e skeudennoù, restroù PDF pe istitloù e stumm bitmap ezlinenn</string>
+    <string name="lyrics_ocr_model">Dibabit ar restr orin hag unan pe zaou restr tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn pe kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Dibabit ur patrom yezh tessdata_fast 4.1.0 digemm.</string>
+</resources>

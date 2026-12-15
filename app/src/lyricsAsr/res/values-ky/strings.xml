@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Жергиликтүү аудиону текстке айландыруу (12 мүнөткө чейин)</string>
+    <string name="lyrics_audio_model_bad">Өзгөртүлбөгөн кичи Vosk моделинин ZIP файлын тандаңыз: en-us-0.15 же cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Аудио менен кошо vosk-model-small-cn-0.22.zip же vosk-model-small-en-us-0.15.zip файлын тандаңыз.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Reconnaître hors ligne le texte des images, PDF ou sous-titres bitmap</string>
+    <string name="lyrics_ocr_model">Sélectionnez la source avec un ou deux fichiers tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ou kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Sélectionnez un modèle de langue tessdata_fast 4.1.0 non modifié.</string>
+</resources>

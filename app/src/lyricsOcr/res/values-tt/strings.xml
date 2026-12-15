@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Рәсемнәр, PDF яки растрлы субтитрлардагы текстны интернетсыз тану</string>
+    <string name="lyrics_ocr_model">Чыганак белән бергә бер яки ике tessdata_fast 4.1.0 файлын сайлагыз: eng, chi_sim, chi_tra, jpn яки kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Үзгәртелмәгән tessdata_fast 4.1.0 тел моделен сайлагыз.</string>
+</resources>

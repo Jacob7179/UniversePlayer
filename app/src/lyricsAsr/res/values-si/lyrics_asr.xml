@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">උපාංගයේ ශ්‍රව්‍යය පෙළට හරවන්න (මිනිත්තු 12 දක්වා)</string>
+    <string name="lyrics_audio_model_bad">වෙනස් නොකළ කුඩා Vosk ආකෘතියක ZIP ගොනුවක් තෝරන්න: en-us-0.15 හෝ cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ශ්‍රව්‍ය ගොනුව සමඟ vosk-model-small-cn-0.22.zip හෝ vosk-model-small-en-us-0.15.zip තෝරන්න.</string>
+</resources>

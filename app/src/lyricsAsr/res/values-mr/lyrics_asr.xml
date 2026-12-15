@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">स्थानिक ऑडिओचे लिप्यंतरण (जास्तीत जास्त 12 मिनिटे)</string>
+    <string name="lyrics_audio_model_bad">बदल न केलेले Vosk चे छोटे मॉडेल असलेली ZIP निवडा: en-us-0.15 किंवा cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ऑडिओसोबत vosk-model-small-cn-0.22.zip किंवा vosk-model-small-en-us-0.15.zip निवडा.</string>
+</resources>

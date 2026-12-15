@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">SELECT locale FROM app_settings</string>
+    <string name="audio_preload_title">SELECT title FROM audio_preload</string>
+    <string name="audio_preload_description">INSERT INTO local_cache SELECT track_id, waveform, loudness FROM audio_analysis</string>
+    <string name="audio_preload_automatic">CREATE TRIGGER analyze_after_scan AFTER INSERT ON library CALL analyze_audio()</string>
+    <string name="audio_preload_idle">SELECT ready_analyze FROM audio_preload</string>
+    <string name="audio_preload_running">SELECT state FROM audio_preload WHERE state = \'running\'</string>
+    <string name="audio_preload_complete">SELECT \'complete\' AS library_analysis_status</string>
+    <string name="audio_preload_cancelled">SET audio_preload.state = \'stopped\'</string>
+    <string name="audio_preload_stopping">SELECT state FROM audio_preload_stopping WHERE state = \'running\'…</string>
+    <string name="audio_preload_failed">ROLLBACK audio_preload_failed; SELECT ERROR_CODE()</string>
+    <string name="audio_preload_result">SELECT %1$d AS analyzed, %2$d AS cached, %3$d AS failed</string>
+    <string name="audio_preload_count">%1$d / %2$d</string>
+    <string name="audio_preload_stop">CANCEL library_analysis</string>
+    <string name="audio_preload_continue">RESUME library_analysis</string>
+    <string name="audio_preload_start">CALL analyze_audio() FOR ALL ROWS IN library</string>
+    <string name="convolution_reverb">CALL convolve(audio, impulse_response)</string>
+    <string name="impulse_response">TABLE impulse_response</string>
+    <string name="impulse_response_select">SELECT local_audio WHERE duration &lt;= INTERVAL \'6\' SECOND</string>
+    <string name="impulse_response_loading">SELECT state FROM impulse_response WHERE state = \'running\'…</string>
+    <string name="impulse_response_clear">DELETE FROM impulse_response</string>
+    <string name="impulse_response_failed">ROLLBACK; SELECT readable_audio WHERE duration &lt;= INTERVAL \'6\' SECOND</string>
+    <string name="convolution_mix">SET reverb.wet_mix = :ratio</string>
+    <string name="convolution_pcm_only">CHECK (output = \'Android PCM\')</string>
+    <string name="crossfeed">TABLE headphone_crossfeed</string>
+    <string name="crossfeed_off">SET crossfeed = FALSE</string>
+    <string name="crossfeed_gentle">SET crossfeed.state = \'gentle\'</string>
+    <string name="crossfeed_default">SET crossfeed.state = \'default\'</string>
+    <string name="crossfeed_strong">SET crossfeed.state = \'strong\'</string>
+    <string name="crossfeed_mix">SELECT mix FROM crossfeed</string>
+    <string name="crossfeed_percent">%1$d%%</string>
+    <string name="crossfeed_stereo_pcm">CHECK (output = \'Android PCM\' AND channels = 2)</string>
+    <string name="eq_dynamics">TABLE dynamics</string>
+    <string name="eq_dynamics_pcm_only">CHECK (output_format = \'PCM\')</string>
+    <string name="eq_compressor">TABLE compressor</string>
+    <string name="eq_compressor_threshold">SELECT threshold FROM eq_compressor</string>
+    <string name="eq_compressor_ratio">SELECT ratio FROM eq_compressor</string>
+    <string name="eq_compressor_knee">SELECT knee FROM eq_compressor</string>
+    <string name="eq_compressor_attack">SELECT attack FROM eq_compressor</string>
+    <string name="eq_dynamics_release">SELECT release FROM eq_dynamics</string>
+    <string name="eq_compressor_makeup">SELECT makeup FROM eq_compressor</string>
+    <string name="eq_limiter_input_gain">SELECT input_gain FROM eq_limiter</string>
+    <string name="eq_limiter_ceiling">SELECT ceiling FROM eq_limiter</string>
+    <string name="eq_dynamics_db">%1$.1f dB</string>
+    <string name="eq_dynamics_ratio">%1$.1f:1</string>
+    <string name="eq_dynamics_ms">%1$.0f ms</string>
+    <string name="backup_title">SELECT title FROM backup</string>
+    <string name="backup_export">EXPORT backup</string>
+    <string name="backup_open">OPEN backup</string>
+    <string name="backup_previous">SELECT previous FROM backup</string>
+    <string name="backup_reconnect">SELECT music_folder FROM picker</string>
+    <string name="backup_pending_files">SELECT %1$d AS files WHERE reconnect_required = TRUE</string>
+    <string name="backup_working">SELECT state FROM backup WHERE state = \'running\'</string>
+    <string name="backup_contents">BACKUP TABLE library, playlists, queues, saved_lyrics, listening_history, settings; BACKUP FILES tracks SEPARATELY</string>
+    <string name="backup_switch_confirmation">BEGIN; UPDATE libraries SET previous = current, current = :selected; SET playlist_auto_sync = FALSE; COMMIT; CALL reopen_app()</string>
+    <string name="backup_restore_confirm">RESTORE backup</string>
+    <string name="backup_switch">USE library</string>
+    <string name="backup_preview_counts">SELECT %1$d AS tracks, %2$d AS playlists</string>
+    <string name="backup_saved">SET backup.state = \'saved\'</string>
+    <string name="backup_failed">ROLLBACK backup_failed; SELECT ERROR_CODE()</string>
+    <string name="listening_stats">SELECT stats FROM listening</string>
+    <string name="listening_history">SELECT history FROM listening</string>
+    <string name="listening_daily">SELECT daily FROM listening</string>
+    <string name="listening_period">SELECT period FROM listening</string>
+    <string name="listening_today">WHERE listened_on = CURRENT_DATE</string>
+    <string name="listening_week">WHERE listened_on &gt;= CURRENT_DATE - INTERVAL \'7\' DAY</string>
+    <string name="listening_thirty_days">WHERE listened_on &gt;= CURRENT_DATE - INTERVAL \'30\' DAY</string>
+    <string name="listening_month">WHERE DATE_TRUNC(\'month\', listened_on) = DATE_TRUNC(\'month\', CURRENT_DATE)</string>
+    <string name="listening_year">WHERE EXTRACT(YEAR FROM listened_on) = EXTRACT(YEAR FROM CURRENT_DATE)</string>
+    <string name="listening_all">SELECT * FROM listening_history</string>
+    <string name="listening_custom">WHERE listened_on BETWEEN :start_date AND :end_date</string>
+    <string name="listening_range_label">%1$s – %2$s</string>
+    <string name="listening_start_date">SELECT start_date FROM listening</string>
+    <string name="listening_end_date">SELECT end_date FROM listening</string>
+    <string name="listening_invalid_dates">CHECK (DATE_FORMAT = \'YYYY-MM-DD\' AND start_date &lt;= end_date)</string>
+    <string name="listening_apply">COMMIT listening_apply</string>
+    <string name="listening_current">SET listening.state = \'selected\'</string>
+    <string name="listening_time">SELECT time FROM listening</string>
+    <string name="listening_plays">SELECT plays FROM listening</string>
+    <string name="listening_completions">SELECT completions FROM listening</string>
+    <string name="listening_count_rule">SELECT elapsed &gt;= LEAST(INTERVAL \'30\' SECOND, duration / 2) AS counted, playhead = duration AND start_time = 0 AND seek_count = 0 AS finished</string>
+    <string name="listening_day_counts">SELECT %1$d AS counted, %2$d AS finished</string>
+    <string name="listening_empty">SELECT * FROM listening WHERE listening_was_recorded_range_count = 0</string>
+    <string name="listening_top_tracks">SELECT track_id FROM listening_history GROUP BY track_id ORDER BY COUNT(*) DESC</string>
+    <string name="listening_top_artists">SELECT artist FROM listening_history GROUP BY artist ORDER BY COUNT(*) DESC</string>
+    <string name="listening_top_albums">SELECT album FROM listening_history GROUP BY album ORDER BY COUNT(*) DESC</string>
+    <string name="library">SELECT * FROM library</string>
+    <string name="search">WHERE title LIKE :query</string>
+    <string name="settings">TABLE settings</string>
+    <string name="playback_settings">SELECT settings FROM playback</string>
+    <string name="theme_mode">SELECT mode FROM theme</string>
+    <string name="now_playing">SELECT * FROM queue WHERE position = playhead</string>
+    <string name="songs">SELECT * FROM tracks</string>
+    <string name="albums">SELECT DISTINCT album FROM tracks</string>
+    <string name="artists">SELECT DISTINCT artist FROM tracks</string>
+    <string name="playlists">SELECT * FROM playlists</string>
+    <string name="favorites">SELECT * FROM tracks WHERE favorite = TRUE</string>
+    <string name="history">TABLE recently_played</string>
+    <string name="recently_added">TABLE recently_added</string>
+    <string name="genres">TABLE genres</string>
+    <string name="folders">TABLE folders</string>
+    <string name="unknown_folder">TABLE unfiled</string>
+    <string name="unknown_artist">TABLE unknown_artist</string>
+    <string name="import_audio">IMPORT music</string>
+    <string name="import_folder">SELECT folder FROM picker</string>
+    <string name="scan_device">CALL scan(device)</string>
+    <string name="refresh_library">REFRESH MATERIALIZED VIEW library</string>
+    <string name="empty_library">INSERT INTO music_library VALUES (:selection)</string>
+    <string name="empty_collection">SELECT * FROM songs_here_yet WHERE songs_here_yet_count = 0</string>
+    <string name="loading">SELECT state FROM loading WHERE state = \'running\'</string>
+    <string name="search_hint">WHERE title LIKE :q OR artist LIKE :q OR album LIKE :q OR playlist LIKE :q</string>
+    <string name="no_results">SELECT * FROM results WHERE results_count = 0</string>
+    <string name="filter_songs">TABLE filter_songs</string>
+    <string name="all_songs">TABLE all_songs</string>
+    <string name="imported">SELECT %1$d AS indexed, %2$d AS skipped</string>
+    <string name="operation_failed">ROLLBACK could_not_complete_operation; SELECT ERROR_CODE()</string>
+    <string name="previous">SET playhead = playhead - 1</string>
+    <string name="next">SET playhead = playhead + 1</string>
+    <string name="back">ROLLBACK TO previous_view</string>
+    <string name="close">CLOSE current_view</string>
+    <string name="more">TABLE more_options</string>
+    <string name="shuffle">ORDER BY RANDOM()</string>
+    <string name="shuffle_on">SET shuffle = TRUE</string>
+    <string name="shuffle_off">SET shuffle = FALSE</string>
+    <string name="repeat_off">SET repeat_count = 0</string>
+    <string name="repeat_all">SET repeat_target = entire_queue</string>
+    <string name="repeat_one">SET repeat_target = current_track</string>
+    <string name="player_audio_output">TABLE audio_output</string>
+    <string name="player_audio_output_unavailable">SELECT NULL AS audio_output_selection_is_unavailable</string>
+    <string name="queue">TABLE queue</string>
+    <string name="up_next">RESUME playing</string>
+    <string name="queue_from_local_library">SELECT from_local_library FROM queue</string>
+    <string name="clear_upcoming">DELETE FROM queue WHERE position &gt; playhead</string>
+    <string name="clear_queue_history">DELETE FROM queue WHERE position &lt; playhead</string>
+    <string name="add_songs_to_queue">INSERT INTO queue SELECT track_id FROM selected_tracks</string>
+    <string name="queue_song_search">WHERE title LIKE :q OR artist LIKE :q OR album LIKE :q</string>
+    <plurals name="queue_song_selection">
+        <item quantity="other">SELECT %d AS songs_selected</item>
+    </plurals>
+    <string name="play_next">INSERT INTO queue(position, track) VALUES (playhead + 1, :track)</string>
+    <string name="play_later">INSERT INTO queue(track) VALUES (:track)</string>
+    <string name="move_up">UPDATE queue SET position = position - 1 WHERE track_id = :selected</string>
+    <string name="move_down">UPDATE queue SET position = position + 1 WHERE track_id = :selected</string>
+    <string name="remove">DELETE FROM remove</string>
+    <string name="new_playlist">CREATE playlist</string>
+    <string name="import_playlist">IMPORT playlist</string>
+    <string name="export_playlist">EXPORT playlist</string>
+    <string name="playlist_imported">SELECT %1$d AS imported, %2$d AS unmatched</string>
+    <string name="playlist_exported">SELECT %1$d AS exported_playlist_tracks</string>
+    <string name="playlist_no_matches">SELECT * FROM playlists INNER JOIN library USING (track_id) HAVING COUNT(*) = 0</string>
+    <string name="playlist_sync">TABLE playlist_sync</string>
+    <string name="playlist_sync_choose_folder">MERGE INTO folder USING sync_source</string>
+    <string name="playlist_sync_now">MERGE INTO now USING sync_source</string>
+    <string name="playlist_sync_running">SELECT state FROM playlist_sync WHERE state = \'running\'</string>
+    <string name="playlist_sync_automatic">MERGE INTO opening_app USING sync_source</string>
+    <string name="playlist_sync_results">MERGE INTO results USING sync_source</string>
+    <string name="playlist_sync_no_results">SELECT * FROM playlist_sync WHERE sync_results_available_count = 0</string>
+    <string name="playlist_sync_disconnect">SELECT disconnect FROM playlist_sync</string>
+    <string name="playlist_sync_summary">SELECT %1$d AS imported, %2$d AS exported, %3$d AS conflict_copies, %4$d AS issues</string>
+    <string name="playlist_sync_up_to_date">SELECT * FROM playlists WHERE last_modified = last_synced</string>
+    <string name="playlist_sync_folder_failed">ROLLBACK playlist_sync_folder_failed; SELECT ERROR_CODE()</string>
+    <string name="playlist_sync_folder_copy">SELECT %1$s AS folder_copy</string>
+    <string name="playlist_sync_unmatched">SELECT %1$d AS unmatched</string>
+    <string name="playlist_sync_missing">SELECT * FROM playlists WHERE linked_file IS NULL</string>
+    <string name="playlist_sync_unavailable">ROLLBACK playlist_sync_unavailable; SELECT ERROR_CODE()</string>
+    <string name="playlist_sync_changed">IF version &lt;&gt; synced_version THEN CALL sync_playlists(); END IF</string>
+    <string name="playlist_sync_recovery_pending">SELECT %1$d AS recovery_pending</string>
+    <string name="name">TABLE name</string>
+    <string name="save">COMMIT</string>
+    <string name="cancel">ROLLBACK</string>
+    <string name="rename">ALTER rename RENAME TO :name</string>
+    <string name="delete_playlist">DROP playlist</string>
+    <string name="delete_playlist_prompt">DELETE FROM playlists WHERE name = \'%1$s\'?</string>
+    <string name="add_to_playlist">INSERT INTO playlist VALUES (:selection)</string>
+    <string name="remove_from_playlist">DELETE FROM playlist</string>
+    <string name="favorite">UPDATE tracks SET favorite = TRUE</string>
+    <string name="unfavorite">UPDATE tracks SET favorite = FALSE</string>
+    <string name="rate_song">TABLE rate_song</string>
+    <string name="song_rating">TABLE rating</string>
+    <string name="song_rating_none">SELECT * FROM song_rating WHERE rating_count = 0</string>
+    <string name="possible_duplicates">TABLE possible_duplicates</string>
+    <string name="no_possible_duplicates">SELECT * FROM matching_songs_found WHERE matching_songs_found_count = 0</string>
+    <string name="duplicate_keep_instructions">CHECK (COUNT(retained_version) &gt;= 1) GROUP BY duplicate_group</string>
+    <string name="duplicate_audition_hint">CALL play(:tapped_version); UPDATE versions SET retained = :checked</string>
+    <string name="duplicate_keep_version">UPDATE version SET retained = TRUE</string>
+    <string name="duplicate_uncheck_version">SELECT mark_version_removal FROM duplicate</string>
+    <string name="duplicate_keep_recommended">UPDATE recommended_versions SET retained = TRUE</string>
+    <string name="duplicate_keep_all">UPDATE all_versions SET retained = TRUE</string>
+    <string name="duplicate_remove_selected">SELECT remove_selected FROM duplicate</string>
+    <string name="duplicate_remove">DELETE FROM library</string>
+    <string name="duplicate_working">SELECT state FROM duplicate WHERE state = \'running\'…</string>
+    <string name="duplicate_catalog_changed">SELECT library_changed_review_groups_again FROM duplicate</string>
+    <string name="duplicate_remove_details">BEGIN; UPDATE playlists, favorites, listening_history SET track = :retained; DELETE FROM library WHERE version = :duplicate; COMMIT</string>
+    <plurals name="duplicate_remove_title">
+        <item quantity="other">SELECT %d AS remove_versions</item>
+    </plurals>
+    <plurals name="duplicate_removed">
+        <item quantity="other">SELECT %d AS removed_versions_library</item>
+    </plurals>
+    <plurals name="duplicate_marked">
+        <item quantity="other">SELECT %d AS versions_marked_removal</item>
+    </plurals>
+    <plurals name="song_rating_stars">
+        <item quantity="other">SELECT %d AS stars</item>
+    </plurals>
+    <string name="lyrics">TABLE lyrics</string>
+    <string name="no_lyrics">SELECT * FROM local_lyrics WHERE local_lyrics_count = 0</string>
+    <string name="attach_lyrics">SELECT lyrics_file FROM picker</string>
+    <string name="sleep_timer">TABLE sleep_timer</string>
+    <string name="timer_off">SET timer = FALSE</string>
+    <string name="timer_minutes">%1$d min</string>
+    <string name="timer_remaining">SELECT %1$s AS stops</string>
+    <string name="theme">TABLE appearance</string>
+    <string name="waveform_progress">TABLE waveform_progress_bar</string>
+    <string name="waveform_height">TABLE waveform_height</string>
+    <string name="waveform_height_short">SET waveform_height.state = \'short\'</string>
+    <string name="waveform_height_medium">SET waveform_height.state = \'medium\'</string>
+    <string name="waveform_height_tall">SET waveform_height.state = \'tall\'</string>
+    <string name="spectrum_style">SELECT style FROM spectrum</string>
+    <string name="spectrum_off">SET spectrum = FALSE</string>
+    <string name="spectrum_bars">SET spectrum.style = \'bars\'</string>
+    <string name="spectrum_line">SET spectrum.style = \'line\'</string>
+    <string name="spectrum_dots">SET spectrum.style = \'dots\'</string>
+    <string name="spectrum_color">SELECT color FROM spectrum</string>
+    <string name="spectrum_color_white">SET spectrum_color.state = \'white\'</string>
+    <string name="spectrum_color_artwork">SET spectrum.color = artwork.color</string>
+    <string name="theme_system">SET theme.state = \'system\'</string>
+    <string name="theme_light">SET theme.state = \'light\'</string>
+    <string name="theme_dark">SET theme.state = \'dark\'</string>
+    <string name="sort">ORDER BY :track_field</string>
+    <string name="sort_title">ORDER BY title</string>
+    <string name="sort_artist">ORDER BY artist</string>
+    <string name="sort_album">ORDER BY album</string>
+    <string name="sort_added">ORDER BY date_added</string>
+    <string name="sort_duration">ORDER BY duration</string>
+    <string name="sort_descending">ORDER BY sort_key DESC</string>
+    <string name="sort_ascending">ORDER BY sort_key ASC</string>
+    <string name="lyric_size">TABLE lyrics_text_size</string>
+    <string name="keep_lyrics_awake">SET screen_timeout = NULL WHERE active_view = \'lyrics\'</string>
+    <string name="details">TABLE file_details</string>
+    <string name="importing">SELECT state FROM importing WHERE state = \'running\'</string>
+    <plurals name="song_count">
+        <item quantity="other">SELECT %1$d AS tracks</item>
+    </plurals>
+    <string name="progress">TABLE playback_position</string>
+    <string name="player_media_volume">TABLE media_volume</string>
+    <string name="follow_lyrics">SELECT * FROM lyrics WHERE line_time &lt;= playhead ORDER BY line_time DESC LIMIT 1</string>
+    <string name="lyrics_focus">SET active_view = \'lyrics\'</string>
+    <string name="lyrics_show_controls">SET playback_controls = TRUE</string>
+    <string name="lyric_timing">TABLE timing</string>
+    <string name="lyric_delay_value">%1$+.1f s</string>
+    <string name="lyric_earlier">TABLE earlier</string>
+    <string name="lyric_later">TABLE later</string>
+    <string name="lyric_tap_sync">TABLE tap_lyrics_sync</string>
+    <string name="lyric_tap_sync_hint">UPDATE lyrics SET line_time = line_time + :offset WHERE track = current_track</string>
+    <string name="lyric_tap_sync_play">CALL play(song_first)</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="other">CHECK (ABS(line_time - playhead) &lt;= %1$d seconds)</item>
+    </plurals>
+    <string name="lyric_tap_synced">TABLE lyrics_synced_song</string>
+    <string name="lyric_reset_timing">ALTER timing SET DEFAULT</string>
+    <string name="equalizer">TABLE equalizer</string>
+    <string name="eq_enabled">SET equalizer = TRUE</string>
+    <string name="eq_mode">TABLE equalizer_mode</string>
+    <string name="eq_graphic">TABLE graphic</string>
+    <string name="eq_parametric">TABLE parametric</string>
+    <string name="eq_presets">TABLE presets</string>
+    <string name="eq_save_preset">COMMIT current_preset</string>
+    <string name="eq_delete_preset">DROP preset</string>
+    <string name="eq_remove">DELETE FROM eq_remove</string>
+    <string name="eq_import">IMPORT EQ_preset</string>
+    <string name="eq_export">EXPORT EQ_preset</string>
+    <string name="eq_export_json">SELECT preset FORMAT \'UniversePlayer (.json)\'</string>
+    <string name="eq_export_text">SELECT filters, preamp FORMAT \'.txt\'</string>
+    <string name="eq_imported_name">TABLE imported_preset</string>
+    <string name="eq_import_success">TABLE EQ_preset_imported_applied</string>
+    <string name="eq_export_success">SET eq_export.state = \'exported\'</string>
+    <string name="eq_preamp">TABLE preamp</string>
+    <string name="eq_headroom">TABLE automatic_headroom</string>
+    <string name="eq_limiter">TABLE sample_peak_limiter</string>
+    <string name="pause_on_usb_audio_connect">CREATE TRIGGER pause_on_usb AFTER INSERT ON USB_audio CALL pause()</string>
+    <string name="pause_on_bluetooth_audio_connect">CREATE TRIGGER pause_on_bluetooth AFTER INSERT ON Bluetooth_audio CALL pause()</string>
+    <string name="eq_response">TABLE frequency_response</string>
+    <string name="eq_sample_rate">TABLE sample_rate</string>
+    <string name="eq_effective_preamp">TABLE effective_preamp</string>
+    <string name="eq_peak">TABLE peak_response</string>
+    <string name="eq_pcm_only">CHECK (output = \'Android PCM\')</string>
+    <string name="eq_above_nyquist">SELECT %1$s AS above_output_range</string>
+    <string name="eq_unavailable_bands">SELECT %1$d AS eq_unavailable_bands</string>
+    <string name="eq_add_filter">INSERT INTO filter VALUES (:selection)</string>
+    <string name="eq_edit_filter">UPDATE filter SET field = :value</string>
+    <string name="eq_remove_filter">DELETE FROM filter</string>
+    <string name="eq_filter_type">SELECT type FROM eq_filter</string>
+    <string name="eq_frequency">TABLE frequency_Hz</string>
+    <string name="eq_gain">TABLE gain_dB</string>
+    <string name="eq_quality">TABLE q_factor</string>
+    <string name="eq_filter_enabled">SET filter = TRUE</string>
+    <string name="eq_filter_off">SET eq_filter = FALSE</string>
+    <string name="eq_filter_ranges">CHECK (frequency_Hz BETWEEN 10 AND 40000 AND gain_dB BETWEEN -24 AND +24 AND Q BETWEEN 0.1 AND 30)</string>
+    <string name="eq_filter_item">SELECT %1$d AS filter, %2$s AS type</string>
+    <string name="eq_filter_summary">%1$s · Q %2$.2f</string>
+    <string name="eq_filter_gain_summary">%1$s · %2$s · Q %3$.2f</string>
+    <string name="eq_peaking">SET eq.filter_type = \'eq_peaking\'</string>
+    <string name="eq_low_shelf">SET eq.filter_type = \'eq_low_shelf\'</string>
+    <string name="eq_high_shelf">SET eq.filter_type = \'eq_high_shelf\'</string>
+    <string name="eq_low_pass">SET eq.filter_type = \'eq_low_pass\'</string>
+    <string name="eq_high_pass">SET eq.filter_type = \'eq_high_pass\'</string>
+    <string name="eq_band_pass">SET eq.filter_type = \'eq_band_pass\'</string>
+    <string name="eq_notch">SET eq.filter_type = \'eq_notch\'</string>
+    <string name="eq_all_pass">SET eq.filter_type = \'eq_all_pass\'</string>
+    <string name="replay_gain">TABLE volume_normalization</string>
+    <string name="replay_gain_off">SET replay_gain = FALSE</string>
+    <string name="replay_gain_track">GROUP BY track</string>
+    <string name="replay_gain_album">GROUP BY album</string>
+    <string name="equalizer_flat">SET equalizer.state = \'flat\'</string>
+    <string name="equalizer_bass">TABLE bass_boost</string>
+    <string name="equalizer_vocal">SET equalizer.state = \'vocal\'</string>
+    <string name="equalizer_bright">SET equalizer.state = \'bright\'</string>
+    <string name="lyrics_overlay">SELECT overlay FROM lyrics</string>
+    <string name="reorder_queue">UPDATE queue SET position = :order</string>
+    <string name="queue_empty">SELECT * FROM queue WHERE upcoming_songs_count = 0</string>
+    <string name="edit_tags">UPDATE tags SET field = :value</string>
+    <string name="tag_album_artist">SELECT album_artist FROM tag</string>
+    <string name="tag_genre">SELECT genre FROM tag</string>
+    <string name="tag_date">SELECT date FROM tag</string>
+    <string name="tag_cover">SELECT cover FROM tag</string>
+    <string name="tag_choose_cover">SELECT cover_artwork FROM picker</string>
+    <string name="tag_cover_selected">SET tag.state = \'selected\'</string>
+    <string name="tag_remove_cover">UPDATE audio_tags SET cover = NULL</string>
+    <string name="tag_keep_cover">SELECT cover FROM original_audio</string>
+    <string name="tags_saved">TABLE tags_saved_audio_file</string>
+    <string name="tag_read_failed">SELECT ERROR_CODE() FROM audio_tags</string>
+    <string name="tag_save_failed">ROLLBACK audio_tags</string>
+    <string name="tag_write_access_required">GRANT UPDATE ON original_audio TO app</string>
+    <string name="tag_refresh_failed">COMMIT; REFRESH MATERIALIZED VIEW library</string>
+    <string name="tag_backup_retained">ROLLBACK; SELECT original_audio FROM app_storage</string>
+    <string name="playback_behavior">SELECT behavior FROM playback</string>
+    <string name="song_transitions">TABLE song_transitions</string>
+    <string name="playback_rate">SELECT rate FROM playback</string>
+    <string name="playback_speed">SELECT speed FROM playback</string>
+    <string name="playback_speed_multiplier">%1$s×</string>
+    <string name="playback_pitch">SELECT pitch FROM playback</string>
+    <string name="pitch_semitones">%1$+d semitones</string>
+    <string name="original_pitch">TABLE original_pitch</string>
+    <string name="reset_playback_rate">ALTER speed_pitch SET DEFAULT</string>
+    <string name="playback_rate_rejected">ROLLBACK playback_rate; SELECT speed, pitch FROM output_defaults</string>
+    <string name="playback_rate_dsd">SET rate = 1, pitch_shift = 0 WHERE output = \'USB\' AND format = \'DSD\'</string>
+    <string name="transition_songs">SET track_transitions = TRUE</string>
+    <string name="transition_style">TABLE transition_style</string>
+    <string name="crossfade">SET transition_mode = \'crossfade\'</string>
+    <string name="smart_mix">SET transition_mode = \'smart_mix\'</string>
+    <string name="crossfade_active">SELECT 1 FROM mixer WHERE fade_position BETWEEN 0 AND 1</string>
+    <string name="smart_mix_active">SELECT 1 FROM mixer WHERE mode = \'smart_mix\' AND active = TRUE</string>
+    <string name="tempo_matching_active">UPDATE mixer SET target_bpm = next_track.bpm</string>
+    <string name="crossfade_duration">TABLE crossfade_duration</string>
+    <string name="crossfade_seconds">%1$d s</string>
+    <string name="gapless_playback">SET playback_gap = INTERVAL \'0\' SECOND</string>
+    <string name="skip_unavailable_tracks">SELECT * FROM queue WHERE available = TRUE ORDER BY position</string>
+    <string name="local_autoplay">TABLE autoplay</string>
+    <string name="local_autoplay_suggestion">SELECT * FROM library ORDER BY relevance DESC LIMIT 1</string>
+    <string name="local_autoplay_suspended">SET autoplay = CASE WHEN repeat_mode &lt;&gt; 0 THEN \'waiting\' ELSE \'active\' END</string>
+    <string name="restart_with_previous">SET playhead = CASE WHEN elapsed &gt;= INTERVAL \'3\' SECOND THEN 0 ELSE previous_start END</string>
+    <string name="restore_playback_position">SET playhead = saved_position</string>
+    <string name="resume_playback_on_launch">IF last_state = \'playing\' THEN CALL resume_on_launch(); END IF</string>
+    <string name="allow_concurrent_playback">SET audio_exclusive = FALSE</string>
+    <string name="lyrics_translations">SELECT lyrics_translation</string>
+    <string name="lyrics_pronunciation">SELECT pronunciation</string>
+    <string name="lyrics_highlight_words">SELECT highlight_words FROM lyrics</string>
+    <string name="lyrics_companion_size">SELECT companion_size FROM lyrics</string>
+    <string name="lyrics_overlay_settings">SELECT settings FROM lyrics_overlay</string>
+    <string name="lyrics_overlay_size">SELECT size FROM lyrics_overlay</string>
+    <string name="lyrics_overlay_translations">SET overlay_translation = TRUE</string>
+    <string name="lyrics_overlay_next_line">SELECT line FROM lyrics WHERE line_time &gt; playhead ORDER BY line_time LIMIT 1</string>
+    <string name="queue_history">SELECT history FROM queue</string>
+    <string name="lyrics_options">SELECT options FROM lyrics</string>
+    <string name="pause_following_lyrics">SET following_playback = \'paused\'</string>
+    <string name="player_artwork">TABLE album_artwork</string>
+    <string name="player_background">TABLE player_background</string>
+    <string name="player_background_while_playing">SET background.animation = (playback.state = \'running\')</string>
+    <string name="player_background_always">SET background.animation = TRUE</string>
+    <string name="player_background_still">SET background.color = artwork.color, background.animation = FALSE</string>
+    <string name="player_background_theme">SET background.color = theme.color</string>
+    <string name="player_background_speed">SELECT speed FROM player_background</string>
+    <string name="most_played">ORDER BY play_count DESC</string>
+    <string name="smart_playlist">CREATE VIEW smart_playlist AS SELECT * FROM tracks WHERE :rules</string>
+    <string name="new_smart_playlist">CREATE smart_playlist</string>
+    <string name="edit_smart_playlist">ALTER VIEW smart_playlist AS SELECT * FROM tracks WHERE :rules</string>
+    <string name="smart_playlist_empty">SELECT * FROM tracks WHERE matches_rules = TRUE HAVING COUNT(*) = 0</string>
+    <string name="smart_playlist_presets">SELECT template FROM picker</string>
+    <string name="smart_match">WHERE :rule</string>
+    <string name="smart_match_all">WHERE rule_1 AND rule_2</string>
+    <string name="smart_match_any">WHERE rule_1 OR rule_2</string>
+    <string name="smart_add_rule">INSERT INTO rule VALUES (:selection)</string>
+    <string name="smart_edit_rule">UPDATE rule SET field = :value</string>
+    <string name="smart_save_rule">COMMIT rule</string>
+    <string name="smart_remove_rule">DELETE FROM rule</string>
+    <string name="smart_sort_direction">TABLE sort_direction</string>
+    <string name="smart_ascending">ORDER BY sort_key ASC</string>
+    <string name="smart_track_limit">LIMIT :track_count</string>
+    <string name="smart_time_limit">WHERE SUM(duration_min) &lt;= :max_min</string>
+    <string name="smart_no_limit">LIMIT ALL</string>
+    <string name="smart_preview">EXPLAIN SELECT * FROM tracks WHERE :rules</string>
+    <string name="smart_rule_detail">%1$s · %2$s</string>
+    <string name="smart_rule_field">SELECT field FROM smart_rule</string>
+    <string name="smart_rule_condition">SELECT condition FROM smart_rule</string>
+    <string name="smart_rule_days">SELECT days FROM smart_rule</string>
+    <string name="smart_rule_seconds">SELECT seconds FROM smart_rule</string>
+    <string name="smart_rule_number">SELECT number FROM smart_rule</string>
+    <string name="smart_rule_text">SELECT text FROM smart_rule</string>
+    <string name="smart_rule_genre">SELECT genre FROM smart_rule</string>
+    <string name="smart_rule_folder">SELECT folder FROM smart_rule</string>
+    <string name="smart_rule_play_count">CALL play(count)</string>
+    <string name="smart_rule_last_played">SELECT last_played FROM smart_rule</string>
+    <string name="smart_rule_is_favorite">WHERE favorite = TRUE</string>
+    <string name="smart_rule_not_favorite">WHERE favorite = FALSE</string>
+    <string name="smart_rule_is">WHERE field = :value</string>
+    <string name="smart_rule_is_not">WHERE field &lt;&gt; :value</string>
+    <string name="smart_rule_contains">WHERE field LIKE CONCAT(\'*\', :term, \'*\')</string>
+    <string name="smart_rule_excludes">WHERE field NOT LIKE CONCAT(\'*\', :term, \'*\')</string>
+    <string name="smart_rule_at_least">WHERE field &gt;= :value</string>
+    <string name="smart_rule_at_most">WHERE field &lt;= :value</string>
+    <string name="smart_rule_in_last_days">SELECT in_last_days FROM smart_rule</string>
+    <string name="smart_rule_not_in_last_days">SELECT not_in_last_days FROM smart_rule</string>
+    <plurals name="smart_rule_in_last_summary">
+        <item quantity="other">SELECT %1$s AS last_days</item>
+    </plurals>
+    <plurals name="smart_rule_outside_last_summary">
+        <item quantity="other">SELECT %1$s AS outside_last_days</item>
+    </plurals>
+    <string name="smart_rule_seconds_value">%1$s s</string>
+    <string name="smart_invalid_limit">CHECK (track_limit &gt; 0 OR track_limit IS NULL)</string>
+    <string name="playback_queues">SELECT queues FROM playback</string>
+    <string name="session_queue">TABLE session_queue</string>
+    <string name="current_queue">SET current.state = \'current\'</string>
+    <string name="queue_preview">SELECT preview FROM queue</string>
+    <string name="save_current_queue">COMMIT current_queue</string>
+    <string name="switch_queue">USE queue</string>
+    <string name="play_queue">CALL play(queue)</string>
+    <string name="delete_saved_queue">DROP queue</string>
+    <string name="delete_active_queue_prompt">DELETE FROM queues WHERE name = \'%1$s\'; SET current_queue = session_queue?</string>
+    <string name="delete_queue_prompt">DELETE FROM queues WHERE name = \'%1$s\'?</string>
+    <string name="play_in_new_queue">CALL play(new_queue)</string>
+    <string name="add_to_saved_queue">INSERT INTO saved_queue VALUES (:selection)</string>
+    <plurals name="queue_missing_tracks">
+        <item quantity="other">SELECT %1$d AS tracks_are_unavailable</item>
+    </plurals>
+    <string name="edit_lyrics">UPDATE lyrics SET field = :value</string>
+    <string name="export_lyrics">EXPORT lyrics</string>
+    <string name="lyrics_exported">SET lyrics.state = \'exported\'</string>
+    <string name="lyrics_source">SELECT source FROM lyrics</string>
+    <string name="synchronize_lyrics">CALL align_timestamps(synchronize_lyrics)</string>
+    <string name="lyrics_text">SELECT text FROM lyrics</string>
+    <string name="lyrics_lrc_source">SELECT LRC_source FROM lyrics</string>
+    <string name="lyrics_ttml_source">SELECT TTML_source FROM lyrics</string>
+    <string name="lyrics_too_long">CHECK (LENGTH(lyrics) &lt;= editor_limit)</string>
+    <string name="lyrics_draft_write_failed">ROLLBACK lyrics_draft_write_failed; SELECT ERROR_CODE()</string>
+    <string name="lyrics_invalid_source">CHECK (lyrics IS NOT NULL OR IS_VALID(timed_lyrics))</string>
+    <string name="lyrics_draft_recovered">RESTORE lyrics_draft FROM recovery</string>
+    <string name="discard_lyrics_draft">ROLLBACK draft</string>
+    <string name="lyrics_discard_prompt">ROLLBACK TO saved_lyrics?</string>
+    <string name="restore_original_lyrics">RESTORE original_lyrics</string>
+    <string name="lyrics_restore_prompt">DELETE FROM lyrics_overrides WHERE track = current_track; SELECT lyrics FROM library?</string>
+    <string name="lyrics_convert_to_lrc">INSERT INTO LRC_drafts SELECT * FROM current_draft</string>
+    <string name="lyrics_convert_prompt">INSERT INTO lrc_draft SELECT main_lyrics, translation, line_time FROM lyrics</string>
+    <string name="lyrics_enter_text">INSERT INTO lyrics_text VALUES (:selection)</string>
+    <string name="lyrics_play_edited_track">CALL play(:edited_track); CALL sync_lyrics()</string>
+    <string name="lyrics_stamp_now">SELECT %1$s AS stamp</string>
+    <string name="lyrics_replay_line">CALL play(line)</string>
+    <string name="lyrics_clear_timestamp">UPDATE lyrics SET line_time = NULL WHERE line_id = :selected</string>
+    <string name="lyrics_stamp_outside_range">CHECK (line_time BETWEEN :min AND :max AND NOT EXISTS (SELECT 1 FROM overlapping_lines))</string>
+    <string name="lyrics_line_selection">SELECT %1$d AS line, %2$d AS line_count</string>
+    <string name="playback_widget">SELECT widget FROM playback</string>
+    <string name="playback_widget_description">CALL home_screen.resume_music(); CALL home_screen.control_music()</string>
+    <string name="widget_choose_music">SELECT music FROM picker</string>
+    <string name="replay_gain_scan">CALL scan_ReplayGain(library)</string>
+    <string name="replay_gain_scan_local">INSERT INTO app_storage.ReplayGain SELECT track_gain, album_gain FROM measured_gains</string>
+    <string name="replay_gain_scan_result">SELECT %1$d AS tracks, %2$d AS albums, %3$d AS skipped</string>
+    <string name="replay_gain_scan_stop">CANCEL ReplayGain_scan</string>
+    <string name="replay_gain_scan_cancelled">SET replay_gain.state = \'stopped\'</string>
+    <string name="replay_gain_scan_failed">ROLLBACK replay_gain_scan_failed; SELECT ERROR_CODE()</string>
+    <string name="replay_gain_preamp">SELECT preamp.ReplayGain FROM replay_gain</string>
+    <string name="replay_gain_decibels">%1$d dB</string>
+    <string name="replay_gain_prevent_clipping">CHECK (gain_dB + peak_dB &lt;= 0)</string>
+    <string name="replay_gain_tags_title">UPDATE ReplayGain_tags SET value = :input</string>
+    <string name="replay_gain_tags_description">COMMIT measured_gains_audio_files</string>
+    <string name="replay_gain_tags_preparing">SELECT state FROM replay_gain_tags WHERE state = \'running\'</string>
+    <string name="replay_gain_tags_confirm">UPDATE audio_files SET ReplayGain = measured_gain WHERE writable = TRUE LIMIT %1$d; SELECT %2$d AS read_only_files; COMMIT?</string>
+    <string name="replay_gain_tags_write">UPDATE tags SET value = :input</string>
+    <string name="replay_gain_tags_stop">CANCEL writing_ReplayGain_tags</string>
+    <string name="replay_gain_tags_stopped">SELECT %1$d AS stopped_after_writing_files</string>
+    <string name="replay_gain_tags_empty">SELECT COUNT(*) FROM ReplayGain; CALL scan_ReplayGain(library)</string>
+    <string name="replay_gain_tags_result">SELECT %1$d AS written, %2$d AS unchanged, %3$d AS skipped, %4$d AS failed</string>
+    <string name="replay_gain_tags_refresh_failed">SELECT %1$d AS written, %2$d AS unchanged, %3$d AS skipped, %4$d AS failed, %5$d AS refresh_needed</string>
+    <string name="replay_gain_track_suggestion">SELECT target_LUFS - measured_LUFS AS track_gain FROM (VALUES (-18)) AS aim(target_LUFS)</string>
+    <string name="replay_gain_track_embedded">SELECT embedded FROM replay_gain_track</string>
+    <string name="replay_gain_album_embedded">SELECT album_embedded FROM replay_gain</string>
+    <string name="replay_gain_track_save">INSERT INTO app_storage.ReplayGain SELECT measured_gain FROM current_track</string>
+    <string name="replay_gain_track_write">UPDATE audio_tags SET ReplayGain = :track_gain</string>
+    <string name="replay_gain_track_confirm">UPDATE audio_tags SET track_gain = :measured_gain WHERE file = current_file; COMMIT?</string>
+    <string name="replay_gain_track_saving">SELECT state FROM replay_gain_track_saving WHERE state = \'running\'…</string>
+    <string name="replay_gain_track_saved">SET replay_gain_track.state = \'saved\'</string>
+    <string name="replay_gain_track_source_changed">REFRESH MATERIALIZED VIEW library</string>
+    <string name="replay_gain_track_preparing">SELECT state FROM replay_gain_track WHERE state = \'running\'…</string>
+    <string name="replay_gain_track_permission">WAITFOR write_access ON audio_file</string>
+    <string name="replay_gain_track_writing">SELECT state FROM replay_gain_track_writing WHERE state = \'running\'…</string>
+    <string name="replay_gain_track_written">SET replay_gain_track.state = \'written\'</string>
+    <string name="replay_gain_track_unchanged">SELECT unchanged FROM replay_gain_track</string>
+    <string name="replay_gain_track_skipped">SET replay_gain_track.state = \'skipped\'</string>
+    <string name="replay_gain_track_backup">SET replay_gain_track.state = \'retained\'</string>
+    <string name="replay_gain_track_failed">ROLLBACK replay_gain_track_failed; SELECT ERROR_CODE()</string>
+    <string name="replay_gain_track_local_only">SELECT track_gain FROM app_storage.ReplayGain</string>
+    <string name="rip_logs">TABLE rip_logs</string>
+    <string name="rip_log_attach">ALTER rip_log SET source = :file</string>
+    <string name="rip_log_empty">IMPORT log_album_or_attach_one_here</string>
+    <string name="rip_log_importing">SELECT state FROM rip_log_importing WHERE state = \'running\'…</string>
+    <string name="rip_log_invalid">SELECT log WHERE tool IN (\'Exact Audio Copy\',\'XLD\')</string>
+    <string name="rip_log_read_failed">ROLLBACK rip_log_read_failed; SELECT ERROR_CODE()</string>
+    <string name="rip_log_show_report">SELECT extraction_report</string>
+    <string name="rip_log_show_raw">SELECT original_log</string>
+    <string name="rip_log_copy">COPY original_log TO clipboard</string>
+    <string name="rip_log_extraction">SELECT reported_extraction_result FROM rip_log</string>
+    <string name="rip_log_errors">SELECT errors_reported_log FROM rip_log</string>
+    <string name="rip_log_no_errors">SELECT * FROM rip_log WHERE errors_reported_log_count = 0</string>
+    <string name="rip_log_no_status">SELECT * FROM rip_log WHERE result_recorded_count = 0</string>
+    <string name="rip_log_accurate_rip">SELECT AccurateRip FROM rip_log</string>
+    <string name="rip_log_accuracy_match">WHERE AccurateRip = \'match\'</string>
+    <string name="rip_log_accuracy_mismatch">WHERE AccurateRip &lt;&gt; \'match\'</string>
+    <string name="rip_log_drive_settings">SELECT drive_settings FROM rip_log</string>
+    <string name="rip_log_version">SELECT version FROM rip_log</string>
+    <string name="rip_log_drive">SELECT drive FROM rip_log</string>
+    <string name="rip_log_read_mode">SELECT read_mode FROM rip_log</string>
+    <string name="rip_log_read_offset">SELECT read_offset FROM rip_log</string>
+    <string name="rip_log_accurate_stream">SELECT accurate_stream FROM rip_log</string>
+    <string name="rip_log_cache">SET drive.ignore_audio_cache = TRUE</string>
+    <string name="rip_log_c2">SELECT C2 FROM rip_log</string>
+    <string name="rip_log_range">SELECT range FROM rip_log</string>
+    <string name="rip_log_track">SELECT %1$d AS track</string>
+    <string name="rip_log_file">SELECT file FROM rip_log</string>
+    <string name="rip_log_track_quality">SELECT track_quality FROM rip_log</string>
+    <string name="rip_log_test_crc">SELECT test_CRC FROM rip_log</string>
+    <string name="rip_log_copy_crc">SELECT copy_CRC FROM rip_log</string>
+    <string name="rip_log_crc_comparison">SELECT CRC_comparison FROM rip_log</string>
+    <string name="rip_log_crc_agrees">WHERE test_crc = copy_crc</string>
+    <string name="rip_log_crc_differs">WHERE test_crc &lt;&gt; copy_crc</string>
+    <string name="rip_log_confidence">SELECT confidence FROM rip_log</string>
+    <string name="open_audio">OPEN audio_file</string>
+    <string name="no_audio_selected">SELECT audio_file_play FROM picker</string>
+    <string name="play">SET playback = \'running\'</string>
+    <string name="pause">SET playback = \'paused\'</string>
+    <string name="playback_failed">ROLLBACK playback_failed; SELECT ERROR_CODE()</string>
+    <string name="dsd_output">TABLE DSD_output</string>
+    <string name="output_pcm_float">SET output_format = \'32-bit float PCM\'</string>
+    <string name="output_d2p">SET output_format = \'DSD to PCM (D2P)\'</string>
+    <string name="output_native_dsd">SET output_format = \'DSD\'</string>
+    <string name="playback_dsd_bit_rate">%1$,d bit/s per channel</string>
+    <string name="playback_channels">%1$d ch</string>
+    <string name="playback_output_details">SELECT details FROM playback_output</string>
+    <string name="playback_output_route">SELECT route FROM playback_output</string>
+    <string name="playback_output_encoding">SELECT encoding FROM playback_output</string>
+    <string name="playback_output_sample_rate">SELECT sample_rate FROM playback_output</string>
+    <string name="playback_output_carrier_rate">SELECT carrier_rate.DoP FROM playback_output</string>
+    <string name="playback_output_bit_rate">SELECT bit_rate.DSD FROM playback_output</string>
+    <string name="playback_output_channels">SELECT channels FROM playback_output</string>
+    <string name="playback_output_unknown">SELECT NULL AS output</string>
+    <string name="system_output_failed">ROLLBACK unable_play_through_android_audio_output; SELECT ERROR_CODE()</string>
+    <string name="audio_focus_failed">SELECT owner FROM audio_output WHERE owner &lt;&gt; current_app</string>
+    <string name="waiting_for_audio_focus">WAITFOR audio_focus</string>
+    <string name="usb_dac_missing">SELECT USB_DAC FROM devices WHERE attached = TRUE HAVING COUNT(*) = 1</string>
+    <string name="usb_dac_multiple">SELECT USB_DAC FROM devices WHERE attached = TRUE HAVING COUNT(*) = 1</string>
+    <string name="usb_dac_permission_denied">ROLLBACK usb_dac_permission_denied; SELECT ERROR_CODE()</string>
+    <string name="usb_dac_format_failed">ROLLBACK usb_dac_format_failed; SELECT ERROR_CODE()</string>
+    <string name="usb_dac_stream_failed">SELECT stream_failed.USB.DAC FROM usb_dac</string>
+    <string name="usb_dac_disconnected">SELECT disconnected.USB.DAC FROM usb_dac</string>
+    <string name="recent_audio_unavailable">SELECT NULL AS last_file_is_unavailable</string>
+    <string name="recent_audio_save_failed">ROLLBACK unable_save_file_recent_playback; SELECT ERROR_CODE()</string>
+    <string name="analyze_audio_track">CALL analyze(track)</string>
+    <string name="analysis_running">SELECT state FROM analysis WHERE state = \'running\'…</string>
+    <string name="analysis_progress">SELECT %1$d%% AS audio_analysis_progress</string>
+    <string name="analysis_ready">SELECT ready FROM analysis</string>
+    <string name="analysis_dsd_pcm">SELECT * FROM measurements WHERE source = \'DSD\' AND measured_format = \'PCM\'</string>
+    <string name="analysis_failed">ROLLBACK analysis_failed; SELECT ERROR_CODE()</string>
+    <string name="analysis_again">CALL analyze(again)</string>
+    <string name="analysis_integrated">SELECT integrated FROM analysis</string>
+    <string name="analysis_momentary">SELECT momentary FROM analysis</string>
+    <string name="analysis_short_term">SELECT short_term FROM analysis</string>
+    <string name="analysis_range">SELECT range FROM analysis</string>
+    <string name="analysis_true_peak">SELECT true_peak FROM analysis</string>
+    <string name="analysis_headroom">SELECT headroom FROM analysis</string>
+    <string name="analysis_plr">SELECT plr FROM analysis</string>
+    <string name="analysis_clipped_samples">SELECT clipped_samples FROM analysis</string>
+    <string name="analysis_leading">SELECT leading FROM analysis</string>
+    <string name="analysis_trailing">SELECT trailing FROM analysis</string>
+    <string name="analysis_balance">SELECT balance FROM analysis</string>
+    <string name="analysis_side_mid">SELECT side_mid FROM analysis</string>
+    <string name="analysis_channel_levels">SELECT channel_levels FROM analysis</string>
+    <string name="analysis_channel_number">SELECT %1$d AS channel</string>
+    <string name="analysis_sample_peak">SELECT sample_peak FROM analysis</string>
+    <string name="analysis_rms">SELECT RMS FROM analysis</string>
+    <string name="analysis_bit_depth">SELECT bit_depth.PCM FROM analysis</string>
+    <string name="analysis_duration">SELECT duration FROM analysis</string>
+    <string name="analysis_lufs">%1$.1f LUFS</string>
+    <string name="analysis_lu">%1$.1f LU</string>
+    <string name="analysis_dbtp">%1$.1f dBTP</string>
+    <string name="analysis_dbfs">%1$.1f dBFS</string>
+    <string name="analysis_db">%1$.1f dB</string>
+    <string name="analysis_seconds">%1$.2f s</string>
+    <string name="analysis_bits">%1$d bit</string>
+    <string name="analysis_sample_count">%1$,d</string>
+    <string name="analysis_spectrogram">SELECT spectrogram FROM analysis</string>
+    <string name="analysis_channel_select">SELECT channel_select FROM analysis</string>
+    <string name="analysis_all_channels">SELECT all_channels FROM analysis</string>
+    <string name="analysis_spectrogram_accessibility">SELECT time, frequency, level FROM spectrogram WHERE point = :tapped</string>
+    <string name="analysis_axis_seconds">%1$.1f s</string>
+    <string name="analysis_axis_khz">%1$.1f kHz</string>
+    <string name="analysis_legend_quiet">−95 dBFS</string>
+    <string name="analysis_legend_loud">0 dBFS</string>
+    <string name="analysis_spectrum_time">SELECT spectrum_time FROM analysis</string>
+    <string name="analysis_spectrum_frequency">SELECT spectrum_frequency FROM analysis</string>
+    <string name="analysis_spectrum_level">SELECT spectrum_level FROM analysis</string>
+    <string name="analysis_estimated_dr">SELECT estimated_dr FROM analysis</string>
+    <string name="analysis_file_size">SELECT file_size FROM analysis</string>
+    <string name="prefer_usb_pcm">ORDER BY exclusive_USB_PCM DESC</string>
+    <string name="usb_pcm_output_route">SELECT output_route.USB.DAC FROM usb_pcm</string>
+    <string name="usb_pcm_output_encoding">SELECT %1$d-bit integer PCM AS output_format</string>
+    <string name="usb_pcm_source_bits">SELECT source_bits FROM usb_pcm</string>
+    <string name="usb_pcm_verification">CHECK (source_bits = output_bits AND source_samples = output_samples)</string>
+    <string name="usb_pcm_verified">SET usb_pcm.state = \'verified\'</string>
+    <string name="usb_pcm_unverified">SET usb_pcm.state = \'unverified\'</string>
+</resources>

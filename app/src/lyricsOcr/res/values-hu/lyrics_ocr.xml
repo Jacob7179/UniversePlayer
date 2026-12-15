@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Szövegfelismerés offline képekből, PDF-ből vagy képalapú feliratokból</string>
+    <string name="lyrics_ocr_model">A forrás mellé válassz egy vagy két tessdata_fast 4.1.0 fájlt: eng, chi_sim, chi_tra, jpn vagy kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Válassz egy módosítatlan tessdata_fast 4.1.0 nyelvi modellt.</string>
+</resources>

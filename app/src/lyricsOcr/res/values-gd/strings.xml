@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Aithnich teacsa ann an dealbhan, PDF no fo-thiotalan mapa-bit far loidhne</string>
+    <string name="lyrics_ocr_model">Tagh an tùs is faidhle no dhà de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn no kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Tagh modail cànain tessdata_fast 4.1.0 gun atharrachadh.</string>
+</resources>

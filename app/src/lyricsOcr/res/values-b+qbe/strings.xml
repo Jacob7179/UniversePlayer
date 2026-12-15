@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lire des imaijes, PDF ou soutitrs en bitmap hors du rézè</string>
+    <string name="lyrics_ocr_model">Chouèzissez la sourçe o un ou deus fichiërs de tessdata_fast 4.1.0 : eng, chi_sim, chi_tra, jpn ou kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Chouèzissez un modèle de langue tessdata_fast 4.1.0 pouint chanjé.</string>
+</resources>

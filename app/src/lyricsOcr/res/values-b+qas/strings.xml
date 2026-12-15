@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Marqa rashim, PDF va rashmelim un-shamresh so urrim.</string>
+    <string name="lyrics_ocr_model">Qetha urrim mi-ain va dha sakim tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn va kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Qetha nethsaith lisan tessdata_fast 4.1.0 so dhaqraha.</string>
+</resources>

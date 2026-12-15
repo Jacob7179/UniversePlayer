@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">𒅆𒁾𒁾𒄖𒁾𒅗𒁾𒁺𒅗𒊬𒀭𒌷𒉡 PDF</string>
+    <string name="lyrics_ocr_model">𒁾𒋧𒋰1𒋫𒁺2𒇽𒆤𒉈𒁺𒁾𒋗4𒌓𒉿1𒌓𒉿0 𒅗𒀸𒌓𒀸𒅗𒋰𒌓𒋰𒅗𒂠𒌓𒂠𒅗𒋰𒀸𒌓𒋰𒀸𒅗𒋰𒋰𒌓𒋰𒋰 tessdata_fast 4.1.0 eng chi_sim chi_tra jpn kor .traineddata</string>
+    <string name="lyrics_ocr_rejected">𒇽𒆤𒉈𒁺𒁾𒂍𒌇𒋗4𒌓𒉿1𒌓𒉿0 tessdata_fast 4.1.0</string>
+</resources>

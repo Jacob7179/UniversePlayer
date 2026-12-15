@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Tekst yn ôfbyldingen, PDF-triemmen of bitmapûndertitels sûnder ynternet werkenne</string>
+    <string name="lyrics_ocr_model">Kies de boarne en ien of twa tessdata_fast 4.1.0-triemmen: eng, chi_sim, chi_tra, jpn of kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Kies in net-bewurke tessdata_fast 4.1.0-taalmodel.</string>
+</resources>

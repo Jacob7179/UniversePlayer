@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Tunnista teksti kuvista, PDF-tiedostoista tai bittikarttatekstityksistä ilman verkkoyhteyttä</string>
+    <string name="lyrics_ocr_model">Valitse lähde ja yksi tai kaksi tessdata_fast 4.1.0 -tiedostoa: eng, chi_sim, chi_tra, jpn tai kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Valitse muokkaamaton tessdata_fast 4.1.0 -kielimalli.</string>
+</resources>

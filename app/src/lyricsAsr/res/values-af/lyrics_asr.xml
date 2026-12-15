@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transkribeer plaaslike oudio (tot 12 min.)</string>
+    <string name="lyrics_audio_model_bad">Kies ’n ongewysigde ZIP-lêer met ’n klein Vosk-model: en-us-0.15 of cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Kies die oudio saam met vosk-model-small-cn-0.22.zip of vosk-model-small-en-us-0.15.zip.</string>
+</resources>

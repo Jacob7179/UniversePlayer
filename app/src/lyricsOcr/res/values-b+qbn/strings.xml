@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Koraav rot silqethhe, PDF uv silqethhe rotte vulsil ni vothun</string>
+    <string name="lyrics_ocr_model">Unad us voth gein uv zin qahbok do tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn uv kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Unad aan ni bozaan tessdata_fast 4.1.0 zul qahsii.</string>
+</resources>

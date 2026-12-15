@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">ಸ್ಥಳೀಯ ಧ್ವನಿಯನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸಿ (ಗರಿಷ್ಠ 12 ನಿಮಿ.)</string>
+    <string name="lyrics_audio_model_bad">ಬದಲಾಯಿಸದ Vosk ಸಣ್ಣ ಮಾಡೆಲ್ ZIP ಆಯ್ಕೆಮಾಡಿ: en-us-0.15 ಅಥವಾ cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ಧ್ವನಿಯ ಜೊತೆಗೆ vosk-model-small-cn-0.22.zip ಅಥವಾ vosk-model-small-en-us-0.15.zip ಆಯ್ಕೆಮಾಡಿ.</string>
+</resources>

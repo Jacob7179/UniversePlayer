@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transkribatu audio lokala (gehienez 12 min)</string>
+    <string name="lyrics_audio_model_bad">Hautatu aldatu gabeko Vosk modelo txiki baten ZIP fitxategia: en-us-0.15 edo cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Hautatu audioa vosk-model-small-cn-0.22.zip edo vosk-model-small-en-us-0.15.zip fitxategiarekin batera.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Tuvasta pildi, PDF-faili või bitmap-subtiitrite tekst võrguühenduseta</string>
+    <string name="lyrics_ocr_model">Vali lähtefail ja üks või kaks tessdata_fast 4.1.0 faili: eng, chi_sim, chi_tra, jpn või kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Vali muutmata tessdata_fast 4.1.0 keelemudel.</string>
+</resources>

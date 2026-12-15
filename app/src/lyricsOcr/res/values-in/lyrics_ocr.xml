@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Baca gambar, PDF, atau subtitel bitmap secara offline</string>
+    <string name="lyrics_ocr_model">Pilih sumber beserta satu atau dua file tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn, atau kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Pilih model bahasa tessdata_fast 4.1.0 yang belum dimodifikasi.</string>
+</resources>

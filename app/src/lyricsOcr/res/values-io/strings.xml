@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lektar imaji, PDF o rasterala subskribi sen retkonekto</string>
+    <string name="lyrics_ocr_model">Selektez la fonto kune kun un o du dokumenti tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Selektez nemodifikita linguomodelo tessdata_fast 4.1.0.</string>
+</resources>

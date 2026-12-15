@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Xiquihcuilo nican caquiliztli (ica itlamiyan 12 achicacahuitl)</string>
+    <string name="lyrics_audio_model_bad">Xictlapejpeni ce Vosk tlamachiyotl tepitzin ahmo mopatla, ZIP: en-us-0.15 anozo cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Xictlapejpeni in caquiliztli ihuan vosk-model-small-cn-0.22.zip anozo vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">唔使上網就可以辨識圖片、PDF 或者點陣字幕</string>
+    <string name="lyrics_ocr_model">揀來源檔嗰陣一齊揀一至兩個 tessdata_fast 4.1.0 檔案：eng、chi_sim、chi_tra、jpn 或者 kor（.traineddata）。</string>
+    <string name="lyrics_ocr_rejected">揀未修改過嘅 tessdata_fast 4.1.0 語言模型。</string>
+</resources>

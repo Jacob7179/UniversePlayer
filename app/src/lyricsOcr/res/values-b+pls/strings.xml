@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Tjao chjiꞌni, PDF ke kji chjiꞌni are naꞌi dechria</string>
+    <string name="lyrics_ocr_model">Dinchieꞌe thi thexiꞌin ko naa ke yuu tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ke kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Dinchieꞌe naa xroon ngiigua tessdata_fast 4.1.0 naꞌi chethe.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Dee ụda dị na ngwaọrụ ka ederede (ruo nkeji 12)</string>
+    <string name="lyrics_audio_model_bad">Họrọ ZIP obere ụdị Vosk a na-agbanweghị: en-us-0.15 ma ọ bụ cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Họrọ ụda na vosk-model-small-cn-0.22.zip ma ọ bụ vosk-model-small-en-us-0.15.zip ọnụ.</string>
+</resources>

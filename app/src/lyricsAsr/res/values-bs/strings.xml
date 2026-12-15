@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Pretvori lokalni zvuk u tekst (do 12 min)</string>
+    <string name="lyrics_audio_model_bad">Odaberi neizmijenjeni ZIP malog modela Vosk: en-us-0.15 ili cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Uz zvuk odaberi vosk-model-small-cn-0.22.zip ili vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Raspaznać maŭlenńe ŭ łakalnym aŭdyja (da 12 chv)</string>
+    <string name="lyrics_audio_model_bad">Vyberyće ZIP z ńazmeńenaj małoj madełlu Vosk: en-us-0.15 abo cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Razam z aŭdyja vyberyće vosk-model-small-cn-0.22.zip abo vosk-model-small-en-us-0.15.zip.</string>
+</resources>

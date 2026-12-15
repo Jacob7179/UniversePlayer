@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">ko fanva lo sance poi zvati ti lo ciska (li 12 mentu ja mleca)</string>
+    <string name="lyrics_audio_model_bad">ko cuxna lo na se galfi ZIP be lo cmalu Vosk morna: en-us-0.15 .a cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ko cuxna lo sance jo\'u vosk-model-small-cn-0.22.zip .a vosk-model-small-en-us-0.15.zip.</string>
+</resources>

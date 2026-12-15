@@ -49,6 +49,7 @@ import com.moriafly.universeplayer.data.playback.putPlaybackPreferences
 import com.moriafly.universeplayer.data.playback.readPlaybackPreferences
 import com.moriafly.universeplayer.data.playback.readPlaybackRate
 import com.moriafly.universeplayer.data.playback.scanReplayGain
+import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.data.settings.LibraryPreferences
 import com.moriafly.universeplayer.data.settings.AudioPreloadKey
 import com.moriafly.universeplayer.data.settings.SpectrumColor
@@ -503,10 +504,11 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
         mutablePlaylistSync.value = current.copy(running = true)
         viewModelScope.launch {
             try {
+                val strings = AppLocales.localized(application)
                 val report = playlistFolderSync.sync(
                     tree = folder,
-                    conflictSuffix = { name -> application.getString(R.string.playlist_sync_folder_copy, name) },
-                    defaultName = application.getString(R.string.playlists),
+                    conflictSuffix = { name -> strings.getString(R.string.playlist_sync_folder_copy, name) },
+                    defaultName = strings.getString(R.string.playlists),
                 )
                 mutablePlaylistSync.value = mutablePlaylistSync.value.copy(report = report)
                 if (!automatic || report.imported + report.exported + report.conflicts > 0 || report.issues.isNotEmpty()) {

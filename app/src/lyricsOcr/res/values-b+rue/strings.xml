@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Розпознати текст з образків, PDF або растровых субтітрів без інтернету</string>
+    <string name="lyrics_ocr_model">Выберте жерело і єден або два файлы tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn або kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Выберте незміненый языковый модел tessdata_fast 4.1.0.</string>
+</resources>

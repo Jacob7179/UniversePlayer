@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">ถอดเสียงจากไฟล์ในอุปกรณ์ (สูงสุด 12 นาที)</string>
+    <string name="lyrics_audio_model_bad">เลือกไฟล์ ZIP ของโมเดลขนาดเล็ก Vosk ที่ไม่ผ่านการดัดแปลง: en-us-0.15 หรือ cn-0.22</string>
+    <string name="lyrics_audio_model_needed">เลือกไฟล์เสียงพร้อมกับ vosk-model-small-cn-0.22.zip หรือ vosk-model-small-en-us-0.15.zip</string>
+</resources>

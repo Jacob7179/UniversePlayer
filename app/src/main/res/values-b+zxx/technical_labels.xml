@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation">
+    <string name="app_name">🪐🎵</string>
+    <string name="rip_log_eac">💿📑🎯</string>
+    <string name="rip_log_xld">💿🛠️📑</string>
+    <string name="output_pcm">〰️🔉</string>
+    <string name="output_dop">💿📦🔉</string>
+    <string name="playback_sample_rate">%1$,d 〰️⏱️</string>
+    <string name="duplicate_bitrate">%1$,d 🔢⏱️</string>
+    <string name="eq_db">%1$+.1f 🔊</string>
+    <string name="eq_hz">%1$,.1f 〰️⏱️</string>
+    <string name="equalizer_db">%1$+d 🔊</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">𐌲𐌰𐌼𐌴𐌻 𐌽𐌴𐌷𐍅𐌰𐌼𐌼𐌰 𐌷𐌻𐌹𐌿𐌼𐌹𐌽 𐌳𐌿 𐍅𐌰𐌿𐍂𐌳𐌰 (𐌿𐌽𐌳 12 min)</string>
+    <string name="lyrics_audio_model_bad">𐌺𐌹𐌿𐍃𐌰 𐌿𐌽𐍅𐌹𐍃𐍃𐌰𐌻𐌹𐌸 ZIP 𐌻𐌴𐌹𐍄𐌹𐌻𐌰𐌼𐌼𐌰 Vosk 𐍆𐍂𐌰𐍃𐌰𐌹𐍄𐌴𐌹𐌽𐌹𐍃: en-us-0.15 𐌰𐌹𐌸𐌸𐌰𐌿 cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">𐌺𐌹𐌿𐍃𐌰 𐌷𐌻𐌹𐌿𐌼𐌰 𐌼𐌹𐌸 vosk-model-small-cn-0.22.zip 𐌰𐌹𐌸𐌸𐌰𐌿 vosk-model-small-en-us-0.15.zip.</string>
+</resources>

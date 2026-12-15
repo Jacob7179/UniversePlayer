@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">O sitelen e toki tan kalama lon ilo (tenpo lili 12 anu lili)</string>
+    <string name="lyrics_audio_model_bad">O wile e poki ZIP pi ilo sona Vosk lili pi ante ala: en-us-0.15 anu cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">O wile e kalama en vosk-model-small-cn-0.22.zip anu vosk-model-small-en-us-0.15.zip.</string>
+</resources>

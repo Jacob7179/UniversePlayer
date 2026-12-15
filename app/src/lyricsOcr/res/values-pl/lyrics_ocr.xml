@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Rozpoznawaj tekst z obrazów, PDF i napisów bitmapowych bez internetu</string>
+    <string name="lyrics_ocr_model">Wybierz źródło i jeden lub dwa pliki tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn lub kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Wybierz niezmodyfikowany model językowy tessdata_fast 4.1.0.</string>
+</resources>

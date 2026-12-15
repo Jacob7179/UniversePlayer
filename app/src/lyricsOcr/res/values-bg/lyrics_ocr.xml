@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Разпознаване на текст от изображения, PDF и растерни субтитри офлайн</string>
+    <string name="lyrics_ocr_model">Изберете източника заедно с един или два файла tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn или kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Изберете непроменен езиков модел tessdata_fast 4.1.0.</string>
+</resources>

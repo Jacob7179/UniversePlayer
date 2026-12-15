@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Gjenkjenn tekst i bilder, PDF eller punktgrafikkbaserte undertekster uten nett</string>
+    <string name="lyrics_ocr_model">Velg kilde sammen med en eller to tessdata_fast 4.1.0-filer: eng, chi_sim, chi_tra, jpn eller kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Velg en uendret språkmodell fra tessdata_fast 4.1.0.</string>
+</resources>

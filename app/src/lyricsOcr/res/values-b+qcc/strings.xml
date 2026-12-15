@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Lesa riso, PDF os risokaku utan nett</string>
+    <string name="lyrics_ocr_model">Välja karaflir mitt ein os ni flir tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn os kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Välja nainbyta glossasiruriso tessdata_fast 4.1.0.</string>
+</resources>

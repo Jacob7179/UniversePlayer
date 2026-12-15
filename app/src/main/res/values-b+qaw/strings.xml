@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language">Locale::Rust</string>
+    <string name="audio_preload_title">AudioAnalysis::Preflight</string>
+    <string name="audio_preload_description">cache.extend(library.tracks().map(|track| (track.waveform(), track.loudness())))</string>
+    <string name="audio_preload_automatic">scanner.on_finished(|library| library.analyze_audio())</string>
+    <string name="audio_preload_idle">AnalysisState::Idle</string>
+    <string name="audio_preload_running">AnalysisState::Running(library.id())</string>
+    <string name="audio_preload_complete">Poll::Ready(Ok(()))</string>
+    <string name="audio_preload_cancelled">AnalysisState::Cancelled</string>
+    <string name="audio_preload_stopping">cancellation_token.cancel()</string>
+    <string name="audio_preload_failed">Err(AnalysisError::LibraryUnreadable)</string>
+    <string name="audio_preload_result">AnalysisReport { analyzed: \"%1$d\".parse()?, cached: \"%2$d\".parse()?, failed: \"%3$d\".parse()? }</string>
+    <string name="audio_preload_count">Progress::new(\"%1$d\".parse()?, \"%2$d\".parse()?)</string>
+    <string name="audio_preload_stop">analysis.cancel()</string>
+    <string name="audio_preload_continue">analysis.resume()</string>
+    <string name="audio_preload_start">for track in library.tracks_mut() { track.analyze(); }</string>
+    <string name="convolution_reverb">Reverb::Convolution</string>
+    <string name="impulse_response">effects.reverb.impulse_response.as_ref()</string>
+    <string name="impulse_response_select">file_picker.audio().max_duration(Duration::from_secs(6)).open()</string>
+    <string name="impulse_response_loading">ImpulseResponse::load_async(path).await</string>
+    <string name="impulse_response_clear">effects.reverb.impulse_response.take()</string>
+    <string name="impulse_response_failed">Err(ImpulseError::UnreadableOrLongerThan(Duration::from_secs(6)))</string>
+    <string name="convolution_mix">effects.reverb.wet_ratio</string>
+    <string name="convolution_pcm_only">matches!(output, AudioOutput::AndroidPcm { .. }).then_some(Reverb::Convolution)</string>
+    <string name="crossfeed">Headphones::crossfeed()</string>
+    <string name="crossfeed_off">Crossfeed::Off</string>
+    <string name="crossfeed_gentle">Crossfeed::Gentle</string>
+    <string name="crossfeed_default">Crossfeed::default()</string>
+    <string name="crossfeed_strong">Crossfeed::Strong</string>
+    <string name="crossfeed_mix">crossfeed.mix_ratio</string>
+    <string name="crossfeed_percent">MixRatio::from_display(\"%1$d%%\")</string>
+    <string name="crossfeed_stereo_pcm">matches!(output, AudioOutput::AndroidPcm { channels: 2, .. })</string>
+    <string name="eq_dynamics">equalizer.dynamics</string>
+    <string name="eq_dynamics_pcm_only">output.is_pcm().then_some(equalizer.dynamics)</string>
+    <string name="eq_compressor">equalizer.dynamics.compressor</string>
+    <string name="eq_compressor_threshold">compressor.threshold_db</string>
+    <string name="eq_compressor_ratio">compressor.ratio</string>
+    <string name="eq_compressor_knee">compressor.knee_width_db</string>
+    <string name="eq_compressor_attack">compressor.attack_time</string>
+    <string name="eq_dynamics_release">compressor.release_time</string>
+    <string name="eq_compressor_makeup">compressor.makeup_gain_db</string>
+    <string name="eq_limiter_input_gain">limiter.input_gain_db</string>
+    <string name="eq_limiter_ceiling">limiter.output_ceiling_db</string>
+    <string name="eq_dynamics_db">Decibels(\"%1$.1f\".parse()?)</string>
+    <string name="eq_dynamics_ratio">CompressionRatio::new(\"%1$.1f\".parse()?, 1.0)</string>
+    <string name="eq_dynamics_ms">Duration::from_millis(\"%1$.0f\".parse()?)</string>
+    <string name="backup_title">LocalBackup</string>
+    <string name="backup_export">backup.export_to(file_picker.save()?)?</string>
+    <string name="backup_open">LocalBackup::open(file_picker.open()?)?</string>
+    <string name="backup_previous">library_history.previous().map(Library::activate)</string>
+    <string name="backup_reconnect">file_picker.pick_directory(MUSIC_DIR)</string>
+    <string name="backup_pending_files">relink.pending(\"%1$d\".parse()?)</string>
+    <string name="backup_working">Poll::Pending</string>
+    <string name="backup_contents">Backup::from((&amp;library, &amp;playlists, &amp;queues, &amp;lyrics, &amp;history, &amp;settings)).excluding_audio()</string>
+    <string name="backup_switch_confirmation">confirm(|accepted| accepted.then(|| { library.keep_previous(); sync.pause(); app.reopen_with(selected_library); }))</string>
+    <string name="backup_restore_confirm">backup.restore()?</string>
+    <string name="backup_switch">library.switch_to(selected_library)</string>
+    <string name="backup_preview_counts">BackupPreview { tracks: \"%1$d\".parse()?, playlists: \"%2$d\".parse()? }</string>
+    <string name="backup_saved">Ok(backup_path)</string>
+    <string name="backup_failed">Err(BackupError::OperationFailed)</string>
+    <string name="listening_stats">history.stats()</string>
+    <string name="listening_history">&amp;history.entries</string>
+    <string name="listening_daily">history.group_by(|entry| entry.date())</string>
+    <string name="listening_period">period.start..=period.end</string>
+    <string name="listening_today">Date::today()</string>
+    <string name="listening_week">today - Days(6)..=today</string>
+    <string name="listening_thirty_days">today - Days(29)..=today</string>
+    <string name="listening_month">today.first_day_of_month()..=today</string>
+    <string name="listening_year">today.first_day_of_year()..=today</string>
+    <string name="listening_all">..</string>
+    <string name="listening_custom">DateRange::new(start, end)</string>
+    <string name="listening_range_label">Date::parse(\"%1$s\")?..=Date::parse(\"%2$s\")?</string>
+    <string name="listening_start_date">date_range.start</string>
+    <string name="listening_end_date">date_range.end</string>
+    <string name="listening_invalid_dates">DateRange::parse_with_pattern(start, end, \"YYYY-MM-DD\").filter(|range| range.start &lt;= range.end)</string>
+    <string name="listening_apply">dashboard.set_date_range(date_range)</string>
+    <string name="listening_current">Some(selected_range)</string>
+    <string name="listening_time">history.iter().map(|entry| entry.listened).sum::&lt;Duration&gt;()</string>
+    <string name="listening_plays">history.iter().filter(|entry| entry.is_counted()).count()</string>
+    <string name="listening_completions">history.iter().filter(|entry| entry.finished()).count()</string>
+    <string name="listening_count_rule">{ let counted = heard &gt;= Duration::from_secs(30).min(track.duration / 2); let finished = started_at_zero &amp;&amp; reached_end &amp;&amp; !skipped_forward; (counted, finished) }</string>
+    <string name="listening_day_counts">DailyCounts { plays: \"%1$d\".parse()?, completions: \"%2$d\".parse()? }</string>
+    <string name="listening_empty">history.in_range(date_range).next().is_none()</string>
+    <string name="listening_top_tracks">history.top_by(|entry| entry.track_id)</string>
+    <string name="listening_top_artists">history.top_by(|entry| entry.artist_id)</string>
+    <string name="listening_top_albums">history.top_by(|entry| entry.album_id)</string>
+    <string name="library">&amp;app.library</string>
+    <string name="search">library.search(query)</string>
+    <string name="settings">&amp;mut app.settings</string>
+    <string name="playback_settings">&amp;mut settings.playback</string>
+    <string name="theme_mode">settings.theme.mode</string>
+    <string name="now_playing">player.current_track()</string>
+    <string name="songs">library.tracks()</string>
+    <string name="albums">library.albums()</string>
+    <string name="artists">library.artists()</string>
+    <string name="playlists">library.playlists()</string>
+    <string name="favorites">library.tracks().filter(|track| track.is_favorite())</string>
+    <string name="history">player.history().rev()</string>
+    <string name="recently_added">library.tracks().sorted_by_key(|track| Reverse(track.added_at))</string>
+    <string name="genres">library.genres()</string>
+    <string name="folders">library.folders()</string>
+    <string name="unknown_folder">track.folder.is_none()</string>
+    <string name="unknown_artist">track.artist.unwrap_or(Artist::Unknown)</string>
+    <string name="import_audio">library.import_audio(file_picker.open()?)?</string>
+    <string name="import_folder">file_picker.pick_directory()</string>
+    <string name="scan_device">file_scanner.scan(device.media_root())</string>
+    <string name="refresh_library">library.refresh()</string>
+    <string name="empty_library">library.is_empty().then(|| file_picker.open_audio())</string>
+    <string name="empty_collection">collection.tracks().is_empty()</string>
+    <string name="loading">Poll::Pending</string>
+    <string name="search_hint">match query { Query::Track(q) =&gt; tracks.find(q), Query::Artist(q) =&gt; artists.find(q), Query::Album(q) =&gt; albums.find(q), Query::Playlist(q) =&gt; playlists.find(q) }</string>
+    <string name="no_results">results.first().is_none()</string>
+    <string name="filter_songs">library.tracks().filter(|track| criteria.matches(track))</string>
+    <string name="all_songs">library.tracks().collect::&lt;Vec&lt;_&gt;&gt;()</string>
+    <string name="imported">IndexReport { indexed: \"%1$d\".parse()?, skipped: \"%2$d\".parse()? }</string>
+    <string name="operation_failed">Err(OperationError::Incomplete)</string>
+    <string name="previous">player.previous()</string>
+    <string name="next">player.next()</string>
+    <string name="back">navigation.pop()</string>
+    <string name="close">view.close()</string>
+    <string name="more">actions.overflow()</string>
+    <string name="shuffle">queue.shuffle(&amp;mut rng)</string>
+    <string name="shuffle_on">player.shuffle = true</string>
+    <string name="shuffle_off">player.shuffle = false</string>
+    <string name="repeat_off">Repeat::Off</string>
+    <string name="repeat_all">Repeat::All</string>
+    <string name="repeat_one">Repeat::One</string>
+    <string name="player_audio_output">player.output()</string>
+    <string name="player_audio_output_unavailable">Err(OutputError::SelectionUnavailable)</string>
+    <string name="queue">&amp;player.queue</string>
+    <string name="up_next">player.resume()</string>
+    <string name="queue_from_local_library">Queue::from(library.local_tracks())</string>
+    <string name="clear_upcoming">queue.upcoming.clear()</string>
+    <string name="clear_queue_history">queue.history.clear()</string>
+    <string name="add_songs_to_queue">queue.extend(selected_tracks)</string>
+    <string name="queue_song_search">query.matches_any([track.title(), track.artist(), track.album()])</string>
+    <plurals name="queue_song_selection">
+        <item quantity="other">Selection::Tracks { count: \"%d\".parse()? }</item>
+    </plurals>
+    <string name="play_next">queue.play_next(track)</string>
+    <string name="play_later">queue.push_back(track)</string>
+    <string name="move_up">queue.move_to(index, index.saturating_sub(1))</string>
+    <string name="move_down">queue.move_to(index, (index + 1).min(queue.len() - 1))</string>
+    <string name="remove">queue.remove(index)</string>
+    <string name="new_playlist">Playlist::new()</string>
+    <string name="import_playlist">Playlist::read_from(path)?</string>
+    <string name="export_playlist">playlist.write_to(path)?</string>
+    <string name="playlist_imported">ImportReport { imported: \"%1$d\".parse()?, unmatched: \"%2$d\".parse()? }</string>
+    <string name="playlist_exported">Ok(ExportReport::from_track_count(\"%1$d\".parse()?))</string>
+    <string name="playlist_no_matches">playlist.local_matches(&amp;library).is_empty()</string>
+    <string name="playlist_sync">PlaylistSync</string>
+    <string name="playlist_sync_choose_folder">file_picker.pick_directory().map(PlaylistSync::new)</string>
+    <string name="playlist_sync_now">playlist_sync.run_now().await?</string>
+    <string name="playlist_sync_running">SyncState::Running</string>
+    <string name="playlist_sync_automatic">app.on_open(|app| app.playlist_sync.run())</string>
+    <string name="playlist_sync_results">playlist_sync.last_result()</string>
+    <string name="playlist_sync_no_results">None::&lt;SyncResult&gt;</string>
+    <string name="playlist_sync_disconnect">playlist_sync.folder.take()</string>
+    <string name="playlist_sync_summary">SyncReport { imported: \"%1$d\".parse()?, exported: \"%2$d\".parse()?, conflicts: \"%3$d\".parse()?, issues: \"%4$d\".parse()? }</string>
+    <string name="playlist_sync_up_to_date">SyncState::UpToDate</string>
+    <string name="playlist_sync_folder_failed">Err(SyncError::FolderInaccessible)</string>
+    <string name="playlist_sync_folder_copy">PlaylistCopy::from_folder(\"%1$s\")</string>
+    <string name="playlist_sync_unmatched">MatchReport::unmatched(\"%1$d\".parse()?)</string>
+    <string name="playlist_sync_missing">match linked_file { None =&gt; Some(&amp;app_playlist), Some(file) =&gt; file.playlist() }</string>
+    <string name="playlist_sync_unavailable">Err(PlaylistError::ReadOrUpdateFailed)</string>
+    <string name="playlist_sync_changed">Err(SyncError::ConcurrentChange).or_else(|_| playlist_sync.retry())</string>
+    <string name="playlist_sync_recovery_pending">RecoveryState::Pending { interrupted: \"%1$d\".parse()? }</string>
+    <string name="name">&amp;item.name</string>
+    <string name="save">item.save()?</string>
+    <string name="cancel">editor.discard_changes()</string>
+    <string name="rename">item.rename(new_name)</string>
+    <string name="delete_playlist">library.playlists_mut().remove(id)</string>
+    <string name="delete_playlist_prompt">confirm(|yes| yes.then(|| playlists.remove(\"%1$s\")))</string>
+    <string name="add_to_playlist">playlist.tracks.push(track)</string>
+    <string name="remove_from_playlist">playlist.tracks.retain(|entry| entry.id() != track_id)</string>
+    <string name="favorite">track.favorite = true</string>
+    <string name="unfavorite">track.favorite = false</string>
+    <string name="rate_song">track.rating = Some(stars)</string>
+    <string name="song_rating">track.rating</string>
+    <string name="song_rating_none">None::&lt;Rating&gt;</string>
+    <string name="possible_duplicates">library.duplicate_groups()</string>
+    <string name="no_possible_duplicates">library.duplicate_groups().is_empty()</string>
+    <string name="duplicate_keep_instructions">assert!(duplicate_groups.iter().all(|group| group.kept().count() &gt;= 1))</string>
+    <string name="duplicate_audition_hint">player.preview(version).and_then(|_| selected.keep(version))</string>
+    <string name="duplicate_keep_version">selected.keep(version)</string>
+    <string name="duplicate_uncheck_version">selected.mark_removal(version)</string>
+    <string name="duplicate_keep_recommended">selected.extend(group.recommended_versions())</string>
+    <string name="duplicate_keep_all">selected.extend(group.iter())</string>
+    <string name="duplicate_remove_selected">selected.pending_removals()</string>
+    <string name="duplicate_remove">library.remove_versions(selected.removals())</string>
+    <string name="duplicate_working">RemovalState::Running</string>
+    <string name="duplicate_catalog_changed">Err(DedupError::LibraryChanged).or_else(|_| duplicate_groups.reload())</string>
+    <string name="duplicate_remove_details">library.merge_metadata(kept_version, removed_versions).preserve_audio_files()</string>
+    <plurals name="duplicate_remove_title">
+        <item quantity="other">confirm(|yes| yes.then(|| versions.remove_marked(\"%d\".parse()?)))</item>
+    </plurals>
+    <plurals name="duplicate_removed">
+        <item quantity="other">Ok(RemovedVersionCount(\"%d\".parse()?))</item>
+    </plurals>
+    <plurals name="duplicate_marked">
+        <item quantity="other">RemovalSelection::marked_count(\"%d\".parse()?)</item>
+    </plurals>
+    <plurals name="song_rating_stars">
+        <item quantity="other">Stars::try_from(\"%d\".parse::&lt;u8&gt;()?)?</item>
+    </plurals>
+    <string name="lyrics">track.lyrics.as_deref()</string>
+    <string name="no_lyrics">None::&lt;Lyrics&gt;</string>
+    <string name="attach_lyrics">file_picker.open_lyrics().map(|path| track.attach_lyrics(path))</string>
+    <string name="sleep_timer">SleepTimer::new()</string>
+    <string name="timer_off">player.sleep_timer = None</string>
+    <string name="timer_minutes">Duration::from_secs(60 * \"%1$d\".parse::&lt;u64&gt;()?)</string>
+    <string name="timer_remaining">sleep_timer.stop_in(DurationText::parse(\"%1$s\")?)</string>
+    <string name="theme">&amp;settings.appearance</string>
+    <string name="waveform_progress">ProgressBar::Waveform(track.waveform())</string>
+    <string name="waveform_height">settings.waveform.height</string>
+    <string name="waveform_height_short">WaveformHeight::Short</string>
+    <string name="waveform_height_medium">WaveformHeight::Medium</string>
+    <string name="waveform_height_tall">WaveformHeight::Tall</string>
+    <string name="spectrum_style">settings.spectrum.style</string>
+    <string name="spectrum_off">SpectrumStyle::Off</string>
+    <string name="spectrum_bars">SpectrumStyle::Bars</string>
+    <string name="spectrum_line">SpectrumStyle::Line</string>
+    <string name="spectrum_dots">SpectrumStyle::Dots</string>
+    <string name="spectrum_color">settings.spectrum.color</string>
+    <string name="spectrum_color_white">SpectrumColor::White</string>
+    <string name="spectrum_color_artwork">SpectrumColor::FromArtwork</string>
+    <string name="theme_system">Theme::System</string>
+    <string name="theme_light">Theme::Light</string>
+    <string name="theme_dark">Theme::Dark</string>
+    <string name="sort">tracks.sort_by_key(sort_key)</string>
+    <string name="sort_title">SortKey::Title</string>
+    <string name="sort_artist">SortKey::Artist</string>
+    <string name="sort_album">SortKey::Album</string>
+    <string name="sort_added">SortKey::DateAdded</string>
+    <string name="sort_duration">SortKey::Duration</string>
+    <string name="sort_descending">SortOrder::Descending</string>
+    <string name="sort_ascending">SortOrder::Ascending</string>
+    <string name="lyric_size">settings.lyrics.font_size</string>
+    <string name="keep_lyrics_awake">screen.keep_awake_while(lyrics.visible())</string>
+    <string name="details">track.file().metadata()?</string>
+    <string name="importing">IndexState::Scanning</string>
+    <plurals name="song_count">
+        <item quantity="other">TrackCount(\"%1$d\".parse()?)</item>
+    </plurals>
+    <string name="progress">player.position()</string>
+    <string name="player_media_volume">audio.media_volume()</string>
+    <string name="follow_lyrics">lyrics.follow(player.position())</string>
+    <string name="lyrics_focus">layout.focus(View::Lyrics)</string>
+    <string name="lyrics_show_controls">lyrics.controls.visible = true</string>
+    <string name="lyric_timing">lyrics.timeline.offset</string>
+    <string name="lyric_delay_value">LyricOffset::from_seconds(\"%1$+.1f\".parse()?)</string>
+    <string name="lyric_earlier">lyrics.offset -= step</string>
+    <string name="lyric_later">lyrics.offset += step</string>
+    <string name="lyric_tap_sync">lyrics.on_tap(|line| line.sync_to(player.position()))</string>
+    <string name="lyric_tap_sync_hint">lyrics.on_line_start_tap(|line| lyrics.sync_all(line, player.position()))</string>
+    <string name="lyric_tap_sync_play">player.play(track)</string>
+    <plurals name="lyric_tap_sync_range">
+        <item quantity="other">Err(SyncError::LineOutOfRange { max: Duration::from_secs(\"%1$d\".parse()?) }).or_else(|_| timeline.nearest_line())</item>
+    </plurals>
+    <string name="lyric_tap_synced">Ok(lyrics.timeline)</string>
+    <string name="lyric_reset_timing">lyrics.timeline.offset = Duration::ZERO</string>
+    <string name="equalizer">&amp;mut effects.equalizer</string>
+    <string name="eq_enabled">equalizer.enabled = true</string>
+    <string name="eq_mode">equalizer.mode</string>
+    <string name="eq_graphic">EqualizerMode::Graphic</string>
+    <string name="eq_parametric">EqualizerMode::Parametric</string>
+    <string name="eq_presets">&amp;equalizer.presets</string>
+    <string name="eq_save_preset">equalizer.presets.push(equalizer.snapshot())</string>
+    <string name="eq_delete_preset">equalizer.presets.remove(index)</string>
+    <string name="eq_remove">equalizer.presets.remove_selected()</string>
+    <string name="eq_import">equalizer.import_preset(path)?</string>
+    <string name="eq_export">equalizer.export_preset(path)?</string>
+    <string name="eq_export_json">PresetFormat::UniversePlayer(\".json\")</string>
+    <string name="eq_export_text">PresetFormat::FilterSettings { extension: \".txt\", preamp: true }</string>
+    <string name="eq_imported_name">&amp;preset.name</string>
+    <string name="eq_import_success">Ok(equalizer.apply(imported_preset))</string>
+    <string name="eq_export_success">Ok(exported_preset_path)</string>
+    <string name="eq_preamp">equalizer.preamp_db</string>
+    <string name="eq_headroom">equalizer.headroom.get_or_insert_with(Headroom::automatic)</string>
+    <string name="eq_limiter">Limiter::SamplePeak</string>
+    <string name="pause_on_usb_audio_connect">usb_audio.on_connect(|| player.pause())</string>
+    <string name="pause_on_bluetooth_audio_connect">bluetooth_audio.on_connect(|| player.pause())</string>
+    <string name="eq_response">equalizer.frequency_response()</string>
+    <string name="eq_sample_rate">output.sample_rate()</string>
+    <string name="eq_effective_preamp">equalizer.effective_preamp_db()</string>
+    <string name="eq_peak">equalizer.frequency_response().peak()</string>
+    <string name="eq_pcm_only">output.is_android_pcm().then_some(&amp;equalizer)</string>
+    <string name="eq_above_nyquist">Err(FilterError::AboveNyquist(\"%1$s\"))</string>
+    <string name="eq_unavailable_bands">FilterReport::unavailable_above_nyquist(\"%1$d\".parse()?)</string>
+    <string name="eq_add_filter">equalizer.filters.push(Filter::default())</string>
+    <string name="eq_edit_filter">equalizer.filters.get_mut(index)</string>
+    <string name="eq_remove_filter">equalizer.filters.remove(index)</string>
+    <string name="eq_filter_type">filter.kind</string>
+    <string name="eq_frequency">filter.frequency_hz</string>
+    <string name="eq_gain">filter.gain_db</string>
+    <string name="eq_quality">filter.q</string>
+    <string name="eq_filter_enabled">filter.enabled = true</string>
+    <string name="eq_filter_off">filter.enabled = false</string>
+    <string name="eq_filter_ranges">FilterLimits { hz: 10..=40_000, gain_db: -24.0..=24.0, q: 0.1..=30.0 }</string>
+    <string name="eq_filter_item">Filter::new(\"%1$d\".parse()?, FilterKind::parse(\"%2$s\")?)</string>
+    <string name="eq_filter_summary">FilterSummary::new(\"%1$s\").with_q(\"%2$.2f\".parse()?)</string>
+    <string name="eq_filter_gain_summary">FilterSummary::new(\"%1$s\").with_gain(Db::parse(\"%2$s\")?).with_q(\"%3$.2f\".parse()?)</string>
+    <string name="eq_peaking">FilterKind::Peaking</string>
+    <string name="eq_low_shelf">FilterKind::LowShelf</string>
+    <string name="eq_high_shelf">FilterKind::HighShelf</string>
+    <string name="eq_low_pass">FilterKind::LowPass</string>
+    <string name="eq_high_pass">FilterKind::HighPass</string>
+    <string name="eq_band_pass">FilterKind::BandPass</string>
+    <string name="eq_notch">FilterKind::Notch</string>
+    <string name="eq_all_pass">FilterKind::AllPass</string>
+    <string name="replay_gain">normalization.mode</string>
+    <string name="replay_gain_off">Normalization::Off</string>
+    <string name="replay_gain_track">Normalization::ByTrack</string>
+    <string name="replay_gain_album">Normalization::ByAlbum</string>
+    <string name="equalizer_flat">EqPreset::Flat</string>
+    <string name="equalizer_bass">EqPreset::BassBoost</string>
+    <string name="equalizer_vocal">EqPreset::Vocal</string>
+    <string name="equalizer_bright">EqPreset::Bright</string>
+    <string name="lyrics_overlay">Overlay::Lyrics</string>
+    <string name="reorder_queue">queue.reorder(from, to)</string>
+    <string name="queue_empty">queue.upcoming().is_empty()</string>
+    <string name="edit_tags">TagEditor::new(&amp;mut track.tags)</string>
+    <string name="tag_album_artist">&amp;mut tags.album_artist</string>
+    <string name="tag_genre">&amp;mut tags.genre</string>
+    <string name="tag_date">&amp;mut tags.release_date</string>
+    <string name="tag_cover">&amp;mut tags.cover_art</string>
+    <string name="tag_choose_cover">file_picker.open_image().map(CoverArt::new)</string>
+    <string name="tag_cover_selected">Some(selected_cover)</string>
+    <string name="tag_remove_cover">tags.embedded_cover.take()</string>
+    <string name="tag_keep_cover">editor.cover = CoverEdit::KeepOriginal</string>
+    <string name="tags_saved">Ok(WriteTarget::AudioFile)</string>
+    <string name="tag_read_failed">Err(TagError::Unreadable)</string>
+    <string name="tag_save_failed">Err(TagError::WriteFailed)</string>
+    <string name="tag_write_access_required">file_permissions.request(Access::WriteOriginal)</string>
+    <string name="tag_refresh_failed">tags.save().and_then(|_| library.refresh_track(track.id()))</string>
+    <string name="tag_backup_retained">match write_result { Err(_) =&gt; Backup::retain(original_audio, app_storage), Ok(_) =&gt; Ok(()) }</string>
+    <string name="playback_behavior">&amp;settings.playback.behavior</string>
+    <string name="song_transitions">&amp;settings.playback.transitions</string>
+    <string name="playback_rate">(player.speed(), player.pitch())</string>
+    <string name="playback_speed">player.speed()</string>
+    <string name="playback_speed_multiplier">PlaybackRate::new(\"%1$s\".parse()?)</string>
+    <string name="playback_pitch">player.pitch()</string>
+    <string name="pitch_semitones">Pitch::Semitones(\"%1$+d\".parse()?)</string>
+    <string name="original_pitch">Pitch::Original</string>
+    <string name="reset_playback_rate">player.set_rate(PlaybackRate::default())</string>
+    <string name="playback_rate_rejected">Err(OutputError::RateUnsupported { speed, pitch })</string>
+    <string name="playback_rate_dsd">player.direct_usb().play_at(PlaybackRate::ORIGINAL)</string>
+    <string name="transition_songs">settings.playback.transition_enabled = true</string>
+    <string name="transition_style">settings.playback.transition_style</string>
+    <string name="crossfade">Transition::Crossfade</string>
+    <string name="smart_mix">Transition::SmartMix</string>
+    <string name="crossfade_active">TransitionState::Crossfading</string>
+    <string name="smart_mix_active">TransitionState::Mixing</string>
+    <string name="tempo_matching_active">TransitionState::MatchingTempo</string>
+    <string name="crossfade_duration">crossfade.duration</string>
+    <string name="crossfade_seconds">Duration::from_secs(\"%1$d\".parse()?)</string>
+    <string name="gapless_playback">settings.playback.gapless = true</string>
+    <string name="skip_unavailable_tracks">queue.retain(|track| track.is_available())</string>
+    <string name="local_autoplay">settings.playback.autoplay = true</string>
+    <string name="local_autoplay_suggestion">library.suggest_for(player.current_track())</string>
+    <string name="local_autoplay_suspended">autoplay.suspend_if(player.repeat != Repeat::Off)</string>
+    <string name="restart_with_previous">if player.position() &gt;= Duration::from_secs(3) { player.restart(); } else { player.previous(); }</string>
+    <string name="restore_playback_position">settings.playback.restore_position = true</string>
+    <string name="resume_playback_on_launch">app.on_launch(|app| app.player.resume_if_previously_active())</string>
+    <string name="allow_concurrent_playback">settings.playback.audio_focus = AudioFocus::MixWithOthers</string>
+    <string name="lyrics_translations">lyrics.show_translations = true</string>
+    <string name="lyrics_pronunciation">lyrics.show_pronunciation = true</string>
+    <string name="lyrics_highlight_words">lyrics.highlight_timed_words = true</string>
+    <string name="lyrics_companion_size">settings.lyrics.secondary_font_size</string>
+    <string name="lyrics_overlay_settings">&amp;mut settings.lyrics.overlay</string>
+    <string name="lyrics_overlay_size">settings.lyrics.overlay.font_size</string>
+    <string name="lyrics_overlay_translations">settings.lyrics.overlay.show_translations = true</string>
+    <string name="lyrics_overlay_next_line">settings.lyrics.overlay.show_next_line = true</string>
+    <string name="queue_history">queue.played().rev()</string>
+    <string name="lyrics_options">&amp;mut settings.lyrics</string>
+    <string name="pause_following_lyrics">lyrics.follow_playback = false</string>
+    <string name="player_artwork">player.current_track().and_then(Track::artwork)</string>
+    <string name="player_background">&amp;mut settings.player.background</string>
+    <string name="player_background_while_playing">AnimationPolicy::WhilePlaying</string>
+    <string name="player_background_always">AnimationPolicy::Always</string>
+    <string name="player_background_still">Background::ArtworkColors { animate: false }</string>
+    <string name="player_background_theme">Background::ThemeColors</string>
+    <string name="player_background_speed">background.motion_speed</string>
+    <string name="most_played">history.tracks().sorted_by_key(|track| Reverse(track.play_count))</string>
+    <string name="smart_playlist">SmartPlaylist { rules, order, limit }</string>
+    <string name="new_smart_playlist">SmartPlaylist::default()</string>
+    <string name="edit_smart_playlist">editor.edit(&amp;mut smart_playlist)</string>
+    <string name="smart_playlist_empty">smart_playlist.matches(&amp;library).next().is_none()</string>
+    <string name="smart_playlist_presets">templates.choose().map(SmartPlaylist::from)</string>
+    <string name="smart_match">smart_playlist.match_policy</string>
+    <string name="smart_match_all">rules.iter().all(|rule| rule.matches(track))</string>
+    <string name="smart_match_any">rules.iter().any(|rule| rule.matches(track))</string>
+    <string name="smart_add_rule">rules.push(Rule::default())</string>
+    <string name="smart_edit_rule">rules.get_mut(index)</string>
+    <string name="smart_save_rule">rules[index] = edited_rule</string>
+    <string name="smart_remove_rule">rules.remove(index)</string>
+    <string name="smart_sort_direction">smart_playlist.order.direction</string>
+    <string name="smart_ascending">SortOrder::Ascending</string>
+    <string name="smart_track_limit">Limit::TrackCount(max_tracks)</string>
+    <string name="smart_time_limit">Limit::TotalDuration(Duration::from_secs(minutes * 60))</string>
+    <string name="smart_no_limit">None::&lt;Limit&gt;</string>
+    <string name="smart_preview">smart_playlist.evaluate(&amp;library).take(PREVIEW_SIZE)</string>
+    <string name="smart_rule_detail">Rule::new(Field::parse(\"%1$s\")?, Condition::parse(\"%2$s\")?)</string>
+    <string name="smart_rule_field">&amp;mut rule.field</string>
+    <string name="smart_rule_condition">&amp;mut rule.condition</string>
+    <string name="smart_rule_days">Days(count)</string>
+    <string name="smart_rule_seconds">Duration::from_secs(seconds)</string>
+    <string name="smart_rule_number">RuleValue::Number(value)</string>
+    <string name="smart_rule_text">RuleValue::Text(value)</string>
+    <string name="smart_rule_genre">RuleField::Genre</string>
+    <string name="smart_rule_folder">RuleField::Folder</string>
+    <string name="smart_rule_play_count">RuleField::PlayCount</string>
+    <string name="smart_rule_last_played">RuleField::LastPlayed</string>
+    <string name="smart_rule_is_favorite">track.is_favorite()</string>
+    <string name="smart_rule_not_favorite">!track.is_favorite()</string>
+    <string name="smart_rule_is">value == target</string>
+    <string name="smart_rule_is_not">value != target</string>
+    <string name="smart_rule_contains">value.contains(&amp;needle)</string>
+    <string name="smart_rule_excludes">!value.contains(&amp;needle)</string>
+    <string name="smart_rule_at_least">value &gt;= minimum</string>
+    <string name="smart_rule_at_most">value &lt;= maximum</string>
+    <string name="smart_rule_in_last_days">played_at &gt;= now - Days(days)</string>
+    <string name="smart_rule_not_in_last_days">played_at &lt; now - Days(days)</string>
+    <plurals name="smart_rule_in_last_summary">
+        <item quantity="other">last_played &gt;= today - Days::parse(\"%1$s\")?</item>
+    </plurals>
+    <plurals name="smart_rule_outside_last_summary">
+        <item quantity="other">last_played &lt; today - Days::parse(\"%1$s\")?</item>
+    </plurals>
+    <string name="smart_rule_seconds_value">Duration::from_secs(\"%1$s\".parse()?)</string>
+    <string name="smart_invalid_limit">None.or_else(|| input.parse::&lt;NonZeroUsize&gt;().ok())</string>
+    <string name="playback_queues">player.saved_queues()</string>
+    <string name="session_queue">Queue::Session</string>
+    <string name="current_queue">&amp;player.active_queue</string>
+    <string name="queue_preview">queue.iter().take(PREVIEW_SIZE)</string>
+    <string name="save_current_queue">saved_queues.insert(name, queue.clone())</string>
+    <string name="switch_queue">player.activate_queue(id)</string>
+    <string name="play_queue">player.play_queue(queue)</string>
+    <string name="delete_saved_queue">saved_queues.remove(&amp;id)</string>
+    <string name="delete_active_queue_prompt">confirm(|yes| yes.then(|| { saved_queues.remove(\"%1$s\"); player.use_session_queue(); }))</string>
+    <string name="delete_queue_prompt">confirm(|yes| yes.then(|| saved_queues.remove(\"%1$s\")))</string>
+    <string name="play_in_new_queue">player.play_queue(Queue::from([track]))</string>
+    <string name="add_to_saved_queue">saved_queues.get_mut(&amp;id).map(|queue| queue.push_back(track))</string>
+    <plurals name="queue_missing_tracks">
+        <item quantity="other">Err(QueueError::UnavailableTracks(\"%1$d\".parse()?))</item>
+    </plurals>
+    <string name="edit_lyrics">LyricsEditor::new(track.id())</string>
+    <string name="export_lyrics">lyrics.export(path)?</string>
+    <string name="lyrics_exported">Ok(lyrics_path)</string>
+    <string name="lyrics_source">(&amp;lyrics.text, &amp;lyrics.source)</string>
+    <string name="synchronize_lyrics">lyrics.sync(&amp;player.timeline())</string>
+    <string name="lyrics_text">&amp;mut draft.text</string>
+    <string name="lyrics_lrc_source">LyricsSource::Lrc(&amp;draft.source)</string>
+    <string name="lyrics_ttml_source">LyricsSource::Ttml(&amp;draft.source)</string>
+    <string name="lyrics_too_long">Err(LyricsError::TooLong)</string>
+    <string name="lyrics_draft_write_failed">Err(DraftError::WriteFailed)</string>
+    <string name="lyrics_invalid_source">parse_plain_lyrics(input).or_else(|_| parse_timed_lyrics(input))</string>
+    <string name="lyrics_draft_recovered">Some(Draft::recover(track.id())?)</string>
+    <string name="discard_lyrics_draft">draft.take()</string>
+    <string name="lyrics_discard_prompt">confirm(|accepted| accepted.then(|| { draft.take(); editor.load(saved_lyrics); }))</string>
+    <string name="restore_original_lyrics">track.lyrics.restore_original()?</string>
+    <string name="lyrics_restore_prompt">confirm(|accepted| accepted.then(|| { track.lyrics_override.take(); track.load_library_lyrics(); }))</string>
+    <string name="lyrics_convert_to_lrc">draft.convert(LyricsFormat::Lrc)?</string>
+    <string name="lyrics_convert_prompt">LrcDraft { main: lyrics.main(), translations: lyrics.translations(), line_times: lyrics.line_times() }</string>
+    <string name="lyrics_enter_text">draft.text.push_str(input)</string>
+    <string name="lyrics_play_edited_track">player.play(editor.track_id())</string>
+    <string name="lyrics_stamp_now">timeline.stamp(Timestamp::parse(\"%1$s\")?)</string>
+    <string name="lyrics_replay_line">player.seek(line.start)</string>
+    <string name="lyrics_clear_timestamp">line.timestamp.take()</string>
+    <string name="lyrics_stamp_outside_range">Err(TimestampError::OverlapOrOutOfBounds)</string>
+    <string name="lyrics_line_selection">LinePosition::new(\"%1$d\".parse()?, \"%2$d\".parse()?)</string>
+    <string name="playback_widget">Widget::PlaybackControls</string>
+    <string name="playback_widget_description">home_widget.bind(PlaybackControls::for_player(&amp;player))</string>
+    <string name="widget_choose_music">file_picker.open_audio()</string>
+    <string name="replay_gain_scan">ReplayGain::scan(&amp;library).await?</string>
+    <string name="replay_gain_scan_local">app_store.save((track.gain, album.gain))</string>
+    <string name="replay_gain_scan_result">GainScan { tracks: \"%1$d\".parse()?, albums: \"%2$d\".parse()?, skipped: \"%3$d\".parse()? }</string>
+    <string name="replay_gain_scan_stop">replay_gain_scan.cancel()</string>
+    <string name="replay_gain_scan_cancelled">ScanState::Cancelled</string>
+    <string name="replay_gain_scan_failed">Err(ReplayGainError::SaveFailed)</string>
+    <string name="replay_gain_preamp">replay_gain.preamp_db</string>
+    <string name="replay_gain_decibels">Decibels(\"%1$d\".parse()?)</string>
+    <string name="replay_gain_prevent_clipping">replay_gain.prevent_clipping = true</string>
+    <string name="replay_gain_tags_title">ReplayGain::write_tags</string>
+    <string name="replay_gain_tags_description">for file in files.iter_mut() { file.write_gain(measurements[file.id()])?; }</string>
+    <string name="replay_gain_tags_preparing">files.iter().try_for_each(AudioFile::check_tag_access)</string>
+    <string name="replay_gain_tags_confirm">confirm(|yes| yes.then(|| writer.replace_gains(\"%1$d\".parse()?).skip_unwritable(\"%2$d\".parse()?)))</string>
+    <string name="replay_gain_tags_write">writer.write_tags(files)?</string>
+    <string name="replay_gain_tags_stop">writer.cancel()</string>
+    <string name="replay_gain_tags_stopped">WriteOutcome::Cancelled { written: \"%1$d\".parse()? }</string>
+    <string name="replay_gain_tags_empty">scan.result().ok_or(ReplayGainError::ScanRequired)</string>
+    <string name="replay_gain_tags_result">WriteReport { written: \"%1$d\".parse()?, unchanged: \"%2$d\".parse()?, skipped: \"%3$d\".parse()?, failed: \"%4$d\".parse()? }</string>
+    <string name="replay_gain_tags_refresh_failed">WriteReport { written: \"%1$d\".parse()?, unchanged: \"%2$d\".parse()?, skipped: \"%3$d\".parse()?, failed: \"%4$d\".parse()?, refresh_pending: \"%5$d\".parse()? }</string>
+    <string name="replay_gain_track_suggestion">ReplayGain::track_gain_at(Lufs(-18.0))</string>
+    <string name="replay_gain_track_embedded">track.tags.replay_gain.track</string>
+    <string name="replay_gain_album_embedded">track.tags.replay_gain.album</string>
+    <string name="replay_gain_track_save">app_store.track_gains.insert(track.id(), measured_gain)</string>
+    <string name="replay_gain_track_write">track.file_mut().write_track_gain(measured_gain)?</string>
+    <string name="replay_gain_track_confirm">confirm(|accepted| accepted.then(|| tags.track_gain.replace(measured_gain)))</string>
+    <string name="replay_gain_track_saving">SaveState::Saving</string>
+    <string name="replay_gain_track_saved">SaveState::Saved</string>
+    <string name="replay_gain_track_source_changed">library.refresh_track(track.id())</string>
+    <string name="replay_gain_track_preparing">WriteState::Checking</string>
+    <string name="replay_gain_track_permission">WriteState::AwaitingPermission</string>
+    <string name="replay_gain_track_writing">WriteState::Writing</string>
+    <string name="replay_gain_track_written">WriteState::Written</string>
+    <string name="replay_gain_track_unchanged">tags.track_gain == Some(measured_gain)</string>
+    <string name="replay_gain_track_skipped">WriteState::Skipped</string>
+    <string name="replay_gain_track_backup">BackupState::Retained</string>
+    <string name="replay_gain_track_failed">Err(ReplayGainError::TagWriteFailed)</string>
+    <string name="replay_gain_track_local_only">StorageScope::AppOnly</string>
+    <string name="rip_logs">&amp;album.rip_logs</string>
+    <string name="rip_log_attach">album.rip_logs.push(RipLog::read(path)?)</string>
+    <string name="rip_log_empty">album.rip_log.as_ref().or_else(|| file_picker.open_rip_log())</string>
+    <string name="rip_log_importing">RipLog::read_async(path).await</string>
+    <string name="rip_log_invalid">file_picker.extensions([\".log\"]).formats([RipLogFormat::ExactAudioCopy, RipLogFormat::Xld])</string>
+    <string name="rip_log_read_failed">Err(RipLogError::Unreadable)</string>
+    <string name="rip_log_show_report">rip_log.extraction_report()</string>
+    <string name="rip_log_show_raw">rip_log.original_text()</string>
+    <string name="rip_log_copy">clipboard.set_text(rip_log.original_text())</string>
+    <string name="rip_log_extraction">rip_log.extraction_status</string>
+    <string name="rip_log_errors">rip_log.errors()</string>
+    <string name="rip_log_no_errors">rip_log.errors().is_empty()</string>
+    <string name="rip_log_no_status">None::&lt;ExtractionStatus&gt;</string>
+    <string name="rip_log_accurate_rip">rip_log.accurate_rip.as_ref()</string>
+    <string name="rip_log_accuracy_match">AccurateRipStatus::Match</string>
+    <string name="rip_log_accuracy_mismatch">AccurateRipStatus::Mismatch</string>
+    <string name="rip_log_drive_settings">&amp;rip_log.drive.settings</string>
+    <string name="rip_log_version">rip_log.tool.version()</string>
+    <string name="rip_log_drive">&amp;rip_log.drive</string>
+    <string name="rip_log_read_mode">rip_log.drive.read_mode</string>
+    <string name="rip_log_read_offset">rip_log.drive.read_offset</string>
+    <string name="rip_log_accurate_stream">rip_log.drive.accurate_stream</string>
+    <string name="rip_log_cache">rip_log.drive.defeat_audio_cache</string>
+    <string name="rip_log_c2">rip_log.drive.c2_pointers</string>
+    <string name="rip_log_range">rip_log.extracted_range()</string>
+    <string name="rip_log_track">rip_log.track(TrackNumber(\"%1$d\".parse()?))</string>
+    <string name="rip_log_file">&amp;track.file_name</string>
+    <string name="rip_log_track_quality">track.extraction_quality</string>
+    <string name="rip_log_test_crc">track.test_crc</string>
+    <string name="rip_log_copy_crc">track.copy_crc</string>
+    <string name="rip_log_crc_comparison">track.test_crc.zip(track.copy_crc).map(|(test, copy)| test == copy)</string>
+    <string name="rip_log_crc_agrees">track.test_crc == track.copy_crc</string>
+    <string name="rip_log_crc_differs">track.test_crc != track.copy_crc</string>
+    <string name="rip_log_confidence">track.accurate_rip.confidence</string>
+    <string name="open_audio">player.open(file_picker.open_audio()?)?</string>
+    <string name="no_audio_selected">None::&lt;AudioFile&gt;.or_else(|| file_picker.open_audio())</string>
+    <string name="play">player.play()</string>
+    <string name="pause">player.pause()</string>
+    <string name="playback_failed">Err(PlaybackError::CannotDecode)</string>
+    <string name="dsd_output">settings.output.dsd_mode</string>
+    <string name="output_pcm_float">Pcm::F32</string>
+    <string name="output_d2p">DsdOutput::ConvertToPcm(D2p)</string>
+    <string name="output_native_dsd">DsdOutput::Native</string>
+    <string name="playback_dsd_bit_rate">BitsPerSecondPerChannel(\"%1$,d\".parse_grouped()?)</string>
+    <string name="playback_channels">ChannelCount(\"%1$d\".parse()?)</string>
+    <string name="playback_output_details">&amp;player.output().details</string>
+    <string name="playback_output_route">output.route()</string>
+    <string name="playback_output_encoding">output.encoding()</string>
+    <string name="playback_output_sample_rate">output.sample_rate_hz()</string>
+    <string name="playback_output_carrier_rate">output.dop_carrier_rate_hz()</string>
+    <string name="playback_output_bit_rate">output.dsd_bit_rate()</string>
+    <string name="playback_output_channels">output.channel_count()</string>
+    <string name="playback_output_unknown">None::&lt;AudioOutput&gt;</string>
+    <string name="system_output_failed">Err(OutputError::AndroidUnavailable)</string>
+    <string name="audio_focus_failed">Err(AudioFocusError::Occupied)</string>
+    <string name="waiting_for_audio_focus">audio_focus.acquire().await?</string>
+    <string name="usb_dac_missing">Err(UsbDacError::RequiredForDsd)</string>
+    <string name="usb_dac_multiple">match usb_devices.as_slice() { [dac] =&gt; Ok(dac), [] =&gt; Err(UsbDacError::Missing), _ =&gt; Err(UsbDacError::ConnectOnlyOne) }</string>
+    <string name="usb_dac_permission_denied">Err(UsbDacError::PermissionDenied)</string>
+    <string name="usb_dac_format_failed">Err(UsbDacError::UnsupportedDsdFormat)</string>
+    <string name="usb_dac_stream_failed">Err(UsbDacError::UnexpectedStreamEnd)</string>
+    <string name="usb_dac_disconnected">UsbDacState::Disconnected</string>
+    <string name="recent_audio_unavailable">history.last().filter(|entry| entry.file.exists()).ok_or(HistoryError::Unavailable)</string>
+    <string name="recent_audio_save_failed">Err(HistoryError::SaveFailed)</string>
+    <string name="analyze_audio_track">analyzer.analyze(track.source()).await?</string>
+    <string name="analysis_running">AnalysisState::AnalyzingLocal</string>
+    <string name="analysis_progress">AnalysisState::Progress { percent: \"%1$d%%\" }</string>
+    <string name="analysis_ready">SourceAnalysis::Ready</string>
+    <string name="analysis_dsd_pcm">analyzer.measure(dsd.into_pcm())</string>
+    <string name="analysis_failed">Err(AnalysisError::UnreadableAudio)</string>
+    <string name="analysis_again">analyzer.reanalyze(track).await?</string>
+    <string name="analysis_integrated">analysis.loudness.integrated_lufs</string>
+    <string name="analysis_momentary">analysis.loudness.momentary.iter().copied().reduce(f32::max)</string>
+    <string name="analysis_short_term">analysis.loudness.short_term.iter().copied().reduce(f32::max)</string>
+    <string name="analysis_range">analysis.loudness.range_lu</string>
+    <string name="analysis_true_peak">analysis.true_peak_dbtp</string>
+    <string name="analysis_headroom">0.0 - analysis.true_peak_dbtp</string>
+    <string name="analysis_plr">analysis.true_peak_dbtp - analysis.loudness.integrated_lufs</string>
+    <string name="analysis_clipped_samples">samples.iter().filter(|sample| sample.abs() &gt;= 1.0).count()</string>
+    <string name="analysis_leading">samples.iter().take_while(|sample| sample.is_silent()).count()</string>
+    <string name="analysis_trailing">samples.iter().rev().take_while(|sample| sample.is_silent()).count()</string>
+    <string name="analysis_balance">analysis.left_db - analysis.right_db</string>
+    <string name="analysis_side_mid">analysis.side_db - analysis.mid_db</string>
+    <string name="analysis_channel_levels">analysis.channels.iter().map(Channel::level_db)</string>
+    <string name="analysis_channel_number">ChannelId(\"%1$d\".parse()?)</string>
+    <string name="analysis_sample_peak">samples.iter().map(|sample| sample.abs()).reduce(f32::max)</string>
+    <string name="analysis_rms">(samples.iter().map(|sample| sample * sample).sum::&lt;f32&gt;() / samples.len() as f32).sqrt()</string>
+    <string name="analysis_bit_depth">analysis.pcm_bit_depth</string>
+    <string name="analysis_duration">analysis.measured_duration</string>
+    <string name="analysis_lufs">Lufs(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_lu">LoudnessUnits(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_dbtp">DbTp(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_dbfs">DbFs(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_db">Decibels(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_seconds">Duration::from_secs_f64(\"%1$.2f\".parse()?)</string>
+    <string name="analysis_bits">BitDepth(\"%1$d\".parse()?)</string>
+    <string name="analysis_sample_count">SampleCount(\"%1$,d\".parse_grouped()?)</string>
+    <string name="analysis_spectrogram">analyzer.stft(samples, window, hop)</string>
+    <string name="analysis_channel_select">analysis.channels.get(selected_channel)</string>
+    <string name="analysis_all_channels">analysis.channels.iter()</string>
+    <string name="analysis_spectrogram_accessibility">spectrogram.on_tap(|point| (point.time, point.frequency, point.level))</string>
+    <string name="analysis_axis_seconds">Duration::from_secs_f64(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_axis_khz">Kilohertz(\"%1$.1f\".parse()?)</string>
+    <string name="analysis_legend_quiet">DbFs(-95.0)</string>
+    <string name="analysis_legend_loud">DbFs(0.0)</string>
+    <string name="analysis_spectrum_time">point.time</string>
+    <string name="analysis_spectrum_frequency">point.frequency_hz</string>
+    <string name="analysis_spectrum_level">point.level_dbfs</string>
+    <string name="analysis_estimated_dr">analysis.estimated_dynamic_range()</string>
+    <string name="analysis_file_size">track.source().metadata()?.len()</string>
+    <string name="prefer_usb_pcm">settings.output.preference = OutputPreference::ExclusiveUsbPcm</string>
+    <string name="usb_pcm_output_route">AudioRoute::ExclusiveUsbDac</string>
+    <string name="usb_pcm_output_encoding">PcmEncoding::SignedInt { bits: \"%1$d\".parse()? }</string>
+    <string name="usb_pcm_source_bits">source.encoding().bit_depth()</string>
+    <string name="usb_pcm_verification">stream.verify_bit_perfect()</string>
+    <string name="usb_pcm_verified">Verification::Verified</string>
+    <string name="usb_pcm_unverified">Verification::Unverified</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Aqra stampi, PDF jew sottotitli bitmap mingħajr internet</string>
+    <string name="lyrics_ocr_model">Agħżel is-sors flimkien ma’ fajl wieħed jew tnejn ta’ tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn jew kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Agħżel mudell tal-lingwa tessdata_fast 4.1.0 mhux modifikat.</string>
+</resources>

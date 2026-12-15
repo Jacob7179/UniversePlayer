@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">𓊌𓂧𓂈𓂋𓂻𓏞𓏛𓇯𓉐𓂜𓇳𓏤12𓂜</string>
+    <string name="lyrics_audio_model_bad">𓀀𓍊𓊪𓉿𓊃𓂧 𓂋𓏤𓇳𓏤0𓇳𓂈15 𓏥𓁹 𓂋𓏥𓇳𓏥0𓇳𓂈22 Vosk ZIP en-us-0.15 cn-0.22</string>
+    <string name="lyrics_audio_model_needed">𓀤𓏛𓂧𓏥𓀀𓍊𓊪𓂧 𓂋𓏥𓇳𓏥0𓇳𓂈22 𓏥𓁹 𓂋𓏤𓇳𓏤0𓇳𓂈15 vosk-model-small-cn-0.22.zip vosk-model-small-en-us-0.15.zip</string>
+</resources>

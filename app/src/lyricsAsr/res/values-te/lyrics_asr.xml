@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">స్థానిక ఆడియోను వచనంగా మార్చు (గరిష్ఠంగా 12 నిమి.)</string>
+    <string name="lyrics_audio_model_bad">మార్చని Vosk చిన్న మోడల్ ZIPని ఎంచుకోండి: en-us-0.15 లేదా cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">ఆడియోతో పాటు vosk-model-small-cn-0.22.zip లేదా vosk-model-small-en-us-0.15.zip ఎంచుకోండి.</string>
+</resources>

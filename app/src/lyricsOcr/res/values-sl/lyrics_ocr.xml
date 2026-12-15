@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Prepoznaj besedilo na slikah, v dokumentih PDF ali slikovnih podnapisih brez povezave</string>
+    <string name="lyrics_ocr_model">Izberi vir in eno ali dve datoteki tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn ali kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Izberi nespremenjeni jezikovni model tessdata_fast 4.1.0.</string>
+</resources>

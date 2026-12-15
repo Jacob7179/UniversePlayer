@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">D s(t) → d′ G ¬ T 1 2 ⊣</string>
+    <string name="lyrics_audio_model_bad">m ∈ {en-us-0.15, cn-0.22} ∧ m = m₀ ⟨Vosk, ZIP⟩</string>
+    <string name="lyrics_audio_model_needed">x ∧ (vosk-model-small-cn-0.22.zip ∨ vosk-model-small-en-us-0.15.zip)</string>
+</resources>

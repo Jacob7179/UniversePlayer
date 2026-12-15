@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Loga govaid, PDF:a dahje govvateavsttaid fierpmádaga haga</string>
+    <string name="lyrics_ocr_model">Vállje gáldu ovttas ovttain dahje guvttiin tessdata_fast 4.1.0-fiillain: eng, chi_sim, chi_tra, jpn dahje kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Vállje rievdaduvvonkeahtes tessdata_fast 4.1.0-giellamálle.</string>
+</resources>

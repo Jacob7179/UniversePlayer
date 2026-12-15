@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Zulqah het zul (saraan wah 12 min)</string>
+    <string name="lyrics_audio_model_bad">Unad qahsii kos ZIP do Vosk ni bozaan: en-us-0.15 uv cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Unad zul vothaan voth vosk-model-small-cn-0.22.zip uv vosk-model-small-en-us-0.15.zip.</string>
+</resources>

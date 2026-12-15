@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Helyi hang átírása (legfeljebb 12 perc)</string>
+    <string name="lyrics_audio_model_bad">Válassz egy módosítatlan Vosk kis modell ZIP-et: en-us-0.15 vagy cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">A hangfájl mellé válaszd ki a vosk-model-small-cn-0.22.zip vagy a vosk-model-small-en-us-0.15.zip fájlt.</string>
+</resources>

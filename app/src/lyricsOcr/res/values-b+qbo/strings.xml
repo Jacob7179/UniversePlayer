@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Nivew ayrel, PDF fu rel pamä aylì\'u txe\'lanä ke tseng</string>
+    <string name="lyrics_ocr_model">Ftxey sngä\'ikit hu \'aw fu mune emtseng tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn fu kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Ftxey ke lolatem tessdata_fast 4.1.0 lì\'fya relkat.</string>
+</resources>

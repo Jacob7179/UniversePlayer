@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">jan wab ghItlh yIchenmoH (12 tup vuS)</string>
+    <string name="lyrics_audio_model_bad">Vosk patHom ZIP choHbe\'lu\'bogh yIwIv: en-us-0.15 pagh cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">wab yIwIv, vosk-model-small-cn-0.22.zip pagh vosk-model-small-en-us-0.15.zip yIwIv je.</string>
+</resources>

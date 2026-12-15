@@ -66,6 +66,7 @@ internal fun SettingsScreen(
                     SettingLink(Setting.APPEARANCE, onOpen, symbol = "circle.lefthalf.filled")
                     SettingLink(Setting.LYRICS, onOpen, symbol = "quote.bubble.fill")
                     SettingLink(Setting.PLAYBACK, onOpen, symbol = "play.circle.fill")
+                    SettingLink(Setting.LANGUAGE, onOpen, symbol = "globe")
                 }
             }
         }
@@ -99,6 +100,7 @@ internal fun SettingsScreen(
                             viewModel.setPreferences(preferences.copy(theme = it))
                         }
                     }
+                    Setting.LANGUAGE -> item { LanguageSettings() }
                     Setting.BACKGROUND -> item {
                         SettingChoices(PlayerBackgroundMode.entries, preferences.playerBackground, { stringResource(it.label) }) {
                             viewModel.setPreferences(preferences.copy(playerBackground = it))

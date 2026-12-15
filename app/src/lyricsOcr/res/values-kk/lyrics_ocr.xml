@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Кескіндерді, PDF не растрлық субтитрлерді офлайн тану</string>
+    <string name="lyrics_ocr_model">Бастапқы файлмен бірге бір не екі tessdata_fast 4.1.0 файлын таңдаңыз: eng, chi_sim, chi_tra, jpn немесе kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Өзгертілмеген tessdata_fast 4.1.0 тіл моделін таңдаңыз.</string>
+</resources>

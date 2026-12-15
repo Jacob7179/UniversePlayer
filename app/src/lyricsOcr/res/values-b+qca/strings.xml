@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">看这里的离线识别图片、PDF 或位图字幕</string>
+    <string name="lyrics_ocr_model">\@主人 原件先选上；模型拿一到两个 tessdata_fast 4.1.0 的 .traineddata 文件，可选 eng、chi_sim、chi_tra、jpn、kor。料单在这儿啦，本鲸负责把文件名原样抄对。</string>
+    <string name="lyrics_ocr_rejected">请拿没改过的 tessdata_fast 4.1.0 语言模型来。给主人节省翻楼时间：小本上圈的是原版和这个版本号，两格都要看呀。</string>
+</resources>

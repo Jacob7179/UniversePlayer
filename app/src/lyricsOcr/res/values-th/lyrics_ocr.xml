@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">อ่านข้อความจากภาพ, PDF หรือคำบรรยายแบบบิตแมปโดยไม่ต้องออนไลน์</string>
+    <string name="lyrics_ocr_model">เลือกไฟล์ต้นฉบับพร้อมกับไฟล์ tessdata_fast 4.1.0 หนึ่งหรือสองไฟล์: eng, chi_sim, chi_tra, jpn หรือ kor (.traineddata)</string>
+    <string name="lyrics_ocr_rejected">เลือกโมเดลภาษา tessdata_fast 4.1.0 ที่ไม่ผ่านการดัดแปลง</string>
+</resources>

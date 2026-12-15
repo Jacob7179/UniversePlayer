@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Lokalen Audio transkribéieren (bis 12 Minutten)</string>
+    <string name="lyrics_audio_model_bad">Wiel en onverännert ZIP-Archiv mat engem klenge Vosk-Modell: en-us-0.15 oder cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Wiel den Audio zesumme mat vosk-model-small-cn-0.22.zip oder vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.moriafly.universeplayer
 
+import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
 import android.os.Bundle
@@ -13,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.ui.main.LocalPlayerDocuments
 import com.moriafly.universeplayer.ui.main.PlayerDocuments
 import com.moriafly.universeplayer.ui.main.PlayerViewModel
@@ -23,6 +25,7 @@ import com.moriafly.universeplayer.ui.screen.lyricseditor.LyricsViewModel
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private val playerViewModel by viewModels<PlayerViewModel>()
@@ -37,6 +40,27 @@ class MainActivity : ComponentActivity() {
         }
     }
     private lateinit var documents: PlayerDocuments
+
+    private val confirmAppLanguage = Runnable {
+        if (!isFinishing && !isDestroyed && !AppLocales.matchesResources(this)) recreate()
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocales.localized(newBase))
+    }
+
+    internal fun setAppLanguage(language: Locale?) {
+        if (AppLocales.selected(this) == language) return
+        val decor = window.decorView
+        decor.removeCallbacks(confirmAppLanguage)
+        if (AppLocales.select(this, language)) {
+            // Normally Android relaunches the activity; recover if the ROM accepts
+            // the locale but never delivers the resource configuration change.
+            decor.postDelayed(confirmAppLanguage, 500L)
+        } else {
+            recreate()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

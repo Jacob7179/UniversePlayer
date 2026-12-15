@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">قراءة الصور أو PDF أو الترجمات النقطية دون اتصال</string>
+    <string name="lyrics_ocr_model">اختر المصدر مع ملف أو ملفين من tessdata_fast 4.1.0: ‏eng أو chi_sim أو chi_tra أو jpn أو kor ‏(.traineddata).</string>
+    <string name="lyrics_ocr_rejected">اختر نموذج لغة غير معدّل من tessdata_fast 4.1.0.</string>
+</resources>

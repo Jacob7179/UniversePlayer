@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transcrever áudio no dispositivo (até 12 min)</string>
+    <string name="lyrics_audio_model_bad">Selecione um ZIP de modelo pequeno do Vosk sem modificações: en-us-0.15 ou cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Selecione o áudio junto com vosk-model-small-cn-0.22.zip ou vosk-model-small-en-us-0.15.zip.</string>
+</resources>

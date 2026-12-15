@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transskribar loka audio (maximume 12 min)</string>
+    <string name="lyrics_audio_model_bad">Selektez nemodifikita ZIP de mikra modelo di Vosk: en-us-0.15 o cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Selektez la audio kune kun vosk-model-small-cn-0.22.zip o vosk-model-small-en-us-0.15.zip.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Belder, PDF udder Bitmap-Ongertekste ohne Internet lese</string>
+    <string name="lyrics_ocr_model">Sök zor Quäll ein udder zwei tessdata_fast 4.1.0-Dateie us: eng, chi_sim, chi_tra, jpn udder kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Sök e onjeändertes Sprochmodell vun tessdata_fast 4.1.0 us.</string>
+</resources>

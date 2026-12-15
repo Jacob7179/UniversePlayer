@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">CALL transcribe(audio) WHERE duration &lt;= INTERVAL \'12 min\'</string>
+    <string name="lyrics_audio_model_bad">CHECK (Vosk_small_ZIP_version IN (\'en-us-0.15\', \'cn-0.22\') AND model_modified = FALSE)</string>
+    <string name="lyrics_audio_model_needed">SELECT audio, model_zip WHERE model_zip IN (\'vosk-model-small-cn-0.22.zip\', \'vosk-model-small-en-us-0.15.zip\')</string>
+</resources>

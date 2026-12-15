@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Читај слики, PDF или растерски титлови офлајн</string>
+    <string name="lyrics_ocr_model">Избери извор заедно со една или две датотеки tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn или kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Избери неизменет јазичен модел tessdata_fast 4.1.0.</string>
+</resources>

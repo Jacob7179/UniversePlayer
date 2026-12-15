@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ǝuᴉꞁɟɟo sǝꞁʇᴉʇqns dɐɯʇᴉq ɹo ℲꓷԀ ,sǝᵷɐɯᴉ pɐǝꓤ</string>
+    <string name="lyrics_ocr_model">˙(.traineddata) kor ɹo jpn ,chi_tra ,chi_sim ,eng :sǝꞁᴉɟ 4.1.0 tessdata_fast oʍʇ ɹo ǝuo ɥʇᴉʍ ɹǝɥʇǝᵷoʇ ǝɔɹnos ǝɥʇ ʇɔǝꞁǝS</string>
+    <string name="lyrics_ocr_rejected">˙ꞁǝpoɯ ǝᵷɐnᵷuɐꞁ 4.1.0 tessdata_fast pǝᴉɟᴉpoɯun uɐ ʇɔǝꞁǝS</string>
+</resources>

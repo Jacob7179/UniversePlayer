@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Waca tèks saka gambar, PDF, utawa subtitèl bitmap tanpa internèt</string>
+    <string name="lyrics_ocr_model">Pilih sumber bebarengan karo siji utawa rong berkas tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn, utawa kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Pilih model basa tessdata_fast 4.1.0 sing durung diowahi.</string>
+</resources>

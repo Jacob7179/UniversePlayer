@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Akhri sawirro, PDF ama qoraal-hoosaad sawir ah adigoon internetka ku xirnayn</string>
+    <string name="lyrics_ocr_model">Dooro isha iyo hal ama laba fayl oo tessdata_fast 4.1.0 ah: eng, chi_sim, chi_tra, jpn ama kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Dooro nooc luqadeed oo tessdata_fast 4.1.0 ah oo aan wax laga beddelin.</string>
+</resources>

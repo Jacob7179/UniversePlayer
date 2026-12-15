@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">చిత్రాలు, PDFలు లేదా బిట్‌మ్యాప్ ఉపశీర్షికలను ఆఫ్‌లైన్‌లో చదువు</string>
+    <string name="lyrics_ocr_model">మూలంతో పాటు ఒకటి లేదా రెండు tessdata_fast 4.1.0 ఫైళ్లను ఎంచుకోండి: eng, chi_sim, chi_tra, jpn లేదా kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">మార్చని tessdata_fast 4.1.0 భాషా మోడల్‌ను ఎంచుకోండి.</string>
+</resources>

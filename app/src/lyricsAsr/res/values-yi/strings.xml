@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">שרײַב איבער אָרטיקע אַודיאָ אין טעקסט (ביז 12 מינוט)</string>
+    <string name="lyrics_audio_model_bad">קלײַב אַן אומגעענדערטן ZIP־אַרכיוו מיט אַ קליינעם Vosk־מאָדעל: en-us-0.15 אָדער cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">קלײַב די אַודיאָטעקע צוזאַמען מיט vosk-model-small-cn-0.22.zip אָדער vosk-model-small-en-us-0.15.zip.</string>
+</resources>

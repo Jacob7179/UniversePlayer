@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Heluhelu i nā kiʻi, PDF, a i ʻole nā lepe kiʻi me ka pili pūnaewele ʻole</string>
+    <string name="lyrics_ocr_model">Koho i ke kumu a me hoʻokahi a ʻelua paha waihona tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn a i ʻole kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Koho i kumu hoʻohālike ʻōlelo tessdata_fast 4.1.0 i hoʻololi ʻole ʻia.</string>
+</resources>

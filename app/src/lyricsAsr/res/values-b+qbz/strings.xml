@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Transcribe local audio (up to 12 min), as labeled</string>
+    <string name="lyrics_audio_model_bad">Select an unmodified Vosk small model ZIP: en-us-0.15 or cn-0.22. here</string>
+    <string name="lyrics_audio_model_needed">Select audio together with vosk-model-small-cn-0.22.zip or vosk-model-small-en-us-0.15.zip. If you observed a different result for the audio itself, it would not automatically contradict this account of the current lyric text.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ອ່ານຮູບ, PDF ຫຼືຄຳບັນຍາຍແບບຮູບພາບໂດຍບໍ່ໃຊ້ອິນເຕີເນັດ</string>
+    <string name="lyrics_ocr_model">ເລືອກຕົ້ນສະບັບພ້ອມໄຟລ໌ tessdata_fast 4.1.0 ໜຶ່ງ ຫຼືສອງໄຟລ໌: eng, chi_sim, chi_tra, jpn ຫຼື kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">ເລືອກໂມເດລພາສາ tessdata_fast 4.1.0 ທີ່ບໍ່ດັດແປງ.</string>
+</resources>

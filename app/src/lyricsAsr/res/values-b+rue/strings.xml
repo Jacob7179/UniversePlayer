@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Переписати локалный звук на текст (до 12 мін)</string>
+    <string name="lyrics_audio_model_bad">Выберте незмінене ZIP з малым моделом Vosk: en-us-0.15 або cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Разом з авдіом выберте vosk-model-small-cn-0.22.zip або vosk-model-small-en-us-0.15.zip.</string>
+</resources>

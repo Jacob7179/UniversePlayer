@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Ka àwòrán, PDF tàbí àkọlé abẹ́ àwòrán bitmap láìsí Íńtánẹ́ẹ̀tì</string>
+    <string name="lyrics_ocr_model">Yan orísun pẹ̀lú fáìlì tessdata_fast 4.1.0 kan tàbí méjì: eng, chi_sim, chi_tra, jpn tàbí kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Yan àwòṣe èdè tessdata_fast 4.1.0 tí a kò yí padà.</string>
+</resources>

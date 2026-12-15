@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">ਸਥਾਨਕ ਆਡੀਓ ਨੂੰ ਲਿਖਤ ਵਿੱਚ ਬਦਲੋ (ਵੱਧ ਤੋਂ ਵੱਧ 12 ਮਿੰਟ)</string>
+    <string name="lyrics_audio_model_bad">ਬਿਨਾਂ ਸੋਧੀ Vosk ਦੇ ਛੋਟੇ ਮਾਡਲ ਦੀ ZIP ਚੁਣੋ: en-us-0.15 ਜਾਂ cn-0.22।</string>
+    <string name="lyrics_audio_model_needed">ਆਡੀਓ ਦੇ ਨਾਲ vosk-model-small-cn-0.22.zip ਜਾਂ vosk-model-small-en-us-0.15.zip ਚੁਣੋ।</string>
+</resources>

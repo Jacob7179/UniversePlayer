@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ocr_read_offline(ocr, image, pdf, bitmap_subtitle); show(\"PDF\")</string>
+    <string name="lyrics_ocr_model">picker_choose(picker, source, tessdata_models(tessdata, 1, 2)); show(\"tessdata_fast 4.1.0\", \"eng\", \"chi_sim\", \"chi_tra\", \"jpn\", \"kor\", \".traineddata\")</string>
+    <string name="lyrics_ocr_rejected">tessdata_is_original(tessdata, model) == 0; show(\"tessdata_fast 4.1.0\")</string>
+</resources>

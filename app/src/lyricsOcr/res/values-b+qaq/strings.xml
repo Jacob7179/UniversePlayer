@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ocr.readOffline(image, pdf, bitmapSubtitle); Render.fields(\"PDF\")</string>
+    <string name="lyrics_ocr_model">picker.choose(source, tessdata.models(1, 2)); Render.fields(\"tessdata_fast 4.1.0\", \"eng\", \"chi_sim\", \"chi_tra\", \"jpn\", \"kor\", \".traineddata\")</string>
+    <string name="lyrics_ocr_rejected">tessdata.isOriginal(model) == false; Render.fields(\"tessdata_fast 4.1.0\")</string>
+</resources>

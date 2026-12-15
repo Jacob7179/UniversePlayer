@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Biller, PDF-Dokumenter oder Bitmap-Ënnertitelen offline liesen</string>
+    <string name="lyrics_ocr_model">Wiel d’Quell zesumme mat enger oder zwou tessdata_fast 4.1.0 Dateien: eng, chi_sim, chi_tra, jpn oder kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Wiel en onverännert tessdata_fast 4.1.0 Sproochmodell.</string>
+</resources>

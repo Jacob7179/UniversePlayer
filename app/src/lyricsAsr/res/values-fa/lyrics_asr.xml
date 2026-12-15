@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">تبدیل صدای محلی به متن (تا ۱۲ دقیقه)</string>
+    <string name="lyrics_audio_model_bad">فایل ZIP دست‌نخوردهٔ مدل کوچک Vosk را انتخاب کنید: en-us-0.15 یا cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">فایل صوتی را همراه vosk-model-small-cn-0.22.zip یا vosk-model-small-en-us-0.15.zip انتخاب کنید.</string>
+</resources>

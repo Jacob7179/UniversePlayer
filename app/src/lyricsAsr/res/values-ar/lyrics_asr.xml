@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">تفريغ الصوت المحلي نصيًا (حتى 12 دقيقة)</string>
+    <string name="lyrics_audio_model_bad">اختر ملف ZIP غير معدّل لنموذج Vosk صغير: en-us-0.15 أو cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">اختر الصوت مع vosk-model-small-cn-0.22.zip أو vosk-model-small-en-us-0.15.zip.</string>
+</resources>

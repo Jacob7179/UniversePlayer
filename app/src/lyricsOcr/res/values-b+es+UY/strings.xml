@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Reconocer imágenes, PDF o subtítulos de mapa de bits sin conexión</string>
+    <string name="lyrics_ocr_model">Seleccioná el archivo de origen junto con uno o dos archivos de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Seleccioná un modelo de idioma tessdata_fast 4.1.0 sin modificar.</string>
+</resources>

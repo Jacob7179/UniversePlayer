@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ചിത്രങ്ങൾ, PDF അല്ലെങ്കിൽ ബിറ്റ്മാപ്പ് സബ്‌ടൈറ്റിലുകൾ ഓഫ്‌ലൈനിൽ വായിക്കുക</string>
+    <string name="lyrics_ocr_model">ഉറവിടത്തോടൊപ്പം ഒന്നോ രണ്ടോ tessdata_fast 4.1.0 ഫയലുകൾ തിരഞ്ഞെടുക്കുക: eng, chi_sim, chi_tra, jpn അല്ലെങ്കിൽ kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">മാറ്റം വരുത്താത്ത tessdata_fast 4.1.0 ഭാഷാ മോഡൽ തിരഞ്ഞെടുക്കുക.</string>
+</resources>

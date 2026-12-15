@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">B8 62 02 00 00 C3</string>
+    <string name="lyrics_ocr_model">B8 63 02 00 00 C3</string>
+    <string name="lyrics_ocr_rejected">B8 64 02 00 00 C3</string>
+</resources>

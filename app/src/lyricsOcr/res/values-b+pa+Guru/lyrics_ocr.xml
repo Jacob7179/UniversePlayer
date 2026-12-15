@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">ਤਸਵੀਰਾਂ, PDF ਜਾਂ ਬਿੱਟਮੈਪ ਉਪਸਿਰਲੇਖ ਆਫ਼ਲਾਈਨ ਪੜ੍ਹੋ</string>
+    <string name="lyrics_ocr_model">ਸਰੋਤ ਦੇ ਨਾਲ ਇੱਕ ਜਾਂ ਦੋ tessdata_fast 4.1.0 ਫ਼ਾਈਲਾਂ ਚੁਣੋ: eng, chi_sim, chi_tra, jpn ਜਾਂ kor (.traineddata)।</string>
+    <string name="lyrics_ocr_rejected">ਬਿਨਾਂ ਸੋਧਿਆ tessdata_fast 4.1.0 ਭਾਸ਼ਾ ਮਾਡਲ ਚੁਣੋ।</string>
+</resources>

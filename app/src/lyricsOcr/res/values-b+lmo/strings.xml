@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Legg imagin, PDF o sottotìtol in bitmap foeura de la red</string>
+    <string name="lyrics_ocr_model">Serniss la sorgent cont vun o duu file de tessdata_fast 4.1.0: eng, chi_sim, chi_tra, jpn o kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Serniss on model lenguistegh de tessdata_fast 4.1.0 minga mudad.</string>
+</resources>

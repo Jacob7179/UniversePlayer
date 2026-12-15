@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">Á henta canti, PDF hya nuþennë cantari ú liantë</string>
+    <string name="lyrics_ocr_model">Á cila ehtelë as minë hya atta tessdata_fast 4.1.0 parmar: eng, chi_sim, chi_tra, jpn hya kor (.traineddata).</string>
+    <string name="lyrics_ocr_rejected">Á cila úvistaina tessdata_fast 4.1.0 lambecantë.</string>
+</resources>

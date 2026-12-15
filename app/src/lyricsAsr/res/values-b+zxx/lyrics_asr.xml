@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">📱🔊➡️📝🌐🚫⏱️1️⃣2️⃣🛑</string>
+    <string name="lyrics_audio_model_bad">🤖📦🔒👆 🇺🇸0️⃣⏺️1️⃣5️⃣ 🆚 🇨🇳0️⃣⏺️2️⃣2️⃣</string>
+    <string name="lyrics_audio_model_needed">🎵📄➕🤖📦👆 🇨🇳0️⃣⏺️2️⃣2️⃣ 🆚 🇺🇸0️⃣⏺️1️⃣5️⃣</string>
+</resources>

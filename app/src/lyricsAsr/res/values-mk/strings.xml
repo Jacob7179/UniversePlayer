@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_transcribe">Претвори локално аудио во текст (до 12 мин)</string>
+    <string name="lyrics_audio_model_bad">Избери неизменета ZIP архива со мал модел Vosk: en-us-0.15 или cn-0.22.</string>
+    <string name="lyrics_audio_model_needed">Избери аудиодатотека заедно со vosk-model-small-cn-0.22.zip или vosk-model-small-en-us-0.15.zip.</string>
+</resources>

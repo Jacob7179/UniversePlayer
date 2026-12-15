@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lyrics_ocr">I d V y(t) → α G ¬ ⟨PDF⟩</string>
+    <string name="lyrics_ocr_model">x ∧ 1 ≤ |M| ≤ 2 ∧ M ⊆ {eng, chi_sim, chi_tra, jpn, kor} ⟨tessdata_fast 4.1.0 .traineddata⟩</string>
+    <string name="lyrics_ocr_rejected">m = m₀ ⟨tessdata_fast 4.1.0⟩</string>
+</resources>
