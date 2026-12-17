@@ -51,6 +51,8 @@ import com.moriafly.universeplayer.data.playback.readPlaybackRate
 import com.moriafly.universeplayer.data.playback.scanReplayGain
 import com.moriafly.universeplayer.data.settings.AppLocales
 import com.moriafly.universeplayer.data.settings.LibraryPreferences
+import com.moriafly.universeplayer.data.settings.ArtistFilesKey
+import com.moriafly.universeplayer.data.settings.ArtistPicturesKey
 import com.moriafly.universeplayer.data.settings.AudioPreloadKey
 import com.moriafly.universeplayer.data.settings.SpectrumColor
 import com.moriafly.universeplayer.data.settings.SpectrumColorKey
@@ -170,6 +172,8 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
                 ?: SpectrumStyle.OFF,
             spectrumColor = SpectrumColor.entries.firstOrNull { it.name == settings.getString(SpectrumColorKey, null) }
                 ?: SpectrumColor.WHITE,
+            artistPictures = settings.getBoolean(ArtistPicturesKey, false),
+            artistFiles = settings.getString(ArtistFilesKey, com.moriafly.universeplayer.data.settings.DefaultArtistFiles).orEmpty(),
             audioPreloadAfterScan = settings.getBoolean(AudioPreloadKey, false),
         ),
     )
@@ -710,6 +714,8 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
             .putString(WaveformHeightKey, value.waveformHeight.name)
             .putString(SpectrumStyleKey, value.spectrumStyle.name)
             .putString(SpectrumColorKey, value.spectrumColor.name)
+            .putBoolean(ArtistPicturesKey, value.artistPictures)
+            .putString(ArtistFilesKey, value.artistFiles)
             .putBoolean(AudioPreloadKey, value.audioPreloadAfterScan)
             .putString("sort", value.sort.name)
             .putBoolean("descending", value.descending)

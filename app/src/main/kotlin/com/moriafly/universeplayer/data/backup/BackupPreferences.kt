@@ -12,6 +12,8 @@ import com.moriafly.universeplayer.data.playback.PLAYBACK_SPEED_KEY
 import com.moriafly.universeplayer.data.playback.PREFER_USB_PCM_KEY
 import com.moriafly.universeplayer.data.playback.REPLAY_GAIN_PREAMP_KEY
 import com.moriafly.universeplayer.data.playback.REPLAY_GAIN_PREVENT_CLIPPING_KEY
+import com.moriafly.universeplayer.data.settings.ArtistFilesKey
+import com.moriafly.universeplayer.data.settings.ArtistPicturesKey
 import com.moriafly.universeplayer.data.settings.AudioPreloadKey
 import com.moriafly.universeplayer.data.settings.SpectrumColorKey
 import com.moriafly.universeplayer.data.settings.SpectrumStyleKey
@@ -31,7 +33,7 @@ internal object BackupPreferences {
         PREFER_USB_PCM_KEY,
         REPLAY_GAIN_PREVENT_CLIPPING_KEY,
         WaveformProgressKey,
-        AudioPreloadKey,
+        AudioPreloadKey, ArtistPicturesKey,
     )
     private val libraryIntegers = setOf(
         "player_background_speed", "lyric_size", "lyrics_companion_size", "lyrics_overlay_size",
@@ -43,7 +45,7 @@ internal object BackupPreferences {
         "theme", "sort", "player_background", "playlist_sync_tree", "playlist_sync_folder_name",
         "replay_gain", "transition_style",
         CROSSFEED_PRESET_KEY,
-        WaveformHeightKey, SpectrumStyleKey, SpectrumColorKey,
+        ArtistFilesKey, WaveformHeightKey, SpectrumStyleKey, SpectrumColorKey,
     )
     private val playbackStrings = setOf(
         "dsd", "equalizer", "queue", "named_queues", "active_named_queue", "inactive_session_queue",

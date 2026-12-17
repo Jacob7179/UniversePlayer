@@ -69,6 +69,7 @@ internal fun SongCollectionPage(
     bottomPadding: Dp,
     onBack: () -> Unit,
     showArtwork: Boolean = false,
+    picture: (@Composable () -> ProfileMedia?)? = null,
     @StringRes emptyLabel: Int = R.string.empty_collection,
     remove: ((Song) -> Unit)? = null,
     move: ((Song, Int) -> Unit)? = null,
@@ -93,7 +94,7 @@ internal fun SongCollectionPage(
             else -> {
                 if (showArtwork) item(key = "collection_artwork") {
                     val videoSong = if (animateAlbum) songs.find { it.id == currentId } ?: songs.first() else null
-                    CollectionArtwork(title, songs.first(), songs.size, videoSong)
+                    CollectionArtwork(title, songs.first(), songs.size, picture?.invoke(), videoSong)
                 }
                 item(key = "collection_playback") { LibraryPlaybackActions(songs, libraryActions.play) }
                 songItems(songs, currentId, libraryActions, remove = remove, move = move)
@@ -112,15 +113,25 @@ private fun EmptyCollection(@StringRes label: Int) {
 }
 
 @Composable
-private fun CollectionArtwork(title: String, cover: Song, songCount: Int, videoSong: Song?) {
+private fun CollectionArtwork(
+    title: String,
+    cover: Song,
+    songCount: Int,
+    picture: ProfileMedia?,
+    videoSong: Song?,
+) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = IosPageHorizontalPadding, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(Modifier.size(160.dp).clip(RoundedCornerShape(18.dp))) {
-            Cover(cover, Modifier.matchParentSize(), radius = 18.dp)
-            if (videoSong != null) AlbumVideo(videoSong, Modifier.matchParentSize())
+        if (picture != null) {
+            ProfilePicture(picture, 160.dp)
+        } else {
+            Box(Modifier.size(160.dp).clip(RoundedCornerShape(18.dp))) {
+                Cover(cover, Modifier.matchParentSize(), radius = 18.dp)
+                if (videoSong != null) AlbumVideo(videoSong, Modifier.matchParentSize())
+            }
         }
         PlayerText(title, style = GlasmioTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         PlayerText(
