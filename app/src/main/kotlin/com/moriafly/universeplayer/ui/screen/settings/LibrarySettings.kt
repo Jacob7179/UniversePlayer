@@ -1,6 +1,26 @@
 package com.moriafly.universeplayer.ui.screen.settings
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.window.Dialog
+import io.github.neoruaa.glasmio.core.GlasmioTheme
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -40,6 +60,16 @@ internal fun LazyListScope.librarySettings(
             SettingLink(Setting.SORT, onOpen, stringResource(preferences.sort.label))
             SettingSwitch(R.string.sort_descending, preferences.descending) {
                 viewModel.setPreferences(preferences.copy(descending = it))
+            }
+        }
+    }
+    item {
+        SettingsGroup {
+            SettingSwitch(R.string.artist_pictures, preferences.artistPictures) {
+                viewModel.setPreferences(preferences.copy(artistPictures = it))
+            }
+            if (preferences.artistPictures) {
+                ArtistFileSettings(preferences.artistFiles, viewModel)
             }
         }
     }
@@ -151,6 +181,48 @@ internal fun LazyListScope.playlistSyncResults(report: PlaylistSyncReport?) {
             GlasmioListRow(title = issue.path, subtitle = reason, showDisclosure = false)
         } else {
             PlayerText(reason, Modifier.padding(horizontal = IosPageHorizontalPadding))
+        }
+    }
+}
+
+@Composable
+private fun ArtistFileSettings(saved: String, viewModel: PlayerViewModel) {
+    var editing by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(R.string.artist_files)
+    GlasmioListRow(title = title, onClick = { editing = true })
+    if (!editing) return
+
+    var draft by rememberSaveable { mutableStateOf(saved.replace(Regex("[,;] *"), "\n")) }
+    Dialog(onDismissRequest = { editing = false }) {
+        val colors = GlasmioTheme.colors
+        val typography = GlasmioTheme.typography
+        Column(Modifier.fillMaxWidth().background(colors.groupedBackground, RoundedCornerShape(6.dp))) {
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
+                    PlayerText(title, style = typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    PlayerText(stringResource(R.string.artist_files_hint), Modifier.padding(top = 6.dp))
+                }
+                BasicTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+                    textStyle = typography.bodyLarge.copy(color = colors.content, fontWeight = FontWeight.Medium),
+                    cursorBrush = SolidColor(colors.accent),
+                    minLines = 4,
+                    maxLines = 8,
+                )
+                Spacer(Modifier.fillMaxWidth().padding(horizontal = 6.dp).height(1.dp).background(colors.secondaryContent))
+            }
+            Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
+                PlayerText(stringResource(R.string.cancel).uppercase(),
+                    Modifier.clickable { editing = false }.padding(14.dp), color = colors.accent)
+                PlayerText(stringResource(R.string.save).uppercase(),
+                    Modifier.clickable {
+                        val files = draft.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n")
+                        viewModel.setPreferences(viewModel.preferences.value.copy(artistFiles = files))
+                        editing = false
+                    }.padding(14.dp), color = colors.accent)
+            }
         }
     }
 }

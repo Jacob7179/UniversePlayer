@@ -101,7 +101,7 @@ internal fun LibraryNavigation(
                 )
             }
         }
-        LibraryCategory.ARTISTS -> ArtistScreen(songs, currentId, actions, listState, bottomPadding, onBack, detail) {
+        LibraryCategory.ARTISTS -> ArtistScreen(songs, currentId, actions, listState, bottomPadding, onBack, detail, viewModel.preferences.value) {
             onCollection("${category.key}:$it")
         }
         LibraryCategory.FOLDERS -> FolderScreen(songs, currentId, actions, listState, bottomPadding, onBack, detail) {

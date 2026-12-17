@@ -1,0 +1,5 @@
+<resources>
+    <string name="artist_pictures">Custom artists profile picture</string>
+    <string name="artist_files">Artist picture filenames</string>
+    <string name="artist_files_hint">Put images or videos in the artist folder or beside the songs. Filenames are tried in order. Videos loop silently on the artist profile. Enter one name per line.</string>
+</resources>

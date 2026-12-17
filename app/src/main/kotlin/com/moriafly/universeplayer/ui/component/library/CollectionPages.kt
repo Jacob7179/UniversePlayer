@@ -66,6 +66,7 @@ internal fun SongCollectionPage(
     bottomPadding: Dp,
     onBack: () -> Unit,
     showArtwork: Boolean = false,
+    picture: (@Composable () -> ProfileMedia?)? = null,
     @StringRes emptyLabel: Int = R.string.empty_collection,
     remove: ((Song) -> Unit)? = null,
     move: ((Song, Int) -> Unit)? = null,
@@ -87,7 +88,7 @@ internal fun SongCollectionPage(
             }
             songs.isEmpty() -> item(key = "collection_status") { EmptyCollection(emptyLabel) }
             else -> {
-                if (showArtwork) item(key = "collection_artwork") { CollectionArtwork(title, songs.first(), songs.size) }
+                if (showArtwork) item(key = "collection_artwork") { CollectionArtwork(title, songs.first(), songs.size, picture?.invoke()) }
                 item(key = "collection_playback") { LibraryPlaybackActions(songs, libraryActions.play) }
                 songItems(songs, currentId, libraryActions, remove = remove, move = move)
             }
@@ -105,13 +106,14 @@ private fun EmptyCollection(@StringRes label: Int) {
 }
 
 @Composable
-private fun CollectionArtwork(title: String, cover: Song, songCount: Int) {
+private fun CollectionArtwork(title: String, cover: Song, songCount: Int, picture: ProfileMedia?) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = IosPageHorizontalPadding, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Cover(cover, Modifier.size(160.dp), radius = 18.dp)
+        if (picture != null) ProfilePicture(picture, 160.dp)
+        else Cover(cover, Modifier.size(160.dp), radius = 18.dp)
         PlayerText(title, style = GlasmioTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         PlayerText(
             text = pluralStringResource(R.plurals.song_count, songCount, songCount),
