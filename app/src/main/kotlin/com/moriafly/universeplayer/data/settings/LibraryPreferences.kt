@@ -10,6 +10,9 @@ internal const val WaveformProgressKey = "waveform_progress"
 internal const val WaveformHeightKey = "waveform_height"
 internal const val SpectrumStyleKey = "spectrum_style"
 internal const val SpectrumColorKey = "spectrum_color"
+internal const val ArtistPicturesKey = "artist_pictures"
+internal const val ArtistFilesKey = "artist_picture_files"
+internal const val DefaultArtistFiles = "folder.jpg\nfolder.mp4"
 internal const val AudioPreloadKey = "audio_preload_after_scan"
 
 internal enum class SpectrumStyle(@StringRes val label: Int) {
@@ -69,5 +72,7 @@ internal data class LibraryPreferences(
     val waveformHeight: WaveformHeight = WaveformHeight.TALL,
     val spectrumStyle: SpectrumStyle = SpectrumStyle.OFF,
     val spectrumColor: SpectrumColor = SpectrumColor.WHITE,
+    val artistPictures: Boolean = false,
+    val artistFiles: String = DefaultArtistFiles,
     val audioPreloadAfterScan: Boolean = false,
 )

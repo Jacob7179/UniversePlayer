@@ -22,6 +22,7 @@ internal fun ArtistScreen(
     bottomPadding: Dp,
     onBack: () -> Unit,
     selection: String,
+    preferences: com.moriafly.universeplayer.data.settings.LibraryPreferences,
     onOpen: (String) -> Unit,
 ) {
     val groups = remember(songs) { songs.groupBy(Song::artist) }
@@ -32,9 +33,14 @@ internal fun ArtistScreen(
         }
         CollectionLinksPage(stringResource(R.string.artists), links, "person.fill", listState, bottomPadding, onBack, onOpen)
     } else {
+        val names = remember(preferences.artistPictures, preferences.artistFiles) {
+            if (preferences.artistPictures) pictureNames(preferences.artistFiles) else emptyList()
+        }
         val name = selection.takeUnless { it == "?" }.orEmpty()
         val title = name.ifBlank { unknown }
         val tracks = groups[name].orEmpty()
-        SongCollectionPage(title, tracks, currentId, actions, listState, bottomPadding, onBack, showArtwork = true)
+        SongCollectionPage(title, tracks, currentId, actions, listState, bottomPadding, onBack, showArtwork = true,
+            picture = { artistPicture(tracks, names, 512) },
+        )
     }
 }

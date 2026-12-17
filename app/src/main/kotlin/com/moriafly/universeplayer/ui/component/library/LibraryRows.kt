@@ -6,6 +6,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.Image
+import android.graphics.Matrix
+import android.graphics.SurfaceTexture
+import android.media.MediaPlayer
+import android.view.Surface
+import android.view.TextureView
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
@@ -53,8 +67,99 @@ internal fun sortLibrary(songs: List<Song>, sort: SongSort, descending: Boolean)
     return songs.sortedWith(if (descending) order.reversed() else order)
 }
 
+internal data class ProfileMedia(val poster: android.graphics.Bitmap, val video: android.net.Uri?)
+
 @Composable
-internal fun CollectionRow(title: String, symbol: String, cover: Song?, smart: Boolean = false, onOpen: () -> Unit) {
+internal fun ProfilePicture(media: ProfileMedia, size: androidx.compose.ui.unit.Dp) {
+    androidx.compose.foundation.layout.Box(Modifier.size(size).clip(RoundedCornerShape(18.dp))) {
+        Image(media.poster.asImageBitmap(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+        val uri = media.video ?: return@Box
+        val state = LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+        if (state.value == Lifecycle.State.RESUMED) {
+            androidx.compose.runtime.key(uri) {
+                AndroidView(
+                    factory = { ProfileVideo(it, uri) },
+                    modifier = Modifier.matchParentSize(),
+                    onRelease = { it.releasePlayer() },
+                )
+            }
+        }
+    }
+}
+
+private class ProfileVideo(context: android.content.Context, private val uri: android.net.Uri) :
+    TextureView(context), TextureView.SurfaceTextureListener {
+    private var player: MediaPlayer? = null
+    private var output: Surface? = null
+
+    init {
+        alpha = 0f
+        surfaceTextureListener = this
+    }
+
+    override fun onSurfaceTextureAvailable(texture: SurfaceTexture, width: Int, height: Int) {
+        alpha = 0f
+        try {
+            val surface = Surface(texture)
+            output = surface
+            val video = MediaPlayer()
+            player = video
+            video.setSurface(surface)
+            video.setVolume(0f, 0f)
+            video.setOnVideoSizeChangedListener { _, w, h ->
+                if (w > 0 && h > 0) {
+                    val ratio = w.toFloat() / h
+                    setTransform(Matrix().apply {
+                        setScale(maxOf(1f, ratio), maxOf(1f, 1f / ratio), width / 2f, height / 2f)
+                    })
+                }
+            }
+            video.setOnPreparedListener {
+                if (player === it) {
+                    it.isLooping = true
+                    it.start()
+                }
+            }
+            video.setOnInfoListener { _, what, _ ->
+                if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) alpha = 1f
+                false
+            }
+            video.setOnErrorListener { _, _, _ ->
+                releasePlayer()
+                true
+            }
+            video.setDataSource(context, uri)
+            video.prepareAsync()
+        } catch (_: Exception) {
+            releasePlayer()
+        }
+    }
+
+    fun releasePlayer() {
+        alpha = 0f
+        player?.release()
+        player = null
+        output?.release()
+        output = null
+    }
+
+    override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean {
+        releasePlayer()
+        return true
+    }
+
+    override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
+    override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, width: Int, height: Int) = Unit
+}
+
+@Composable
+internal fun CollectionRow(
+    title: String,
+    symbol: String,
+    cover: Song?,
+    smart: Boolean = false,
+    onOpen: () -> Unit,
+) {
     val artwork: (@Composable () -> Unit)? = if (cover != null && !smart) {
         { Cover(cover, Modifier.size(44.dp), pixels = 144, radius = 8.dp) }
     } else null
