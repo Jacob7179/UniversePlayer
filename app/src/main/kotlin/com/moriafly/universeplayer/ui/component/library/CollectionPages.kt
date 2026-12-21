@@ -10,10 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.draw.clip
-import com.moriafly.universeplayer.ui.screen.player.AlbumVideo
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +24,7 @@ import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.ui.component.Cover
 import com.moriafly.universeplayer.ui.component.PlayerText
 import com.moriafly.universeplayer.ui.component.ScreenList
+import com.moriafly.universeplayer.ui.screen.player.AlbumVideo
 import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.core.IosPageHorizontalPadding
 import io.github.neoruaa.glasmio.scaffold.GlasmioProgressIndicator
@@ -92,7 +90,9 @@ internal fun SongCollectionPage(
             songs.isEmpty() -> item(key = "collection_status") { EmptyCollection(emptyLabel) }
             else -> {
                 if (showArtwork) item(key = "collection_artwork") {
-                    val videoSong = if (animateAlbum) songs.find { it.id == currentId } ?: songs.first() else null
+                    val videoSong = if (animateAlbum) {
+                        songs.firstOrNull { it.id == currentId } ?: songs.first()
+                    } else null
                     CollectionArtwork(title, songs.first(), songs.size, videoSong)
                 }
                 item(key = "collection_playback") { LibraryPlaybackActions(songs, libraryActions.play) }
@@ -112,15 +112,21 @@ private fun EmptyCollection(@StringRes label: Int) {
 }
 
 @Composable
-private fun CollectionArtwork(title: String, cover: Song, songCount: Int, videoSong: Song?) {
+private fun CollectionArtwork(
+    title: String,
+    cover: Song,
+    songCount: Int,
+    videoSong: Song?,
+) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = IosPageHorizontalPadding, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(Modifier.size(160.dp).clip(RoundedCornerShape(18.dp))) {
-            Cover(cover, Modifier.matchParentSize(), radius = 18.dp)
-            if (videoSong != null) AlbumVideo(videoSong, Modifier.matchParentSize())
+        Cover(cover, Modifier.size(160.dp), radius = 18.dp) {
+            if (videoSong != null) {
+                AlbumVideo(videoSong, Modifier.matchParentSize())
+            }
         }
         PlayerText(title, style = GlasmioTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         PlayerText(

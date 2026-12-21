@@ -2,6 +2,7 @@ package com.moriafly.universeplayer.data.settings
 
 import androidx.annotation.StringRes
 import com.moriafly.universeplayer.R
+import com.moriafly.universeplayer.data.artwork.ArtworkPreferences
 import com.moriafly.universeplayer.data.lyrics.DEFAULT_LYRIC_SIZE
 import com.moriafly.universeplayer.data.lyrics.LyricsDisplayPreferences
 import com.moriafly.universeplayer.data.playback.PlaybackPreferences
@@ -62,6 +63,7 @@ internal data class LibraryPreferences(
     val keepLyricsAwake: Boolean = false,
     val floatingLyrics: Boolean = false,
     val playback: PlaybackPreferences = PlaybackPreferences(),
+    val artwork: ArtworkPreferences = ArtworkPreferences(),
     val lyricsDisplay: LyricsDisplayPreferences = LyricsDisplayPreferences(),
     val playerBackground: PlayerBackgroundMode = PlayerBackgroundMode.WHILE_PLAYING,
     val playerBackgroundSpeed: Int = 100,

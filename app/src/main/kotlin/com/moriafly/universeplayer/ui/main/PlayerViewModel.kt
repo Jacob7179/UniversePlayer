@@ -17,6 +17,8 @@ import androidx.lifecycle.viewModelScope
 import com.moriafly.universeplayer.R
 import com.moriafly.universeplayer.data.PlayerDatabase
 import com.moriafly.universeplayer.data.PlayerStorage
+import com.moriafly.universeplayer.data.artwork.putArtworkPreferences
+import com.moriafly.universeplayer.data.artwork.readArtworkPreferences
 import com.moriafly.universeplayer.data.backup.LocalLibraryBackup
 import com.moriafly.universeplayer.data.entity.Playlist
 import com.moriafly.universeplayer.data.library.CoverEdit
@@ -157,6 +159,7 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
             keepLyricsAwake = settings.getBoolean("keep_lyrics_awake", false),
             floatingLyrics = settings.getBoolean("lyrics_overlay", false),
             playback = settings.readPlaybackPreferences(),
+            artwork = settings.readArtworkPreferences(),
             lyricsDisplay = settings.readLyricsDisplayPreferences(),
             playerBackground = PlayerBackgroundMode.entries.firstOrNull {
                 it.name == settings.getString("player_background", null)
@@ -717,6 +720,7 @@ internal class PlayerViewModel(private val application: Application) : AndroidVi
             .putBoolean("keep_lyrics_awake", value.keepLyricsAwake)
             .putBoolean("lyrics_overlay", value.floatingLyrics)
             .putPlaybackPreferences(value.playback)
+            .putArtworkPreferences(value.artwork)
             .putLyricsDisplayPreferences(value.lyricsDisplay)
             .apply()
         if (previous.floatingLyrics != value.floatingLyrics || previous.lyricsDisplay != value.lyricsDisplay) {

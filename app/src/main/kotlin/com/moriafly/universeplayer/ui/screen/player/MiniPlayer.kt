@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -368,14 +367,18 @@ private fun MiniTrackRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        Box(
+        Cover(
+            song,
             Modifier.size(28.dp).let { base ->
                 if (transition != null) base.onGloballyPositioned { transition.thumbnail = it.boundsInRoot().translate(-translationX(), 0f) }
                 else base
-            }.clip(RoundedCornerShape(5.dp)),
+            },
+            radius = 5.dp,
+            pixels = 144,
         ) {
-            Cover(song, Modifier.matchParentSize(), radius = 5.dp, pixels = 144)
-            if (transition != null) AnimatedArtwork(Modifier.matchParentSize())
+            if (transition != null) {
+                AnimatedArtwork(Modifier.matchParentSize())
+            }
         }
         Column {
             BasicText(

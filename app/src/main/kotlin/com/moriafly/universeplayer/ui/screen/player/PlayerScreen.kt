@@ -264,13 +264,14 @@ internal fun PlayerScreen(
                                         )
                                     } else {
                                         detail(page) {
-                                            Box(
+                                            Cover(
+                                                song,
                                                 cover.size(48.dp).coverTravel(transition, radius = 9.dp)
                                                     .clickable(onClickLabel = stringResource(R.string.player_artwork)) {
                                                         onPanelChange(PlayerPanel.COVER)
                                                     },
+                                                radius = 9.dp, pixels = 240, previewPixels = 144,
                                             ) {
-                                                Cover(song, Modifier.matchParentSize(), radius = 9.dp, pixels = 240, previewPixels = 144)
                                                 AnimatedArtwork(Modifier.matchParentSize())
                                             }
                                         }
