@@ -5,7 +5,6 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -87,6 +86,7 @@ import com.moriafly.universeplayer.ui.component.library.sortLibrary
 import com.moriafly.universeplayer.ui.screen.equalizer.EqualizerViewModel
 import com.moriafly.universeplayer.ui.screen.lyricseditor.LyricsEditorScreen
 import com.moriafly.universeplayer.ui.screen.lyricseditor.LyricsViewModel
+import com.moriafly.universeplayer.ui.screen.player.ArtworkLayout
 import com.moriafly.universeplayer.ui.screen.player.ExpansionLayer
 import com.moriafly.universeplayer.ui.screen.player.MiniPlayer
 import com.moriafly.universeplayer.ui.screen.player.PlayerExpansion
@@ -291,7 +291,11 @@ private fun LibraryApp(
         analyze = viewModel::openTrackAnalysis,
     )
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    ArtworkLayout(
+        song = current,
+        settings = preferences.artwork,
+        modifier = Modifier.fillMaxSize(),
+    ) {
         val viewportHeight = maxHeight
         val viewportWidth = maxWidth
         val inlinePlayer = viewportWidth >= 620.dp && viewportWidth > viewportHeight && current != null

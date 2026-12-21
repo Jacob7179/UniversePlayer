@@ -24,6 +24,7 @@ import com.moriafly.universeplayer.data.library.Song
 import com.moriafly.universeplayer.ui.component.Cover
 import com.moriafly.universeplayer.ui.component.PlayerText
 import com.moriafly.universeplayer.ui.component.ScreenList
+import com.moriafly.universeplayer.ui.screen.player.AlbumVideo
 import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.core.IosPageHorizontalPadding
 import io.github.neoruaa.glasmio.scaffold.GlasmioProgressIndicator
@@ -69,6 +70,7 @@ internal fun SongCollectionPage(
     @StringRes emptyLabel: Int = R.string.empty_collection,
     remove: ((Song) -> Unit)? = null,
     move: ((Song, Int) -> Unit)? = null,
+    animateAlbum: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     ScreenList(
@@ -87,7 +89,12 @@ internal fun SongCollectionPage(
             }
             songs.isEmpty() -> item(key = "collection_status") { EmptyCollection(emptyLabel) }
             else -> {
-                if (showArtwork) item(key = "collection_artwork") { CollectionArtwork(title, songs.first(), songs.size) }
+                if (showArtwork) item(key = "collection_artwork") {
+                    val videoSong = if (animateAlbum) {
+                        songs.firstOrNull { it.id == currentId } ?: songs.first()
+                    } else null
+                    CollectionArtwork(title, songs.first(), songs.size, videoSong)
+                }
                 item(key = "collection_playback") { LibraryPlaybackActions(songs, libraryActions.play) }
                 songItems(songs, currentId, libraryActions, remove = remove, move = move)
             }
@@ -105,13 +112,22 @@ private fun EmptyCollection(@StringRes label: Int) {
 }
 
 @Composable
-private fun CollectionArtwork(title: String, cover: Song, songCount: Int) {
+private fun CollectionArtwork(
+    title: String,
+    cover: Song,
+    songCount: Int,
+    videoSong: Song?,
+) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = IosPageHorizontalPadding, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Cover(cover, Modifier.size(160.dp), radius = 18.dp)
+        Cover(cover, Modifier.size(160.dp), radius = 18.dp) {
+            if (videoSong != null) {
+                AlbumVideo(videoSong, Modifier.matchParentSize())
+            }
+        }
         PlayerText(title, style = GlasmioTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         PlayerText(
             text = pluralStringResource(R.plurals.song_count, songCount, songCount),

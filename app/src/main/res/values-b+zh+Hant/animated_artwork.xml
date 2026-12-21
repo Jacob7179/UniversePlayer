@@ -1,0 +1,12 @@
+<resources>
+    <string name="animated_artwork">動態專輯封面</string>
+    <string name="artwork_names">MP4 檔名</string>
+    <string name="artwork_hint">請將影片放在歌曲所在的資料夾中。播放器會優先尋找與歌曲同名的 MP4 檔案，再依序尋找下列檔案。每行填寫一個檔名</string>
+    <string name="artwork_access">媒體庫影片</string>
+    <string name="artwork_access_all">已允許全部</string>
+    <string name="artwork_access_selected">已允許部分</string>
+    <string name="artwork_access_none">允許存取</string>
+    <string name="artwork_access_settings">前往設定</string>
+    <string name="artwork_loop_pause">每次循環間隔 1 秒</string>
+    <string name="artwork_speed">封面播放速度</string>
+</resources>

@@ -67,6 +67,9 @@ internal fun LazyListScope.playbackSettings(
         }
     }
     item {
+        ArtworkSettings(preferences.artwork) { onPreferences(preferences.copy(artwork = it)) }
+    }
+    item {
         SettingsGroup(R.string.song_transitions) {
             SettingSwitch(R.string.transition_songs, playback.transitionsEnabled) {
                 onPreferences(preferences.copy(playback = playback.copy(transitionsEnabled = it)))

@@ -271,7 +271,9 @@ internal fun PlayerScreen(
                                                         onPanelChange(PlayerPanel.COVER)
                                                     },
                                                 radius = 9.dp, pixels = 240, previewPixels = 144,
-                                            )
+                                            ) {
+                                                AnimatedArtwork(Modifier.matchParentSize())
+                                            }
                                         }
                                     }
                                 }
@@ -443,6 +445,7 @@ private fun AlbumTileArtwork(
     val coverPixels = if (expanded || cachedArtwork(song, 900) != null) 900 else 144
     Box(modifier) {
         Cover(song, Modifier.matchParentSize(), radius = 0.dp, pixels = coverPixels, previewPixels = 144)
+        AnimatedArtwork(Modifier.matchParentSize())
         if (expanded && panel == PlayerPanel.COVER && preferences.spectrumStyle != SpectrumStyle.OFF) {
             PlayerSpectrumOverlay(song, service, preferences.spectrumStyle, preferences.spectrumColor, Modifier.matchParentSize())
         }

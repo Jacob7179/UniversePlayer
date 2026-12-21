@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -81,6 +82,7 @@ internal fun Cover(
     pixels: Int = 320,
     showPlaceholder: Boolean = true,
     previewPixels: Int? = null,
+    overlay: @Composable BoxScope.() -> Unit = {},
 ) {
     val bitmap = rememberCoverBitmap(song, pixels) ?: previewPixels?.let { cachedArtwork(song, it) }
     Box(modifier.clip(RoundedCornerShape(radius)), contentAlignment = Alignment.Center) {
@@ -99,6 +101,7 @@ internal fun Cover(
                 GlasmioIcon("music.note", null, tint = Color.White.copy(alpha = 0.82f))
             }
         }
+        overlay()
     }
 }
 

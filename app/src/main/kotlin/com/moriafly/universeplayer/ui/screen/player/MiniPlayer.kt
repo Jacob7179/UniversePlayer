@@ -375,7 +375,11 @@ private fun MiniTrackRow(
             },
             radius = 5.dp,
             pixels = 144,
-        )
+        ) {
+            if (transition != null) {
+                AnimatedArtwork(Modifier.matchParentSize())
+            }
+        }
         Column {
             BasicText(
                 song.title,

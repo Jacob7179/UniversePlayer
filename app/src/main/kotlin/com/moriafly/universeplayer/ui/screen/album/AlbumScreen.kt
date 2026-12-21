@@ -36,7 +36,17 @@ internal fun AlbumScreen(
             albums[selection].orEmpty().sortedWith(compareBy(Song::discNumber, Song::trackNumber, Song::title))
         }
         val title = tracks.firstOrNull()?.album ?: stringResource(R.string.albums)
-        SongCollectionPage(title, tracks, currentId, actions, listState, bottomPadding, onBack, showArtwork = true) {
+        SongCollectionPage(
+            title = title,
+            songs = tracks,
+            currentId = currentId,
+            libraryActions = actions,
+            listState = listState,
+            bottomPadding = bottomPadding,
+            onBack = onBack,
+            showArtwork = true,
+            animateAlbum = true,
+        ) {
             val albumId = tracks.firstOrNull()?.albumId
             if (albumId != null) {
                 GlasmioIconButton(onClick = { onOpenRipLogs(albumId) }) {

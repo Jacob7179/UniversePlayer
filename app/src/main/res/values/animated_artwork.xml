@@ -1,0 +1,12 @@
+<resources>
+    <string name="animated_artwork">Animated album art</string>
+    <string name="artwork_names">MP4 filenames</string>
+    <string name="artwork_hint">Save videos in the song’s folder. The player looks for an MP4 with the same name as the song first, then tries these names in order. Enter one name per line.</string>
+    <string name="artwork_access">Media library videos</string>
+    <string name="artwork_access_all">Full access</string>
+    <string name="artwork_access_selected">Selected videos</string>
+    <string name="artwork_access_none">Allow access</string>
+    <string name="artwork_access_settings">Open settings</string>
+    <string name="artwork_loop_pause">Pause 1 second between loops</string>
+    <string name="artwork_speed">Artwork speed</string>
+</resources>
